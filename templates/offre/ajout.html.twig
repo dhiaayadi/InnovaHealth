@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter une Offre</title>
+    <style>
+        /* Styles de base */
+        body {
+            background-image: url('{{ asset('back-office/img/admin1.png') }}');
+            background-size: cover; /* L'image couvre toute la surface */
+            background-position: center; /* Centrage de l'image */
+            font-family: 'Arial', sans-serif;
+            color: white; /* Texte visible sur l'arrière-plan */
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .card {
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            background-color: rgba(255, 255, 255, 0.8); /* Fond semi-transparent */
+            border-left: 5px solid rgb(59, 40, 167);
+            padding: 20px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+
+        .table {
+            background-color: rgba(255, 255, 255, 0.9); /* Fond légèrement transparent */
+            border-collapse: collapse;
+            width: 100%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Ombre douce */
+            border-radius: 8px; /* Coins arrondis */
+            overflow: hidden; /* Éviter le dépassement des coins */
+        }
+
+        .table th {
+            background-color: #008cba; /* Bleu clair */
+            color: white;
+            font-weight: bold;
+            text-align: left;
+            padding: 12px;
+            font-size: 16px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #005f7e;
+        }
+
+        .table td {
+            padding: 12px;
+            background-color: rgba(255, 255, 255, 0.8); /* Fond clair */
+            color: #2c3e50;
+            border-bottom: 1px solid #ddd; /* Ligne fine entre les cellules */
+            font-size: 14px;
+        }
+
+        .table tr:hover {
+            background-color: rgba(0, 140, 186, 0.1); /* Effet hover */
+        }
+
+        .table tr:nth-child(even) td {
+            background-color: rgba(230, 245, 255, 0.8); /* Alternance de couleur */
+        }
+
+        label {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .form-control {
+            border-radius: 5px;
+            border: 1px solid #ced4da;
+            padding: 8px;
+            font-size: 14px;
+        }
+
+        .form-control:focus {
+            border-color: #005f7e;
+            box-shadow: 0 0 5px rgba(40, 108, 167, 0.5);
+        }
+
+        .btn-success {
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            background-color: rgb(8, 168, 168);
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-success:hover {
+            background-color: rgb(5, 183, 199);
+        }
+
+        /* Bouton aligné à droite */
+        .btn-right {
+            display: block;
+            margin-left: auto;
+            margin-right: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Ajouter une Offre</h2>
+
+        <!-- Flash message -->
+        {% for message in app.flashes('success') %}
+            <div class="alert alert-success">{{ message }}</div>
+        {% endfor %}
+
+        <div class="card">
+            {{ form_start(form) }}
+            <table class="table">
+                <tr>
+                    <th><label for="titre">Titre</label></th>
+                    <td>{{ form_widget(form.titre, {'attr': {'class': 'form-control'}}) }}</td>
+                </tr>
+                <tr>
+                    <th><label for="description">Description</label></th>
+                    <td>{{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': '4'}}) }}</td>
+                </tr>
+                <tr>
+                    <th><label for="dateDebut">Date de Début</label></th>
+                    <td>{{ form_widget(form.dateDebut, {'attr': {'class': 'form-control', 'type': 'date'}}) }}</td>
+                </tr>
+                <tr>
+                    <th><label for="dateFin">Date de Fin</label></th>
+                    <td>{{ form_widget(form.dateFin, {'attr': {'class': 'form-control', 'type': 'date'}}) }}</td>
+                </tr>
+            </table>
+
+            
+            {{ form_end(form) }}
+        </div>
+    </div>
+</body>
+</html>

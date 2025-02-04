@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier l'Offre</title>
+    <style>
+        body {
+            background-image: url('{{ asset('back-office/img/admin1.png') }}');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Arial', sans-serif;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        .card {
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+        }
+        h2 {
+            color: #2c3e50;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .table th, .table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        .table th {
+            background-color: #008cba;
+            color: white;
+            text-align: left;
+        }
+        .form-control {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ced4da;
+            border-radius: 5px;
+        }
+        .btn-success {
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            background-color: rgb(8, 168, 168);
+            border: none;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+        .btn-success:hover {
+            background-color: rgb(5, 183, 199);
+        }
+        .alert {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background-color: #28a745;
+            color: white;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Modifier l'Offre</h2>
+        {% for message in app.flashes('success') %}
+            <div class="alert">{{ message }}</div>
+        {% endfor %}
+        <div class="card">
+            {{ form_start(form) }}
+            <table class="table">
+                <tr>
+                    <th>ID</th>
+                    <td><input type="text" class="form-control" value="{{ offre.id }}" readonly></td>
+                </tr>
+                <tr>
+                    <th>{{ form_label(form.titre) }}</th>
+                    <td>{{ form_widget(form.titre, {'attr': {'class': 'form-control'}}) }}</td>
+                </tr>
+                <tr>
+                    <th>{{ form_label(form.description) }}</th>
+                    <td>{{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': '4'}}) }}</td>
+                </tr>
+                <tr>
+                    <th>{{ form_label(form.dateDebut) }}</th>
+                    <td>{{ form_widget(form.dateDebut, {'attr': {'class': 'form-control', 'type': 'date'}}) }}</td>
+                </tr>
+                <tr>
+                    <th>{{ form_label(form.dateFin) }}</th>
+                    <td>{{ form_widget(form.dateFin, {'attr': {'class': 'form-control', 'type': 'date'}}) }}</td>
+                </tr>
+            </table>
+            
+            {{ form_end(form) }}
+        </div>
+    </div>
+</body>
+</html>
