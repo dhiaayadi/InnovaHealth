@@ -96,12 +96,13 @@
             <div class="" data-simplebar style="height: 100%;">
               <!-- sidebar menu -->
               <ul class="nav sidebar-inner" id="sidebar-menu">
-                <li class="has-sub active expand">
+                 <li class="has-sub active expand">
                   <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#dashboard"
                     aria-expanded="false" aria-controls="dashboard">
                     <i class="mdi mdi-view-dashboard-outline"></i>
                     <span class="nav-text">Dashboard</span> <b class="caret"></b>
                   </a>
+
                   <ul class="collapse show" id="dashboard" data-parent="#sidebar-menu">
                     <div class="sub-menu">
                       <li class="active">
@@ -111,31 +112,17 @@
                    
   <li>
     <a class="sidenav-item-link" href="{{ path('app_offre_ajouter') }}">
-      <span class="nav-text">Ajouter</span>
+        <button class="btn btn-primary">Ajouter une offre</button>
     </a>
-  </li>
-
+</li>
 
 {% block body %}
+<div>
+    <a href="{{ path('app_offre_liste') }}" class="btn btn-primary">Liste des offres</a>
    
-    
-    <ul>
-        {% for offre in offres %}
-            <li>
-                <a class="sidenav-item-link" href="{{ path('offre_modifier', {'id': offre.id}) }}">
-                    <span class="nav-text">Modifier</span>
-                </a>
-            </li>
-            <li>
-                <a class="sidenav-item-link" href="{{ path('offre_supprimer', {'id': offre.id}) }}" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?')">
-                    <span class="nav-text">Supprimer</span>
-                </a>
-            </li>
-        {% else %}
-            <li>Aucune offre trouvée</li>
-        {% endfor %}
-    </ul>
+</div>
 {% endblock %}
+
                   
                       
                   

@@ -8,10 +8,10 @@
         /* Styles de base */
         body {
             background-image: url('{{ asset('back-office/img/admin1.png') }}');
-            background-size: cover; /* L'image couvre toute la surface */
-            background-position: center; /* Centrage de l'image */
+            background-size: cover;
+            background-position: center;
             font-family: 'Arial', sans-serif;
-            color: white; /* Texte visible sur l'arrière-plan */
+            color: white;
             margin: 0;
             padding: 0;
         }
@@ -25,7 +25,7 @@
         .card {
             border-radius: 10px;
             box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
-            background-color: rgba(255, 255, 255, 0.8); /* Fond semi-transparent */
+            background-color: rgba(255, 255, 255, 0.8);
             border-left: 5px solid rgb(59, 40, 167);
             padding: 20px;
         }
@@ -39,16 +39,16 @@
         }
 
         .table {
-            background-color: rgba(255, 255, 255, 0.9); /* Fond légèrement transparent */
+            background-color: rgba(255, 255, 255, 0.9);
             border-collapse: collapse;
             width: 100%;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Ombre douce */
-            border-radius: 8px; /* Coins arrondis */
-            overflow: hidden; /* Éviter le dépassement des coins */
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
         }
 
         .table th {
-            background-color: #008cba; /* Bleu clair */
+            background-color: #008cba;
             color: white;
             font-weight: bold;
             text-align: left;
@@ -60,18 +60,18 @@
 
         .table td {
             padding: 12px;
-            background-color: rgba(255, 255, 255, 0.8); /* Fond clair */
+            background-color: rgba(255, 255, 255, 0.8);
             color: #2c3e50;
-            border-bottom: 1px solid #ddd; /* Ligne fine entre les cellules */
+            border-bottom: 1px solid #ddd;
             font-size: 14px;
         }
 
         .table tr:hover {
-            background-color: rgba(0, 140, 186, 0.1); /* Effet hover */
+            background-color: rgba(0, 140, 186, 0.1);
         }
 
         .table tr:nth-child(even) td {
-            background-color: rgba(230, 245, 255, 0.8); /* Alternance de couleur */
+            background-color: rgba(230, 245, 255, 0.8);
         }
 
         label {
@@ -85,11 +85,18 @@
             border: 1px solid #ced4da;
             padding: 8px;
             font-size: 14px;
+            width: 100%;
         }
 
         .form-control:focus {
             border-color: #005f7e;
             box-shadow: 0 0 5px rgba(40, 108, 167, 0.5);
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+            display: none;
         }
 
         .btn-success {
@@ -105,7 +112,6 @@
             background-color: rgb(5, 183, 199);
         }
 
-        /* Bouton aligné à droite */
         .btn-right {
             display: block;
             margin-left: auto;
@@ -123,7 +129,7 @@
         {% endfor %}
 
         <div class="card">
-            {{ form_start(form) }}
+                     {{ form_start(form) }}
             <table class="table">
                 <tr>
                     <th><label for="titre">Titre</label></th>
@@ -147,5 +153,55 @@
             {{ form_end(form) }}
         </div>
     </div>
+
+    <script>
+        document.getElementById("offreForm").addEventListener("submit", function(event) {
+            let isValid = true;
+
+            // Vérification du champ "Titre"
+            let titre = document.getElementById("titre");
+            let errorTitre = document.getElementById("errorTitre");
+            if (titre.value.trim() === "") {
+                errorTitre.style.display = "block";
+                isValid = false;
+            } else {
+                errorTitre.style.display = "none";
+            }
+
+            // Vérification du champ "Description"
+            let description = document.getElementById("description");
+            let errorDescription = document.getElementById("errorDescription");
+            if (description.value.trim() === "") {
+                errorDescription.style.display = "block";
+                isValid = false;
+            } else {
+                errorDescription.style.display = "none";
+            }
+
+            // Vérification du champ "Date de Début"
+            let dateDebut = document.getElementById("dateDebut");
+            let errorDateDebut = document.getElementById("errorDateDebut");
+            if (dateDebut.value === "") {
+                errorDateDebut.style.display = "block";
+                isValid = false;
+            } else {
+                errorDateDebut.style.display = "none";
+            }
+
+            // Vérification du champ "Date de Fin"
+            let dateFin = document.getElementById("dateFin");
+            let errorDateFin = document.getElementById("errorDateFin");
+            if (dateFin.value === "") {
+                errorDateFin.style.display = "block";
+                isValid = false;
+            } else {
+                errorDateFin.style.display = "none";
+            }
+
+            if (!isValid) {
+                event.preventDefault(); // Empêcher l'envoi du formulaire si invalide
+            }
+        });
+    </script>
 </body>
 </html>
