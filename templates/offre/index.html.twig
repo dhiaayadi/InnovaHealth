@@ -63,7 +63,20 @@
     ===================================== -->
     <div class="wrapper">
 
-    
+      <!-- Github Link -->
+      <a href="https://github.com/tafcoder/sleek-dashboard"  target="_blank" class="github-link">
+        <svg width="70" height="70" viewBox="0 0 250 250" aria-hidden="true">
+          <defs>
+            <linearGradient id="grad1" x1="0%" y1="75%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#896def;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#482271;stop-opacity:1" />
+            </linearGradient>
+          </defs>
+          <path d="M 0,0 L115,115 L115,115 L142,142 L250,250 L250,0 Z" fill="url(#grad1)"></path>
+        </svg>
+        <i class="mdi mdi-github-circle"></i>
+      </a>
+
 
 
 
@@ -96,7 +109,7 @@
             <div class="" data-simplebar style="height: 100%;">
               <!-- sidebar menu -->
               <ul class="nav sidebar-inner" id="sidebar-menu">
-                 <li class="has-sub active expand">
+                <li class="has-sub active expand">
                   <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#dashboard"
                     aria-expanded="false" aria-controls="dashboard">
                     <i class="mdi mdi-view-dashboard-outline"></i>
@@ -106,47 +119,234 @@
                   <ul class="collapse show" id="dashboard" data-parent="#sidebar-menu">
                     <div class="sub-menu">
                       <li class="active">
-                        <a class="sidenav-item-link" href="#" id="toggle-offre">
-                          <span class="nav-text">Offre</span>
+                        <a class="sidenav-item-link" href="index.html">
+                          <span class="nav-text">Ecommerce</span>
                         </a>
-                   
-  <li>
-    <a class="sidenav-item-link" href="{{ path('app_offre_ajouter') }}">
-        <button class="btn btn-primary">Ajouter une offre</button>
-    </a>
-</li>
+                      </li>
 
-{% block body %}
-<div>
-    <a href="{{ path('app_offre_liste') }}" class="btn btn-primary">Liste des offres</a>
-   
-</div>
-{% endblock %}
+                      <li class="">
+                        <a class="sidenav-item-link" href="analytics.html">
+                          <span class="nav-text">Analytics</span>
+                          <span class="badge badge-success">new</span>
+                        </a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
 
-                  
-                      
-                  
-                  <script>
-                    document.getElementById("toggle-offre").addEventListener("click", function(event) {
-                      event.preventDefault();
-                      let submenu = document.getElementById("offre-submenu");
-                      submenu.classList.toggle("show");
-                    });
-                  </script>
-                  
-                  <style>
-                    #offre-submenu {
-                      display: none;
-                      list-style: none;
-                      padding-left: 20px;
-                    }
-                  
-                    #offre-submenu.show {
-                      display: block;
-                    }
-                  </style>
+                <li class="has-sub ">
+                  <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#app"
+                    aria-expanded="false" aria-controls="app">
+                    <i class="mdi mdi-pencil-box-multiple"></i>
+                    <span class="nav-text">App</span> <b class="caret"></b>
+                  </a>
 
-               
+                  <ul class="collapse " id="app" data-parent="#sidebar-menu">
+                    <div class="sub-menu">
+                      <li class="">
+                        <a class="sidenav-item-link" href="chat.html">
+                          <span class="nav-text">Chat</span>
+                        </a>
+                      </li>
+
+                      <li class="">
+                        <a class="sidenav-item-link" href="contacts.html">
+                          <span class="nav-text">Contacts</span>
+                        </a>
+                      </li>
+
+                      <li class="">
+                        <a class="sidenav-item-link" href="team.html">
+                          <span class="nav-text">Team</span>
+                        </a>
+                      </li>
+
+                      <li class="">
+                        <a class="sidenav-item-link" href="calendar.html">
+                          <span class="nav-text">Calendar</span>
+                        </a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+
+                <!-- <li class="section-title">
+                  UI Elements
+                </li> -->
+                <li class="has-sub">
+                  <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#offres"
+                    aria-expanded="false" aria-controls="offres">
+                    <i class="mdi mdi-email-mark-as-unread"></i>
+                    <span class="nav-text">Offres</span> <b class="caret"></b>
+                  </a>
+                
+                  <ul class="collapse" id="offres" data-parent="#sidebar-menu">
+                    <div class="sub-menu">
+                      <li>
+                        <a class="sidenav-item-link" href="{{ path('app_offre_ajouter') }}">
+                          <span class="nav-text">Ajouter Offre</span>
+                        </a>
+                      </li>
+                
+                      <li>
+                        <a class="sidenav-item-link" href="{{ path('app_offre_liste') }}">
+                          <span class="nav-text">Liste des Offres</span>
+                        </a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+            
+                <!-- <li class="section-title">
+                  Pages
+                </li> -->
+
+                  <ul class="collapse " id="pages" data-parent="#sidebar-menu">
+                    <div class="sub-menu ">
+                      <li class="">
+                        <a class="sidenav-item-link" href="user-profile.html">
+                          <span class="nav-text">User Profile</span>
+                        </a>
+                      </li>
+
+                      <li class="has-sub ">
+                        <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#others"
+                          aria-expanded="false" aria-controls="others">
+                          <span class="nav-text">Others</span> <b class="caret"></b>
+                        </a>
+
+                        <ul class="collapse " id="others">
+                          <div class="sub-menu">
+                            <li class="">
+                              <a href="invoice.html">Invoice</a>
+                            </li>
+
+                           <li class="">
+                              <a href="404.html">404 Page</a>
+                            </li>
+                          </div>
+                        </ul>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+
+                <li class="has-sub ">
+                  <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#documentation"
+                    aria-expanded="false" aria-controls="documentation">
+                    <i class="mdi mdi-book-open-page-variant"></i>
+                    <span class="nav-text">Documentation</span> <b class="caret"></b>
+                  </a>
+
+                  <ul class="collapse " id="documentation" data-parent="#sidebar-menu">
+                    <div class="sub-menu">
+                      <li class="section-title">
+                        Getting Started
+                      </li>
+
+                      <li class="">
+                        <a class="sidenav-item-link" href="introduction.html">
+                          <span class="nav-text">Introduction</span>
+                        </a>
+                      </li>
+
+                      <li class="">
+                        <a class="sidenav-item-link" href="quick-start.html">
+                          <span class="nav-text">Quick Start</span>
+                        </a>
+                      </li>
+
+                      <li class="">
+                        <a class="sidenav-item-link" href="customization.html">
+                          <span class="nav-text">Customization</span>
+                        </a>
+                      </li>
+
+                      <li class="section-title">
+                        Layouts
+                      </li>
+
+                      <li class="has-sub ">
+                        <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#header-variations" aria-expanded="false" aria-controls="header-variations">
+                          <span class="nav-text">Header Variations</span> <b class="caret"></b>
+                        </a>
+
+                        <ul class="collapse " id="header-variations">
+                          <div class="sub-menu">
+                            <li class="">
+                              <a href="header-fixed.html">Header Fixed</a>
+                            </li>
+
+                            <li class="">
+                              <a href="header-static.html">Header Static</a>
+                            </li>
+
+                            <li class="">
+                              <a href="header-light.html">Header Light</a>
+                            </li>
+
+                            <li class="">
+                              <a href="header-dark.html">Header Dark</a>
+                            </li>
+                          </div>
+                        </ul>
+                      </li>
+
+                      <li class="has-sub ">
+                        <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#sidebar-variations" aria-expanded="false" aria-controls="sidebar-variations">
+                          <span class="nav-text">Sidebar Variations</span> <b class="caret"></b>
+                        </a>
+
+                        <ul class="collapse " id="sidebar-variations">
+                          <div class="sub-menu">
+                            <li class="">
+                              <a href="sidebar-fixed-default.html">Sidebar Fixed Default</a>
+                            </li>
+
+                            <li class="">
+                              <a href="sidebar-fixed-minified.html">Sidebar Fixed Minified</a>
+                            </li>
+
+                            <li class="">
+                              <a href="sidebar-fixed-offcanvas.html">Sidebar Fixed Offcanvas</a>
+                            </li>
+
+                            <li class="">
+                              <a href="sidebar-static-default.html">Sidebar Static Default</a>
+                            </li>
+
+                            <li class="">
+                              <a href="sidebar-static-minified.html">Sidebar Static Minified</a>
+                            </li>
+
+                            <li class="">
+                              <a href="sidebar-static-offcanvas.html">Sidebar Static Offcanvas</a>
+                            </li>
+
+                            <li class="">
+                              <a href="sidebar-with-footer.html">Sidebar With Footer</a>
+                            </li>
+
+                            <li class="">
+                              <a href="sidebar-without-footer.html">Sidebar Without Footer</a>
+                            </li>
+
+                            <li class="">
+                              <a href="right-sidebar.html">Right Sidebar</a>
+                            </li>
+                          </div>
+                        </ul>
+                      </li>
+
+                      <li class="">
+                        <a class="sidenav-item-link" href="rtl.html">
+                          <span class="nav-text">RTL Direction</span>
+                        </a>
+                      </li>
+                    </div>
+                  </ul>
+                </li>
+
                 <!-- <li class="section-title">
                   Documentation
                 </li> -->
@@ -189,8 +389,8 @@
               <button id="sidebar-toggler" class="sidebar-toggle">
                 <span class="sr-only">Toggle navigation</span>
               </button>
-              <!-- search form -->
-              <div class="search-form d-none d-lg-inline-block">
+              <!-- search Offre-->
+              <div class="search-Offred-none d-lg-inline-block">
                 <div class="input-group">
                   <button type="button" name="search" id="search-btn" class="btn btn-flat">
                     <i class="mdi mdi-magnify"></i>
@@ -396,19 +596,268 @@
                             </ul>
                           </div>
 
-                          
+                          <div class="tab-pane fade" id="profile2" role="tabpanel" aria-labelledby="profile2-tab">
+                            <ul class="list-unstyled" data-simplebar style="height: 360px">
+                              <li>
+                                <a href="javscript:void(0)" class="media media-message media-notification">
+                                  <div class="position-relative mr-3">
+                                    <img class="rounded-circle" src="back-office/img/user/u6.jpg" alt="Image">
+                                    <span class="status away"></span>
+                                  </div>
+                                  <div class="media-body d-flex justify-content-between">
+                                    <div class="message-contents">
+                                      <h4 class="title">William</h4>
+                                      <p class="last-msg">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
+
+                                      <span class="font-size-12 font-weight-medium text-secondary">
+                                        <i class="mdi mdi-clock-outline"></i> 1 hrs ago...
+                                      </span>
+                                    </div>
+                                  </div>
+                                </a>
+                              </li>
+
+                              <li>
+                                <a href="javscript:void(0)" class="media media-message media-notification">
+                                  <div class="position-relative mr-3">
+                                    <img class="rounded-circle" src="back-office/img/user/u7.jpg" alt="Image">
+                                    <span class="status away"></span>
+                                  </div>
+                                  <div class="media-body d-flex justify-content-between">
+                                    <div class="message-contents">
+                                      <h4 class="title">Camble</h4>
+                                      <p class="last-msg">Nam ut nisi erat. Ut quis tortor varius, hendrerit arcu quis, congue nisl. In scelerisque, sem ut ve.</p>
+
+                                      <span class="font-size-12 font-weight-medium text-secondary">
+                                        <i class="mdi mdi-clock-outline"></i> 1 hrs ago...
+                                      </span>
+                                    </div>
+                                  </div>
+                                </a>
+                              </li>
+
+                              <li>
+                                <a href="javscript:void(0)" class="media media-message media-notification media-active">
+                                  <div class="position-relative mr-3">
+                                    <img class="rounded-circle" src="back-office/img/user/u1.jpg" alt="Image">
+                                    <span class="status active"></span>
+                                  </div>
+                                  <div class="media-body d-flex justify-content-between">
+                                    <div class="message-contents">
+                                      <h4 class="title">Abril</h4>
+                                      <p class="last-msg">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
+
+                                      <span class="font-size-12 font-weight-medium text-white">
+                                        <i class="mdi mdi-clock-outline"></i> Just now...
+                                      </span>
+                                    </div>
+                                  </div>
+                                </a>
+                              </li>
+
+                              <li>
+                                <a href="javscript:void(0)" class="media media-message media-notification">
+                                  <div class="position-relative mr-3">
+                                    <img class="rounded-circle" src="back-office/img/user/u2.jpg" alt="Image">
+                                    <span class="status away"></span>
+                                  </div>
+                                  <div class="media-body d-flex justify-content-between">
+                                    <div class="message-contents">
+                                      <h4 class="title">Aaren</h4>
+                                      <p class="last-msg">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
+
+                                      <span class="font-size-12 font-weight-medium text-secondary">
+                                        <i class="mdi mdi-clock-outline"></i> 1 hrs ago...
+                                      </span>
+                                    </div>
+                                  </div>
+                                </a>
+                              </li>
+
+                              <li>
+                                <a href="javscript:void(0)" class="media media-message media-notification">
+                                  <div class="position-relative mr-3">
+                                    <img class="rounded-circle" src="back-office/img/user/u5.jpg" alt="Image">
+                                    <span class="status away"></span>
+                                  </div>
+                                  <div class="media-body d-flex justify-content-between">
+                                    <div class="message-contents">
+                                      <h4 class="title">Emma</h4>
+                                      <p class="last-msg">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
+
+                                      <span class="font-size-12 font-weight-medium text-secondary">
+                                        <i class="mdi mdi-clock-outline"></i> 1 hrs ago...
+                                      </span>
+                                    </div>
+                                  </div>
+                                </a>
+                              </li>
+
+                            </ul>
+                          </div>
+
+                          <div class="tab-pane fade" id="contact2" role="tabpanel" aria-labelledby="contact2-tab">
+                            <ul class="list-unstyled" data-simplebar style="height: 360px">
+                              <li>
+                                <a href="javscript:void(0)" class="media media-message media-notification event-active">
+
+                                  <div class="d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-info text-white">
+                                    <i class="mdi mdi-calendar-check font-size-20"></i>
+                                  </div>
+
+                                  <div class="media-body d-flex justify-content-between">
+                                    <div class="message-contents">
+                                      <h4 class="title">New event added</h4>
+                                      <p class="last-msg font-size-14">03/Jan/2020 (1pm - 2pm)</p>
+
+                                      <span class="font-size-12 font-weight-medium text-secondary">
+                                        <i class="mdi mdi-clock-outline"></i> 10 min ago...
+                                      </span>
+                                    </div>
+                                  </div>
+                                </a>
+                              </li>
+
+                              <li>
+                                <a href="javscript:void(0)" class="media media-message media-notification">
+
+                                  <div class="d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-warning text-white">
+                                    <i class="mdi mdi-chart-areaspline font-size-20"></i>
+                                  </div>
+
+                                  <div class="media-body d-flex justify-content-between">
+                                    <div class="message-contents">
+                                      <h4 class="title">Sales report</h4>
+                                      <p class="last-msg font-size-14">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
+
+                                      <span class="font-size-12 font-weight-medium text-secondary">
+                                        <i class="mdi mdi-clock-outline"></i> 1 hrs ago...
+                                      </span>
+                                    </div>
+                                  </div>
+                                </a>
+                              </li>
+
+                              <li>
+                                <a href="javscript:void(0)" class="media media-message media-notification">
+
+                                  <div class="d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-primary text-white">
+                                    <i class="mdi mdi-account-multiple-check font-size-20"></i>
+                                  </div>
+
+                                  <div class="media-body d-flex justify-content-between">
+                                    <div class="message-contents">
+                                      <h4 class="title">Add request</h4>
+                                      <p class="last-msg font-size-14">Add Dany Jones as your contact consequat nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim.</p>
+
+                                      <button type="button" class="my-1 btn btn-sm btn-success">Accept</button>
+                                      <button type="button" class="my-1 btn btn-sm btn-secondary">Delete</button>
+
+                                      <span class="font-size-12 font-weight-medium text-secondary d-block">
+                                        <i class="mdi mdi-clock-outline"></i> 5 min ago...
+                                      </span>
+                                    </div>
+                                  </div>
+                                </a>
+                              </li>
+
+                              <li>
+                                <a href="javscript:void(0)" class="media media-message media-notification">
+
+                                  <div class="d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-danger text-white">
+                                    <i class="mdi mdi-server-network-off font-size-20"></i>
+                                  </div>
+
+                                  <div class="media-body d-flex justify-content-between">
+                                    <div class="message-contents">
+                                      <h4 class="title">Server overloaded</h4>
+                                      <p class="last-msg font-size-14">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
+
+                                      <span class="font-size-12 font-weight-medium text-secondary">
+                                        <i class="mdi mdi-clock-outline"></i> 30 min ago...
+                                      </span>
+                                    </div>
+                                  </div>
+                                </a>
+                              </li>
+
+                              <li>
+                                <a href="javscript:void(0)" class="media media-message media-notification">
+
+                                  <div class="d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-purple text-white">
+                                    <i class="mdi mdi-playlist-check font-size-20"></i>
+                                  </div>
+
+                                  <div class="media-body d-flex justify-content-between">
+                                    <div class="message-contents">
+                                      <h4 class="title">Task complete</h4>
+                                      <p class="last-msg font-size-14">Nam ut nisi erat. Ut quis tortor varius, hendrerit arcu quis, congue nisl. In scelerisque, sem ut ve.</p>
+
+                                      <span class="font-size-12 font-weight-medium text-secondary">
+                                        <i class="mdi mdi-clock-outline"></i> 2 hrs ago...
+                                      </span>
+                                    </div>
+                                  </div>
+                                </a>
+                              </li>
+                            </ul>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <ul class="dropdown-menu dropdown-menu-right d-none">
+                      <li class="dropdown-header">You have 5 notifications</li>
+                      <li>
+                        <a href="#">
+                          <i class="mdi mdi-account-plus"></i> New user registered
+                          <span class=" font-size-12 d-inline-block float-right"><i class="mdi mdi-clock-outline"></i> 10 AM</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#">
+                          <i class="mdi mdi-account-remove"></i> User deleted
+                          <span class=" font-size-12 d-inline-block float-right"><i class="mdi mdi-clock-outline"></i> 07 AM</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#">
+                          <i class="mdi mdi-chart-areaspline"></i> Sales report is ready
+                          <span class=" font-size-12 d-inline-block float-right"><i class="mdi mdi-clock-outline"></i> 12 PM</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#">
+                          <i class="mdi mdi-account-supervisor"></i> New client
+                          <span class=" font-size-12 d-inline-block float-right"><i class="mdi mdi-clock-outline"></i> 10 AM</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#">
+                          <i class="mdi mdi-server-network-off"></i> Server overloaded
+                          <span class=" font-size-12 d-inline-block float-right"><i class="mdi mdi-clock-outline"></i> 05 AM</span>
+                        </a>
+                      </li>
+                      <li class="dropdown-footer">
+                        <a class="text-center" href="#"> View All </a>
+                      </li>
+                    </ul>
+                  </li>
+                  <li class="right-sidebar-in right-sidebar-2-menu">
+                    <i class="mdi mdi-settings mdi-spin"></i>
+                  </li>
                   <!-- User Account -->
                   <li class="dropdown user-menu">
                     <button href="#" class="dropdown-toggle nav-link" data-toggle="dropdown">
                       <img src="back-office/img/user/user.png" class="user-image" alt="User Image" />
-                      <span class="d-none d-lg-inline-block">Ayadi Dhia</span>
+                      <span class="d-none d-lg-inline-block">Abdus Salam</span>
                     </button>
                     <ul class="dropdown-menu dropdown-menu-right">
                       <!-- User image -->
                       <li class="dropdown-header">
                         <img src="back-office/img/user/user.png" class="img-circle" alt="User Image" />
                         <div class="d-inline-block">
-                          Ayadi Dhia <small class="pt-1">iamabdus@gmail.com</small>
+                          Abdus Salam <small class="pt-1">iamabdus@gmail.com</small>
                         </div>
                       </li>
 
@@ -439,6 +888,62 @@
             </nav>
           </header>
 
+          
+          <!-- ====================================
+          ——— CONTENT WRAPPER
+          ===================================== -->
+          <div class="content-wrapper">
+            <div class="content">
+
+    <!-- <script type="module">
+      import 'https://cdn.jsdelivr.net/npm/@pwabuilder/pwaupdate';
+
+      const el = document.createElement('pwa-update');
+      document.body.appendChild(el);
+    </script> -->
+
+    <!-- Javascript -->
+    <script src="back-office/plugins/jquery/jquery.min.js"></script>
+    <script src="back-office/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="back-office/plugins/simplebar/simplebar.min.js"></script>
+ 
+    <script src='back-office/plugins/charts/Chart.min.js'></script>
+    <script src='back-office/js/chart.js'></script>
+
+    
+    
+
+    <script src='back-office/plugins/jvectormap/jquery-jvectormap-2.0.3.min.js'></script>
+    <script src='back-office/plugins/jvectormap/jquery-jvectormap-world-mill.js'></script>
+    <script src='back-office/js/vector-map.js'></script>
+
+    <script src='back-office/plugins/daterangepicker/moment.min.js'></script>
+    <script src='back-office/plugins/daterangepicker/daterangepicker.js'></script>
+    <script src='back-office/js/date-range.js'></script>
+
+    
+
+    
+    
+    
+    
+
+    <script src='back-office/plugins/toastr/toastr.min.js'></script>
+
+    
+
+    
+    
+    
+
+    
+    
+
+    
+
+    <script src="back-office/js/sleek.js"></script>
+  <link href="back-office/options/optionswitch.css" rel="stylesheet">
+<script src="back-office/options/optionswitcher.js"></script>
 </body>
 </html>
 

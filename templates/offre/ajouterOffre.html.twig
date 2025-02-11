@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sleek Dashboard - Free Bootstrap 4 Admin Dashboard Template and UI Kit">
+    <title>Offre Form - Sleek Admin Dashboard</title>
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500|Poppins:400,500,600,700|Roboto:400,500" rel="stylesheet">
+
+    <!-- PLUGINS CSS -->
+    <link href="{{ asset('back-office/plugins/simplebar/simplebar.css') }}" rel="stylesheet">
+    <link href="{{ asset('back-office/plugins/nprogress/nprogress.css') }}" rel="stylesheet">
+
+    <!-- SLEEK CSS -->
+    <link id="sleek-css" rel="stylesheet" href="{{ asset('back-office/css/sleek.css') }}">
+
+    <!-- FAVICON -->
+    <link href="{{ asset('back-office/img/favicon.png') }}" rel="shortcut icon">
+
+    <script src="{{ asset('back-office/plugins/nprogress/nprogress.js') }}"></script>
+</head>
+
+<body class="header-fixed sidebar-fixed sidebar-dark header-light" id="body">
+    <script>
+        NProgress.configure({ showSpinner: false });
+        NProgress.start();
+    </script>
+
+    <div class="wrapper">
+        <!-- SIDEBAR -->
+        <aside class="left-sidebar bg-sidebar">
+            <div id="sidebar" class="sidebar sidebar-with-footer">
+                <!-- Application Brand -->
+                <div class="app-brand">
+                    <a href="/">
+                        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid" width="30" height="33" viewBox="0 0 30 33">
+                            <g fill="none" fill-rule="evenodd">
+                                <path fill="#7DBCFF" d="M0 4v25l8 4V0zM22 4v25l8 4V0z" />
+                                <path fill="#FFF" d="M11 4v25l8 4V0z" />
+                            </g>
+                        </svg>
+                        <span class="brand-name">Sleek Dashboard</span>
+                    </a>
+                </div>
+
+               <!-- Sidebar Menu -->
+                <div class="" data-simplebar style="height: 100%;">
+                    <ul class="nav sidebar-inner" id="sidebar-menu">
+                        <!-- Sidebar items here -->
+                        <li class="has-sub">
+                            <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#offres" aria-expanded="false" aria-controls="offres">
+                                <i class="mdi mdi-email-mark-as-unread"></i>
+                                <span class="nav-text">Offres</span> <b class="caret"></b>
+                            </a>
+                            <ul class="collapse" id="offres" data-parent="#sidebar-menu">
+                                <div class="sub-menu">
+                                    <li>
+                                        <a class="sidenav-item-link" href="{{ path('app_offre_ajouter') }}">
+                                            <span class="nav-text">Ajouter Offre</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="sidenav-item-link" href="{{ path('app_offre_liste') }}">
+                                            <span class="nav-text">Liste des Offres</span>
+                                        </a>
+                                    </li>
+                                </div>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Sidebar Footer -->
+                <div class="sidebar-footer">
+                    <hr class="separator mb-0" />
+                    <div class="sidebar-footer-content">
+                        <h6 class="text-uppercase">Cpu Uses <span class="float-right">40%</span></h6>
+                        <div class="progress progress-xs">
+                            <div class="progress-bar active" style="width: 40%;" role="progressbar"></div>
+                        </div>
+                        <h6 class="text-uppercase">Memory Uses <span class="float-right">65%</span></h6>
+                        <div class="progress progress-xs">
+                            <div class="progress-bar progress-bar-warning" style="width: 65%;" role="progressbar"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+         <!-- ==================================== ——— PAGE WRAPPER ===================================== -->
+        <div class="page-wrapper">
+            <!-- Header -->
+            <header class="main-header" id="header">
+                <nav class="navbar navbar-static-top navbar-expand-lg">
+                    <!-- Sidebar toggle button -->
+                    <button id="sidebar-toggler" class="sidebar-toggle">
+                        <span class="sr-only">Toggle navigation</span>
+                    </button>
+                    <!-- Search form -->
+                    <div class="search-form d-none d-lg-inline-block">
+                        <div class="input-group">
+                            <button type="button" name="search" id="search-btn" class="btn btn-flat">
+                                <i class="mdi mdi-magnify"></i>
+                            </button>
+                            <input type="text" name="query" id="search-input" class="form-control" placeholder="'button', 'chart' etc." autofocus autocomplete="off" />
+                        </div>
+                        <div id="search-results-container">
+                            <ul id="search-results"></ul>
+                        </div>
+                    </div>
+
+                    <div class="navbar-right">
+                        <ul class="nav navbar-nav">
+                            <!-- Notifications and User Account dropdowns here -->
+                        </ul>
+                    </div>
+                </nav>
+            </header>
+
+       
+            <!-- CONTENT WRAPPER -->
+            <div class="content-wrapper">
+                <div class="content">
+                    <div class="row">
+                        <div class="col-lg-8 mx-auto">
+                            <div class="card card-default">
+                                <div class="card-header">
+                                    <h2>Formulaire d'Offre</h2>
+                                </div>
+                                <div class="card-body">
+                                    {{ form_start(form, {'attr': {'class': 'form-horizontal'}}) }}
+
+                                    <!-- Titre -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.Titre) }}</label>
+                                        <div class="col-sm-9">
+                                            {{ form_widget(form.Titre, {'attr': {'class': 'form-control', 'placeholder': 'Titre de l\'offre'}}) }}
+                                        </div>
+                                    </div>
+
+                                    <!-- Description -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.Description) }}</label>
+                                        <div class="col-sm-9">
+                                            {{ form_widget(form.Description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Description de l\'offre'}}) }}
+                                        </div>
+                                    </div>
+
+                                    <!-- Date Début et Fin -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.dateDebut) }}</label>
+                                        <div class="col-sm-3">
+                                            {{ form_widget(form.dateDebut, {'attr': {'class': 'form-control'}}) }}
+                                        </div>
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.dateFin) }}</label>
+                                        <div class="col-sm-3">
+                                            {{ form_widget(form.dateFin, {'attr': {'class': 'form-control'}}) }}
+                                        </div>
+                                    </div>
+
+                                    <!-- Remise -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.remise) }}</label>
+                                        <div class="col-sm-9">
+                                            {{ form_widget(form.remise, {'attr': {'class': 'form-control', 'placeholder': 'Remise en %'}}) }}
+                                        </div>
+                                    </div>
+
+                                    <!-- Image -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.image) }}</label>
+                                        <div class="col-sm-9">
+                                            {{ form_widget(form.image, {'attr': {'class': 'form-control-file'}}) }}
+                                        </div>
+                                    </div>
+
+                                    <!-- Boutons -->
+                                    <div class="form-group row">
+                                        <div class="col-sm-12 text-right">
+                                            <button type="submit" class="btn btn-primary">Soumettre</button>
+                                            <button type="reset" class="btn btn-secondary">Annuler</button>
+                                        </div>
+                                    </div>
+
+                                    {{ form_end(form) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script src="{{ asset('back-office/plugins/jquery/jquery.min.js') }}"></script>
+    <script src="{{ asset('back-office/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('back-office/plugins/simplebar/simplebar.min.js') }}"></script>
+    <script src="{{ asset('back-office/js/sleek.js') }}"></script>
+</body>
+
+</html>

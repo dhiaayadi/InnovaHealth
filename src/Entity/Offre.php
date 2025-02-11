@@ -15,10 +15,10 @@ class Offre
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $titre = null;
+    private ?string $Titre = null;
 
     #[ORM\Column(type: Types::TEXT)]
-    private ?string $description = null;
+    private ?string $Description = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $dateDebut = null;
@@ -26,41 +26,37 @@ class Offre
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $dateFin = null;
 
-    
+    #[ORM\Column]
+    private ?int $remise = null;
 
+    #[ORM\Column(length: 255, nullable: true)] // Permettre une valeur nulle
+    private ?string $image = null;
+
+    // Getters et Setters
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function setId(int $id): static
-    {
-        $this->id = $id;
-
-        return $this;
-    }
-
     public function getTitre(): ?string
     {
-        return $this->titre;
+        return $this->Titre;
     }
 
-    public function setTitre(string $titre): static
+    public function setTitre(string $Titre): self
     {
-        $this->titre = $titre;
-
+        $this->Titre = $Titre;
         return $this;
     }
 
     public function getDescription(): ?string
     {
-        return $this->description;
+        return $this->Description;
     }
 
-    public function setDescription(string $description): static
+    public function setDescription(string $Description): self
     {
-        $this->description = $description;
-
+        $this->Description = $Description;
         return $this;
     }
 
@@ -69,10 +65,9 @@ class Offre
         return $this->dateDebut;
     }
 
-    public function setDateDebut(\DateTimeInterface $dateDebut): static
+    public function setDateDebut(\DateTimeInterface $dateDebut): self
     {
         $this->dateDebut = $dateDebut;
-
         return $this;
     }
 
@@ -81,12 +76,31 @@ class Offre
         return $this->dateFin;
     }
 
-    public function setDateFin(\DateTimeInterface $dateFin): static
+    public function setDateFin(\DateTimeInterface $dateFin): self
     {
         $this->dateFin = $dateFin;
-
         return $this;
     }
 
-    
+    public function getRemise(): ?int
+    {
+        return $this->remise;
+    }
+
+    public function setRemise(int $remise): self
+    {
+        $this->remise = $remise;
+        return $this;
+    }
+
+    public function getImage(): ?string
+    {
+        return $this->image;
+    }
+
+    public function setImage(?string $image): self
+    {
+        $this->image = $image;
+        return $this;
+    }
 }
