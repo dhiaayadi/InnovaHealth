@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier Formation{% endblock %}
+
+{% block body %}
+    <h1>Modifier la Formation</h1>
+
+    {{ form_start(form, {'attr':{'novalidate':'novalidate'}}, {'attr': {'class': 'form-horizontal'}}) }}
+
+    <!-- Titre -->
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.Titre) }}</label>
+        <div class="col-sm-9">
+            {{ form_widget(form.Titre, {'attr': {'class': 'form-control', 'placeholder': 'Titre de la formation'}}) }}
+        </div>
+    </div>
+
+    <!-- Description -->
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.Description) }}</label>
+        <div class="col-sm-9">
+            {{ form_widget(form.Description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Description de la formation'}}) }}
+        </div>
+    </div>
+
+    <!-- Date Début et Fin -->
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.dateDebut) }}</label>
+        <div class="col-sm-3">
+            {{ form_widget(form.dateDebut, {'attr': {'class': 'form-control'}}) }}
+        </div>
+        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.dateFin) }}</label>
+        <div class="col-sm-3">
+            {{ form_widget(form.dateFin, {'attr': {'class': 'form-control'}}) }}
+        </div>
+    </div>
+
+    <!-- Lieu -->
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.lieu) }}</label>
+        <div class="col-sm-9">
+            {{ form_widget(form.lieu, {'attr': {'class': 'form-control', 'placeholder': 'Lieu de la formation'}}) }}
+        </div>
+    </div>
+
+    <!-- Prix -->
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.prix) }}</label>
+        <div class="col-sm-9">
+            {{ form_widget(form.prix, {'attr': {'class': 'form-control', 'placeholder': 'Prix de la formation'}}) }}
+        </div>
+    </div>
+
+    <!-- Categorie -->
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.id_Categorie) }}</label>
+        <div class="col-sm-9">
+            {{ form_widget(form.id_Categorie, {'attr': {'class': 'form-control', 'placeholder': 'Categorie'}}) }}
+        </div>
+    </div>
+
+    <!-- Boutons -->
+    <div class="form-group row">
+        <div class="col-sm-12 text-right">
+            <button type="submit" class="btn btn-primary">Modifier</button>
+            <button type="button" class="btn btn-secondary" onclick="window.location.href='{{ path('app_formation_liste') }}'">Annuler</button>
+        </div>
+    </div>
+
+    {{ form_end(form) }}
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends 'basefront.html.twig' %}
+
+{% block title %}Liste des Formations{% endblock %}
+
+{% block body %}
+                    
+                            <div class="card card-default">
+                                <div class="card-header card-header-border-bottom">
+                                    <h2>Liste des Formations</h2>
+                                </div>
+                                <div class="card-body">
+                                    <table class="table table-hover" id="formations-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Titre</th>
+                                                <th>Description</th>
+                                                <th>Date de début</th>
+                                                <th>Date de fin</th>
+                                                <th>Lieu</th>
+                                                <th>Prix</th>
+                                                <th>Categorie</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for formation in formations %}
+                                                <tr>
+                                                    <td>{{ formation.Titre }}</td>
+                                                    <td>{{ formation.Description }}</td>
+                                                    <td>{{ formation.dateDebut|date('d/m/Y') }}</td>
+                                                    <td>{{ formation.dateFin|date('d/m/Y') }}</td>
+                                                    <td>{{ formation.lieu }}</td>
+                                                    <td>{{ formation.prix }}</td>
+                                                    <td>{{ formation.categorie }}</td>
+                                                    <td>
+                                                        <a href="{{ path('app_formation_modifier', {'id': formation.id}) }}" class="btn btn-sm btn-primary">Inscrire</a>
+                                                    </td>
+                                                </tr>
+                                            {% else %}
+                                                <tr>
+                                                    <td colspan="7" class="text-center">Aucune formation trouvée.</td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+{% endblock %}
