@@ -1,0 +1,313 @@
+php bin/console make:controller Nom_el_controller
+
+******************
+ DATABASE_URL="mysql://root:@127.0.0.1:3306/3A39?serverVersion=mariadb-10.4.11"
+************************************************
+<?php
+Fonction : handleRequest(Request $request)
+Import : use Symfony\Component\HttpFoundation\Request;
+Ces deux éléments vous permettent de gérer les données des formulaires dans vos contrôleurs Symfony.
+//////////////////////////////////
+LES commandes :
+Symfony console doctrine:database:create
+créer ces entités en utilisant les commandes suivantes :
+********************************************
+php bin/console make:entity TheatrePlay
+php bin/console make:migration 
+’exécuter une migration:
+php bin/console doctrine:migrations:migrate/
+*******************************************
+namespace App\Controller;
+use Doctrine\Persistence\ManagerRegistry;
+use App\Entity\Student;
+use App\Repository\StudentRepository  ;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Attribute\Route;
+--------------------------------------------------------------
+class StudentController extends AbstractController
+{ 
+    #[Route('/student', name: 'app_student')]
+    public function index(): Response
+    {
+        return $this->render('student/index.html.twig', [
+            'controller_name' => 'StudentController',
+        ]);
+    }
+----------------------------------------------------------------
+ #[Route('/fetch', name: 'fetch')]
+    public function fetch(StudentRepository $repo): Response  // injecyer StudentRepositry
+    {   "
+        $result = $repo ->findAll() ; //2 éme étape recpérer la liste des students
+        return $this->render('student/list.html.twig', [
+            'students' => $result,
+        ]);
+    }
+---------------------------------------------------------------------
+class LivreController extends AbstractController
+{
+    #[Route('/livre', name: 'app_livre')]
+    public function index(): Response
+    {
+        return $this->render('livre/index.html.twig', [
+            'controller_name' => 'LivreController',
+        ]);
+    }
+
+    #[Route('/fetch', name: 'fetch_livres')]
+    public function fetch(LivreRepository $repo): Response // Injection du LivreRepository
+    {
+        $result = $repo->findAll(); // Récupérer la liste des livres
+        return $this->render('livre/list.html.twig', [
+            'livres' => $result,
+        ]);
+    }
+
+    #[Route('/add', name: 'add_livre')]
+    public function add(ManagerRegistry $mr): Response // Injection de ManagerRegistry
+    {
+        // Créer une nouvelle instance de Livre
+        $livre = new Livre();
+        // Remplir l'instance avec des données
+        $livre->setTitle('Mon Livre');
+        $livre->setNbrPage(200);
+        // Vous devez également définir l'auteur et la picture
+        // $livre->setAuthor($author); // Assurez-vous que l'objet Author est défini
+        // $livre->setPicture('image.jpg'); // Exemple de picture
+
+        // Obtenir l'entité manager et persister l'entité
+        $em = $mr->getManager();
+        $em->persist($livre);
+        $em->flush();
+
+        // Rediriger vers la route fetch
+        return $this->redirectToRoute('fetch_livres');
+    }
+
+    #[Route('/remove/{id}', name: 'remove_livre')]
+    public function remove(ManagerRegistry $mr, $id, LivreRepository $repo): Response
+    {
+        $livre = $repo->find($id); // Récupérer le livre par ID
+
+        if ($livre) {
+            $em = $mr->getManager();
+            $em->remove($livre);
+            $em->flush();
+        }
+
+        return $this->redirectToRoute('fetch_livres');
+    }
+
+    #[Route('/update/{id}', name: 'update_livre')]
+    public function update(ManagerRegistry $mr, $id, LivreRepository $repo): Response
+    {
+        $livre = $repo->find($id); // Récupérer le livre par ID
+
+        if ($livre) {
+            $livre->setTitle('Titre mis à jour');
+            // Vous pouvez également mettre à jour d'autres propriétés
+            // $livre->setNbrPage(250); // Exemple de mise à jour
+
+            $em = $mr->getManager();
+            $em->persist($livre); // Persist pour mettre à jour
+            $em->flush();
+        }
+
+        return $this->redirectToRoute('fetch_livres');
+    }
+}
+//////////////////////////////////////////////////////////////////////
+Compléter, dans le Controller, la fonction "DisplayPlay()", permettant la
+sélection de la liste des pièces de théâtre « TheatrePlay>>
+
+#[Route('/displayplay', name: 'app_displayplay')]
+public function DisplayPlay(TheatrePlayRepository $theatrePlayRepository): Response
+{
+    // [2] Récupérer la liste des pièces de théâtre depuis le repository
+    $theatrePlays = $theatrePlayRepository->findAll();
+
+    return $this->render('TheatrePlay/list.html.twig', [
+        // [3] Passer la liste des pièces de théâtre à la vue
+        'theatrePlays' => $theatrePlays,
+    ]);
+}
+/////////////////////////////////////////////////
+#[Route('/update/{id}', name: 'update_theatre_play')]
+public function UpdateTheatrePlay(  …$id, ManagerRegistry $managerRegistry ,TheatrePlayRepository $theatrePlayRepository,
+Request $req )
+{
+$em=$managerRegistry->getManager() ;
+$play=  getManager();
+$form=$this->createform($theatrePlayRepository->find($id) ,$this->createForm  ;
+$form-> … TheatreplayType::class ;
+If($play)
+{
+$em-> handleRequest($req)  ;
+$em-> $form->isSubmitted() and $form->isValid() ;
+Return $this-> redirectToRoute ;
+}
+return $this->render('theatre_play/update.html.twig', [
+‘f’=>$form  renderForm;
+]);
+}
+6. Créer le lien « Delete» permettant de supprimer une pièce de
+théâtre comme indique la figure 5. (0.5 point)
+Figure 5
+7. Écrire le code de la fonction DeleteTheatrePlay() qui permet de supprimer un
+TheatrePlay. (1 point)
+8. En cliquant sur le lien « Delete », une erreur sera affichée (voir la figure 6).
+Expliquer et résoudre cette exception. (1 point)
+4
+//////////////////////////////////
+#[Route('/update/{id}', name: 'update')]
+public function update(ManagerRegistry $mr,$id, StudentRepository $repo): Response
+{
+    $student= $repo->find($id); 
+    $student->setName('update');
+    $em=$mr->getManager();
+    $em->persist($student);
+    $em->flush();
+    return $this->redirectToRoute('fetch');
+
+}
+///////////////////////////////////
+Créer le lien « Delete» permettant de supprimer une pièce de
+théâtre 
+……………………………………………………………
+…………………<a href="{{path('Delete',{'id':p.id})}}">Delete</a>
+///////////////////////////////////
+ Écrire le code de la fonction DeleteTheatrePlay() qui permet de supprimer un
+TheatrePlay
+class TheatrePlayController extends AbstractController
+{
+    #[Route('/delete/{id}', name: 'delete_theatre_play')]
+    public function delete($id,ManagerRegistry $managerRegistry, TheatrePlay $theatrePlayRepository): Response
+    {
+        $em = $managerRegistry->getManager();
+          $play = $theatrePlayRepository->find($id);
+
+           
+        // Supprimer la pièce de théâtre
+        $em->remove($theatrePlay);
+        $em->flush();
+
+        // Rediriger vers la liste des pièces de théâtre après la suppression
+        return $this->redirectToRoute('app_displayplay');
+    }
+
+///////////////////
+
+#[Route('/remove/{id}', name: 'remove')]
+public function remove(ManagerRegistry $mr,$id, StudentRepository $repo): Response
+{
+    $student= $repo->find($id); 
+    $em=$mr->getManager();
+    $em->remove($student);
+    $em->flush();
+    return $this->redirectToRoute('fetch');
+
+}
+//////////
+le lien « Delete» permettant de supprimer une pièce de
+théâtre
+<a href="{{ path('delete_theatre_play', { id: theatrePlay.id }) }}">Delete</a>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/////////////////////
+ Ce dernier permet de récupérer la liste des étudiants par classe: 
+
+public function showAllStudentsByClassroom($id)
+
+   { return $this->createQueryBuilder('s')
+
+           ->join('s.classroom','c')
+
+           ->addSelect('c')
+
+           ->where('c.id = :id')
+
+           ->setParameter('id', $id)
+
+           ->getQuery()->getResult() ;}
+
+​
+
+•On crée la jointure avec Join
+
+•s est l’alias de l’entité Student
+
+•s.classroom est l’attribut de l’entité principale
+
+•c ,est l’alias de l’entité jointe Classroom
+
+•addSelect permet de sélectionner l’entité jointe Classroom   puisqu’on a déjà utilisé un select pour l’entité student
+////////////////////////////////////
+Méthode dans le Repository
+
+Créer la méthode TotalNumber dans votre repository de TheatrePlay.
+Utiliser DQL pour compter le nombre de spectacles associés à la pièce de théâtre spécifiée.
+
+
+////////////////////////////////////////////////
+// src/Repository/TheatrePlayRepository.php
+
+public function TotalNumber($id)
+{
+    $qb = $this->createQueryBuilder('tp')
+        ->select('COUNT(s.id)') // Compte le nombre de spectacles
+        ->leftJoin('tp.shows', 's') // Jointure avec les spectacles
+        ->where('tp.id = :id') // Condition sur l'ID de la pièce de théâtre
+        ->setParameter('id', $id); // Définit le paramètre
+
+    return (int) $qb->getQuery()->getSingleScalarResult(); // Récupère le résultat
+}
+////////////////////////////////////////////////
+// src/Controller/TheatrePlayController.php
+
+#[Route('/theatre_play/{id}/total_shows', name: 'total_shows')]
+public function showTotalShows($id, ManagerRegistry $managerRegistry): Response
+{
+    $totalShows = $managerRegistry->getRepository(TheatrePlay::class)->TotalNumber($id);
+
+    return $this->render('theatre_play/total_shows.html.twig', [
+        'totalShows' => $totalShows,
+    ]);
+}
+
+
+
