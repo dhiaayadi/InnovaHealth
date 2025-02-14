@@ -23,7 +23,7 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $prenom = null;
 
     #[ORM\Column(nullable: true)]
-    private ?int $age = null;
+    private ?string $age = null;
 
     #[ORM\Column(nullable: true)]
     private ?int $numerotelephone = null;
@@ -73,12 +73,12 @@ private ?string $confirmationToken = null;
         return $this;
     }
 
-    public function getAge(): ?int
+    public function getAge(): ?string
     {
         return $this->age;
     }
 
-    public function setAge(?int $age): static
+    public function setAge(?string $age): static
     {
         $this->age = $age;
         return $this;

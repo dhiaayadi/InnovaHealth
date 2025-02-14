@@ -76,7 +76,7 @@ public function register(
 
         // Envoyer l'email avec le lien de confirmation
         $email = (new TemplatedEmail())
-            ->from('bilel.khabtani11@gmail.com')
+            ->from('bilel.khabtani11@gmail.com','InnovaHealth Administrator')
             ->to($user->getEmail())
             ->subject('Confirmation de votre email')
             ->htmlTemplate('registration/confirmation_email.html.twig')
