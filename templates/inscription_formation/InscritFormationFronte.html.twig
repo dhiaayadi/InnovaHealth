@@ -1,0 +1,50 @@
+{# templates/inscription_formation/InscriptionFormation.html.twig #}
+
+{% extends 'basefront.html.twig' %}
+
+{% block title %}Nouvelle Inscription à la Formation{% endblock %}
+
+{% block body %}
+
+    <div class="card card-default">
+        <div class="card-header card-header-border-bottom">
+            <h2>Formulaire d'Inscription à la Formation</h2>
+        </div>
+        <div class="card-body">
+            {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+            <!-- Utilisateur -->
+            <div class="form-group row">
+                <label class="col-sm-3 col-form-label text-right">{{ form_label(form.User) }}</label>
+                <div class="col-sm-9">
+                    {{ form_widget(form.User, {'attr': {'class': 'form-control'}}) }}
+                    {% if form_errors(form.User) is not empty %}
+                        <small class="form-text text-muted">{{ form_errors(form.User) }}</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Formation -->
+            <div class="form-group row">
+                <label class="col-sm-3 col-form-label text-right">{{ form_label(form.Formation) }}</label>
+                <div class="col-sm-9">
+                    {{ form_widget(form.Formation, {'attr': {'class': 'form-control'}}) }}
+                    {% if form_errors(form.Formation) is not empty %}
+                        <small class="form-text text-muted">{{ form_errors(form.Formation) }}</small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Boutons -->
+            <div class="form-group row">
+                <div class="col-sm-12 text-right">
+                    <button type="submit" class="btn btn-primary">Soumettre</button>
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='{{ path('app_back') }}'">Annuler</button>
+                </div>
+            </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+
+{% endblock %}

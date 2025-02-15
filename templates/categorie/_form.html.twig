@@ -16,12 +16,13 @@
                                     <div class="form-group row">
                                         <label class="col-sm-3 col-form-label text-right">{{ form_label(form.description) }}</label>
                                         <div class="col-sm-9">
-                                            {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Description de la formation'}}) }}
+                                            {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Description de la categorie'}}) }}
                                             {% if form_errors(form.description) is not empty %}
                                                 <small class="form-text text-muted">{{ form_errors(form.description) }}</small>
                                             {% endif %}
                                         </div>
                                     </div>
+
 
                                     <!-- Boutons -->
                                     <div class="form-group row">

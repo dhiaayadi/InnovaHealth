@@ -6,6 +6,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Component\HttpFoundation\File\Exception\FileException;
+use Symfony\Component\HttpFoundation\File\UploadedFile;
 use App\Entity\Formation;
 use App\Form\FormationType;
 use Doctrine\ORM\EntityManagerInterface;
@@ -21,28 +23,47 @@ final class FormationController extends AbstractController
         ]);
     }
 
-    #[Route('/front', name: 'app_front')]
+    #[Route('app_front', name: 'app_front')]
     public function indexfronte(): Response
     {
         return $this->render('basefront.html.twig', [
             'controller_name' => 'FormationController',
         ]);
     }
-// Ajouter une formation
+
+    // Ajouter une formation
     #[Route('/ajouterFormation', name: 'app_ajouter_formation')]
     public function ajouterFormation(Request $request, EntityManagerInterface $entityManager): Response
     {
         $formation = new Formation();
         $form = $this->createForm(FormationType::class, $formation);
-
         $form->handleRequest($request);
+
         if ($form->isSubmitted() && $form->isValid()) {
+            /** @var UploadedFile $imageFile */
+            $imageFile = $form->get('image')->getData();
+
+            if ($imageFile) {
+                $newFilename = uniqid().'.'.$imageFile->guessExtension();
+                try {
+                    $imageFile->move(
+                        $this->getParameter('uploads_directory'),
+                        $newFilename
+                    );
+                    $formation->setImage($newFilename);
+                } catch (FileException $e) {
+                    $this->addFlash('error', "Erreur lors de l'upload de l'image.");
+                    return $this->redirectToRoute('app_ajouter_formation');
+                }
+            }
+
             if ($formation->getDateDebut() === null) {
                 $formation->setDateDebut(new \DateTime());
             }
             if ($formation->getDateFin() === null) {
                 $formation->setDateFin(new \DateTime());
             }
+
             $entityManager->persist($formation);
             $entityManager->flush();
 
@@ -53,7 +74,7 @@ final class FormationController extends AbstractController
             'form' => $form->createView(),
         ]);
     }
-// lister une formation
+    // Lister les formations
     #[Route('/listeformations', name: 'app_formation_liste')]
     public function listeFormations(FormationRepository $formationRepository): Response
     {
@@ -64,8 +85,8 @@ final class FormationController extends AbstractController
         ]);
     }
 
-    //lister les formations front
-    #[Route('/listeformationsfront', name: 'app_formation_liste_front')]
+    // Lister les formations pour le front
+    #[Route('/app_formation_liste_front', name: 'app_formation_liste_front')]
     public function listeFormationsFront(FormationRepository $formationRepository): Response
     {
         $formations = $formationRepository->findAll();
@@ -83,6 +104,28 @@ final class FormationController extends AbstractController
 
         $form->handleRequest($request);
         if ($form->isSubmitted() && $form->isValid()) {
+
+            // Gestion de l'image si une nouvelle est ajoutée
+            /** @var UploadedFile $imageFile */
+            $imageFile = $form->get('image')->getData();
+
+            if ($imageFile) {
+                $newFilename = uniqid() . '.' . $imageFile->guessExtension();
+
+                try {
+                    $imageFile->move(
+                        $this->getParameter('images_directory'),
+                        $newFilename
+                    );
+                } catch (FileException $e) {
+                    $this->addFlash('error', "L'upload de l'image a échoué !");
+                    return $this->redirectToRoute('app_formation_modifier', ['id' => $formation->getId()]);
+                }
+
+                // Met à jour l'image de la formation
+                $formation->setImage($newFilename);
+            }
+
             $entityManager->flush();
 
             return $this->redirectToRoute('app_formation_liste');
@@ -103,6 +146,4 @@ final class FormationController extends AbstractController
 
         return $this->redirectToRoute('app_formation_liste');
     }
-    
 }
-

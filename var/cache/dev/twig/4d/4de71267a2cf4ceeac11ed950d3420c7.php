@@ -84,7 +84,7 @@ class __TwigTemplate_2d73229b1533df18fc62620e79281de1 extends Template
                                         <div class=\"col-sm-9\">
                                             ";
         // line 19
-        yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 19, $this->source); })()), "description", [], "any", false, false, false, 19), 'widget', ["attr" => ["class" => "form-control", "rows" => 3, "placeholder" => "Description de la formation"]]);
+        yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 19, $this->source); })()), "description", [], "any", false, false, false, 19), 'widget', ["attr" => ["class" => "form-control", "rows" => 3, "placeholder" => "Description de la categorie"]]);
         yield "
                                             ";
         // line 20
@@ -99,23 +99,24 @@ class __TwigTemplate_2d73229b1533df18fc62620e79281de1 extends Template
         yield "                                        </div>
                                     </div>
 
+
                                     <!-- Boutons -->
                                     <div class=\"form-group row\">
                                         <div class=\"col-sm-12 text-right\">
                                             <button class=\"btn btn-primary\">";
-        // line 29
-        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((array_key_exists("button_label", $context)) ? (Twig\Extension\CoreExtension::default((isset($context["button_label"]) || array_key_exists("button_label", $context) ? $context["button_label"] : (function () { throw new RuntimeError('Variable "button_label" does not exist.', 29, $this->source); })()), "Soumettre")) : ("Soumettre")), "html", null, true);
+        // line 30
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(((array_key_exists("button_label", $context)) ? (Twig\Extension\CoreExtension::default((isset($context["button_label"]) || array_key_exists("button_label", $context) ? $context["button_label"] : (function () { throw new RuntimeError('Variable "button_label" does not exist.', 30, $this->source); })()), "Soumettre")) : ("Soumettre")), "html", null, true);
         yield "</button>
                                             <button type=\"button\" class=\"btn btn-secondary\" onclick=\"window.location.href='";
-        // line 30
+        // line 31
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_back");
         yield "'\">Annuler</button>
                                         </div>
                                     </div>
 
                                     ";
-        // line 34
-        yield         $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->renderBlock((isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 34, $this->source); })()), 'form_end');
+        // line 35
+        yield         $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->renderBlock((isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 35, $this->source); })()), 'form_end');
         
         $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
 
@@ -146,7 +147,7 @@ class __TwigTemplate_2d73229b1533df18fc62620e79281de1 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  118 => 34,  111 => 30,  107 => 29,  99 => 23,  93 => 21,  91 => 20,  87 => 19,  82 => 17,  75 => 12,  69 => 10,  67 => 9,  63 => 8,  58 => 6,  51 => 2,  48 => 1,);
+        return array (  119 => 35,  112 => 31,  108 => 30,  99 => 23,  93 => 21,  91 => 20,  87 => 19,  82 => 17,  75 => 12,  69 => 10,  67 => 9,  63 => 8,  58 => 6,  51 => 2,  48 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -169,12 +170,13 @@ class __TwigTemplate_2d73229b1533df18fc62620e79281de1 extends Template
                                     <div class=\"form-group row\">
                                         <label class=\"col-sm-3 col-form-label text-right\">{{ form_label(form.description) }}</label>
                                         <div class=\"col-sm-9\">
-                                            {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Description de la formation'}}) }}
+                                            {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Description de la categorie'}}) }}
                                             {% if form_errors(form.description) is not empty %}
                                                 <small class=\"form-text text-muted\">{{ form_errors(form.description) }}</small>
                                             {% endif %}
                                         </div>
                                     </div>
+
 
                                     <!-- Boutons -->
                                     <div class=\"form-group row\">

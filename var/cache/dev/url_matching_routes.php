@@ -17,10 +17,11 @@ return [
         '/categorie' => [[['_route' => 'app_categorie_index', '_controller' => 'App\\Controller\\CategorieController::index'], null, ['GET' => 0], null, false, false, null]],
         '/categorie/new' => [[['_route' => 'app_categorie_new', '_controller' => 'App\\Controller\\CategorieController::new'], null, ['GET' => 0, 'POST' => 1], null, false, false, null]],
         '/back' => [[['_route' => 'app_back', '_controller' => 'App\\Controller\\FormationController::index'], null, null, null, false, false, null]],
-        '/front' => [[['_route' => 'app_front', '_controller' => 'App\\Controller\\FormationController::indexfronte'], null, null, null, false, false, null]],
+        '/app_front' => [[['_route' => 'app_front', '_controller' => 'App\\Controller\\FormationController::indexfronte'], null, null, null, false, false, null]],
         '/ajouterFormation' => [[['_route' => 'app_ajouter_formation', '_controller' => 'App\\Controller\\FormationController::ajouterFormation'], null, null, null, false, false, null]],
         '/listeformations' => [[['_route' => 'app_formation_liste', '_controller' => 'App\\Controller\\FormationController::listeFormations'], null, null, null, false, false, null]],
-        '/listeformationsfront' => [[['_route' => 'app_formation_liste_front', '_controller' => 'App\\Controller\\FormationController::listeFormationsFront'], null, null, null, false, false, null]],
+        '/app_formation_liste_front' => [[['_route' => 'app_formation_liste_front', '_controller' => 'App\\Controller\\FormationController::listeFormationsFront'], null, null, null, false, false, null]],
+        '/inscription-formation' => [[['_route' => 'app_inscription_formation', '_controller' => 'App\\Controller\\InscriptionFormationController::new'], null, null, null, false, false, null]],
     ],
     [ // $regexpList
         0 => '{^(?'

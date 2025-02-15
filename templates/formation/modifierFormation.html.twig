@@ -53,9 +53,31 @@
 
     <!-- Categorie -->
     <div class="form-group row">
-        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.id_Categorie) }}</label>
+        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.categorie) }}</label>
         <div class="col-sm-9">
-            {{ form_widget(form.id_Categorie, {'attr': {'class': 'form-control', 'placeholder': 'Categorie'}}) }}
+            {{ form_widget(form.categorie, {'attr': {'class': 'form-control', 'placeholder': 'Categorie'}}) }}
+        </div>
+    </div>
+
+    <!-- Image Actuelle et Nouvelle Image -->
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-right">Image actuelle</label>
+        <div class="col-sm-9">
+            {% if formation.image %}
+                <img src="{{ asset('uploads/' ~ formation.image) }}" alt="Image de la formation" style="width: 100px; height: auto;">
+            {% else %}
+                <p>Aucune image téléchargée.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="form-group row">
+        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.image) }}</label>
+        <div class="col-sm-9">
+            {{ form_widget(form.image, {'attr': {'class': 'form-control'}}) }}
+            {% if form_errors(form.image) is not empty %}
+                <small class="form-text text-muted">{{ form_errors(form.image) }}</small>
+            {% endif %}
         </div>
     </div>
 
@@ -63,8 +85,8 @@
     <div class="form-group row">
         <div class="col-sm-12 text-right">
             <button type="submit" class="btn btn-primary">Modifier</button>
-            <button type="button" class="btn btn-secondary" onclick="window.location.href='{{ path('app_formation_liste') }}'">Annuler</button>
-        </div>
+<a href="{{ path('app_formation_liste') }}" class="btn btn-secondary">Annuler</a>
+ </div>
     </div>
 
     {{ form_end(form) }}

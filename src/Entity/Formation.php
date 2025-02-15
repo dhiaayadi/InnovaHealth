@@ -20,7 +20,24 @@ class Formation
     #[ORM\Column]
     private ?int $id = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Image(
+        maxSize: "2M",
+        mimeTypes: ["image/jpeg", "image/png", "image/webp"],
+        mimeTypesMessage: "Veuillez télécharger une image valide (JPEG, PNG, WEBP)."
+    )]
+    private ?string $image = null;
 
+    public function getImage(): ?string
+    {
+        return $this->image;
+    }
+
+    public function setImage(?string $image): self
+    {
+        $this->image = $image;
+        return $this;
+    }
 
     #[Assert\NotBlank(message:"Veuillez saisir le titre.")]
     #[ORM\Column(length: 255)]
@@ -34,10 +51,12 @@ class Formation
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $dateDebut = null;
 
-    #[Assert\NotBlank(message:"Veuillez saisir la date fin.")]
+    #[Assert\GreaterThanOrEqual(
+        propertyPath: "dateDebut",
+        message: "La date de fin doit être supérieure ou égale à la date de début."
+    )]
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $dateFin = null;
-
     #[Assert\NotBlank(message:"Veuillez saisir le lieu.")]
     #[ORM\Column(length: 255)]
     private ?string $lieu = null;

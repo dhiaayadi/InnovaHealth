@@ -73,7 +73,7 @@ class __TwigTemplate_ea19b4b6d3f40fadf89139d8538ed359 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
 
-        yield "Edit Categorie";
+        yield "Modifier Categorie";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -156,7 +156,7 @@ class __TwigTemplate_ea19b4b6d3f40fadf89139d8538ed359 extends Template
     {
         return new Source("{% extends 'base.html.twig' %}
 
-{% block title %}Edit Categorie{% endblock %}
+{% block title %}Modifier Categorie{% endblock %}
 
 {% block body %}
 <div class=\"card card-default\">

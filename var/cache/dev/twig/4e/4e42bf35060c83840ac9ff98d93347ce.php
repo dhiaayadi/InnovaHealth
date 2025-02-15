@@ -126,32 +126,60 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"collapse navbar-collapse\" id=\"navbarmain\">
 \t\t\t\t<ul class=\"navbar-nav ml-auto\">
 \t\t\t\t\t<li class=\"nav-item active\"><a class=\"nav-link\" href=\"#\">Home</a></li>
-\t\t\t\t\t
-
-\t\t\t\t\t<li class=\"nav-item dropdown\">
-\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"formation\" data-toggle=\"formation\"
-\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Formations <i class=\"icofont-thin-down\"></i></a>
-\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown02\">
-\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"";
-        // line 89
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">About</a></li>
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"";
+        // line 84
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_formation_liste_front");
         yield "\">Formations</a></li>
-\t\t\t\t\t\t\t
+
+\t\t\t\t\t<li class=\"nav-item dropdown\">
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown02\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Departement <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown02\">
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Departement</a></li>
+
+                    
 \t\t\t\t\t\t\t<li class=\"dropdown dropdown-submenu dropright\">
-\t\t\t\t\t\t\t\t<a class=\"dropdown-item dropdown-toggle\" href=\"#!\" id=\"dropdown0301\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Catègories</a>
+\t\t\t\t\t\t\t\t<a class=\"dropdown-item dropdown-toggle\" href=\"#!\" id=\"dropdown0301\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Submenu</a>
 \t\t\t
 \t\t\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown0301\">
-\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Radiologiques</a></li>
-\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Esthetiques</a></li>
-                                    <li><a class=\"dropdown-item\" href=\"#\">kinésithérapeutes</a></li>
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 01</a></li>
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 02</a></li>
+\t\t\t\t\t\t\t\t</ul>
+\t\t\t\t\t\t\t</li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</li>
+\t\t\t\t\t<li class=\"nav-item dropdown\">
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown03\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Doctors <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown03\">
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Doctors</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Doctor Single</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Appoinment</a></li>
+
+\t\t\t\t\t\t\t<li class=\"dropdown dropdown-submenu dropleft\">
+\t\t\t\t\t\t\t\t<a class=\"dropdown-item dropdown-toggle\" href=\"#!\" id=\"dropdown0501\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Sub Menu</a>
+\t\t\t
+\t\t\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown0501\">
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 01</a></li>
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 02</a></li>
 \t\t\t\t\t\t\t\t</ul>
 \t\t\t\t\t\t\t</li>
 \t\t\t\t\t\t</ul>
 \t\t\t\t\t</li>
 
-\t\t\t\t\t
+\t\t\t\t\t<li class=\"nav-item dropdown\">
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown05\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Blog <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown05\">
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Blog with Sidebar</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Blog Single</a></li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</li>
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">Contact</a></li>
 \t\t\t\t</ul>
 \t\t\t</div>
+\t\t
 \t\t</div>
 \t</nav>
 </header>
@@ -247,16 +275,11 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 <section class=\"cta-section \">
 \t<div class=\"container\">
 \t\t";
-        // line 200
+        // line 228
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 203
+        // line 231
         yield "\t</div>
 </section>
-
-
-
-
-
 <section class=\"section clients\">
 \t<div class=\"container\">
 \t\t<div class=\"row justify-content-center\">
@@ -434,9 +457,9 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 
    
 ";
-        // line 386
+        // line 409
         yield from $this->unwrap()->yieldBlock('js', $context, $blocks);
-        // line 401
+        // line 424
         yield "  </body>
   </html>
 ";
@@ -506,7 +529,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
         yield from [];
     }
 
-    // line 200
+    // line 228
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -519,7 +542,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
 
-        // line 201
+        // line 229
         yield "
 \t\t";
         
@@ -531,7 +554,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
         yield from [];
     }
 
-    // line 386
+    // line 409
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -544,7 +567,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "js"));
 
-        // line 387
+        // line 410
         yield "    <!-- 
     Essential Scripts
     =====================================-->
@@ -589,7 +612,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  548 => 387,  535 => 386,  523 => 201,  510 => 200,  489 => 32,  476 => 31,  453 => 16,  440 => 401,  438 => 386,  253 => 203,  251 => 200,  137 => 89,  89 => 43,  87 => 31,  69 => 16,  52 => 1,);
+        return array (  571 => 410,  558 => 409,  546 => 229,  533 => 228,  512 => 32,  499 => 31,  476 => 16,  463 => 424,  461 => 409,  281 => 231,  279 => 228,  132 => 84,  89 => 43,  87 => 31,  69 => 16,  52 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -676,29 +699,57 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"collapse navbar-collapse\" id=\"navbarmain\">
 \t\t\t\t<ul class=\"navbar-nav ml-auto\">
 \t\t\t\t\t<li class=\"nav-item active\"><a class=\"nav-link\" href=\"#\">Home</a></li>
-\t\t\t\t\t
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">About</a></li>
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"{{ path('app_formation_liste_front') }}\">Formations</a></li>
 
 \t\t\t\t\t<li class=\"nav-item dropdown\">
-\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"formation\" data-toggle=\"formation\"
-\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Formations <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown02\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Departement <i class=\"icofont-thin-down\"></i></a>
 \t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown02\">
-\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"{{ path('app_formation_liste_front')}}\">Formations</a></li>
-\t\t\t\t\t\t\t
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Departement</a></li>
+
+                    
 \t\t\t\t\t\t\t<li class=\"dropdown dropdown-submenu dropright\">
-\t\t\t\t\t\t\t\t<a class=\"dropdown-item dropdown-toggle\" href=\"#!\" id=\"dropdown0301\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Catègories</a>
+\t\t\t\t\t\t\t\t<a class=\"dropdown-item dropdown-toggle\" href=\"#!\" id=\"dropdown0301\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Submenu</a>
 \t\t\t
 \t\t\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown0301\">
-\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Radiologiques</a></li>
-\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Esthetiques</a></li>
-                                    <li><a class=\"dropdown-item\" href=\"#\">kinésithérapeutes</a></li>
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 01</a></li>
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 02</a></li>
+\t\t\t\t\t\t\t\t</ul>
+\t\t\t\t\t\t\t</li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</li>
+\t\t\t\t\t<li class=\"nav-item dropdown\">
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown03\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Doctors <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown03\">
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Doctors</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Doctor Single</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Appoinment</a></li>
+
+\t\t\t\t\t\t\t<li class=\"dropdown dropdown-submenu dropleft\">
+\t\t\t\t\t\t\t\t<a class=\"dropdown-item dropdown-toggle\" href=\"#!\" id=\"dropdown0501\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Sub Menu</a>
+\t\t\t
+\t\t\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown0501\">
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 01</a></li>
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 02</a></li>
 \t\t\t\t\t\t\t\t</ul>
 \t\t\t\t\t\t\t</li>
 \t\t\t\t\t\t</ul>
 \t\t\t\t\t</li>
 
-\t\t\t\t\t
+\t\t\t\t\t<li class=\"nav-item dropdown\">
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown05\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Blog <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown05\">
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Blog with Sidebar</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Blog Single</a></li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</li>
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">Contact</a></li>
 \t\t\t\t</ul>
 \t\t\t</div>
+\t\t
 \t\t</div>
 \t</nav>
 </header>
@@ -798,11 +849,6 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t{% endblock %}
 \t</div>
 </section>
-
-
-
-
-
 <section class=\"section clients\">
 \t<div class=\"container\">
 \t\t<div class=\"row justify-content-center\">

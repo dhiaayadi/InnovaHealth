@@ -158,48 +158,48 @@ class __TwigTemplate_3ce023810f6ee48dfe478059affc65eb extends Template
                                     </div>
 
                                     <!-- Date Début et Fin -->
-                                    <div class=\"form-group row\">
-                                        <label class=\"col-sm-3 col-form-label text-right\">";
+<div class=\"form-group row\">
+    <label class=\"col-sm-3 col-form-label text-right\">";
         // line 39
         yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 39, $this->source); })()), "dateDebut", [], "any", false, false, false, 39), 'label');
         yield "</label>
-                                        <div class=\"col-sm-3\">
-                                            ";
+    <div class=\"col-sm-3\">
+        ";
         // line 41
         yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 41, $this->source); })()), "dateDebut", [], "any", false, false, false, 41), 'widget', ["attr" => ["class" => "form-control"]]);
         yield "
-                                            ";
+        ";
         // line 42
         if ( !Twig\Extension\CoreExtension::testEmpty($this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 42, $this->source); })()), "dateDebut", [], "any", false, false, false, 42), 'errors'))) {
             // line 43
-            yield "                                                <small class=\"form-text text-muted\">";
+            yield "            <small class=\"form-text text-danger\">";
             yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 43, $this->source); })()), "dateDebut", [], "any", false, false, false, 43), 'errors');
             yield "</small>
-                                            ";
+        ";
         }
         // line 45
-        yield "                                        </div>
-                                        <label class=\"col-sm-3 col-form-label text-right\">";
+        yield "    </div>
+    <label class=\"col-sm-3 col-form-label text-right\">";
         // line 46
         yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 46, $this->source); })()), "dateFin", [], "any", false, false, false, 46), 'label');
         yield "</label>
-                                        <div class=\"col-sm-3\">
-                                            ";
+    <div class=\"col-sm-3\">
+        ";
         // line 48
         yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 48, $this->source); })()), "dateFin", [], "any", false, false, false, 48), 'widget', ["attr" => ["class" => "form-control"]]);
         yield "
-                                            ";
+        ";
         // line 49
         if ( !Twig\Extension\CoreExtension::testEmpty($this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 49, $this->source); })()), "dateFin", [], "any", false, false, false, 49), 'errors'))) {
             // line 50
-            yield "                                                <small class=\"form-text text-muted\">";
+            yield "            <small class=\"form-text text-danger\">";
             yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 50, $this->source); })()), "dateFin", [], "any", false, false, false, 50), 'errors');
             yield "</small>
-                                            ";
+        ";
         }
         // line 52
-        yield "                                        </div>
-                                    </div>
+        yield "    </div>
+</div>
 
                                     <!-- Lieu -->
                                     <div class=\"form-group row\">
@@ -272,21 +272,45 @@ class __TwigTemplate_3ce023810f6ee48dfe478059affc65eb extends Template
         // line 85
         yield "                                        </div>
                                     </div>
+                                    <!-- Image -->
+                                    <div class=\"form-group row\">
+    <label class=\"col-sm-3 col-form-label text-right\">";
+        // line 89
+        yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 89, $this->source); })()), "image", [], "any", false, false, false, 89), 'label');
+        yield "</label>
+    <div class=\"col-sm-9\">
+        ";
+        // line 91
+        yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 91, $this->source); })()), "image", [], "any", false, false, false, 91), 'widget', ["attr" => ["class" => "form-control"]]);
+        yield "
+        ";
+        // line 92
+        if ( !Twig\Extension\CoreExtension::testEmpty($this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 92, $this->source); })()), "image", [], "any", false, false, false, 92), 'errors'))) {
+            // line 93
+            yield "            <small class=\"form-text text-danger\">";
+            yield $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->searchAndRenderBlock(CoreExtension::getAttribute($this->env, $this->source, (isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 93, $this->source); })()), "image", [], "any", false, false, false, 93), 'errors');
+            yield "</small>
+        ";
+        }
+        // line 95
+        yield "    </div>
+</div>
+
 
                                     <!-- Boutons -->
                                     <div class=\"form-group row\">
                                         <div class=\"col-sm-12 text-right\">
                                             <button type=\"submit\" class=\"btn btn-primary\">Soumettre</button>
                                             <button type=\"button\" class=\"btn btn-secondary\" onclick=\"window.location.href='";
-        // line 92
+        // line 103
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_back");
         yield "'\">Annuler</button>
                                         </div>
                                     </div>
 
                                     ";
-        // line 96
-        yield         $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->renderBlock((isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 96, $this->source); })()), 'form_end');
+        // line 107
+        yield         $this->env->getRuntime('Symfony\Component\Form\FormRenderer')->renderBlock((isset($context["form"]) || array_key_exists("form", $context) ? $context["form"] : (function () { throw new RuntimeError('Variable "form" does not exist.', 107, $this->source); })()), 'form_end');
         yield "
                                 </div>
                             </div>
@@ -323,7 +347,7 @@ class __TwigTemplate_3ce023810f6ee48dfe478059affc65eb extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  289 => 96,  282 => 92,  273 => 85,  267 => 83,  265 => 82,  261 => 81,  256 => 79,  249 => 74,  243 => 72,  241 => 71,  237 => 70,  232 => 68,  225 => 63,  219 => 61,  217 => 60,  213 => 59,  208 => 57,  201 => 52,  195 => 50,  193 => 49,  189 => 48,  184 => 46,  181 => 45,  175 => 43,  173 => 42,  169 => 41,  164 => 39,  157 => 34,  151 => 32,  149 => 31,  145 => 30,  140 => 28,  133 => 23,  127 => 21,  125 => 20,  121 => 19,  116 => 17,  109 => 13,  100 => 6,  87 => 5,  64 => 3,  41 => 1,);
+        return array (  313 => 107,  306 => 103,  296 => 95,  290 => 93,  288 => 92,  284 => 91,  279 => 89,  273 => 85,  267 => 83,  265 => 82,  261 => 81,  256 => 79,  249 => 74,  243 => 72,  241 => 71,  237 => 70,  232 => 68,  225 => 63,  219 => 61,  217 => 60,  213 => 59,  208 => 57,  201 => 52,  195 => 50,  193 => 49,  189 => 48,  184 => 46,  181 => 45,  175 => 43,  173 => 42,  169 => 41,  164 => 39,  157 => 34,  151 => 32,  149 => 31,  145 => 30,  140 => 28,  133 => 23,  127 => 21,  125 => 20,  121 => 19,  116 => 17,  109 => 13,  100 => 6,  87 => 5,  64 => 3,  41 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -365,22 +389,22 @@ class __TwigTemplate_3ce023810f6ee48dfe478059affc65eb extends Template
                                     </div>
 
                                     <!-- Date Début et Fin -->
-                                    <div class=\"form-group row\">
-                                        <label class=\"col-sm-3 col-form-label text-right\">{{ form_label(form.dateDebut) }}</label>
-                                        <div class=\"col-sm-3\">
-                                            {{ form_widget(form.dateDebut, {'attr': {'class': 'form-control'}}) }}
-                                            {% if form_errors(form.dateDebut) is not empty %}
-                                                <small class=\"form-text text-muted\">{{ form_errors(form.dateDebut) }}</small>
-                                            {% endif %}
-                                        </div>
-                                        <label class=\"col-sm-3 col-form-label text-right\">{{ form_label(form.dateFin) }}</label>
-                                        <div class=\"col-sm-3\">
-                                            {{ form_widget(form.dateFin, {'attr': {'class': 'form-control'}}) }}
-                                            {% if form_errors(form.dateFin) is not empty %}
-                                                <small class=\"form-text text-muted\">{{ form_errors(form.dateFin) }}</small>
-                                            {% endif %}
-                                        </div>
-                                    </div>
+<div class=\"form-group row\">
+    <label class=\"col-sm-3 col-form-label text-right\">{{ form_label(form.dateDebut) }}</label>
+    <div class=\"col-sm-3\">
+        {{ form_widget(form.dateDebut, {'attr': {'class': 'form-control'}}) }}
+        {% if form_errors(form.dateDebut) is not empty %}
+            <small class=\"form-text text-danger\">{{ form_errors(form.dateDebut) }}</small>
+        {% endif %}
+    </div>
+    <label class=\"col-sm-3 col-form-label text-right\">{{ form_label(form.dateFin) }}</label>
+    <div class=\"col-sm-3\">
+        {{ form_widget(form.dateFin, {'attr': {'class': 'form-control'}}) }}
+        {% if form_errors(form.dateFin) is not empty %}
+            <small class=\"form-text text-danger\">{{ form_errors(form.dateFin) }}</small>
+        {% endif %}
+    </div>
+</div>
 
                                     <!-- Lieu -->
                                     <div class=\"form-group row\">
@@ -414,6 +438,17 @@ class __TwigTemplate_3ce023810f6ee48dfe478059affc65eb extends Template
                                             {% endif %}
                                         </div>
                                     </div>
+                                    <!-- Image -->
+                                    <div class=\"form-group row\">
+    <label class=\"col-sm-3 col-form-label text-right\">{{ form_label(form.image) }}</label>
+    <div class=\"col-sm-9\">
+        {{ form_widget(form.image, {'attr': {'class': 'form-control'}}) }}
+        {% if form_errors(form.image) is not empty %}
+            <small class=\"form-text text-danger\">{{ form_errors(form.image) }}</small>
+        {% endif %}
+    </div>
+</div>
+
 
                                     <!-- Boutons -->
                                     <div class=\"form-group row\">

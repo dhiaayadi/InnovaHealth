@@ -6,11 +6,12 @@ use App\Entity\Formation;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
-use DateTime;
+use Symfony\Component\Validator\Constraints\File;
+use Symfony\Component\Form\Extension\Core\Type\FileType;
+use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
-use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 
-
+use DateTime;
 
 class FormationType extends AbstractType
 {
@@ -21,18 +22,33 @@ class FormationType extends AbstractType
             ->add('Description')
             ->add('dateDebut', DateType::class, [
                 'widget' => 'single_text',
-                'html5'=>true,
-                'attr'=>['min'=>(new DateTime())->format('Y-m-d')],
+                'html5' => true,
+                'attr' => ['min' => (new DateTime())->format('Y-m-d')],
             ])
             ->add('dateFin', DateType::class, [
                 'widget' => 'single_text',
-                'html5'=>true,
-                'attr'=>['min'=>(new DateTime())->format('Y-m-d')],
+                'html5' => true,
+                'attr' => ['min' => (new DateTime())->format('Y-m-d')],
             ])
             ->add('lieu')
             ->add('prix')
             ->add('categorie')
-        ;
+            ->add('image', FileType::class, [
+                'required' => true,
+                'label' => 'Image (JPG, PNG, WEBP)',
+    'mapped' => false, // Important si l’image est stockée en tant que nom de fichier
+    'required' => true,
+    'constraints' => [
+        new NotBlank([
+            'message' => 'Veuillez télécharger une image.'
+        ]),
+        new File([
+            'maxSize' => '2M',
+            'mimeTypes' => ['image/jpeg', 'image/png', 'image/webp'],
+            'mimeTypesMessage' => 'Veuillez télécharger une image valide (JPEG, PNG, WEBP).'
+        ])
+    ],
+            ]);
     }
 
     public function configureOptions(OptionsResolver $resolver): void
@@ -41,15 +57,4 @@ class FormationType extends AbstractType
             'data_class' => Formation::class,
         ]);
     }
-
-
-    /*
-    
-    ->add('dateDebut', DateType::class, [
-                'widget' => 'single_text',
-                'html5'=>true,
-                'attr'=>['min'=>(new DateTime())->format('Y-m-d')],
-            ])
-    
-    */
 }
