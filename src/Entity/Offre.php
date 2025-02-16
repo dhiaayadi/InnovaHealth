@@ -1,8 +1,6 @@
 <?php
 
 // src/Entity/Offre.php
-
-// src/Entity/Offre.php
 namespace App\Entity;
 
 use App\Repository\OffreRepository;
@@ -13,6 +11,9 @@ use Symfony\Component\Validator\Constraints as Assert;
 #[ORM\Entity(repositoryClass: OffreRepository::class)]
 class Offre
 {
+    // ----------------------
+    // Attributs
+    // ----------------------
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column]
@@ -20,11 +21,11 @@ class Offre
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: "Le titre est obligatoire.")]
-    private ?string $Titre = null;
+    private ?string $titre = null;
 
     #[ORM\Column(type: Types::TEXT)]
     #[Assert\NotBlank(message: "La description est obligatoire.")]
-    private ?string $Description = null;
+    private ?string $description = null;
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     #[Assert\NotNull(message: "La date de début est obligatoire.")]
@@ -54,9 +55,16 @@ class Offre
     private ?string $nom = null;
 
     #[ORM\ManyToOne(inversedBy: 'offres')]
-    private ?Sponsor $Sponsor = null; // Champ pour le nom du sponsor
+    private ?Sponsor $sponsor = null; 
 
+    #[ORM\Column(type: Types::FLOAT)] // Correction : utiliser FLOAT pour le prix
+    #[Assert\NotBlank(message: "Le prix est obligatoire.")]
+    #[Assert\Positive(message: "Le prix doit être un nombre positif.")]
+    private ?float $prix = null;
+
+    // ----------------------
     // Getters et Setters
+    // ----------------------
     public function getId(): ?int
     {
         return $this->id;
@@ -64,23 +72,23 @@ class Offre
 
     public function getTitre(): ?string
     {
-        return $this->Titre;
+        return $this->titre;
     }
 
-    public function setTitre(string $Titre): self
+    public function setTitre(string $titre): self
     {
-        $this->Titre = $Titre;
+        $this->titre = $titre;
         return $this;
     }
 
     public function getDescription(): ?string
     {
-        return $this->Description;
+        return $this->description;
     }
 
-    public function setDescription(string $Description): self
+    public function setDescription(string $description): self
     {
-        $this->Description = $Description;
+        $this->description = $description;
         return $this;
     }
 
@@ -128,14 +136,45 @@ class Offre
         return $this;
     }
 
-    public function getSponsor(): ?Sponsor
+    public function getNom(): ?string
     {
-        return $this->Sponsor;
+        return $this->nom;
     }
 
-    public function setSponsor(?Sponsor $Sponsor): static
+    public function setNom(?string $nom): self
     {
-        $this->Sponsor = $Sponsor;
+        $this->nom = $nom;
         return $this;
+    }
+
+    public function getSponsor(): ?Sponsor
+    {
+        return $this->sponsor;
+    }
+
+    public function setSponsor(?Sponsor $sponsor): self
+    {
+        $this->sponsor = $sponsor;
+        return $this;
+    }
+
+    public function getPrix(): ?float
+    {
+        return $this->prix;
+    }
+
+    public function setPrix(float $prix): self
+    {
+        $this->prix = $prix;
+        return $this;
+    }
+
+    // ----------------------
+    // Méthodes Utiles
+    // ----------------------
+    // Méthode pour calculer le prix avec la remise appliquée
+    public function getPrixAvecRemise(): float
+    {
+        return $this->prix - ($this->prix * $this->remise / 100);
     }
 }

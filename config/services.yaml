@@ -9,6 +9,7 @@
 parameters:
     offres_directory: '%kernel.project_dir%/public/uploads/offres'
     logos_directory: '%kernel.project_dir%/public/uploads/logos'
+    offres_directory_public: '/uploads/offres'
 services:
     # Définissez vos services ici
     _defaults:

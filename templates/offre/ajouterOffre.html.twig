@@ -195,6 +195,14 @@
                                             {{ form_errors(offreForm.remise) }}
                                         </div>
                                     </div>
+                                    <!-- Prix -->
+<div class="form-group row">
+    <label class="col-sm-3 col-form-label text-right">{{ form_label(offreForm.prix) }}</label>
+    <div class="col-sm-9">
+        {{ form_widget(offreForm.prix, {'attr': {'class': 'form-control', 'placeholder': 'Prix de l\'offre'}}) }}
+        {{ form_errors(offreForm.prix) }}
+    </div>
+</div>
 
                                     <!-- Image -->
                                     <div class="form-group row">

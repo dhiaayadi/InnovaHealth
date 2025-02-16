@@ -16,6 +16,9 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use App\Repository\OffreRepository;
 use App\Repository\SponsorRepository;
+use Symfony\Component\Serializer\SerializerInterface;
+use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
+use Symfony\Component\Serializer\Encoder\JsonEncoder;
 
 final class OffreController extends AbstractController
 {
@@ -321,4 +324,151 @@ final class OffreController extends AbstractController
             'controller_name' => 'OffreController',
         ]);
     }
+    #[Route('/offres', name: 'app_offres')]
+    public function offres(OffreRepository $offreRepository): Response
+    {
+        // Récupérer toutes les offres depuis la base de données
+        $offres = $offreRepository->findAll();
+    
+        // Passer les offres au template Twig
+        return $this->render('offre/offres.html.twig', [
+            'offres' => $offres,
+        ]);
+    }
+   
+    #[Route('/panier', name: 'app_panier')]
+public function panier(Request $request, OffreRepository $offreRepository): Response
+{
+    // Récupérer les articles du panier depuis la session
+    $session = $request->getSession();
+    $panier = $session->get('panier', []);
+
+    // Récupérer les offres correspondantes
+    $panierItems = [];
+    foreach ($panier as $id => $details) {
+        $offre = $offreRepository->find($id);
+        if ($offre) {
+            // Générer l'URL de l'image
+            $imageUrl = $this->getParameter('offres_directory_public') . '/' . $offre->getImage();
+            $panierItems[] = [
+                'offre' => $offre,
+                'quantite' => $details['quantite'] ?? 1, // Quantité par défaut à 1
+                'imageUrl' => $imageUrl, // Ajouter l'URL de l'image
+            ];
+        }
+    }
+
+    // Passer les offres au template
+    return $this->render('offre/panier.html.twig', [
+        'panierItems' => $panierItems, // Assurez-vous que cette ligne est présente
+    ]);
+}
+    #[Route('/offre/ajouter-au-panier/{id}', name: 'app_offre_ajouter_panier', methods: ['POST'])]
+    public function ajouterAuPanier(Request $request, EntityManagerInterface $entityManager, int $id): JsonResponse
+    {
+        // Récupérer l'offre depuis la base de données
+        $offre = $entityManager->getRepository(Offre::class)->find($id);
+    
+        if (!$offre) {
+            return $this->json(['message' => 'Offre non trouvée'], 404);
+        }
+    
+        // Récupérer le panier depuis la session
+        $session = $request->getSession();
+        $panier = $session->get('panier', []);
+    
+        // Ajouter l'offre au panier ou augmenter la quantité
+           // Ajouter l'offre au panier ou mettre à jour sa quantité
+           if (isset($panier[$id])) {
+            $panier[$id]['quantite']++; // Incrémenter la quantité
+        } else {
+            $panier[$id] = ['quantite' => 1]; // Ajouter l'offre avec une quantité de 1
+        }
+    
+        // Mettre à jour le panier dans la session
+        $session->set('panier', $panier);
+    
+        return $this->json([
+            'message' => 'Offre ajoutée au panier',
+            'panier' => $panier
+        ]);
+    }  
+    #[Route('/panier/supprimer/{id}', name: 'app_panier_supprimer', methods: ['POST'])]
+public function supprimerDuPanier(Request $request, int $id): JsonResponse
+{
+    // Récupérer la session
+    $session = $request->getSession();
+    $panier = $session->get('panier', []);
+
+    // Vérifier si l'offre existe dans le panier
+    if (isset($panier[$id])) {
+        // Supprimer l'offre du panier
+        unset($panier[$id]);
+        $session->set('panier', $panier);
+
+        return $this->json([
+            'message' => 'Offre supprimée du panier',
+            'panier_count' => count($panier), // Nombre d'articles restants dans le panier
+        ]);
+    }
+
+    return $this->json([
+        'message' => 'Offre non trouvée dans le panier',
+    ], 404);
+}
+#[Route('/panier/diminuer-quantite/{id}', name: 'app_panier_diminuer_quantite', methods: ['POST'])]
+public function diminuerQuantite(Request $request, int $id): JsonResponse
+{
+    // Récupérer la session
+    $session = $request->getSession();
+    $panier = $session->get('panier', []);
+
+    // Vérifier si l'offre existe dans le panier
+    if (isset($panier[$id])) {
+        // Diminuer la quantité de 1
+        if ($panier[$id]['quantite'] > 1) {
+            $panier[$id]['quantite']--;
+        } else {
+            // Si la quantité est déjà à 1, supprimer l'offre du panier
+            unset($panier[$id]);
+        }
+
+        // Mettre à jour le panier dans la session
+        $session->set('panier', $panier);
+
+        return $this->json([
+            'message' => 'Quantité diminuée',
+            'panier_count' => count($panier), // Nombre d'articles restants dans le panier
+        ]);
+    }
+
+    return $this->json([
+        'message' => 'Offre non trouvée dans le panier',
+    ], 404);
+}
+#[Route('/panier/augmenter-quantite/{id}', name: 'app_panier_augmenter_quantite', methods: ['POST'])]
+public function augmenterQuantite(Request $request, int $id): JsonResponse
+{
+    // Récupérer la session
+    $session = $request->getSession();
+    $panier = $session->get('panier', []);
+
+    // Vérifier si l'offre existe dans le panier
+    if (isset($panier[$id])) {
+        // Augmenter la quantité de 1
+        $panier[$id]['quantite']++;
+
+        // Mettre à jour le panier dans la session
+        $session->set('panier', $panier);
+
+        return $this->json([
+            'message' => 'Quantité augmentée',
+            'panier_count' => count($panier), // Nombre d'articles dans le panier
+        ]);
+    }
+
+    return $this->json([
+        'message' => 'Offre non trouvée dans le panier',
+    ], 404);
+}
 }

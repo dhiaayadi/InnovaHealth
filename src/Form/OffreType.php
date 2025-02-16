@@ -57,6 +57,14 @@ class OffreType extends AbstractType
                     'class' => 'form-control',
                 ],
             ])
+            ->add('prix', NumberType::class, [ // Ajout du champ prix
+                'label' => 'Prix',
+                'attr' => [
+                    'placeholder' => 'Entrez le prix',
+                    'class' => 'form-control',
+                ],
+                'scale' => 2, // Permet de gérer les décimales
+            ])
             ->add('image', FileType::class, [
                 'label' => 'Image de l\'offre',
                 'mapped' => false,
@@ -85,7 +93,8 @@ class OffreType extends AbstractType
                     'class' => 'form-control', // Classe Bootstrap pour le style
                 ],
             ]);
-        }
+    }
+
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([

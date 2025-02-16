@@ -1425,4 +1425,88 @@ a:focus {
   cursor: pointer;
   opacity: 1;
 }
+/* Styles pour les boutons "-" et "+" */
+.btn-xs {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  border-radius: 0.2rem;
+}
+
+.btn-outline-secondary {
+  border-color: #ccc; /* Couleur de bordure plus douce */
+}
+
+.btn-outline-secondary:hover {
+  background-color: #f8f9fa; /* Fond au survol */
+  border-color: #bbb; /* Bordure au survol */
+}
+/* Styles pour les cartes d'offres */
+.card {
+  margin-bottom: 1rem; /* Réduire l'espace entre les cartes */
+  border: 1px solid #e9ecef; /* Ajouter une bordure légère */
+  border-radius: 0.5rem; /* Arrondir les coins */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Ajouter une ombre légère */
+}
+
+.card-img-top {
+  max-height: 150px; /* Réduire la hauteur de l'image */
+  object-fit: cover; /* Assurer que l'image couvre l'espace */
+}
+
+.card-body {
+  padding: 1rem; /* Réduire l'espace interne */
+}
+
+.card-title {
+  font-size: 1.1rem; /* Réduire la taille du titre */
+  margin-bottom: 0.5rem; /* Réduire l'espace sous le titre */
+}
+
+.card-text {
+  font-size: 0.9rem; /* Réduire la taille du texte */
+  margin-bottom: 0.5rem; /* Réduire l'espace sous le texte */
+}
+
+.card-text small {
+  font-size: 0.8rem; /* Réduire la taille du texte secondaire */
+}
+
+/* Styles pour les boutons "-" et "+" */
+.btn-quantity {
+  padding: 0.2rem 0.4rem; /* Réduire le padding */
+  font-size: 0.7rem; /* Réduire la taille de la police */
+  line-height: 1.2; /* Ajuster l'espacement */
+  border-radius: 0.2rem; /* Arrondir les coins */
+  margin: 0 2px; /* Espacement entre les boutons */
+}
+
+.btn-quantity:hover {
+  background-color: #f8f9fa; /* Fond au survol */
+  border-color: #bbb; /* Bordure au survol */
+}
+
+.btn-moins {
+  background-color: #dc3545; /* Rouge */
+  color: white;
+}
+
+.btn-plus {
+  background-color: #28a745; /* Vert */
+  color: white;
+}
+
+.btn-moins:hover {
+  background-color: #c82333; /* Rouge foncé au survol */
+}
+
+.btn-plus:hover {
+  background-color: #218838; /* Vert foncé au survol */
+}
+
+/* Styles pour le bouton de suppression */
+.btn-supprimer {
+  font-size: 0.8rem; /* Réduire la taille de la police */
+  padding: 0.25rem 0.5rem; /* Réduire le padding */
+}
 /*# sourceMappingURL=style.css.map */

@@ -160,6 +160,7 @@
                                                 <th scope="col">Date de début</th>
                                                 <th scope="col">Date de fin</th>
                                                 <th scope="col">Remise</th>
+                                                 <th scope="col">Prix</th>
                                                 <th scope="col">Image</th>
                                                 <th scope="col">Nom du Sponsor</th> <!-- Nouvelle colonne -->
                                                 <th scope="col">Actions</th>
@@ -174,6 +175,7 @@
                                                     <td>{{ offre.dateDebut|date('d/m/Y') }}</td>
                                                     <td>{{ offre.dateFin|date('d/m/Y') }}</td>
                                                     <td>{{ offre.remise }}%</td>
+                                                     <td>{{ offre.prix }} DT</td>
                                                     <td>
                                                         {% if offre.image %}
                                                             <img src="{{ asset('uploads/offres/' ~ offre.image) }}" alt="Image de l'offre" width="50" height="50">

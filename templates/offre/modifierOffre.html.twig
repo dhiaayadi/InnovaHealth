@@ -151,7 +151,8 @@
                                     <h2>Modifier une Offre</h2>
                                 </div>
                                 <div class="card-body">
-                                    {{ form_start(form, {'attr': {'class': 'form-horizontal'}}) }}
+                                    {{ form_start(form, {'attr': {'class': 'form-horizontal', 'novalidate': 'novalidate'}}) }}
+                                    
 
                                         <!-- Ligne 1 : Titre -->
                                         <div class="form-group row">
@@ -198,6 +199,16 @@
                                                 {{ form_widget(form.remise, {'attr': {'class': 'form-control', 'placeholder': 'Entrez la remise'}}) }}
                                             </div>
                                         </div>
+                                           <!-- Ligne 5 : Prix -->
+                                        <div class="form-group row mb-3">
+                                         <div class="col-sm-3 text-right">
+                                            
+                                             {{ form_label(form.prix, '¨Prix', {'label_attr': {'class': 'col-form-label'}}) }}
+                                            </div>
+                                             <div class="col-sm-9">
+                                           {{ form_widget(form.prix, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le Prix'}}) }}
+                                             </div>
+                                              </div>
 
                                         <!-- Ligne 5 : Image -->
                                         <div class="form-group row">
@@ -234,5 +245,85 @@
     <script src="{{ asset('back-office/js/sleek.js') }}"></script>
     <link href="{{ asset('back-office/options/optionswitch.css') }}" rel="stylesheet">
     <script src="{{ asset('back-office/options/optionswitcher.js') }}"></script>
+    <script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.querySelector('form'); // Sélectionnez le formulaire
+
+    form.addEventListener('submit', function (event) {
+        let isValid = true;
+
+        // Validation du titre
+        const titre = document.getElementById('titre').value.trim();
+        if (titre === '') {
+            alert('Le titre est obligatoire.');
+            isValid = false;
+        } else if (titre.length < 5 || titre.length > 100) {
+            alert('Le titre doit contenir entre 5 et 100 caractères.');
+            isValid = false;
+        }
+
+        // Validation de la description
+        const description = document.getElementById('description').value.trim();
+        if (description === '') {
+            alert('La description est obligatoire.');
+            isValid = false;
+        } else if (description.length < 10 || description.length > 1000) {
+            alert('La description doit contenir entre 10 et 1000 caractères.');
+            isValid = false;
+        }
+
+        // Validation de la date de début
+        const dateDebut = document.getElementById('date-debut').value.trim();
+        if (dateDebut === '') {
+            alert('La date de début est obligatoire.');
+            isValid = false;
+        }
+
+        // Validation de la date de fin
+        const dateFin = document.getElementById('date-fin').value.trim();
+        if (dateFin === '') {
+            alert('La date de fin est obligatoire.');
+            isValid = false;
+        } else if (new Date(dateFin) <= new Date(dateDebut)) {
+            alert('La date de fin doit être postérieure à la date de début.');
+            isValid = false;
+        }
+
+        // Validation de la remise
+        const remise = document.getElementById('remise').value.trim();
+        if (remise === '') {
+            alert('La remise est obligatoire.');
+            isValid = false;
+        } else if (isNaN(remise) || remise < 0 || remise > 100) {
+            alert('La remise doit être un nombre compris entre 0 et 100.');
+            isValid = false;
+        }
+        // Validation du prix
+            if (prix === '' || isNaN(prix) || prix < 0) {
+                alert('Le prix doit être un nombre positif.');
+                isValid = false;
+            }
+
+
+        // Validation de l'image
+        const image = document.getElementById('image').files[0];
+        if (!image) {
+            alert('L\'image est obligatoire.');
+            isValid = false;
+        } else if (image.size > 5 * 1024 * 1024) { // 5 Mo
+            alert('La taille de l\'image ne doit pas dépasser 5 Mo.');
+            isValid = false;
+        } else if (!['image/jpeg', 'image/png', 'image/gif'].includes(image.type)) {
+            alert('Veuillez télécharger une image valide (JPEG, PNG, GIF).');
+            isValid = false;
+        }
+
+        // Empêcher la soumission du formulaire si une erreur est détectée
+        if (!isValid) {
+            event.preventDefault();
+        }
+    });
+});
+</script>
 </body>
 </html>
