@@ -1,0 +1,127 @@
+<?php
+// src/Controller/AdminController.php
+namespace App\Controller;
+
+use App\Entity\Utilisateur;
+use App\Form\AdminType;
+use App\Form\AddUserType;
+use App\Form\EditUserType;
+use Doctrine\ORM\EntityManagerInterface;
+use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Security\Core\Encoder\UserPasswordEncoderInterface;
+use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
+use App\Repository\UtilisateurRepository;
+use App\Form\RegistrationFormType;
+use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+
+
+class AdminController extends AbstractController
+{
+    #[Route('/admin/login', name: 'app_admin_login')]
+    public function login(AuthenticationUtils $authenticationUtils): Response
+    {
+        if ($this->isGranted('ROLE_ADMIN')) {
+            return $this->redirectToRoute('app_admin_dashboard');
+        }
+
+        // Get the login error if there is one
+        $error = $authenticationUtils->getLastAuthenticationError();
+
+        // Get the last username entered
+        $lastUsername = $authenticationUtils->getLastUsername();
+
+        return $this->render('admin/login.html.twig', [
+            'last_username' => $lastUsername,
+            'error' => $error,
+        ]);
+    }
+
+    #[Route('/admin/logout', name: 'app_admin_logout')]
+    public function logout()
+    {
+        throw new \LogicException('This method can be blank - it will be intercepted by the logout key on your firewall.');
+    }
+    
+    #[Route('/admin/dashboard', name: 'app_admin_dashboard')]
+    public function dashboard(): Response
+    {
+        $this->denyAccessUnlessGranted("IS_AUTHENTICATED_FULLY");
+        /** @var Utilisateur $user */
+		$user = $this->getUser();
+
+		return $this->render("Back office/index.html.twig", [
+            'user' => $user,
+        ]);
+    }
+    #[Route('/admin/add-user', name: 'app_admin_add_user')]
+    public function addUser(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
+    {
+        $user = new Utilisateur();
+        $form = $this->createForm(AddUserType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            // Hasher le mot de passe
+            $plainPassword = $form->get('plainPassword')->getData();
+            $user->setPassword(
+                $userPasswordHasher->hashPassword(
+                    $user,
+                    $form->get('plainPassword')->getData()
+                )
+            );
+            $token = bin2hex(random_bytes(32));
+            $user->setConfirmationToken($token);
+            
+            $entityManager->persist($user);
+            $entityManager->flush();
+            $this->addFlash('success', 'L\'utilisateur a été ajouté avec succès.');
+            return $this->redirectToRoute('app_admin_users');
+        }
+
+        return $this->render('Back office/add_user.html.twig', [
+            'addUserForm' => $form->createView(),
+        ]);
+    }
+
+    #[Route('/admin/users', name: 'app_admin_users')]
+
+    
+    public function listUsers(UtilisateurRepository $userRepository): Response
+    {
+        $this->denyAccessUnlessGranted('ROLE_ADMIN');
+
+        $users = $userRepository->findAll();
+
+        return $this->render('Back office/user_list.html.twig', [
+            'users' => $users,
+        ]);
+    }
+    #[Route('/admin/users/{id}/edit', name: 'app_admin_edit_user')]
+    public function editUser(Request $request, Utilisateur $user, EntityManagerInterface $entityManager): Response
+    {
+        $form = $this->createForm(EditUserType::class, $user);
+        $form->handleRequest($request);
+
+        if ($form->isSubmitted() && $form->isValid()) {
+            $entityManager->flush();
+            $this->addFlash('success', 'L\'utilisateur a été modifié avec succès.');
+            return $this->redirectToRoute('app_admin_users');
+        }
+
+        return $this->render('Back office/user_edit.html.twig', [
+            'editUserForm' => $form->createView(),
+            'user' => $user,
+        ]);
+    }
+    #[Route('/admin/users/{id}/delete', name: 'app_admin_delete_user')]
+    public function deleteUser(Utilisateur $user, EntityManagerInterface $entityManager): Response
+    {
+        $entityManager->remove($user);
+        $entityManager->flush();
+        $this->addFlash('success', 'L\'utilisateur a été supprimé avec succès.');
+        return $this->redirectToRoute('app_admin_users');
+    }
+}

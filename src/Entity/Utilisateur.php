@@ -45,6 +45,8 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     private $isVerified = false;
     #[ORM\Column(type: 'string', nullable: false)]
 private ?string $confirmationToken = null;
+#[ORM\Column(type: 'string', nullable: true)]
+    private ?string $resetToken = null;
     
     public function getId(): ?int
     {
@@ -120,7 +122,12 @@ private ?string $confirmationToken = null;
     public function getRoles(): array
     {
         $roles = $this->roles;
-        $roles[] = 'ROLE_USER';
+        if ($this->type === 'patient' or $this->type==='médecin' ) {
+            $roles[] = 'ROLE_USER';
+        }
+        if ($this->type === 'admin') {
+            $roles[] = 'ROLE_ADMIN';
+        }
         return array_unique($roles);
     }
 
@@ -186,4 +193,15 @@ public function isTokenValid(string $token): bool
 {
     return hash_equals($this->confirmationToken ?? '', $token);
 }
+public function getResetToken(): ?string
+{
+    return $this->resetToken;
+}
+
+public function setResetToken(?string $resetToken): self
+{
+    $this->resetToken = $resetToken;
+    return $this;
+}
+
 }

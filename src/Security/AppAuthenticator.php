@@ -14,6 +14,7 @@ use Symfony\Component\Security\Http\Authenticator\Passport\Badge\UserBadge;
 use Symfony\Component\Security\Http\Authenticator\Passport\Credentials\PasswordCredentials;
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
+use App\Entity\Utilisateur;
 
 class AppAuthenticator extends AbstractLoginFormAuthenticator
 {
@@ -50,8 +51,16 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
         }
 
         // For example:
-         return new RedirectResponse($this->urlGenerator->generate('app_index'));
+        $user = $token->getUser();
+
+        if ($user instanceof Utilisateur && $user->getType() === 'admin') {
+            return new RedirectResponse($this->urlGenerator->generate('app_admin_dashboard'));
+        }
+
+        return new RedirectResponse($this->urlGenerator->generate('app_index'));
     }
+
+        
 
     protected function getLoginUrl(Request $request): string
     {

@@ -15,6 +15,7 @@ use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\Regex;
 use App\Entity\Utilisateur;
+use Symfony\Component\Validator\Constraints\Email;
 
 class RegistrationFormType extends AbstractType
 {
@@ -50,11 +51,10 @@ class RegistrationFormType extends AbstractType
                 ],
             ])
             ->add('email', EmailType::class, [
+                'label' => 'Email',
                 'constraints' => [
-                    new NotBlank(['message' => 'L\'email est requis.']),
-                    new Length([
-                        'min' => 6,
-                        'minMessage' => 'L\'email doit contenir au moins {{ limit }} caractères.',
+                    new Email([
+                        'message' => 'Veuillez entrer une adresse email valide.',
                     ]),
                 ],
             ])
