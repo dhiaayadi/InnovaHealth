@@ -1,6 +1,6 @@
 {# templates/registration/register.html.twig #}
 {% extends 'base.html.twig' %}
-{% block title %}Register{% endblock %}
+{% block title %}Profile{% endblock %}
 {% block body %}
 <head>
     <meta charset="UTF-8">
@@ -29,7 +29,7 @@
             {{ app.session.flashbag.get('success')|first }}
         </div>
     {% endif %}
-                        {{ form_start(registrationForm, {'attr': {'class': 'registration-form'}}) }}
+                        {{ form_start(registrationForm,{'attr':{'novalidate':'novalidate'}}, {'attr': {'class': 'registration-form'}}) }}
                             {{ form_errors(registrationForm) }}
                             <div class="form-group">
                                 {{ form_label(registrationForm.nom, 'Nom') }}

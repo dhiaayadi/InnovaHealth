@@ -1,6 +1,6 @@
 {# templates/registration/register.html.twig #}
 {% extends 'base.html.twig' %}
-{% block title %}Register{% endblock %}
+{% block title %}Inscription{% endblock %}
 {% block body %}
 <head>
     <meta charset="UTF-8">
@@ -16,11 +16,13 @@
 
 </head>
     <header>
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-lg-3">
-                    <img src="{{ asset('Front/images/logo.png') }}" alt="Logo" class="img-fluid">
-                </div>
+       <div class="logo-container">
+    <div class="row">
+        <div class="col-12 text-left">
+            <img src="{{ asset('Front/images/innova.png') }}" alt="InnovaHealth Logo" class="img-fluid mb-4" style="max-width: 400px;">
+        </div>
+    </div>
+    <div class="row justify-content-center">
                 <div class="col-lg-6 col-md-10">
                     <div class="appoinment-wrap mt-5 mt-lg-0">
                         <h2 class="mb-2 title-color">S'inscrire</h2>

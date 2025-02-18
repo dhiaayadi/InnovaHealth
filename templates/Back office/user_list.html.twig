@@ -101,7 +101,7 @@
                   </g>
                 </svg>
 
-                <span class="brand-name text-truncate">Sleek Dashboard</span>
+                <span class="brand-name text-truncate">Tableau de bord</span>
               </a>
             </div>
 
@@ -190,17 +190,12 @@
                       </li>
 
                       <li class="">
-                        <a class="sidenav-item-link" href="badge.html">
-                          <span class="nav-text">Badge</span>
+                        <a class="sidenav-item-link"  href="{{ path('app_admin_add_user') }}">
+                          <span class="nav-text">Ajouter utilisateur</span>
                         </a>
                       </li>
 
-                      <li class="">
-                        <a class="sidenav-item-link" href="breadcrumb.html">
-                          <span class="nav-text">Breadcrumb</span>
-
-                        </a>
-                      </li>
+                     
 
                       <li class="has-sub ">
                         <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#buttons"
@@ -1172,6 +1167,8 @@
                 <th>ID</th>
                 <th>Nom</th>
                 <th>Prénom</th>
+                <th>Age</th>
+                <th>numero de telephone</th>
                 <th>Email</th>
                 <th>Type</th>
             </tr>
@@ -1182,6 +1179,8 @@
                     <td>{{ user.id }}</td>
                     <td>{{ user.nom }}</td>
                     <td>{{ user.prenom }}</td>
+                    <td>{{ user.age }}</td>
+                    <td>{{ user.numerotelephone }}</td>
                     <td>{{ user.email }}</td>
                     <td>{{ user.type }}</td>
                     <td>

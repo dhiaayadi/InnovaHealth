@@ -16,6 +16,7 @@ use Symfony\Component\Security\Http\Authentication\AuthenticationUtils;
 use App\Repository\UtilisateurRepository;
 use App\Form\RegistrationFormType;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
+use App\Entity\ResetPasswordRequest;
 
 
 class AdminController extends AbstractController
@@ -119,6 +120,11 @@ class AdminController extends AbstractController
     #[Route('/admin/users/{id}/delete', name: 'app_admin_delete_user')]
     public function deleteUser(Utilisateur $user, EntityManagerInterface $entityManager): Response
     {
+        // Supprimer toutes les entrées liées à cet utilisateur dans la table reset_password_request
+        $resetRequests = $entityManager->getRepository(ResetPasswordRequest::class)->findBy(['user' => $user]);
+        foreach ($resetRequests as $resetRequest) {
+        $entityManager->remove($resetRequest);
+    }
         $entityManager->remove($user);
         $entityManager->flush();
         $this->addFlash('success', 'L\'utilisateur a été supprimé avec succès.');

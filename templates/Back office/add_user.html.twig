@@ -101,7 +101,7 @@
                   </g>
                 </svg>
 
-                <span class="brand-name text-truncate">Sleek Dashboard</span>
+                <span class="brand-name text-truncate">Tableau de bord</span>
               </a>
             </div>
 
@@ -1203,7 +1203,7 @@
        {# templates/admin/user_edit.html.twig #}
 <div class="container">
     <h1>Ajouter un utilisateur</h1>
-    {{ form_start(addUserForm, {'attr': {'class': 'registration-form'}}) }}
+    {{ form_start(addUserForm,{'attr':{'novalidate':'novalidate'}}, {'attr': {'class': 'registration-form'}}) }}
         <div class="form-group">
             {{ form_label(addUserForm.nom) }}
             {{ form_widget(addUserForm.nom, {'attr': {'class': 'form-control'}}) }}
@@ -1238,6 +1238,11 @@
             {{ form_label(addUserForm.plainPassword) }}
             {{ form_widget(addUserForm.plainPassword, {'attr': {'class': 'form-control'}}) }}
             {{ form_errors(addUserForm.plainPassword) }}
+        </div>
+        <div class="form-group">
+            {{ form_label(addUserForm.agreeTerms) }}
+            {{ form_widget(addUserForm.agreeTerms) }}
+            {{ form_errors(addUserForm.agreeTerms) }}
         </div>
         <div class="form-footer pt-4 pt-5 mt-4 border-top">
 						<button type="submit" class="btn btn-primary btn-default">Submit</button>

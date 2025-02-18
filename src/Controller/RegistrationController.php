@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Repository\UtilisateurRepository;
 use App\Entity\Utilisateur;
 use App\Form\RegistrationFormType;
 use App\Security\AppAuthenticator;
@@ -41,6 +42,7 @@ public function register(
     AppAuthenticator $authenticator, 
     EntityManagerInterface $entityManager, 
     MailerInterface $mailer, 
+    UtilisateurRepository $userRepository,
     UrlGeneratorInterface $router
 ): Response {
     if ($this->getUser()) {
@@ -48,7 +50,7 @@ public function register(
     }
 
     $user = new Utilisateur();
-    $form = $this->createForm(RegistrationFormType::class, $user);
+    $form = $this->createForm(RegistrationFormType::class, $user,['userRepository' => $userRepository]);
     $form->handleRequest($request);
 
     if ($form->isSubmitted() && $form->isValid()) {
