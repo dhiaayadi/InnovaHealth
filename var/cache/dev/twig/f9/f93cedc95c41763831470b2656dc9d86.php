@@ -118,8 +118,8 @@ class __TwigTemplate_cf3ec55acee995c212bee9d5a124207f extends Template
                     <th>Nom du Client</th>
                     <th>Date et Heure</th>
                     <th>Service</th>
-                    <th>Lieu</th>
-                    <th>Antécédents médicaux</th>
+                    <th>adresse</th>
+                    <th>telephone</th>
                     <th>Image</th>
                     <th>Actions</th>
                 </tr>
@@ -147,11 +147,11 @@ class __TwigTemplate_cf3ec55acee995c212bee9d5a124207f extends Template
             yield "</td>
                         <td>";
             // line 49
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["rendezVous"], "lieu", [], "any", false, false, false, 49), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["rendezVous"], "adresse", [], "any", false, false, false, 49), "html", null, true);
             yield "</td>
                         <td>";
             // line 50
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["rendezVous"], "adresse", [], "any", false, false, false, 50), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["rendezVous"], "telephone", [], "any", false, false, false, 50), "html", null, true);
             yield "</td>
                         <td>
                             ";
@@ -286,8 +286,8 @@ class __TwigTemplate_cf3ec55acee995c212bee9d5a124207f extends Template
                     <th>Nom du Client</th>
                     <th>Date et Heure</th>
                     <th>Service</th>
-                    <th>Lieu</th>
-                    <th>Antécédents médicaux</th>
+                    <th>adresse</th>
+                    <th>telephone</th>
                     <th>Image</th>
                     <th>Actions</th>
                 </tr>
@@ -298,8 +298,8 @@ class __TwigTemplate_cf3ec55acee995c212bee9d5a124207f extends Template
                         <td>{{ rendezVous.nomClient }}</td>
                         <td>{{ rendezVous.dateHeure|date('d/m/Y H:i') }}</td>
                         <td>{{ rendezVous.services.nom }}</td>
-                        <td>{{ rendezVous.lieu }}</td>
-                        <td>{{ rendezVous.adresse }}</td>
+                        <td>{{ rendezVous.adresse}}</td>
+                        <td>{{ rendezVous.telephone}}</td>
                         <td>
                             {% if rendezVous.image %}
                                 <img src=\"{{ asset('uploads/' ~ rendezVous.image) }}\" alt=\"Image\" width=\"100\">

@@ -16,7 +16,7 @@ if (!\class_exists(App_KernelDevDebugContainer::class, false)) {
 
 return new \ContainerZsU49Nz\App_KernelDevDebugContainer([
     'container.build_hash' => 'ZsU49Nz',
-    'container.build_id' => 'a061b5a6',
-    'container.build_time' => 1739921274,
+    'container.build_id' => '35771b5b',
+    'container.build_time' => 1739990784,
     'container.runtime_mode' => \in_array(\PHP_SAPI, ['cli', 'phpdbg', 'embed'], true) ? 'web=0' : 'web=1',
 ], __DIR__.\DIRECTORY_SEPARATOR.'ContainerZsU49Nz');

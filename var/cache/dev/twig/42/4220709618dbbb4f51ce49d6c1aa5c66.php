@@ -145,8 +145,12 @@ class __TwigTemplate_0d08b87e67f0e422810291ca47d037f0 extends Template
                                 <div class=\"sub-menu\">
                                     
                                     <li>
-                                        <a href=\"add_services\">Add Services</a>
+                                        <a href=\"add_services\">Ajouter Services</a>
                                     </li>
+                                    <li>
+                                        <a href=\"afficher_rendezVous\">liste des rendez-vous</a>
+                                    </li>
+                                    
                                     
                                 </div>
                             </ul>
@@ -208,9 +212,9 @@ class __TwigTemplate_0d08b87e67f0e422810291ca47d037f0 extends Template
                         <div class=\"col-lg-8 mx-auto\">
                             <div class=\"card card-default\">
                               ";
-        // line 162
+        // line 166
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 163
+        // line 167
         yield "                            </div>
                         </div>
                     </div>
@@ -275,7 +279,7 @@ class __TwigTemplate_0d08b87e67f0e422810291ca47d037f0 extends Template
         yield from [];
     }
 
-    // line 162
+    // line 166
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -310,7 +314,7 @@ class __TwigTemplate_0d08b87e67f0e422810291ca47d037f0 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  279 => 162,  214 => 163,  212 => 162,  49 => 1,);
+        return array (  283 => 166,  218 => 167,  216 => 166,  49 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -414,8 +418,12 @@ class __TwigTemplate_0d08b87e67f0e422810291ca47d037f0 extends Template
                                 <div class=\"sub-menu\">
                                     
                                     <li>
-                                        <a href=\"add_services\">Add Services</a>
+                                        <a href=\"add_services\">Ajouter Services</a>
                                     </li>
+                                    <li>
+                                        <a href=\"afficher_rendezVous\">liste des rendez-vous</a>
+                                    </li>
+                                    
                                     
                                 </div>
                             </ul>

@@ -102,18 +102,6 @@ public function add(Request $request, ManagerRegistry $doctrine, SluggerInterfac
         'form' => $form->createView(),
     ]);
 }
-
-
-
-
-
-
-
-
-
-
-
-
     #[Route('/afficher_rendezVous', name: 'afficher_rendezVous')]
    
 public function AfficheRendezVous(RendezVousRepository $repo, PaginatorInterface $paginator, Request $request): Response

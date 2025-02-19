@@ -34,8 +34,8 @@
                     <th>Nom du Client</th>
                     <th>Date et Heure</th>
                     <th>Service</th>
-                    <th>Lieu</th>
-                    <th>Antécédents médicaux</th>
+                    <th>adresse</th>
+                    <th>telephone</th>
                     <th>Image</th>
                     <th>Actions</th>
                 </tr>
@@ -46,8 +46,8 @@
                         <td>{{ rendezVous.nomClient }}</td>
                         <td>{{ rendezVous.dateHeure|date('d/m/Y H:i') }}</td>
                         <td>{{ rendezVous.services.nom }}</td>
-                        <td>{{ rendezVous.lieu }}</td>
-                        <td>{{ rendezVous.adresse }}</td>
+                        <td>{{ rendezVous.adresse}}</td>
+                        <td>{{ rendezVous.telephone}}</td>
                         <td>
                             {% if rendezVous.image %}
                                 <img src="{{ asset('uploads/' ~ rendezVous.image) }}" alt="Image" width="100">

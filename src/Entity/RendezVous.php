@@ -36,13 +36,19 @@ class   RendezVous
     private ?string $image = null; 
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Assert\Length(max: 255, maxMessage: "Le lieu ne peut pas dépasser {{ limit }} caractères.")]
-    private ?string $lieu = null;
-
-    #[ORM\Column(length: 255, nullable: true)]
-    #[Assert\Length(max: 255, maxMessage: "Les antécédents médicaux ne peuvent pas dépasser {{ limit }} caractères.")]
+    #[Assert\Length(max: 255, maxMessage: "L'adresse ne peut pas dépasser {{ limit }} caractères.")]
     private ?string $adresse = null;
 
+    #[ORM\Column(length: 8, nullable: true)]
+    #[Assert\Length(
+        max: 8,
+        maxMessage: "Le téléphone ne peut pas dépasser {{ limit }} chiffres."
+    )]
+    #[Assert\Regex(
+        pattern: '/^\d{1,8}$/',
+        message: "Le téléphone doit contenir uniquement des chiffres (maximum 8)."
+    )]
+    private ?string $telephone = null;
 
    
 
@@ -59,28 +65,29 @@ class   RendezVous
 
 
 
-    public function getLieu(): ?string
-{
-    return $this->lieu;
-}
+    // ✅ Getter et Setter pour l'adresse
+    public function getAdresse(): ?string
+    {
+        return $this->adresse;
+    }
 
-public function setLieu(?string $lieu): self
-{
-    $this->lieu = $lieu;
-    return $this;
-}
+    public function setAdresse(?string $adresse): self
+    {
+        $this->adresse = $adresse;
+        return $this;
+    }
 
-public function getAdresse(): ?string
-{
-    return $this->adresse;
-}
+    // ✅ Getter et Setter pour le téléphone
+    public function getTelephone(): ?string
+    {
+        return $this->telephone;
+    }
 
-public function setAdresse(?string $adresse): self
-{
-    $this->adresse = $adresse;
-    return $this;
-}
-
+    public function setTelephone(?string $telephone): self
+    {
+        $this->telephone = $telephone;
+        return $this;
+    }
 
 
 

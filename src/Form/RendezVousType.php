@@ -73,21 +73,39 @@ class RendezVousType extends AbstractType
                     ]),
                 ],
             ])
-            ->add('lieu', TextType::class, [
-                'label' => 'Lieu',
-                'required' => false, // Make the field optional
+            ->add('adresse', TextType::class, [
+                'label' => 'Adresse',
+                'required' => false, // Champ optionnel, mais validé comme non vide
                 'constraints' => [
-                    new Assert\Length(['max' => 255, 'maxMessage' => 'Le lieu ne peut pas dépasser {{ limit }} caractères.']),
+                    new Assert\NotBlank([
+                        'message' => 'L\'adresse ne peut pas être vide.',
+                    ]),
+                    new Assert\Length([
+                        'max' => 255,
+                        'maxMessage' => 'L\'adresse ne peut pas dépasser {{ limit }} caractères.'
+                    ]),
                 ],
             ])
-            ->add('adresse', TextType::class, [
-                'label' => 'Antécédents médicaux',
-                'required' => false, // Make the field optional
+            
+            ->add('telephone', TextType::class, [
+                'label' => 'Téléphone',
+                'required' => false, // Champ optionnel, mais validé comme non vide
                 'constraints' => [
-                    new Assert\Length(['max' => 255, 'maxMessage' => 'Les antécédents médicaux ne peuvent pas dépasser {{ limit }} caractères.']),
+                    new Assert\NotBlank([
+                        'message' => 'Le numéro de téléphone ne peut pas être vide.',
+                    ]),
+                    new Assert\Length([
+                        'max' => 8,
+                        'maxMessage' => 'Le téléphone ne peut pas dépasser {{ limit }} chiffres.'
+                    ]),
+                    new Assert\Regex([
+                        'pattern' => '/^\d{1,8}$/',
+                        'message' => 'Le téléphone doit contenir uniquement des chiffres (maximum 8).'
+                    ]),
                 ],
             ]);
-    }
+        }   
+
 
     public function configureOptions(OptionsResolver $resolver): void
     {
