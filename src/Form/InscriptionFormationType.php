@@ -4,25 +4,35 @@ namespace App\Form;
 
 use App\Entity\Formation;
 use App\Entity\InscriptionFormation;
-use App\Entity\User;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\EmailType;
+use Symfony\Component\Validator\Constraints as Assert;
+
+
 
 class InscriptionFormationType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('User', EntityType::class, [
-                'class' => User::class,
-                'choice_label' => 'id',
+            ->add('nom')
+            ->add('prenom')
+            ->add('email',EmailType::class, [
+            'label' => 'Email',
+            'attr' => ['class' => 'form-control'],
+            'constraints' => [
+                new Assert\NotBlank([
+                    'message' => 'Veuillez saisir un email.',
+                ]),
+                new Assert\Email([
+                    'message' => 'Veuillez saisir une addresse email valide.',
+                ]),
+            ],
             ])
-            ->add('Formation', EntityType::class, [
-                'class' => Formation::class,
-                'choice_label' => 'id',
-            ])
+            ->add('telephone')
         ;
     }
 

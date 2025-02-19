@@ -22,23 +22,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <meta name="author" content="Themefisher">
   <meta name="generator" content="Themefisher Novena HTML Template v1.0">
-  
+
   <!-- theme meta -->
   <meta name="theme-name" content="innovahealth" />
 
   <!-- Favicon -->
-  <link rel="shortcut icon" type="image/x-icon" href="front-office/front-office/images/favicon.png" />
+  <link rel="shortcut icon" type="image/x-icon" href="{{ asset('front-office/front-office/images/favicon.png')}}" />
 {% block css%}
   <!-- 
   Essential stylesheets
   =====================================-->
-  <link rel="stylesheet" href="front-office/plugins/bootstrap/bootstrap.min.css">
-  <link rel="stylesheet" href="front-office/plugins/icofont/icofont.min.css">
-  <link rel="stylesheet" href="front-office/plugins/slick-carousel/slick/slick.css">
-  <link rel="stylesheet" href="front-office/plugins/slick-carousel/slick/slick-theme.css">
+  <link rel="stylesheet" href="{{ asset('front-office/plugins/bootstrap/bootstrap.min.css')}}">
+  <link rel="stylesheet" href="{{ asset('front-office/plugins/icofont/icofont.min.css')}}">
+  <link rel="stylesheet" href="{{ asset('front-office/plugins/slick-carousel/slick/slick.css')}}">
+  <link rel="stylesheet" href="{{ asset('front-office/plugins/slick-carousel/slick/slick-theme.css')}}">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="front-office/css/style.css">
+  <link rel="stylesheet" href="{{ asset('front-office/css/style.css')}}">
   {% endblock %}
 
 </head>
@@ -69,7 +69,7 @@
 	<nav class="navbar navbar-expand-lg navigation" id="navbar">
 		<div class="container">
 			<a class="navbar-brand" href="#">
-				<img src="front-office/images/logo.png"  class="img-fluid">
+				<img src="{{ asset('front-office/images/logo.png')}}"  class="img-fluid">
 			</a>
 
 			<button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarmain"
@@ -203,13 +203,13 @@
 		<div class="row align-items-center">
 			<div class="col-lg-4 col-sm-6">
 				<div class="about-img">
-					<img src="front-office/images/about/img-1.jpg" alt="" class="img-fluid">
-					<img src="front-office/images/about/img-2.jpg" alt="" class="img-fluid mt-4">
+					<img src="{{ asset('front-office/images/about/img-1.jpg')}}" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/img-2.jpg')}}"alt="" class="img-fluid mt-4">
 				</div>
 			</div>
 			<div class="col-lg-4 col-sm-6">
 				<div class="about-img mt-4 mt-lg-0">
-					<img src="front-office/images/about/img-3.jpg" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/img-3.jpg')}}" alt="" class="img-fluid">
 				</div>
 			</div>
 			<div class="col-lg-4">
@@ -247,52 +247,52 @@
 		<div class="row clients-logo">
 			<div class="col-lg-2">
 				<div class="client-thumb">
-					<img src="front-office/images/about/1.png" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/1.png')}}" alt="" class="img-fluid">
 				</div>
 			</div>
 			<div class="col-lg-2">
 				<div class="client-thumb">
-					<img src="front-office/images/about/2.png" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/2.png')}}" alt="" class="img-fluid">
 				</div>
 			</div>
 			<div class="col-lg-2">
 				<div class="client-thumb">
-					<img src="front-office/images/about/3.png" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/3.png')}}" alt="" class="img-fluid">
 				</div>
 			</div>
 			<div class="col-lg-2">
 				<div class="client-thumb">
-					<img src="front-office/images/about/4.png" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/4.png')}}"alt="" class="img-fluid">
 				</div>
 			</div>
 			<div class="col-lg-2">
 				<div class="client-thumb">
-					<img src="front-office/images/about/5.png" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/5.png')}}"alt="" class="img-fluid">
 				</div>
 			</div>
 			<div class="col-lg-2">
 				<div class="client-thumb">
-					<img src="front-office/images/about/6.png" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/6.png')}}" alt="" class="img-fluid">
 				</div>
 			</div>
 			<div class="col-lg-2">
 				<div class="client-thumb">
-					<img src="front-office/images/about/3.png" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/3.png')}}"alt="" class="img-fluid">
 				</div>
 			</div>
 			<div class="col-lg-2">
 				<div class="client-thumb">
-					<img src="front-office/images/about/4.png" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/4.png')}}" alt="" class="img-fluid">
 				</div>
 			</div>
 			<div class="col-lg-2">
 				<div class="client-thumb">
-					<img src="front-office/images/about/5.png" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/5.png')}}"alt="" class="img-fluid">
 				</div>
 			</div>
 			<div class="col-lg-2">
 				<div class="client-thumb">
-					<img src="front-office/images/about/6.png" alt="" class="img-fluid">
+					<img src="{{ asset('front-office/images/about/6.png')}}"alt="" class="img-fluid">
 				</div>
 			</div>
 		</div>
@@ -305,7 +305,7 @@
 			<div class="col-lg-4 mr-auto col-sm-6">
 				<div class="widget mb-5 mb-lg-0">
 					<div class="logo mb-4">
-						<img src="front-office/images/logo.png" alt="" class="img-fluid">
+						<img src="{{ asset('front-office/images/logo.png')}}" alt="" class="img-fluid">
 					</div>
 					<p>Tempora dolorem voluptatum nam vero assumenda voluptate, facilis ad eos obcaecati tenetur veritatis eveniet distinctio possimus.</p>
 
@@ -410,14 +410,14 @@
     <!-- 
     Essential Scripts
     =====================================-->
-    <script src="front-office/plugins/jquery/jquery.js"></script>
-    <script src="front-office/plugins/bootstrap/bootstrap.min.js"></script>
-    <script src="front-office/plugins/slick-carousel/slick/slick.min.js"></script>
-    <script src="front-office/plugins/shuffle/shuffle.min.js"></script>
+    <script src="{{ asset('front-office/plugins/jquery/jquery.js')}}"></script>
+    <script src="{{ asset('front-office/plugins/bootstrap/bootstrap.min.js')}}"></script>
+    <script src="{{ asset('front-office/plugins/slick-carousel/slick/slick.min.js')}}"></script>
+    <script src="{{ asset('front-office/plugins/shuffle/shuffle.min.js')}}"></script>
 
     <!-- Google Map -->
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAkeLMlsiwzp6b3Gnaxd86lvakimwGA6UA"></script>
-    <script src="front-office/plugins/google-map/gmap.js"></script>
+    <script src="{{ asset('front-office/plugins/google-map/gmap.js')}}"></script>
     
     <script src="js/script.js"></script>
 {% endblock %}

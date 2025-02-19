@@ -76,12 +76,15 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">
   <meta name=\"author\" content=\"Themefisher\">
   <meta name=\"generator\" content=\"Themefisher Novena HTML Template v1.0\">
-  
+
   <!-- theme meta -->
   <meta name=\"theme-name\" content=\"innovahealth\" />
 
   <!-- Favicon -->
-  <link rel=\"shortcut icon\" type=\"image/x-icon\" href=\"front-office/front-office/images/favicon.png\" />
+  <link rel=\"shortcut icon\" type=\"image/x-icon\" href=\"";
+        // line 30
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/front-office/images/favicon.png"), "html", null, true);
+        yield "\" />
 ";
         // line 31
         yield from $this->unwrap()->yieldBlock('css', $context, $blocks);
@@ -115,7 +118,10 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t<nav class=\"navbar navbar-expand-lg navigation\" id=\"navbar\">
 \t\t<div class=\"container\">
 \t\t\t<a class=\"navbar-brand\" href=\"#\">
-\t\t\t\t<img src=\"front-office/images/logo.png\"  class=\"img-fluid\">
+\t\t\t\t<img src=\"";
+        // line 72
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/logo.png"), "html", null, true);
+        yield "\"  class=\"img-fluid\">
 \t\t\t</a>
 
 \t\t\t<button class=\"navbar-toggler collapsed\" type=\"button\" data-toggle=\"collapse\" data-target=\"#navbarmain\"
@@ -252,13 +258,22 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t<div class=\"row align-items-center\">
 \t\t\t<div class=\"col-lg-4 col-sm-6\">
 \t\t\t\t<div class=\"about-img\">
-\t\t\t\t\t<img src=\"front-office/images/about/img-1.jpg\" alt=\"\" class=\"img-fluid\">
-\t\t\t\t\t<img src=\"front-office/images/about/img-2.jpg\" alt=\"\" class=\"img-fluid mt-4\">
+\t\t\t\t\t<img src=\"";
+        // line 206
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/img-1.jpg"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 207
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/img-2.jpg"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid mt-4\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-4 col-sm-6\">
 \t\t\t\t<div class=\"about-img mt-4 mt-lg-0\">
-\t\t\t\t\t<img src=\"front-office/images/about/img-3.jpg\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 212
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/img-3.jpg"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-4\">
@@ -297,52 +312,82 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t<div class=\"row clients-logo\">
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/1.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 250
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/1.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/2.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 255
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/2.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/3.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 260
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/3.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/4.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 265
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/4.png"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/5.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 270
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/5.png"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/6.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 275
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/6.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/3.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 280
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/3.png"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/4.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 285
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/4.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/5.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 290
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/5.png"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/6.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 295
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/6.png"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t</div>
@@ -355,7 +400,10 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-4 mr-auto col-sm-6\">
 \t\t\t\t<div class=\"widget mb-5 mb-lg-0\">
 \t\t\t\t\t<div class=\"logo mb-4\">
-\t\t\t\t\t\t<img src=\"front-office/images/logo.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t\t<img src=\"";
+        // line 308
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/logo.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t\t</div>
 \t\t\t\t\t<p>Tempora dolorem voluptatum nam vero assumenda voluptate, facilis ad eos obcaecati tenetur veritatis eveniet distinctio possimus.</p>
 
@@ -512,13 +560,28 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
         yield "  <!-- 
   Essential stylesheets
   =====================================-->
-  <link rel=\"stylesheet\" href=\"front-office/plugins/bootstrap/bootstrap.min.css\">
-  <link rel=\"stylesheet\" href=\"front-office/plugins/icofont/icofont.min.css\">
-  <link rel=\"stylesheet\" href=\"front-office/plugins/slick-carousel/slick/slick.css\">
-  <link rel=\"stylesheet\" href=\"front-office/plugins/slick-carousel/slick/slick-theme.css\">
+  <link rel=\"stylesheet\" href=\"";
+        // line 35
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/bootstrap/bootstrap.min.css"), "html", null, true);
+        yield "\">
+  <link rel=\"stylesheet\" href=\"";
+        // line 36
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/icofont/icofont.min.css"), "html", null, true);
+        yield "\">
+  <link rel=\"stylesheet\" href=\"";
+        // line 37
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/slick-carousel/slick/slick.css"), "html", null, true);
+        yield "\">
+  <link rel=\"stylesheet\" href=\"";
+        // line 38
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/slick-carousel/slick/slick-theme.css"), "html", null, true);
+        yield "\">
 
   <!-- Main Stylesheet -->
-  <link rel=\"stylesheet\" href=\"front-office/css/style.css\">
+  <link rel=\"stylesheet\" href=\"";
+        // line 41
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/css/style.css"), "html", null, true);
+        yield "\">
   ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
@@ -571,14 +634,29 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
         yield "    <!-- 
     Essential Scripts
     =====================================-->
-    <script src=\"front-office/plugins/jquery/jquery.js\"></script>
-    <script src=\"front-office/plugins/bootstrap/bootstrap.min.js\"></script>
-    <script src=\"front-office/plugins/slick-carousel/slick/slick.min.js\"></script>
-    <script src=\"front-office/plugins/shuffle/shuffle.min.js\"></script>
+    <script src=\"";
+        // line 413
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/jquery/jquery.js"), "html", null, true);
+        yield "\"></script>
+    <script src=\"";
+        // line 414
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/bootstrap/bootstrap.min.js"), "html", null, true);
+        yield "\"></script>
+    <script src=\"";
+        // line 415
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/slick-carousel/slick/slick.min.js"), "html", null, true);
+        yield "\"></script>
+    <script src=\"";
+        // line 416
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/shuffle/shuffle.min.js"), "html", null, true);
+        yield "\"></script>
 
     <!-- Google Map -->
     <script src=\"https://maps.googleapis.com/maps/api/js?key=AIzaSyAkeLMlsiwzp6b3Gnaxd86lvakimwGA6UA\"></script>
-    <script src=\"front-office/plugins/google-map/gmap.js\"></script>
+    <script src=\"";
+        // line 420
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/google-map/gmap.js"), "html", null, true);
+        yield "\"></script>
     
     <script src=\"js/script.js\"></script>
 ";
@@ -612,7 +690,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  571 => 410,  558 => 409,  546 => 229,  533 => 228,  512 => 32,  499 => 31,  476 => 16,  463 => 424,  461 => 409,  281 => 231,  279 => 228,  132 => 84,  89 => 43,  87 => 31,  69 => 16,  52 => 1,);
+        return array (  658 => 420,  651 => 416,  647 => 415,  643 => 414,  639 => 413,  634 => 410,  621 => 409,  609 => 229,  596 => 228,  583 => 41,  577 => 38,  573 => 37,  569 => 36,  565 => 35,  560 => 32,  547 => 31,  524 => 16,  511 => 424,  509 => 409,  405 => 308,  389 => 295,  381 => 290,  373 => 285,  365 => 280,  357 => 275,  349 => 270,  341 => 265,  333 => 260,  325 => 255,  317 => 250,  296 => 231,  294 => 228,  275 => 212,  267 => 207,  263 => 206,  138 => 84,  123 => 72,  92 => 43,  90 => 31,  86 => 30,  69 => 16,  52 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -641,23 +719,23 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
   <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">
   <meta name=\"author\" content=\"Themefisher\">
   <meta name=\"generator\" content=\"Themefisher Novena HTML Template v1.0\">
-  
+
   <!-- theme meta -->
   <meta name=\"theme-name\" content=\"innovahealth\" />
 
   <!-- Favicon -->
-  <link rel=\"shortcut icon\" type=\"image/x-icon\" href=\"front-office/front-office/images/favicon.png\" />
+  <link rel=\"shortcut icon\" type=\"image/x-icon\" href=\"{{ asset('front-office/front-office/images/favicon.png')}}\" />
 {% block css%}
   <!-- 
   Essential stylesheets
   =====================================-->
-  <link rel=\"stylesheet\" href=\"front-office/plugins/bootstrap/bootstrap.min.css\">
-  <link rel=\"stylesheet\" href=\"front-office/plugins/icofont/icofont.min.css\">
-  <link rel=\"stylesheet\" href=\"front-office/plugins/slick-carousel/slick/slick.css\">
-  <link rel=\"stylesheet\" href=\"front-office/plugins/slick-carousel/slick/slick-theme.css\">
+  <link rel=\"stylesheet\" href=\"{{ asset('front-office/plugins/bootstrap/bootstrap.min.css')}}\">
+  <link rel=\"stylesheet\" href=\"{{ asset('front-office/plugins/icofont/icofont.min.css')}}\">
+  <link rel=\"stylesheet\" href=\"{{ asset('front-office/plugins/slick-carousel/slick/slick.css')}}\">
+  <link rel=\"stylesheet\" href=\"{{ asset('front-office/plugins/slick-carousel/slick/slick-theme.css')}}\">
 
   <!-- Main Stylesheet -->
-  <link rel=\"stylesheet\" href=\"front-office/css/style.css\">
+  <link rel=\"stylesheet\" href=\"{{ asset('front-office/css/style.css')}}\">
   {% endblock %}
 
 </head>
@@ -688,7 +766,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t<nav class=\"navbar navbar-expand-lg navigation\" id=\"navbar\">
 \t\t<div class=\"container\">
 \t\t\t<a class=\"navbar-brand\" href=\"#\">
-\t\t\t\t<img src=\"front-office/images/logo.png\"  class=\"img-fluid\">
+\t\t\t\t<img src=\"{{ asset('front-office/images/logo.png')}}\"  class=\"img-fluid\">
 \t\t\t</a>
 
 \t\t\t<button class=\"navbar-toggler collapsed\" type=\"button\" data-toggle=\"collapse\" data-target=\"#navbarmain\"
@@ -822,13 +900,13 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t<div class=\"row align-items-center\">
 \t\t\t<div class=\"col-lg-4 col-sm-6\">
 \t\t\t\t<div class=\"about-img\">
-\t\t\t\t\t<img src=\"front-office/images/about/img-1.jpg\" alt=\"\" class=\"img-fluid\">
-\t\t\t\t\t<img src=\"front-office/images/about/img-2.jpg\" alt=\"\" class=\"img-fluid mt-4\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/img-1.jpg')}}\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/img-2.jpg')}}\"alt=\"\" class=\"img-fluid mt-4\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-4 col-sm-6\">
 \t\t\t\t<div class=\"about-img mt-4 mt-lg-0\">
-\t\t\t\t\t<img src=\"front-office/images/about/img-3.jpg\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/img-3.jpg')}}\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-4\">
@@ -866,52 +944,52 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t<div class=\"row clients-logo\">
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/1.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/1.png')}}\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/2.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/2.png')}}\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/3.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/3.png')}}\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/4.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/4.png')}}\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/5.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/5.png')}}\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/6.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/6.png')}}\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/3.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/3.png')}}\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/4.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/4.png')}}\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/5.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/5.png')}}\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
-\t\t\t\t\t<img src=\"front-office/images/about/6.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/6.png')}}\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
 \t\t\t</div>
 \t\t</div>
@@ -924,7 +1002,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-4 mr-auto col-sm-6\">
 \t\t\t\t<div class=\"widget mb-5 mb-lg-0\">
 \t\t\t\t\t<div class=\"logo mb-4\">
-\t\t\t\t\t\t<img src=\"front-office/images/logo.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t\t<img src=\"{{ asset('front-office/images/logo.png')}}\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t\t</div>
 \t\t\t\t\t<p>Tempora dolorem voluptatum nam vero assumenda voluptate, facilis ad eos obcaecati tenetur veritatis eveniet distinctio possimus.</p>
 
@@ -1029,14 +1107,14 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
     <!-- 
     Essential Scripts
     =====================================-->
-    <script src=\"front-office/plugins/jquery/jquery.js\"></script>
-    <script src=\"front-office/plugins/bootstrap/bootstrap.min.js\"></script>
-    <script src=\"front-office/plugins/slick-carousel/slick/slick.min.js\"></script>
-    <script src=\"front-office/plugins/shuffle/shuffle.min.js\"></script>
+    <script src=\"{{ asset('front-office/plugins/jquery/jquery.js')}}\"></script>
+    <script src=\"{{ asset('front-office/plugins/bootstrap/bootstrap.min.js')}}\"></script>
+    <script src=\"{{ asset('front-office/plugins/slick-carousel/slick/slick.min.js')}}\"></script>
+    <script src=\"{{ asset('front-office/plugins/shuffle/shuffle.min.js')}}\"></script>
 
     <!-- Google Map -->
     <script src=\"https://maps.googleapis.com/maps/api/js?key=AIzaSyAkeLMlsiwzp6b3Gnaxd86lvakimwGA6UA\"></script>
-    <script src=\"front-office/plugins/google-map/gmap.js\"></script>
+    <script src=\"{{ asset('front-office/plugins/google-map/gmap.js')}}\"></script>
     
     <script src=\"js/script.js\"></script>
 {% endblock %}

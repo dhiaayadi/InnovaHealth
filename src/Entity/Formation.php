@@ -21,23 +21,7 @@ class Formation
     private ?int $id = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    #[Assert\Image(
-        maxSize: "2M",
-        mimeTypes: ["image/jpeg", "image/png", "image/webp"],
-        mimeTypesMessage: "Veuillez télécharger une image valide (JPEG, PNG, WEBP)."
-    )]
     private ?string $image = null;
-
-    public function getImage(): ?string
-    {
-        return $this->image;
-    }
-
-    public function setImage(?string $image): self
-    {
-        $this->image = $image;
-        return $this;
-    }
 
     #[Assert\NotBlank(message:"Veuillez saisir le titre.")]
     #[ORM\Column(length: 255)]
@@ -70,7 +54,7 @@ class Formation
     #[ORM\ManyToOne(targetEntity: Categorie::class, inversedBy: 'formations')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Categorie $categorie = null;
-
+    
     /**
      * @var Collection<int, User>
      */
@@ -89,7 +73,16 @@ class Formation
     {
         return $this->id;
     }
+    public function getImage(): ?string
+    {
+        return $this->image;
+    }
 
+    public function setImage(?string $image): self
+    {
+        $this->image = $image;
+        return $this;
+    }
 
     public function getTitre(): ?string
     {
@@ -198,4 +191,9 @@ class Formation
 
         return $this;
     }
+    public function __toString(): string
+    {
+        return $this->Titre;
+    }
+
 }

@@ -16,6 +16,15 @@ class InscriptionFormationRepository extends ServiceEntityRepository
         parent::__construct($registry, InscriptionFormation::class);
     }
 
+    public function save(InscriptionFormation $entity, bool $flush = false): void
+    {
+        $this->getEntityManager()->persist($entity);
+
+        if ($flush) {
+            $this->getEntityManager()->flush();
+        }
+    }
+
     //    /**
     //     * @return InscriptionFormation[] Returns an array of InscriptionFormation objects
     //     */

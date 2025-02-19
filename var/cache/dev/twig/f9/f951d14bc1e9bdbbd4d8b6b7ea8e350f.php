@@ -230,9 +230,16 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                           <span class=\"nav-text\">Afficher catègorie</span>
                         </a>
                       </li>
-
                     </div>
                   </ul>
+                   <li class=\"\">
+                        <a class=\"sidenav-item-link\" href=\"";
+        // line 196
+        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_inscription_formation_index");
+        yield "\">
+                          <span class=\"nav-text\">Liste des participants</span>
+                        </a>
+                      </li>
                 </li>
 
                 
@@ -312,7 +319,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                                 <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
                                   <div class=\"position-relative mr-3\">
                                     <img class=\"rounded-circle\" src=\"";
-        // line 274
+        // line 278
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/u2.jpg"), "html", null, true);
         yield "\" alt=\"Image\">
                                     <span class=\"status away\"></span>
@@ -334,7 +341,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                                 <a href=\"javscript:void(0)\" class=\"media media-message media-notification media-active\">
                                   <div class=\"position-relative mr-3\">
                                     <img class=\"rounded-circle\" src=\"";
-        // line 293
+        // line 297
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/u1.jpg"), "html", null, true);
         yield "\" alt=\"Image\">
                                     <span class=\"status active\"></span>
@@ -356,7 +363,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                                 <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
                                   <div class=\"position-relative mr-3\">
                                     <img class=\"rounded-circle\" src=\"";
-        // line 312
+        // line 316
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/u5.jpg"), "html", null, true);
         yield "\" alt=\"Image\">
                                     <span class=\"status away\"></span>
@@ -734,7 +741,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                   <li class=\"dropdown user-menu\">
                     <button href=\"#\" class=\"dropdown-toggle nav-link\" data-toggle=\"dropdown\">
                       <img src=\"";
-        // line 687
+        // line 691
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/user.png"), "html", null, true);
         yield "\" class=\"user-image\" alt=\"User Image\" />
                       <span class=\"d-none d-lg-inline-block\">Ela Tebourbi</span>
@@ -743,7 +750,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                       <!-- User image -->
                       <li class=\"dropdown-header\">
                         <img src=\"";
-        // line 693
+        // line 697
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/user.png"), "html", null, true);
         yield "\" class=\"img-circle\" alt=\"User Image\" />
                         <div class=\"d-inline-block\">
@@ -795,9 +802,9 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
 \t\t<div class=\"row\">
 \t\t\t<div class=\"col-12\">
         ";
-        // line 742
+        // line 746
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 745
+        // line 749
         yield "
 \t\t\t</div>
 \t\t</div>
@@ -843,24 +850,24 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
 
     <!-- Javascript -->
     <script src=\"";
-        // line 789
+        // line 793
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jquery/jquery.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 790
+        // line 794
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/bootstrap/js/bootstrap.bundle.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 791
+        // line 795
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/simplebar/simplebar.min.js"), "html", null, true);
         yield "\"></script>
  
     <script src=\"";
-        // line 793
+        // line 797
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/charts/Chart.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 794
+        // line 798
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/chart.js"), "html", null, true);
         yield "\"></script>
 
@@ -868,28 +875,28 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
     
 
     <script src=\"";
-        // line 799
+        // line 803
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jvectormap/jquery-jvectormap-2.0.3.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 800
+        // line 804
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jvectormap/jquery-jvectormap-world-mill.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 801
+        // line 805
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/vector-map.js"), "html", null, true);
         yield "\"></script>
 
     <script src=\"";
-        // line 803
+        // line 807
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/daterangepicker/moment.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 804
+        // line 808
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/daterangepicker/daterangepicker.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 805
+        // line 809
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/date-range.js"), "html", null, true);
         yield "\"></script>
 
@@ -901,20 +908,20 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
     
 
     <script src=\"";
-        // line 814
+        // line 818
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/toastr/toastr.min.js"), "html", null, true);
         yield "\"></script>
 
     <script src=\"";
-        // line 816
+        // line 820
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/sleek.js"), "html", null, true);
         yield "\"></script>
     <link href=\"";
-        // line 817
+        // line 821
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/options/optionswitch.css"), "html", null, true);
         yield "\" rel=\"stylesheet\">
     <script src=\"";
-        // line 818
+        // line 822
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/options/optionswitcher.js"), "html", null, true);
         yield "\"></script>
   </body>
@@ -1053,7 +1060,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
         yield from [];
     }
 
-    // line 742
+    // line 746
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -1066,7 +1073,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
 
-        // line 743
+        // line 747
         yield "
         ";
         
@@ -1099,7 +1106,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  1070 => 743,  1057 => 742,  1044 => 50,  1034 => 42,  1021 => 41,  1008 => 37,  996 => 28,  990 => 25,  986 => 24,  980 => 21,  976 => 20,  968 => 14,  955 => 13,  932 => 12,  918 => 818,  914 => 817,  910 => 816,  905 => 814,  893 => 805,  889 => 804,  885 => 803,  880 => 801,  876 => 800,  872 => 799,  864 => 794,  860 => 793,  855 => 791,  851 => 790,  847 => 789,  801 => 745,  799 => 742,  747 => 693,  738 => 687,  360 => 312,  338 => 293,  316 => 274,  228 => 189,  219 => 183,  192 => 159,  183 => 153,  80 => 52,  78 => 41,  74 => 40,  71 => 39,  69 => 13,  65 => 12,  52 => 1,);
+        return array (  1077 => 747,  1064 => 746,  1051 => 50,  1041 => 42,  1028 => 41,  1015 => 37,  1003 => 28,  997 => 25,  993 => 24,  987 => 21,  983 => 20,  975 => 14,  962 => 13,  939 => 12,  925 => 822,  921 => 821,  917 => 820,  912 => 818,  900 => 809,  896 => 808,  892 => 807,  887 => 805,  883 => 804,  879 => 803,  871 => 798,  867 => 797,  862 => 795,  858 => 794,  854 => 793,  808 => 749,  806 => 746,  754 => 697,  745 => 691,  367 => 316,  345 => 297,  323 => 278,  238 => 196,  228 => 189,  219 => 183,  192 => 159,  183 => 153,  80 => 52,  78 => 41,  74 => 40,  71 => 39,  69 => 13,  65 => 12,  52 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -1296,9 +1303,13 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                           <span class=\"nav-text\">Afficher catègorie</span>
                         </a>
                       </li>
-
                     </div>
                   </ul>
+                   <li class=\"\">
+                        <a class=\"sidenav-item-link\" href=\"{{ path('app_inscription_formation_index') }}\">
+                          <span class=\"nav-text\">Liste des participants</span>
+                        </a>
+                      </li>
                 </li>
 
                 

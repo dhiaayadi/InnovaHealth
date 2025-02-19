@@ -30,7 +30,6 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
         $this->source = $this->getSourceContext();
 
         $this->blocks = [
-            'title' => [$this, 'block_title'],
             'body' => [$this, 'block_body'],
         ];
     }
@@ -60,29 +59,6 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
 
     }
 
-    // line 3
-    /**
-     * @return iterable<null|scalar|\Stringable>
-     */
-    public function block_title(array $context, array $blocks = []): iterable
-    {
-        $macros = $this->macros;
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2 = $this->extensions["Symfony\\Bundle\\WebProfilerBundle\\Twig\\WebProfilerExtension"];
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2->enter($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
-
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
-
-        yield "Categorie index";
-        
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
-
-        
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
-
-        yield from [];
-    }
-
     // line 5
     /**
      * @return iterable<null|scalar|\Stringable>
@@ -107,7 +83,7 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
                                     <table class=\"table table-hover\" id=\"formations-table\">
                                         <thead>
                                             <tr>
-                                                <th>#</th>
+                                               
                                                 <th>Categorie ID</th>
                                                 <th>Nom</th>
                                                 <th>Description</th>
@@ -136,10 +112,7 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
         foreach ($context['_seq'] as $context["_key"] => $context["categorie"]) {
             // line 25
             yield "                                                <tr>
-                                                    <th scope=\"row\">";
-            // line 26
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["loop"], "index", [], "any", false, false, false, 26), "html", null, true);
-            yield "</th>
+                                                 
                                                     <td>";
             // line 27
             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "id", [], "any", false, false, false, 27), "html", null, true);
@@ -155,12 +128,12 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
                                                     <td>
                                                         <a href=\"";
             // line 31
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_categorie_show", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "id", [], "any", false, false, false, 31)]), "html", null, true);
-            yield "\" class=\"btn btn-sm btn-secondary\">Show</a>
-                                                        <a href=\"";
-            // line 32
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_categorie_edit", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "id", [], "any", false, false, false, 32)]), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_categorie_edit", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "id", [], "any", false, false, false, 31)]), "html", null, true);
             yield "\" class=\"btn btn-sm btn-primary\">Modifier</a> 
+                                                        ";
+            // line 32
+            yield Twig\Extension\CoreExtension::include($this->env, $context, "categorie/_delete_form.html.twig");
+            yield "
                                                     </td>
                                                 </tr>
                                             ";
@@ -188,10 +161,8 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
         // line 40
         yield "                                        </tbody>
                                     </table>
-                                    <a class=\"btn btn-sm btn-primary\" href=\"";
-        // line 42
-        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_categorie_new");
-        yield "\">Create new</a>
+                                   
+                                  
                                 </div>
                             </div>
 
@@ -228,14 +199,14 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  193 => 42,  189 => 40,  180 => 36,  178 => 39,  162 => 32,  158 => 31,  153 => 29,  149 => 28,  145 => 27,  141 => 26,  138 => 25,  120 => 24,  100 => 6,  87 => 5,  64 => 3,  41 => 1,);
+        return array (  162 => 40,  153 => 36,  151 => 39,  135 => 32,  131 => 31,  126 => 29,  122 => 28,  118 => 27,  114 => 25,  96 => 24,  76 => 6,  63 => 5,  40 => 1,);
     }
 
     public function getSourceContext(): Source
     {
         return new Source("{% extends 'base.html.twig' %}
 
-{% block title %}Categorie index{% endblock %}
+
 
 {% block body %}
 
@@ -248,7 +219,7 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
                                     <table class=\"table table-hover\" id=\"formations-table\">
                                         <thead>
                                             <tr>
-                                                <th>#</th>
+                                               
                                                 <th>Categorie ID</th>
                                                 <th>Nom</th>
                                                 <th>Description</th>
@@ -258,13 +229,13 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
                                         <tbody>
                                             {% for categorie in categories %}
                                                 <tr>
-                                                    <th scope=\"row\">{{ loop.index }}</th>
+                                                 
                                                     <td>{{ categorie.id }}</td>
                                                     <td>{{ categorie.nom }}</td>
                                                     <td>{{ categorie.description }}</td>
                                                     <td>
-                                                        <a href=\"{{ path('app_categorie_show', {'id': categorie.id}) }}\" class=\"btn btn-sm btn-secondary\">Show</a>
                                                         <a href=\"{{ path('app_categorie_edit', {'id': categorie.id}) }}\" class=\"btn btn-sm btn-primary\">Modifier</a> 
+                                                        {{ include('categorie/_delete_form.html.twig') }}
                                                     </td>
                                                 </tr>
                                             {% else %}
@@ -274,7 +245,8 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
                                             {% endfor %}
                                         </tbody>
                                     </table>
-                                    <a class=\"btn btn-sm btn-primary\" href=\"{{ path('app_categorie_new') }}\">Create new</a>
+                                   
+                                  
                                 </div>
                             </div>
 

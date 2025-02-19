@@ -423,9 +423,9 @@ class __TwigTemplate_ac648825c6e566b51ed6d95713f6d49c extends Template
             // line 164
             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "categorie", [], "any", false, false, false, 164), "html", null, true);
             yield "</p>
-                                <a href=\"";
+                                <a href=\"/inscription/formation/newFront/";
             // line 165
-            yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_inscription_formation");
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "id", [], "any", false, false, false, 165), "html", null, true);
             yield "\" class=\"btn btn-main-2 btn-round-full\">S'inscrire<i class=\"icofont-simple-right ml-2\"></i></a>
                             </div>
                         </div>
@@ -648,7 +648,7 @@ class __TwigTemplate_ac648825c6e566b51ed6d95713f6d49c extends Template
                                 <p><strong>Lieu :</strong> {{ formation.lieu }}</p>
                                 <p><strong>Prix :</strong> {{ formation.prix }} &euro;</p>
                                 <p><strong>Catégorie :</strong> {{ formation.categorie }}</p>
-                                <a href=\"{{ path('app_inscription_formation') }}\" class=\"btn btn-main-2 btn-round-full\">S'inscrire<i class=\"icofont-simple-right ml-2\"></i></a>
+                                <a href=\"/inscription/formation/newFront/{{ formation.id }}\" class=\"btn btn-main-2 btn-round-full\">S'inscrire<i class=\"icofont-simple-right ml-2\"></i></a>
                             </div>
                         </div>
                     </div>

@@ -30,7 +30,6 @@ class __TwigTemplate_74e6ee0fef3e50add74ba05d812c8041 extends Template
         $this->source = $this->getSourceContext();
 
         $this->blocks = [
-            'title' => [$this, 'block_title'],
             'body' => [$this, 'block_body'],
         ];
     }
@@ -58,29 +57,6 @@ class __TwigTemplate_74e6ee0fef3e50add74ba05d812c8041 extends Template
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
-    }
-
-    // line 3
-    /**
-     * @return iterable<null|scalar|\Stringable>
-     */
-    public function block_title(array $context, array $blocks = []): iterable
-    {
-        $macros = $this->macros;
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2 = $this->extensions["Symfony\\Bundle\\WebProfilerBundle\\Twig\\WebProfilerExtension"];
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2->enter($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
-
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
-
-        yield "Liste Formations";
-        
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
-
-        
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
-
-        yield from [];
     }
 
     // line 5
@@ -264,14 +240,14 @@ class __TwigTemplate_74e6ee0fef3e50add74ba05d812c8041 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  232 => 62,  223 => 58,  221 => 61,  203 => 52,  197 => 49,  192 => 47,  188 => 46,  184 => 45,  180 => 44,  176 => 43,  172 => 42,  168 => 41,  164 => 39,  160 => 37,  153 => 34,  151 => 33,  144 => 29,  141 => 28,  123 => 27,  100 => 6,  87 => 5,  64 => 3,  41 => 1,);
+        return array (  208 => 62,  199 => 58,  197 => 61,  179 => 52,  173 => 49,  168 => 47,  164 => 46,  160 => 45,  156 => 44,  152 => 43,  148 => 42,  144 => 41,  140 => 39,  136 => 37,  129 => 34,  127 => 33,  120 => 29,  117 => 28,  99 => 27,  76 => 6,  63 => 5,  40 => 1,);
     }
 
     public function getSourceContext(): Source
     {
         return new Source("{% extends 'base.html.twig' %}
 
-{% block title %}Liste Formations{% endblock %}
+
 
 {% block body %}
     <div class=\"card card-default\">

@@ -10,7 +10,7 @@ use Symfony\Component\Validator\Constraints\File;
 use Symfony\Component\Form\Extension\Core\Type\FileType;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
-
+use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use DateTime;
 
 class FormationType extends AbstractType
@@ -32,18 +32,25 @@ class FormationType extends AbstractType
             ])
             ->add('lieu')
             ->add('prix')
-            ->add('categorie')
+            ->add('categorie', EntityType::class, [
+                'class' => \App\Entity\Categorie::class,  // Correctly reference the entity class
+                'placeholder' => 'Sélectionner une formation',  // Optional: add default text
+                'label' => 'Catégorie',
+                'attr' => ['class' => 'form-control'],
+            ])
+            
+            
             ->add('image', FileType::class, [
                 'required' => true,
                 'label' => 'Image (JPG, PNG, WEBP)',
-    'mapped' => false, // Important si l’image est stockée en tant que nom de fichier
-    'required' => true,
+    'mapped' => true, // Important si l’image est stockée en tant que nom de fichier
+    'data_class' => null,
     'constraints' => [
         new NotBlank([
             'message' => 'Veuillez télécharger une image.'
         ]),
         new File([
-            'maxSize' => '2M',
+            'maxSize' => '20M',
             'mimeTypes' => ['image/jpeg', 'image/png', 'image/webp'],
             'mimeTypesMessage' => 'Veuillez télécharger une image valide (JPEG, PNG, WEBP).'
         ])

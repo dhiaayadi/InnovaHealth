@@ -99,7 +99,7 @@ class __TwigTemplate_ea19b4b6d3f40fadf89139d8538ed359 extends Template
         // line 6
         yield "<div class=\"card card-default\">
                                 <div class=\"card-header card-header-border-bottom\">
-                                    <h2>Edit Categorie</h2>
+                                    <h2>Modifier Votre Categorie</h2>
                                 </div>
                                 <div class=\"card-body\">
                                     ";
@@ -107,10 +107,7 @@ class __TwigTemplate_ea19b4b6d3f40fadf89139d8538ed359 extends Template
         yield Twig\Extension\CoreExtension::include($this->env, $context, "categorie/_form.html.twig", ["button_label" => "Update"]);
         yield "
 
-                                    <a href=\"";
-        // line 13
-        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_categorie_index");
-        yield "\">back to list</a>
+                          
                                     ";
         // line 14
         yield Twig\Extension\CoreExtension::include($this->env, $context, "categorie/_delete_form.html.twig");
@@ -149,7 +146,7 @@ class __TwigTemplate_ea19b4b6d3f40fadf89139d8538ed359 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  116 => 14,  112 => 13,  107 => 11,  100 => 6,  87 => 5,  64 => 3,  41 => 1,);
+        return array (  113 => 14,  107 => 11,  100 => 6,  87 => 5,  64 => 3,  41 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -161,12 +158,12 @@ class __TwigTemplate_ea19b4b6d3f40fadf89139d8538ed359 extends Template
 {% block body %}
 <div class=\"card card-default\">
                                 <div class=\"card-header card-header-border-bottom\">
-                                    <h2>Edit Categorie</h2>
+                                    <h2>Modifier Votre Categorie</h2>
                                 </div>
                                 <div class=\"card-body\">
                                     {{ include('categorie/_form.html.twig', {'button_label': 'Update'}) }}
 
-                                    <a href=\"{{ path('app_categorie_index') }}\">back to list</a>
+                          
                                     {{ include('categorie/_delete_form.html.twig') }}
                                 </div>
                             </div>

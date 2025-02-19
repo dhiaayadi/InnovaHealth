@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Modifier Formation{% endblock %}
+
 
 {% block body %}
     <h1>Modifier la Formation</h1>
@@ -12,6 +12,9 @@
         <label class="col-sm-3 col-form-label text-right">{{ form_label(form.Titre) }}</label>
         <div class="col-sm-9">
             {{ form_widget(form.Titre, {'attr': {'class': 'form-control', 'placeholder': 'Titre de la formation'}}) }}
+            {% if form_errors(form.Titre) is not empty %}
+                                                <small class="form-text text-muted">{{ form_errors(form.Titre) }}</small>
+                                            {% endif %}
         </div>
     </div>
 
@@ -20,6 +23,9 @@
         <label class="col-sm-3 col-form-label text-right">{{ form_label(form.Description) }}</label>
         <div class="col-sm-9">
             {{ form_widget(form.Description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Description de la formation'}}) }}
+            {% if form_errors(form.Description) is not empty %}
+                                                <small class="form-text text-muted">{{ form_errors(form.Description) }}</small>
+                                            {% endif %}
         </div>
     </div>
 
@@ -28,10 +34,16 @@
         <label class="col-sm-3 col-form-label text-right">{{ form_label(form.dateDebut) }}</label>
         <div class="col-sm-3">
             {{ form_widget(form.dateDebut, {'attr': {'class': 'form-control'}}) }}
+            {% if form_errors(form.dateDebut) is not empty %}
+            <small class="form-text text-danger">{{ form_errors(form.dateDebut) }}</small>
+        {% endif %}
         </div>
         <label class="col-sm-3 col-form-label text-right">{{ form_label(form.dateFin) }}</label>
         <div class="col-sm-3">
             {{ form_widget(form.dateFin, {'attr': {'class': 'form-control'}}) }}
+             {% if form_errors(form.dateFin) is not empty %}
+            <small class="form-text text-danger">{{ form_errors(form.dateFin) }}</small>
+        {% endif %}
         </div>
     </div>
 
@@ -40,6 +52,9 @@
         <label class="col-sm-3 col-form-label text-right">{{ form_label(form.lieu) }}</label>
         <div class="col-sm-9">
             {{ form_widget(form.lieu, {'attr': {'class': 'form-control', 'placeholder': 'Lieu de la formation'}}) }}
+             {% if form_errors(form.lieu) is not empty %}
+                                                <small class="form-text text-muted">{{ form_errors(form.lieu) }}</small>
+                                            {% endif %}
         </div>
     </div>
 
@@ -48,6 +63,9 @@
         <label class="col-sm-3 col-form-label text-right">{{ form_label(form.prix) }}</label>
         <div class="col-sm-9">
             {{ form_widget(form.prix, {'attr': {'class': 'form-control', 'placeholder': 'Prix de la formation'}}) }}
+            {% if form_errors(form.prix) is not empty %}
+                                                <small class="form-text text-muted">{{ form_errors(form.prix) }}</small>
+                                            {% endif %}
         </div>
     </div>
 
@@ -56,6 +74,9 @@
         <label class="col-sm-3 col-form-label text-right">{{ form_label(form.categorie) }}</label>
         <div class="col-sm-9">
             {{ form_widget(form.categorie, {'attr': {'class': 'form-control', 'placeholder': 'Categorie'}}) }}
+             {% if form_errors(form.categorie) is not empty %}
+            <small class="form-text text-muted">{{ form_errors(form.categorie) }}</small>
+        {% endif %}
         </div>
     </div>
 
@@ -85,7 +106,7 @@
     <div class="form-group row">
         <div class="col-sm-12 text-right">
             <button type="submit" class="btn btn-primary">Modifier</button>
-<a href="{{ path('app_formation_liste') }}" class="btn btn-secondary">Annuler</a>
+<button type="button" class="btn btn-secondary" onclick="window.location.href='{{ path('app_formation_liste') }}'">Annuler</button>
  </div>
     </div>
 

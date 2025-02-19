@@ -10,8 +10,10 @@ use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use App\Entity\Formation;
 use App\Form\FormationType;
+use App\Form\FormationUpdateType;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Repository\FormationRepository; 
+use App\Repository\InscriptionFormationRepository;
 
 final class FormationController extends AbstractController
 {
@@ -100,34 +102,40 @@ final class FormationController extends AbstractController
     #[Route('/modifierFormation/{id}', name: 'app_formation_modifier')]
     public function modifierFormation(Formation $formation, Request $request, EntityManagerInterface $entityManager): Response
     {
-        $form = $this->createForm(FormationType::class, $formation);
+        $form = $this->createForm(FormationUpdateType::class, $formation);
 
         $form->handleRequest($request);
+
         if ($form->isSubmitted() && $form->isValid()) {
 
-            // Gestion de l'image si une nouvelle est ajoutée
             /** @var UploadedFile $imageFile */
             $imageFile = $form->get('image')->getData();
 
+            // Check if a new image is uploaded
             if ($imageFile) {
+                // If new image is uploaded, generate a new filename and move the file
                 $newFilename = uniqid() . '.' . $imageFile->guessExtension();
-
                 try {
                     $imageFile->move(
-                        $this->getParameter('images_directory'),
+                        $this->getParameter('uploads_directory'),
                         $newFilename
                     );
+
+                    // Set the new image filename in the entity
+                    $formation->setImage($newFilename);
                 } catch (FileException $e) {
-                    $this->addFlash('error', "L'upload de l'image a échoué !");
-                    return $this->redirectToRoute('app_formation_modifier', ['id' => $formation->getId()]);
+                    $this->addFlash('error', "Erreur lors de l'upload de l'image.");
+                    return $this->redirectToRoute('app_ajouter_formation');
                 }
-
-                // Met à jour l'image de la formation
-                $formation->setImage($newFilename);
             }
-
+            // If no new image is uploaded, do nothing and keep the current value
+            // The existing image remains unchanged in the entity
+            
+            // Persist the entity and flush to the database
+            $entityManager->persist($formation);
             $entityManager->flush();
 
+            // Redirect to the formation list page
             return $this->redirectToRoute('app_formation_liste');
         }
 
@@ -137,13 +145,25 @@ final class FormationController extends AbstractController
         ]);
     }
 
+
     // Supprimer une formation
     #[Route('/supprimerFormation/{id}', name: 'app_formation_supprimer')]
-    public function supprimerFormation(Formation $formation, EntityManagerInterface $entityManager): Response
-    {
-        $entityManager->remove($formation);
-        $entityManager->flush();
+public function supprimerFormation(Formation $formation, EntityManagerInterface $entityManager, InscriptionFormationRepository $inscriptionFormationRepository): Response
+{
+    // Récupérer et supprimer les inscriptions associées à cette formation
+    $inscriptions = $inscriptionFormationRepository->findBy(['formation' => $formation]);
 
-        return $this->redirectToRoute('app_formation_liste');
+    foreach ($inscriptions as $inscription) {
+        $entityManager->remove($inscription);
     }
+
+    $entityManager->flush(); // Supprimer d'abord les inscriptions
+
+    // Supprimer la formation après avoir supprimé ses inscriptions
+    $entityManager->remove($formation);
+    $entityManager->flush();
+
+    return $this->redirectToRoute('app_formation_liste');
+}
+
 }

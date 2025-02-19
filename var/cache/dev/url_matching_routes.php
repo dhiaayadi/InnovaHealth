@@ -21,7 +21,8 @@ return [
         '/ajouterFormation' => [[['_route' => 'app_ajouter_formation', '_controller' => 'App\\Controller\\FormationController::ajouterFormation'], null, null, null, false, false, null]],
         '/listeformations' => [[['_route' => 'app_formation_liste', '_controller' => 'App\\Controller\\FormationController::listeFormations'], null, null, null, false, false, null]],
         '/app_formation_liste_front' => [[['_route' => 'app_formation_liste_front', '_controller' => 'App\\Controller\\FormationController::listeFormationsFront'], null, null, null, false, false, null]],
-        '/inscription-formation' => [[['_route' => 'app_inscription_formation', '_controller' => 'App\\Controller\\InscriptionFormationController::new'], null, null, null, false, false, null]],
+        '/inscription/formation' => [[['_route' => 'app_inscription_formation_index', '_controller' => 'App\\Controller\\InscriptionFormationController::index'], null, ['GET' => 0], null, true, false, null]],
+        '/inscription/formation/front' => [[['_route' => 'app_inscription_formation_index_front', '_controller' => 'App\\Controller\\InscriptionFormationController::indexFront'], null, ['GET' => 0], null, false, false, null]],
     ],
     [ // $regexpList
         0 => '{^(?'
@@ -50,6 +51,13 @@ return [
                 .')'
                 .'|/modifierFormation/([^/]++)(*:281)'
                 .'|/supprimerFormation/([^/]++)(*:317)'
+                .'|/inscription/formation/(?'
+                    .'|newFront/([^/]++)(*:368)'
+                    .'|([^/]++)(?'
+                        .'|/edit(*:392)'
+                        .'|(*:400)'
+                    .')'
+                .')'
             .')/?$}sDu',
     ],
     [ // $dynamicRoutes
@@ -65,8 +73,11 @@ return [
         237 => [[['_route' => 'app_categorie_edit', '_controller' => 'App\\Controller\\CategorieController::edit'], ['id'], ['GET' => 0, 'POST' => 1], null, false, false, null]],
         245 => [[['_route' => 'app_categorie_delete', '_controller' => 'App\\Controller\\CategorieController::delete'], ['id'], ['POST' => 0], null, false, true, null]],
         281 => [[['_route' => 'app_formation_modifier', '_controller' => 'App\\Controller\\FormationController::modifierFormation'], ['id'], null, null, false, true, null]],
-        317 => [
-            [['_route' => 'app_formation_supprimer', '_controller' => 'App\\Controller\\FormationController::supprimerFormation'], ['id'], null, null, false, true, null],
+        317 => [[['_route' => 'app_formation_supprimer', '_controller' => 'App\\Controller\\FormationController::supprimerFormation'], ['id'], null, null, false, true, null]],
+        368 => [[['_route' => 'app_inscription_formation_new_front', '_controller' => 'App\\Controller\\InscriptionFormationController::newFront'], ['id'], ['GET' => 0, 'POST' => 1], null, false, true, null]],
+        392 => [[['_route' => 'app_inscription_formation_edit', '_controller' => 'App\\Controller\\InscriptionFormationController::edit'], ['id'], ['GET' => 0, 'POST' => 1], null, false, false, null]],
+        400 => [
+            [['_route' => 'app_inscription_formation_delete', '_controller' => 'App\\Controller\\InscriptionFormationController::delete'], ['id'], ['POST' => 0, 'DELETE' => 1], null, false, true, null],
             [null, null, null, null, false, false, 0],
         ],
     ],
