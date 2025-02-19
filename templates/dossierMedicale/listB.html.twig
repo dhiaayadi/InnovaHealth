@@ -34,7 +34,7 @@
                                         <p class="card-text"><strong>Notes:</strong> {{ recl.notes ?? 'Non renseigné' }}</p>
                                     </div>
                                     <!-- Formulaire d'envoi de message -->
-                                    <form action="{{ path('send_message', {'id': recl.id}) }}" method="dossierMedicale">
+                                    <form action="{{ path('add_rapport', {'id': recl.id}) }}" method="dossierMedicale">
                                         <button type="submit" class="btn btn-primary">Add rapport</button>
                                     </form>
 

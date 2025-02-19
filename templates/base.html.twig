@@ -88,17 +88,44 @@
 						<ul class="dropdown-menu" aria-labelledby="dropdown02">
 							<li><a class="dropdown-item" href="{{ path ('add_dossierMedicale') }}">Ajout dossier medicale</a></li>
 							<li><a class="dropdown-item" href="{{ path ('afficher_dossierMedicale') }}">Affichage des dossier medicale</a></li>
-							<li><a class="dropdown-item" href="{{ path ('afficher_rapportMedicale') }}">Affichage des dossier medicale</a></li>
+							<li><a class="dropdown-item" href="{{ path ('afficher_rapportMedicale') }}">Affichage des rapports medicale</a></li>
+							<li><a class="dropdown-item" href="{{ path ('add_RapportMedicale') }}">Ajouts des rapports medicale</a></li>
 
-							
+
+							<li class="dropdown dropdown-submenu dropright">
+								<a class="dropdown-item dropdown-toggle" href="#!" id="dropdown0301" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Sub Menu</a>
+			
+								<ul class="dropdown-menu" aria-labelledby="dropdown0301">
+									<li><a class="dropdown-item" href="index.html">Submenu 01</a></li>
+									<li><a class="dropdown-item" href="index.html">Submenu 02</a></li>
+								</ul>
+							</li>
+						</ul>
+					</li>
+					<li class="nav-item dropdown">
+						<a class="nav-link dropdown-toggle" href="department.html" id="dropdown02" data-toggle="dropdown"
+							aria-haspopup="true" aria-expanded="false">Reclamation <i class="icofont-thin-down"></i></a>
+						<ul class="dropdown-menu" aria-labelledby="dropdown02">
+							<li><a class="dropdown-item" href="{{ path ('add_reclamation') }}">Reclamer</a></li>
+							<li><a class="dropdown-item" href="{{ path ('afficher_reclamationFront') }}">Affichage reclamtions</a></li>
+							<li><a class="dropdown-item" href="{{ path ('afficher_reponse') }}">Affichage des Reponses</a></li>
+
+							<li class="dropdown dropdown-submenu dropright">
+								<a class="dropdown-item dropdown-toggle" href="#!" id="dropdown0301" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">Sub Menu</a>
+			
+								<ul class="dropdown-menu" aria-labelledby="dropdown0301">
+									<li><a class="dropdown-item" href="index.html">Submenu 01</a></li>
+									<li><a class="dropdown-item" href="index.html">Submenu 02</a></li>
+								</ul>
+							</li>
 						</ul>
 					</li>
 
 					<li class="nav-item dropdown">
 						<a class="nav-link dropdown-toggle" href="doctor.html" id="dropdown03" data-toggle="dropdown"
-							aria-haspopup="true" aria-expanded="false">Raapport medical <i class="icofont-thin-down"></i></a>
+							aria-haspopup="true" aria-expanded="false">Doctors <i class="icofont-thin-down"></i></a>
 						<ul class="dropdown-menu" aria-labelledby="dropdown03">
-							<li><a class="dropdown-item" href="doctor.html">Raapport medical</a></li>
+							<li><a class="dropdown-item" href="doctor.html">Doctors</a></li>
 							<li><a class="dropdown-item" href="doctor-single.html">Doctor Single</a></li>
 							<li><a class="dropdown-item" href="appoinment.html">Appoinment</a></li>
 
@@ -217,7 +244,7 @@
 					<div class="counter-stat">
 						<i class="icofont-badge"></i>
 						<span class="h3 counter" data-count="40">0</span>+
-						<p>Expert Raapport medical</p>
+						<p>Expert Doctors</p>
 					</div>
 				</div>
 				<div class="col-lg-3 col-md-6 col-sm-6">
@@ -355,7 +382,7 @@
                         <div class="col-lg-6">
                             <div class="form-group">
                                 <select class="form-control" id="exampleFormControlSelect2">
-                                  <option>Select raapport medical</option>
+                                  <option>Select Doctors</option>
                                   <option>Software Design</option>
                                   <option>Development cycle</option>
                                   <option>Software Development</option>
@@ -439,7 +466,7 @@
 					</div>
 
 					<div class="client-info">
-						<h4>Expert raapport medical!</h4>
+						<h4>Expert doctors!</h4>
 						<span>Mullar Sarth</span>
 						<p>
 							They provide great service facilty consectetur adipisicing elit. Itaque rem, praesentium, iure, ipsum magnam deleniti a vel eos adipisci suscipit fugit placeat.
