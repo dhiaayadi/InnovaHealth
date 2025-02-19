@@ -26,11 +26,11 @@
                                 <div class="card-body">
                                     <h5 class="card-title">Nom: {{ recl.name }}</h5>
                                     <h6 class="card-subtitle mb-2 text-muted">dateSoumission: {{ recl.dateSoumission|date('d-m-Y') }}</h6>
-                                    <h7 class="card-subtitle mb-2 text-muted">dateResolution: {{ recl.dateResolution|date('d-m-Y') }}</h7>
+                                    
 
                                     <p class="card-text">Type: {{ recl.type }}</p>
                                     <p class="card-text">Commentaire: {{ recl.commentaire }}</p>
-                                    <img src="{{ asset('uploads/' ~ recl.image) }}" style="width:80px; height:80px;" />
+                                
                                     <div class="btn-group" role="group" aria-label="Actions">
                                         <a class="btn cur-p btn-danger" href="{{ path('delete_ab', {'id': recl.id}) }}">Supprimer</a>
                                         <a class="btn cur-p btn-success" href="{{ path('update_ab', {'id': recl.id}) }}">Mettre à jour</a>

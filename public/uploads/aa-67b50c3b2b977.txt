@@ -1,0 +1,36 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../viewmodel/ViewModel activite_recyclage_viewmodel.dart';
+import '../Adapter/Adapter activite_recyclage_adapter.dart';
+
+class ActiviteRecyclageScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return ChangeNotifierProvider(
+      create: (_) => ActiviteRecyclageViewModel()..fetchActivites(),
+      child: Scaffold(
+        appBar: AppBar(
+          title: Text('Activités de Recyclage'),
+        ),
+        body: Consumer<ActiviteRecyclageViewModel>(
+          builder: (context, viewModel, child) {
+            if (viewModel.isLoading) {
+              return Center(child: CircularProgressIndicator());
+            }
+
+            if (viewModel.activiteList.isEmpty) {
+              return Center(child: Text('No activities found'));
+            }
+
+            return ActiviteRecyclageAdapter(
+              activiteList: viewModel.activiteList,
+              onItemClick: (activite) {
+                // Handle item click
+              },
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
