@@ -116,7 +116,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
           <div id=\"sidebar\" class=\"sidebar sidebar-with-footer\">
             <!-- Aplication Brand -->
             <div class=\"app-brand\">
-              <a href=\"#\" title=\"Sleek Dashboard\">
+              <a href=\"/back\" title=\"Sleek Dashboard\">
                 <svg
                   class=\"brand-icon\"
                   xmlns=\"http://www.w3.org/2000/svg\"
@@ -195,6 +195,14 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                         </a>
                       </li>
 
+                      <li class=\"\">
+                        <a class=\"sidenav-item-link\" href=\"";
+        // line 165
+        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_inscription_formation_index");
+        yield "\">
+                          <span class=\"nav-text\">Liste des participants</span>
+                        </a>
+                      </li>
                      
                     </div>
                   </ul>
@@ -215,7 +223,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                     <div class=\"sub-menu\">
                       <li class=\"\">
                         <a class=\"sidenav-item-link\" href=\"";
-        // line 183
+        // line 188
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_categorie_new");
         yield "\">
                           <span class=\"nav-text\">Ajouter catègorie</span>
@@ -224,7 +232,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
 
                       <li class=\"\">
                         <a class=\"sidenav-item-link\" href=\"";
-        // line 189
+        // line 194
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_categorie_index");
         yield "\">
                           <span class=\"nav-text\">Afficher catègorie</span>
@@ -232,14 +240,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                       </li>
                     </div>
                   </ul>
-                   <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"";
-        // line 196
-        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_inscription_formation_index");
-        yield "\">
-                          <span class=\"nav-text\">Liste des participants</span>
-                        </a>
-                      </li>
+                   
                 </li>
 
                 
@@ -319,7 +320,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                                 <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
                                   <div class=\"position-relative mr-3\">
                                     <img class=\"rounded-circle\" src=\"";
-        // line 278
+        // line 279
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/u2.jpg"), "html", null, true);
         yield "\" alt=\"Image\">
                                     <span class=\"status away\"></span>
@@ -341,7 +342,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                                 <a href=\"javscript:void(0)\" class=\"media media-message media-notification media-active\">
                                   <div class=\"position-relative mr-3\">
                                     <img class=\"rounded-circle\" src=\"";
-        // line 297
+        // line 298
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/u1.jpg"), "html", null, true);
         yield "\" alt=\"Image\">
                                     <span class=\"status active\"></span>
@@ -363,7 +364,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                                 <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
                                   <div class=\"position-relative mr-3\">
                                     <img class=\"rounded-circle\" src=\"";
-        // line 316
+        // line 317
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/u5.jpg"), "html", null, true);
         yield "\" alt=\"Image\">
                                     <span class=\"status away\"></span>
@@ -741,7 +742,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                   <li class=\"dropdown user-menu\">
                     <button href=\"#\" class=\"dropdown-toggle nav-link\" data-toggle=\"dropdown\">
                       <img src=\"";
-        // line 691
+        // line 692
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/user.png"), "html", null, true);
         yield "\" class=\"user-image\" alt=\"User Image\" />
                       <span class=\"d-none d-lg-inline-block\">Ela Tebourbi</span>
@@ -750,7 +751,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                       <!-- User image -->
                       <li class=\"dropdown-header\">
                         <img src=\"";
-        // line 697
+        // line 698
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/user.png"), "html", null, true);
         yield "\" class=\"img-circle\" alt=\"User Image\" />
                         <div class=\"d-inline-block\">
@@ -802,9 +803,9 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
 \t\t<div class=\"row\">
 \t\t\t<div class=\"col-12\">
         ";
-        // line 746
+        // line 747
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 749
+        // line 750
         yield "
 \t\t\t</div>
 \t\t</div>
@@ -850,24 +851,24 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
 
     <!-- Javascript -->
     <script src=\"";
-        // line 793
+        // line 794
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jquery/jquery.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 794
+        // line 795
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/bootstrap/js/bootstrap.bundle.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 795
+        // line 796
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/simplebar/simplebar.min.js"), "html", null, true);
         yield "\"></script>
  
     <script src=\"";
-        // line 797
+        // line 798
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/charts/Chart.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 798
+        // line 799
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/chart.js"), "html", null, true);
         yield "\"></script>
 
@@ -875,28 +876,28 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
     
 
     <script src=\"";
-        // line 803
+        // line 804
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jvectormap/jquery-jvectormap-2.0.3.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 804
+        // line 805
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jvectormap/jquery-jvectormap-world-mill.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 805
+        // line 806
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/vector-map.js"), "html", null, true);
         yield "\"></script>
 
     <script src=\"";
-        // line 807
+        // line 808
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/daterangepicker/moment.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 808
+        // line 809
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/daterangepicker/daterangepicker.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 809
+        // line 810
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/date-range.js"), "html", null, true);
         yield "\"></script>
 
@@ -908,20 +909,20 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
     
 
     <script src=\"";
-        // line 818
+        // line 819
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/toastr/toastr.min.js"), "html", null, true);
         yield "\"></script>
 
     <script src=\"";
-        // line 820
+        // line 821
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/sleek.js"), "html", null, true);
         yield "\"></script>
     <link href=\"";
-        // line 821
+        // line 822
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/options/optionswitch.css"), "html", null, true);
         yield "\" rel=\"stylesheet\">
     <script src=\"";
-        // line 822
+        // line 823
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/options/optionswitcher.js"), "html", null, true);
         yield "\"></script>
   </body>
@@ -1060,7 +1061,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
         yield from [];
     }
 
-    // line 746
+    // line 747
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -1073,7 +1074,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
 
-        // line 747
+        // line 748
         yield "
         ";
         
@@ -1106,7 +1107,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  1077 => 747,  1064 => 746,  1051 => 50,  1041 => 42,  1028 => 41,  1015 => 37,  1003 => 28,  997 => 25,  993 => 24,  987 => 21,  983 => 20,  975 => 14,  962 => 13,  939 => 12,  925 => 822,  921 => 821,  917 => 820,  912 => 818,  900 => 809,  896 => 808,  892 => 807,  887 => 805,  883 => 804,  879 => 803,  871 => 798,  867 => 797,  862 => 795,  858 => 794,  854 => 793,  808 => 749,  806 => 746,  754 => 697,  745 => 691,  367 => 316,  345 => 297,  323 => 278,  238 => 196,  228 => 189,  219 => 183,  192 => 159,  183 => 153,  80 => 52,  78 => 41,  74 => 40,  71 => 39,  69 => 13,  65 => 12,  52 => 1,);
+        return array (  1078 => 748,  1065 => 747,  1052 => 50,  1042 => 42,  1029 => 41,  1016 => 37,  1004 => 28,  998 => 25,  994 => 24,  988 => 21,  984 => 20,  976 => 14,  963 => 13,  940 => 12,  926 => 823,  922 => 822,  918 => 821,  913 => 819,  901 => 810,  897 => 809,  893 => 808,  888 => 806,  884 => 805,  880 => 804,  872 => 799,  868 => 798,  863 => 796,  859 => 795,  855 => 794,  809 => 750,  807 => 747,  755 => 698,  746 => 692,  368 => 317,  346 => 298,  324 => 279,  236 => 194,  227 => 188,  201 => 165,  192 => 159,  183 => 153,  80 => 52,  78 => 41,  74 => 40,  71 => 39,  69 => 13,  65 => 12,  52 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -1201,7 +1202,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
           <div id=\"sidebar\" class=\"sidebar sidebar-with-footer\">
             <!-- Aplication Brand -->
             <div class=\"app-brand\">
-              <a href=\"#\" title=\"Sleek Dashboard\">
+              <a href=\"/back\" title=\"Sleek Dashboard\">
                 <svg
                   class=\"brand-icon\"
                   xmlns=\"http://www.w3.org/2000/svg\"
@@ -1274,6 +1275,11 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                         </a>
                       </li>
 
+                      <li class=\"\">
+                        <a class=\"sidenav-item-link\" href=\"{{ path('app_inscription_formation_index') }}\">
+                          <span class=\"nav-text\">Liste des participants</span>
+                        </a>
+                      </li>
                      
                     </div>
                   </ul>
@@ -1305,11 +1311,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
                       </li>
                     </div>
                   </ul>
-                   <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"{{ path('app_inscription_formation_index') }}\">
-                          <span class=\"nav-text\">Liste des participants</span>
-                        </a>
-                      </li>
+                   
                 </li>
 
                 

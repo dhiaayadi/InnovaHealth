@@ -8,11 +8,11 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
-
-
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
 
 #[ORM\Entity(repositoryClass: FormationRepository::class)]
+#[UniqueEntity(fields: ['Titre'], message: 'Cette formation existe déjà.')]
 class Formation
 {
     #[ORM\Id]
@@ -22,11 +22,12 @@ class Formation
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $image = null;
-
+   
+    
     #[Assert\NotBlank(message:"Veuillez saisir le titre.")]
     #[ORM\Column(length: 255)]
     private ?string $Titre = null;
-
+    
     #[Assert\NotBlank(message:"Veuillez saisir la description.")]
     #[ORM\Column(type: Types::TEXT)]
     private ?string $Description = null;
