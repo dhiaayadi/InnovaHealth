@@ -180,22 +180,29 @@
                     <span class="nav-text">Offres</span> <b class="caret"></b>
                   </a>
                 
-                  <ul class="collapse" id="offres" data-parent="#sidebar-menu">
-                    <div class="sub-menu">
-                      <li>
-                        <a class="sidenav-item-link" href="{{ path('app_offre_ajouter') }}">
-                          <span class="nav-text">Ajouter Offre</span>
-                        </a>
-                      </li>
-                
-                      <li>
-                        <a class="sidenav-item-link" href="{{ path('app_offre_liste') }}">
-                          <span class="nav-text">Liste des Offres</span>
-                        </a>
-                      </li>
-                    </div>
-                  </ul>
-                </li>
+                 <ul class="collapse" id="offres" data-parent="#sidebar-menu">
+    <div class="sub-menu">
+        <li>
+            <a class="sidenav-item-link" href="{{ path('app_offre_ajouter') }}">
+                <span class="nav-text">Ajouter Offre</span>
+            </a>
+        </li>
+
+        <li>
+            <a class="sidenav-item-link" href="{{ path('app_offre_liste') }}">
+                <span class="nav-text">Liste des Offres</span>
+            </a>
+        </li>
+
+        <!-- Nouveau bouton pour la liste des patients -->
+        <li>
+            <a class="sidenav-item-link" href="{{ path('app_offre_listes') }}">
+                <span class="nav-text">Liste des Patients</span>
+            </a>
+        </li>
+    </div>
+</ul>
+</li>
             
                 <!-- <li class="section-title">
                   Pages

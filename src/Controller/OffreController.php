@@ -1,10 +1,11 @@
 <?php
 
 namespace App\Controller;
-
+use App\Entity\Commande;
 use App\Entity\Offre;
 use App\Entity\Sponsor;
 use App\Form\OffreType;
+use App\Form\CommandeType;
 use App\Form\SponsorType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -16,10 +17,12 @@ use Symfony\Component\String\Slugger\SluggerInterface;
 use Symfony\Component\HttpFoundation\File\Exception\FileException;
 use App\Repository\OffreRepository;
 use App\Repository\SponsorRepository;
+use App\Repository\CommandeRepository;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
 use Symfony\Component\Serializer\Encoder\JsonEncoder;
-
+use App\Controller\JsonResponse;
+use Psr\Log\LoggerInterface;
 final class OffreController extends AbstractController
 {
     #[Route('/offre', name: 'app_offre')]
@@ -33,26 +36,41 @@ final class OffreController extends AbstractController
     #[Route('/offre/ajouter', name: 'app_offre_ajouter')]
     public function ajouter(Request $request, EntityManagerInterface $entityManager, SluggerInterface $slugger): Response
     {
-        // Créer une nouvelle offre et un nouveau sponsor
+        // Créer une nouvelle offre
         $offre = new Offre();
         $sponsor = new Sponsor();
-
-        // Créer les formulaires
+    
+        // Définir la date de début à la date actuelle
+        $offre->setDateDebut(new \DateTime());
+    
+        // Définir la date de fin à la date actuelle + 7 jours
+        $dateFin = new \DateTime();
+        $dateFin->modify('+7 days');
+        $offre->setDateFin($dateFin);
+    
+        // Créer le formulaire
         $offreForm = $this->createForm(OffreType::class, $offre);
         $sponsorForm = $this->createForm(SponsorType::class, $sponsor);
-
-        // Gérer la soumission des formulaires
+    
+        // Gérer la soumission du formulaire
         $offreForm->handleRequest($request);
         $sponsorForm->handleRequest($request);
-
+    
         if ($offreForm->isSubmitted() && $offreForm->isValid()) {
+            // Vérifier si le titre de l'offre existe déjà dans la base de données
+            $existingOffre = $entityManager->getRepository(Offre::class)->findOneBy(['titre' => $offre->getTitre()]);
+            if ($existingOffre) {
+                $this->addFlash('error', 'Le titre de l\'offre existe déjà. Veuillez en choisir un autre.');
+                return $this->redirectToRoute('app_offre_ajouter');
+            }
+    
             // Gestion du téléchargement de l'image pour l'offre
             $imageFile = $offreForm->get('image')->getData();
             if ($imageFile) {
                 $originalFilename = pathinfo($imageFile->getClientOriginalName(), PATHINFO_FILENAME);
                 $safeFilename = $slugger->slug($originalFilename);
                 $newFilename = $safeFilename . '-' . uniqid() . '.' . $imageFile->guessExtension();
-
+    
                 try {
                     // Déplacez le fichier dans le répertoire où les images sont stockées
                     $imageFile->move(
@@ -63,20 +81,20 @@ final class OffreController extends AbstractController
                     $this->addFlash('error', 'Une erreur s\'est produite lors du téléchargement de l\'image.');
                     return $this->redirectToRoute('app_offre_ajouter');
                 }
-
+    
                 // Mettez à jour l'entité pour stocker le nom du fichier
                 $offre->setImage($newFilename);
             }
-
+    
             // Enregistrez l'offre dans la base de données
             $entityManager->persist($offre);
             $entityManager->flush();
-
+    
             $this->addFlash('success', 'Offre ajoutée avec succès !');
-
+    
             return $this->redirectToRoute('app_offre_liste'); // Rediriger vers la liste des offres
         }
-
+    
         if ($sponsorForm->isSubmitted() && $sponsorForm->isValid()) {
             // Gestion du téléchargement du logo pour le sponsor
             $logoFile = $sponsorForm->get('logo')->getData();
@@ -87,11 +105,11 @@ final class OffreController extends AbstractController
                     $this->addFlash('error', 'Le fichier doit être une image (JPEG, PNG, GIF).');
                     return $this->redirectToRoute('app_offre_ajouter');
                 }
-
+    
                 $originalFilename = pathinfo($logoFile->getClientOriginalName(), PATHINFO_FILENAME);
                 $safeFilename = $slugger->slug($originalFilename);
                 $newFilename = $safeFilename . '-' . uniqid() . '.' . $logoFile->guessExtension();
-
+    
                 try {
                     // Déplacez le fichier dans le répertoire où les logos sont stockés
                     $logoFile->move(
@@ -102,26 +120,25 @@ final class OffreController extends AbstractController
                     $this->addFlash('error', 'Une erreur s\'est produite lors du téléchargement du logo.');
                     return $this->redirectToRoute('app_offre_ajouter');
                 }
-
+    
                 // Mettez à jour l'entité pour stocker le nom du fichier
                 $sponsor->setLogo($newFilename);
             }
-
+    
             // Enregistrez le sponsor dans la base de données
             $entityManager->persist($sponsor);
             $entityManager->flush();
-
+    
             $this->addFlash('success', 'Sponsor ajouté avec succès !');
-
+    
             return $this->redirectToRoute('app_offre_liste'); // Rediriger vers la liste des offres
         }
-
+    
         return $this->render('offre/ajouterOffre.html.twig', [
             'offreForm' => $offreForm->createView(),
             'sponsorForm' => $sponsorForm->createView(),
         ]);
     }
-
     #[Route('/offre/liste', name: 'app_offre_liste')]
     public function liste(OffreRepository $offreRepository, SponsorRepository $sponsorRepository): Response
     {
@@ -337,32 +354,44 @@ final class OffreController extends AbstractController
     }
    
     #[Route('/panier', name: 'app_panier')]
-public function panier(Request $request, OffreRepository $offreRepository): Response
-{
-    // Récupérer les articles du panier depuis la session
-    $session = $request->getSession();
-    $panier = $session->get('panier', []);
-
-    // Récupérer les offres correspondantes
-    $panierItems = [];
-    foreach ($panier as $id => $details) {
-        $offre = $offreRepository->find($id);
-        if ($offre) {
-            // Générer l'URL de l'image
-            $imageUrl = $this->getParameter('offres_directory_public') . '/' . $offre->getImage();
-            $panierItems[] = [
-                'offre' => $offre,
-                'quantite' => $details['quantite'] ?? 1, // Quantité par défaut à 1
-                'imageUrl' => $imageUrl, // Ajouter l'URL de l'image
-            ];
+    public function panier(Request $request, OffreRepository $offreRepository): Response
+    {
+        // Récupérer les articles du panier depuis la session
+        $session = $request->getSession();
+        $panier = $session->get('panier', []); // Initialise le panier à un tableau vide s'il n'existe pas
+    
+        // Récupérer les offres correspondantes et calculer le total
+        $panierItems = [];
+        $totalPanier = 0;
+    
+        foreach ($panier as $id => $details) {
+            $offre = $offreRepository->find($id);
+            if ($offre) {
+                // Générer l'URL de l'image
+                $imageUrl = $this->getParameter('offres_directory_public') . '/' . $offre->getImage();
+                
+                // Calculer le prix total de l'article (prix avec remise * quantité)
+                $quantite = $details['quantite'] ?? 1;
+                $sousTotal = $offre->getPrixAvecRemise() * $quantite;
+                $totalPanier += $sousTotal;
+    
+                $panierItems[] = [
+                    'offre' => $offre,
+                    'quantite' => $quantite,
+                    'imageUrl' => $imageUrl,
+                    'sousTotal' => $sousTotal, // Ajout du sous-total par article
+                ];
+            }
         }
+    
+        // Passer les offres et le total au template
+        return $this->render('offre/panier.html.twig', [
+            'panierItems' => $panierItems, 
+            'panier_count' => count($panier), // Nombre d'articles dans le panier
+            'totalPanier' => $totalPanier, // Total du panier
+        ]);
     }
-
-    // Passer les offres au template
-    return $this->render('offre/panier.html.twig', [
-        'panierItems' => $panierItems, // Assurez-vous que cette ligne est présente
-    ]);
-}
+    
     #[Route('/offre/ajouter-au-panier/{id}', name: 'app_offre_ajouter_panier', methods: ['POST'])]
     public function ajouterAuPanier(Request $request, EntityManagerInterface $entityManager, int $id): JsonResponse
     {
@@ -471,4 +500,91 @@ public function augmenterQuantite(Request $request, int $id): JsonResponse
         'message' => 'Offre non trouvée dans le panier',
     ], 404);
 }
+#[Route('/commande/new', name: 'app_commande_new')]
+public function commande(Request $request, EntityManagerInterface $entityManager, LoggerInterface $logger): Response
+{
+    $session = $request->getSession();
+    $panier = $session->get('panier', []);
+    $totalPanier = 0;
+
+    if (empty($panier)) {
+        $this->addFlash('warning', 'Votre panier est vide. Veuillez ajouter des articles avant de commander.');
+        return $this->redirectToRoute('app_panier');
+    }
+
+    foreach ($panier as $id => $details) {
+        $offre = $entityManager->getRepository(Offre::class)->find($id);
+        if ($offre) {
+            $quantite = $details['quantite'] ?? 1;
+            $totalPanier += $offre->getPrixAvecRemise() * $quantite;
+        }
+    }
+
+    $commande = new Commande();
+    $commande->setMontantTotal($totalPanier);
+
+    $form = $this->createForm(CommandeType::class, $commande);
+    $form->handleRequest($request);
+
+    if ($form->isSubmitted() && $form->isValid()) {
+        try {
+            $entityManager->persist($commande);
+            $entityManager->flush();
+
+            // Vider le panier après commande réussie
+            $session->remove('panier');
+
+            $this->addFlash('success', 'Votre commande a été passée avec succès !');
+
+            // 🔄 Redirection vers le panier après la validation
+            return $this->redirectToRoute('app_offres');
+        } catch (\Exception $e) {
+            $logger->error('Erreur lors de l\'enregistrement de la commande : ' . $e->getMessage());
+            $this->addFlash('error', 'Une erreur est survenue lors du traitement de votre commande. Veuillez réessayer.');
+        }
+    } elseif ($form->isSubmitted()) {
+        $this->addFlash('warning', 'Veuillez vérifier les informations saisies.');
+    }
+
+    return $this->render('offre/commande.html.twig', [
+        'form' => $form->createView(),
+        'totalPanier' => $totalPanier,
+    ]);
 }
+#[Route('/offre/listes', name: 'app_offre_listes')]
+public function listePatient(CommandeRepository $commandeRepository): Response
+{
+    // Récupérer la liste des commandes
+    $commandes = $commandeRepository->findAll();
+
+    // Passer les variables au template
+    return $this->render('offre/listepatient.html.twig', [
+        'commandes' => $commandes,  // Nom de la variable passé à Twig
+    ]);
+}
+// src/Controller/CommandeController.php
+
+
+    #[Route('/commande/supprimer/{id}', name: 'app_commande_supprimer')]
+    public function supprimerCommande(EntityManagerInterface $entityManager, int $id): RedirectResponse
+    {
+        // Récupérer la commande à supprimer
+        $commande = $entityManager->getRepository(Commande::class)->find($id);
+
+        if (!$commande) {
+            throw $this->createNotFoundException('Commande non trouvée.');
+        }
+
+        // Supprimer la commande
+        $entityManager->remove($commande);
+        $entityManager->flush();
+
+        // Ajouter un message de confirmation
+        $this->addFlash('success', 'Commande supprimée avec succès !');
+
+        // Redirection vers la liste des commandes
+        return $this->redirectToRoute('app_offre_listes');
+    }
+}
+
+

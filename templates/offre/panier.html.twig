@@ -14,13 +14,13 @@
   <link rel="shortcut icon" type="image/x-icon" href="/front-office/images/favicon.png" />
 
   <!-- Essential stylesheets -->
-  <link rel="stylesheet" href="front-office/plugins/bootstrap/bootstrap.min.css">
-  <link rel="stylesheet" href="front-office/plugins/icofont/icofont.min.css">
-  <link rel="stylesheet" href="front-office/plugins/slick-carousel/slick/slick.css">
-  <link rel="stylesheet" href="front-office/plugins/slick-carousel/slick/slick-theme.css">
+  <link rel="stylesheet" href="{{ asset('front-office/plugins/bootstrap/bootstrap.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('front-office/plugins/icofont/icofont.min.css') }}">
+  <link rel="stylesheet" href="{{ asset('front-office/plugins/slick-carousel/slick/slick.css') }}">
+  <link rel="stylesheet" href="{{ asset('front-office/plugins/slick-carousel/slick/slick-theme.css') }}">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="front-office/css/style.css">
+  <link rel="stylesheet" href="{{ asset('front-office/css/style.css') }}">
 
   <!-- Custom CSS for buttons and compact layout -->
   <style>
@@ -159,7 +159,7 @@
     <nav class="navbar navbar-expand-lg navigation" id="navbar">
       <div class="container">
         <a class="navbar-brand" href="index.html">
-          <img src="front-office/images/logo.png" alt="" class="img-fluid">
+          <img src="{{ asset('front-office/images/logo.png') }}" alt="" class="img-fluid">
         </a>
         <button class="navbar-toggler collapsed" type="button" data-toggle="collapse" data-target="#navbarmain"
           aria-controls="navbarmain" aria-expanded="false" aria-label="Toggle navigation">
@@ -234,10 +234,7 @@
                       <p class="card-text">
                         <p>Prix avec remise : {{ item.offre.prixAvecRemise }} €</p>
                       </p>
-                      <!-- Bouton pour supprimer l'offre -->
-                      <button class="btn btn-danger btn-sm btn-supprimer" data-offre-id="{{ item.offre.id }}">
-                        <i class="icofont-trash"></i> Supprimer
-                      </button>
+                      <!-- Bouton pour supprimer l'offre a été supprimé ici -->
                     </div>
                   </div>
                 </div>
@@ -255,7 +252,8 @@
                     <h4 class="card-title">Total du Panier :</h4>
                     <p class="card-text h3">{{ totalPanier }} €</p>
                   </div>
-                  <button class="btn btn-success btn-lg" id="btn-commander">
+                  <!-- Bouton Commander avec redirection vers la page de commande -->
+                  <button class="btn btn-success btn-lg" id="btn-commander" onclick="window.location.href='{{ path('app_commande_new') }}'">
                     <i class="icofont-cart"></i> Commander
                   </button>
                 </div>
@@ -276,16 +274,15 @@
   </div>
 
   <!-- Essential Scripts -->
-  <script src="front-office/plugins/jquery/jquery.js"></script>
-  <script src="front-office/plugins/bootstrap/bootstrap.min.js"></script>
-  <script src="front-office/plugins/slick-carousel/slick/slick.min.js"></script>
-  <script src="front-office/plugins/shuffle/shuffle.min.js"></script>
+  <script src="{{ asset('front-office/plugins/jquery/jquery.js') }}"></script>
+  <script src="{{ asset('front-office/plugins/bootstrap/bootstrap.min.js') }}"></script>
+  <script src="{{ asset('front-office/plugins/slick-carousel/slick/slick.min.js') }}"></script>
+  <script src="{{ asset('front-office/plugins/shuffle/shuffle.min.js') }}"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       const boutonsMoins = document.querySelectorAll('.btn-moins');
       const boutonsPlus = document.querySelectorAll('.btn-plus');
-      const btnCommander = document.getElementById('btn-commander');
 
       // Gestion du bouton "-"
       boutonsMoins.forEach(bouton => {
@@ -315,9 +312,6 @@
                     carteOffre.remove();
                   }
                 }
-
-                // Mettre à jour le total du panier si nécessaire
-                // Vous pouvez ajouter ici une logique pour mettre à jour le total du panier
               } else {
                 alert('Erreur : ' + data.message);
               }
@@ -348,9 +342,6 @@
                 // Mettre à jour l'affichage de la quantité
                 const nouvelleQuantite = parseInt(quantiteElement.textContent) + 1;
                 quantiteElement.textContent = nouvelleQuantite;
-
-                // Mettre à jour le total du panier si nécessaire
-                // Vous pouvez ajouter ici une logique pour mettre à jour le total du panier
               } else {
                 alert('Erreur : ' + data.message);
               }
@@ -360,33 +351,6 @@
             });
         });
       });
-
-      // Gestion du bouton "Commander"
-      if (btnCommander) {
-        btnCommander.addEventListener('click', function () {
-          // Envoyer une requête AJAX pour passer la commande
-          fetch('/panier/commander', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'X-Requested-With': 'XMLHttpRequest',
-            },
-          })
-            .then(response => response.json())
-            .then(data => {
-              if (data.message === 'Commande passée') {
-                alert('Votre commande a été passée avec succès !');
-                // Rediriger l'utilisateur ou vider le panier
-                window.location.href = '/confirmation'; // Exemple de redirection
-              } else {
-                alert('Erreur : ' + data.message);
-              }
-            })
-            .catch(error => {
-              console.error('Erreur :', error);
-            });
-        });
-      }
     });
   </script>
 </body>

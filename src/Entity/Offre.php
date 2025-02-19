@@ -1,13 +1,14 @@
 <?php
 
-// src/Entity/Offre.php
 namespace App\Entity;
 
 use App\Repository\OffreRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 
+#[UniqueEntity(fields: ['titre'], message: 'Cette formation existe déjà.')]
 #[ORM\Entity(repositoryClass: OffreRepository::class)]
 class Offre
 {
@@ -19,7 +20,7 @@ class Offre
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255,nullable:true)]
     #[Assert\NotBlank(message: "Le titre est obligatoire.")]
     private ?string $titre = null;
 
@@ -55,12 +56,21 @@ class Offre
     private ?string $nom = null;
 
     #[ORM\ManyToOne(inversedBy: 'offres')]
-    private ?Sponsor $sponsor = null; 
+    private ?Sponsor $sponsor = null;
 
-    #[ORM\Column(type: Types::FLOAT)] // Correction : utiliser FLOAT pour le prix
+    #[ORM\Column(type: Types::FLOAT)]
     #[Assert\NotBlank(message: "Le prix est obligatoire.")]
     #[Assert\Positive(message: "Le prix doit être un nombre positif.")]
     private ?float $prix = null;
+
+    // ----------------------
+    // Constructeur
+    // ----------------------
+    public function __construct()
+    {
+        $this->dateDebut = new \DateTime(); // Date de début par défaut = maintenant
+        $this->dateFin = new \DateTime();   // Date de fin par défaut = maintenant
+    }
 
     // ----------------------
     // Getters et Setters
@@ -75,7 +85,7 @@ class Offre
         return $this->titre;
     }
 
-    public function setTitre(string $titre): self
+    public function setTitre(?string $titre): self
     {
         $this->titre = $titre;
         return $this;
@@ -86,7 +96,7 @@ class Offre
         return $this->description;
     }
 
-    public function setDescription(string $description): self
+    public function setDescription(?string $description): self
     {
         $this->description = $description;
         return $this;

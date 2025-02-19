@@ -143,100 +143,119 @@
 
             <!-- ==================================== ——— CONTENT WRAPPER ===================================== -->
             <div class="content-wrapper">
-                <div class="content">
-                    <div class="row">
-                        <div class="col-lg-8 mx-auto">
-                            <div class="card card-default">
-                                <div class="card-header card-header-border-bottom">
-                                    <h2>Modifier une Offre</h2>
-                                </div>
-                                <div class="card-body">
-                                    {{ form_start(form, {'attr': {'class': 'form-horizontal', 'novalidate': 'novalidate'}}) }}
-                                    
+    <div class="content">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card card-default">
+                    <div class="card-header card-header-border-bottom">
+                        <h2>Modifier une Offre</h2>
+                    </div>
+                    <div class="card-body">
+                        {{ form_start(form, {'attr': {'class': 'form-horizontal', 'novalidate': 'novalidate'}}) }}
 
-                                        <!-- Ligne 1 : Titre -->
-                                        <div class="form-group row">
-                                            <div class="col-sm-3 text-right">
-                                                {{ form_label(form.Titre, 'Titre', {'label_attr': {'class': 'col-form-label'}}) }}
-                                            </div>
-                                            <div class="col-sm-9">
-                                                {{ form_widget(form.Titre, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le titre de l\'offre'}}) }}
-                                            </div>
-                                        </div>
+                            <!-- Ligne 1 : Titre -->
+                            <!-- Titre -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.Titre, 'Titre', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-9">
+        {{ form_widget(form.Titre, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le titre de l\'offre'}}) }}
+        {{ form_errors(form.Titre) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
 
-                                        <!-- Ligne 2 : Description -->
-                                        <div class="form-group row">
-                                            <div class="col-sm-3 text-right">
-                                                {{ form_label(form.Description, 'Description', {'label_attr': {'class': 'col-form-label'}}) }}
-                                            </div>
-                                            <div class="col-sm-9">
-                                                {{ form_widget(form.Description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Entrez la description de l\'offre'}}) }}
-                                            </div>
-                                        </div>
+<!-- Description -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.Description, 'Description', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-9">
+        {{ form_widget(form.Description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Entrez la description de l\'offre'}}) }}
+        {{ form_errors(form.Description) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
 
-                                        <!-- Ligne 3 : Date de début et Date de fin -->
-                                        <div class="form-group row">
-                                            <div class="col-sm-3 text-right">
-                                                {{ form_label(form.dateDebut, 'Date de début', {'label_attr': {'class': 'col-form-label'}}) }}
-                                            </div>
-                                            <div class="col-sm-3">
-                                                {{ form_widget(form.dateDebut, {'attr': {'class': 'form-control'}}) }}
-                                            </div>
-                                            <div class="col-sm-3 text-right">
-                                                {{ form_label(form.dateFin, 'Date de fin', {'label_attr': {'class': 'col-form-label'}}) }}
-                                            </div>
-                                            <div class="col-sm-3">
-                                                {{ form_widget(form.dateFin, {'attr': {'class': 'form-control'}}) }}
-                                            </div>
-                                        </div>
+<!-- Date de début -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.dateDebut, 'Date de début', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-3">
+        {{ form_widget(form.dateDebut, {'attr': {'class': 'form-control flatpickr'}}) }}
+        {{ form_errors(form.dateDebut) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
 
-                                        <!-- Ligne 4 : Remise -->
-                                        <div class="form-group row">
-                                            <div class="col-sm-3 text-right">
-                                                {{ form_label(form.remise, 'Remise', {'label_attr': {'class': 'col-form-label'}}) }}
-                                            </div>
-                                            <div class="col-sm-9">
-                                                {{ form_widget(form.remise, {'attr': {'class': 'form-control', 'placeholder': 'Entrez la remise'}}) }}
-                                            </div>
-                                        </div>
-                                           <!-- Ligne 5 : Prix -->
-                                        <div class="form-group row mb-3">
-                                         <div class="col-sm-3 text-right">
-                                            
-                                             {{ form_label(form.prix, '¨Prix', {'label_attr': {'class': 'col-form-label'}}) }}
-                                            </div>
-                                             <div class="col-sm-9">
-                                           {{ form_widget(form.prix, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le Prix'}}) }}
-                                             </div>
-                                              </div>
+<!-- Date de fin -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.dateFin, 'Date de fin', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-3">
+        {{ form_widget(form.dateFin, {'attr': {'class': 'form-control flatpickr'}}) }}
+        {{ form_errors(form.dateFin) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
 
-                                        <!-- Ligne 5 : Image -->
-                                        <div class="form-group row">
-                                            <div class="col-sm-3 text-right">
-                                                {{ form_label(form.image, 'Image', {'label_attr': {'class': 'col-form-label'}}) }}
-                                            </div>
-                                            <div class="col-sm-9">
-                                                {{ form_widget(form.image, {'attr': {'class': 'form-control-file'}}) }}
-                                            </div>
-                                        </div>
+<!-- Remise -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.remise, 'Remise', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-9">
+        {{ form_widget(form.remise, {'attr': {'class': 'form-control', 'placeholder': 'Entrez la remise'}}) }}
+        {{ form_errors(form.remise) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
 
-                                        <!-- Boutons de soumission -->
-                                        <div class="form-group row">
-                                            <div class="col-sm-12 text-right">
-                                                <button type="submit" class="btn btn-primary">Modifier</button>
-                                                <a href="{{ path('app_offre_liste') }}" class="btn btn-secondary">Annuler</a>
-                                            </div>
-                                        </div>
+<!-- Prix -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.prix, 'Prix', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-9">
+        {{ form_widget(form.prix, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le prix'}}) }}
+        {{ form_errors(form.prix) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
 
-                                    {{ form_end(form) }}
+<!-- Sponsor -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.Sponsor, 'Nom du Sponsor', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-9">
+        {{ form_widget(form.Sponsor, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.Sponsor) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
+
+<!-- Image -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.image, 'Image', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-9">
+        {{ form_widget(form.image, {'attr': {'class': 'form-control-file'}}) }}
+        {{ form_errors(form.image) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
+                            <!-- Boutons de soumission -->
+                            <div class="form-group row">
+                                <div class="col-sm-12 text-right">
+                                    <button type="submit" class="btn btn-primary">Modifier</button>
+                                    <a href="{{ path('app_offre_liste') }}" class="btn btn-secondary">Annuler</a>
                                 </div>
                             </div>
-                        </div>
+
+                        {{ form_end(form) }}
                     </div>
                 </div>
             </div>
         </div>
     </div>
+</div>
 
     <!-- Javascript -->
     <script src="{{ asset('back-office/plugins/jquery/jquery.min.js') }}"></script>

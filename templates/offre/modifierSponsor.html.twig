@@ -154,47 +154,49 @@
                                     {{ form_start(form, {'attr': {'class': 'form-horizontal'}}) }}
 
                                         <!-- Nom du Sponsor -->
-                                        <div class="form-group row">
-                                            <div class="col-sm-3 text-right">
-                                                {{ form_label(form.nom, 'Nom du sponsor', {'label_attr': {'class': 'col-form-label'}}) }}
-                                            </div>
-                                            <div class="col-sm-9">
-                                                {{ form_widget(form.nom, {'attr': {'class': 'form-control', 'placeholder': 'Nom du sponsor'}}) }}
-                                            </div>
-                                        </div>
+                                      <!-- Nom du sponsor -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.nom, 'Nom du sponsor', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-9">
+        {{ form_widget(form.nom, {'attr': {'class': 'form-control', 'placeholder': 'Entrez le nom du sponsor'}}) }}
+        {{ form_errors(form.nom) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
 
-                                        <!-- Logo du Sponsor -->
-                                        <div class="form-group row">
-                                            <div class="col-sm-3 text-right">
-                                                {{ form_label(form.logo, 'Logo du sponsor', {'label_attr': {'class': 'col-form-label'}}) }}
-                                            </div>
-                                            <div class="col-sm-9">
-                                                {{ form_widget(form.logo, {'attr': {'class': 'form-control-file'}}) }}
-                                                <small class="form-text text-muted">
-                                                    Formats acceptés : JPEG, PNG, GIF (max 1 Mo).
-                                                </small>
-                                            </div>
-                                        </div>
+<!-- Logo du sponsor -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.logo, 'Logo du sponsor', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-9">
+        {{ form_widget(form.logo, {'attr': {'class': 'form-control-file'}}) }}
+        {{ form_errors(form.logo) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
 
-                                        <!-- Site web du Sponsor -->
-                                        <div class="form-group row">
-                                            <div class="col-sm-3 text-right">
-                                                {{ form_label(form.siteweb, 'Site web du sponsor', {'label_attr': {'class': 'col-form-label'}}) }}
-                                            </div>
-                                            <div class="col-sm-9">
-                                                {{ form_widget(form.siteweb, {'attr': {'class': 'form-control', 'placeholder': 'Site web du sponsor'}}) }}
-                                            </div>
-                                        </div>
+<!-- Site web du sponsor -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.siteweb, 'Site web du sponsor', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-9">
+        {{ form_widget(form.siteweb, {'attr': {'class': 'form-control', 'placeholder': 'Entrez l\'URL du site web'}}) }}
+        {{ form_errors(form.siteweb) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
 
-                                        <!-- Contact du Sponsor -->
-                                        <div class="form-group row">
-                                            <div class="col-sm-3 text-right">
-                                                {{ form_label(form.contact, 'Contact du sponsor', {'label_attr': {'class': 'col-form-label'}}) }}
-                                            </div>
-                                            <div class="col-sm-9">
-                                                {{ form_widget(form.contact, {'attr': {'class': 'form-control', 'placeholder': 'Contact du sponsor'}}) }}
-                                            </div>
-                                        </div>
+<!-- Contact du sponsor -->
+<div class="form-group row">
+    <div class="col-sm-3 text-right">
+        {{ form_label(form.contact, 'Contact du sponsor', {'label_attr': {'class': 'col-form-label'}}) }}
+    </div>
+    <div class="col-sm-9">
+        {{ form_widget(form.contact, {'attr': {'class': 'form-control', 'placeholder': 'Entrez l\'adresse e-mail de contact'}}) }}
+        {{ form_errors(form.contact) }} <!-- Afficher les erreurs ici -->
+    </div>
+</div>
 
                                         <!-- Boutons de soumission -->
                                         <div class="form-group row">

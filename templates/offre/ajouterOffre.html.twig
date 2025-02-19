@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
-
 <head>
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Sleek Dashboard - Free Bootstrap 4 Admin Dashboard Template and UI Kit. It is very powerful bootstrap admin dashboard, which allows you to build products like admin panels, content management systems and CRMs etc.">
+    <meta name="description" content="Sleek Dashboard - Free Bootstrap 4 Admin Dashboard Template and UI Kit.">
     <title>Offre Form - Sleek Admin Dashboard</title>
 
     <!-- GOOGLE FONTS -->
@@ -22,18 +21,51 @@
     <!-- FAVICON -->
     <link href="{{ asset('back-office/img/favicon.png') }}" rel="shortcut icon" />
 
+    <!-- Flatpickr CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
     <!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
     <!--[if lt IE 9]>
       <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
       <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
     <![endif]-->
-    <script src="{{ asset('back-office/plugins/nprogress/nprogress.js') }}"></script>
 </head>
 
 <body class="header-fixed sidebar-fixed sidebar-dark header-light" id="body">
+    <script src="{{ asset('back-office/plugins/nprogress/nprogress.js') }}"></script>
     <script>
         NProgress.configure({ showSpinner: false });
         NProgress.start();
+    </script>
+
+    <!-- Flatpickr JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Configurer flatpickr pour les champs de date
+            flatpickr('.flatpickr', {
+                dateFormat: 'Y-m-d', // Format de date sans heure
+                enableTime: false, // Désactive la sélection de l'heure
+                locale: 'fr', // Langue française
+            });
+
+            // Définir la date de début à la date actuelle
+            const dateDebutInput = document.getElementById('offre_dateDebut');
+            if (dateDebutInput && !dateDebutInput.value) {
+                const now = new Date();
+                const formattedDate = now.toISOString().slice(0, 10); // Format YYYY-MM-DD
+                dateDebutInput.value = formattedDate;
+            }
+
+            // Définir la date de fin à la date actuelle + 7 jours
+            const dateFinInput = document.getElementById('offre_dateFin');
+            if (dateFinInput && !dateFinInput.value) {
+                const now = new Date();
+                now.setDate(now.getDate() + 7); // Ajouter 7 jours
+                const formattedDate = now.toISOString().slice(0, 10); // Format YYYY-MM-DD
+                dateFinInput.value = formattedDate;
+            }
+        });
     </script>
 
     <!-- ==================================== ——— WRAPPER ===================================== -->
@@ -152,6 +184,18 @@
                                     <h2>Formulaire d'Offre</h2>
                                 </div>
                                 <div class="card-body">
+                                    <!-- Affichage des messages flash -->
+                                    {% for message in app.flashes('error') %}
+                                        <div class="alert alert-danger">
+                                            {{ message }}
+                                        </div>
+                                    {% endfor %}
+                                    {% for message in app.flashes('success') %}
+                                        <div class="alert alert-success">
+                                            {{ message }}
+                                        </div>
+                                    {% endfor %}
+
                                     <!-- Formulaire d'Offre -->
                                     {{ form_start(offreForm, {'attr': {'class': 'form-horizontal', 'novalidate': 'novalidate'}}) }}
 
@@ -159,7 +203,7 @@
                                     <div class="form-group row">
                                         <label class="col-sm-3 col-form-label text-right">{{ form_label(offreForm.Titre) }}</label>
                                         <div class="col-sm-9">
-                                            {{ form_widget(offreForm.Titre, {'attr': {'class': 'form-control', 'placeholder': 'Titre de l\'offre'}}) }}
+                                            {{ form_widget(offreForm.Titre, {'attr': {'class': 'form-control', 'placeholder': 'Titre de l\'offre', 'id': 'offre_titre'}}) }}
                                             {{ form_errors(offreForm.Titre) }}
                                         </div>
                                     </div>
@@ -168,21 +212,25 @@
                                     <div class="form-group row">
                                         <label class="col-sm-3 col-form-label text-right">{{ form_label(offreForm.Description) }}</label>
                                         <div class="col-sm-9">
-                                            {{ form_widget(offreForm.Description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Description de l\'offre'}}) }}
+                                            {{ form_widget(offreForm.Description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Description de l\'offre', 'id': 'offre_description'}}) }}
                                             {{ form_errors(offreForm.Description) }}
                                         </div>
                                     </div>
 
-                                    <!-- Date Début et Fin -->
+                                    <!-- Date Début -->
                                     <div class="form-group row">
                                         <label class="col-sm-3 col-form-label text-right">{{ form_label(offreForm.dateDebut) }}</label>
                                         <div class="col-sm-3">
-                                            {{ form_widget(offreForm.dateDebut, {'attr': {'class': 'form-control'}}) }}
+                                            {{ form_widget(offreForm.dateDebut, {'attr': {'class': 'form-control flatpickr', 'id': 'offre_dateDebut'}}) }}
                                             {{ form_errors(offreForm.dateDebut) }}
                                         </div>
+                                    </div>
+
+                                    <!-- Date Fin -->
+                                    <div class="form-group row">
                                         <label class="col-sm-3 col-form-label text-right">{{ form_label(offreForm.dateFin) }}</label>
                                         <div class="col-sm-3">
-                                            {{ form_widget(offreForm.dateFin, {'attr': {'class': 'form-control'}}) }}
+                                            {{ form_widget(offreForm.dateFin, {'attr': {'class': 'form-control flatpickr', 'id': 'offre_dateFin'}}) }}
                                             {{ form_errors(offreForm.dateFin) }}
                                         </div>
                                     </div>
@@ -191,24 +239,25 @@
                                     <div class="form-group row">
                                         <label class="col-sm-3 col-form-label text-right">{{ form_label(offreForm.remise) }}</label>
                                         <div class="col-sm-9">
-                                            {{ form_widget(offreForm.remise, {'attr': {'class': 'form-control', 'placeholder': 'Remise en %'}}) }}
+                                            {{ form_widget(offreForm.remise, {'attr': {'class': 'form-control', 'placeholder': 'Remise en %', 'id': 'offre_remise'}}) }}
                                             {{ form_errors(offreForm.remise) }}
                                         </div>
                                     </div>
+
                                     <!-- Prix -->
-<div class="form-group row">
-    <label class="col-sm-3 col-form-label text-right">{{ form_label(offreForm.prix) }}</label>
-    <div class="col-sm-9">
-        {{ form_widget(offreForm.prix, {'attr': {'class': 'form-control', 'placeholder': 'Prix de l\'offre'}}) }}
-        {{ form_errors(offreForm.prix) }}
-    </div>
-</div>
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(offreForm.prix) }}</label>
+                                        <div class="col-sm-9">
+                                            {{ form_widget(offreForm.prix, {'attr': {'class': 'form-control', 'placeholder': 'Prix de l\'offre', 'id': 'offre_prix'}}) }}
+                                            {{ form_errors(offreForm.prix) }}
+                                        </div>
+                                    </div>
 
                                     <!-- Image -->
                                     <div class="form-group row">
                                         <label class="col-sm-3 col-form-label text-right">{{ form_label(offreForm.image) }}</label>
                                         <div class="col-sm-9">
-                                            {{ form_widget(offreForm.image, {'attr': {'class': 'form-control-file'}}) }}
+                                            {{ form_widget(offreForm.image, {'attr': {'class': 'form-control-file', 'id': 'offre_image'}}) }}
                                             {{ form_errors(offreForm.image) }}
                                         </div>
                                     </div>
@@ -217,7 +266,7 @@
                                     <div class="form-group row">
                                         <label class="col-sm-3 col-form-label text-right">{{ form_label(offreForm.Sponsor) }}</label>
                                         <div class="col-sm-9">
-                                            {{ form_widget(offreForm.Sponsor, {'attr': {'class': 'form-control'}}) }}
+                                            {{ form_widget(offreForm.Sponsor, {'attr': {'class': 'form-control', 'id': 'offre_sponsor'}}) }}
                                             {{ form_errors(offreForm.Sponsor) }}
                                         </div>
                                     </div>
@@ -231,53 +280,56 @@
                                     </div>
 
                                     {{ form_end(offreForm) }}
-<hr><!-- Formulaire de Sponsor -->
-{{ form_start(sponsorForm, {'attr': {'class': 'form-horizontal', 'novalidate': 'novalidate'}}) }}
 
-    <!-- Nom -->
-    <div class="form-group row">
-        <label class="col-sm-3 col-form-label text-right">{{ form_label(sponsorForm.nom) }}</label>
-        <div class="col-sm-9">
-            {{ form_widget(sponsorForm.nom, {'attr': {'class': 'form-control', 'placeholder': 'Nom du sponsor'}}) }}
-            {{ form_errors(sponsorForm.nom) }}
-        </div>
-    </div>
+                                    <hr>
 
-    <!-- Logo -->
-    <div class="form-group row">
-        <label class="col-sm-3 col-form-label text-right">{{ form_label(sponsorForm.logo) }}</label>
-        <div class="col-sm-9">
-            {{ form_widget(sponsorForm.logo, {'attr': {'class': 'form-control-file'}}) }}
-            {{ form_errors(sponsorForm.logo) }}
-        </div>
-    </div>
+                                    <!-- Formulaire de Sponsor -->
+                                    {{ form_start(sponsorForm, {'attr': {'class': 'form-horizontal', 'novalidate': 'novalidate'}}) }}
 
-    <!-- Site web -->
-    <div class="form-group row">
-        <label class="col-sm-3 col-form-label text-right">{{ form_label(sponsorForm.siteweb) }}</label>
-        <div class="col-sm-9">
-            {{ form_widget(sponsorForm.siteweb, {'attr': {'class': 'form-control', 'placeholder': 'Site web du sponsor'}}) }}
-            {{ form_errors(sponsorForm.siteweb) }}
-        </div>
-    </div>
+                                    <!-- Nom -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(sponsorForm.nom) }}</label>
+                                        <div class="col-sm-9">
+                                            {{ form_widget(sponsorForm.nom, {'attr': {'class': 'form-control', 'placeholder': 'Nom du sponsor'}}) }}
+                                            {{ form_errors(sponsorForm.nom) }}
+                                        </div>
+                                    </div>
 
-    <!-- Contact -->
-    <div class="form-group row">
-        <label class="col-sm-3 col-form-label text-right">{{ form_label(sponsorForm.contact) }}</label>
-        <div class="col-sm-9">
-            {{ form_widget(sponsorForm.contact, {'attr': {'class': 'form-control', 'placeholder': 'Contact du sponsor'}}) }}
-            {{ form_errors(sponsorForm.contact) }}
-        </div>
-    </div>
+                                    <!-- Logo -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(sponsorForm.logo) }}</label>
+                                        <div class="col-sm-9">
+                                            {{ form_widget(sponsorForm.logo, {'attr': {'class': 'form-control-file'}}) }}
+                                            {{ form_errors(sponsorForm.logo) }}
+                                        </div>
+                                    </div>
 
-    <!-- Boutons -->
-    <div class="form-group row">
-        <div class="col-sm-12 text-right">
-            <button type="submit" class="btn btn-primary">Soumettre le sponsor</button>
-        </div>
-    </div>
+                                    <!-- Site web -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(sponsorForm.siteweb) }}</label>
+                                        <div class="col-sm-9">
+                                            {{ form_widget(sponsorForm.siteweb, {'attr': {'class': 'form-control', 'placeholder': 'Site web du sponsor'}}) }}
+                                            {{ form_errors(sponsorForm.siteweb) }}
+                                        </div>
+                                    </div>
 
-{{ form_end(sponsorForm) }}
+                                    <!-- Contact -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(sponsorForm.contact) }}</label>
+                                        <div class="col-sm-9">
+                                            {{ form_widget(sponsorForm.contact, {'attr': {'class': 'form-control', 'placeholder': 'Contact du sponsor'}}) }}
+                                            {{ form_errors(sponsorForm.contact) }}
+                                        </div>
+                                    </div>
+
+                                    <!-- Boutons -->
+                                    <div class="form-group row">
+                                        <div class="col-sm-12 text-right">
+                                            <button type="submit" class="btn btn-primary">Soumettre le sponsor</button>
+                                        </div>
+                                    </div>
+
+                                    {{ form_end(sponsorForm) }}
                                 </div>
                             </div>
                         </div>
@@ -295,5 +347,4 @@
     <link href="{{ asset('back-office/options/optionswitch.css') }}" rel="stylesheet">
     <script src="{{ asset('back-office/options/optionswitcher.js') }}"></script>
 </body>
-
 </html>
