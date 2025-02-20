@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reset your password{% endblock %}
+
+{% block body %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novena - Health Care & Medical Template</title>
+    <link rel="stylesheet" href="{{ asset('Front/css/style.css') }}">
+	<link rel="stylesheet" href="{{ asset('Front/plugins/bootstrap/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/icofont/icofont.min.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/slick-carousel/slick/slick.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/slick-carousel/slick/slick-theme.css') }}">
+
+<link rel="stylesheet" href="{{ asset('Front/css/style.css') }}">
+
+</head>
+
+    {% for flash_error in app.flashes('reset_password_error') %}
+        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+    {% endfor %}
+     <header>
+          <div class="logo-container">
+    <div class="row">
+        <div class="col-12 text-left">
+            <img src="{{ asset('Front/images/innova.png') }}" alt="InnovaHealth Logo" class="img-fluid mb-4" style="max-width: 400px;">
+        </div>
+    </div>
+    <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-10">
+                    <div class="appoinment-wrap mt-5 mt-lg-0">
+                        <h2 class="mb-2 title-color">Reinitialiser votre mot de passe</h2>
+
+    {{ form_start(resetForm ,{'attr':{'novalidate':'novalidate'}} )}}
+     <div class="form-group">
+        {{ form_row(resetForm.plainPassword) }}
+        {{ form_errors(resetForm.plainPassword) }}
+        
+        </div>
+        
+        <button type="submit" class="btn btn-main btn-round-full">Reinitialiser mot de passe</button>
+    {{ form_end(resetForm) }}
+{% endblock %}
+{% block javascripts %}
+    
+
+        <script src="{{ asset('Front/js/jquery-3.3.1.min.js') }}"></script>
+	<script src="{{ asset('Front/js/popper.min.js') }}"></script>
+	<script src="{{ asset('Front/js/bootstrap.min.js') }}"></script>
+	<script src="{{ asset('Front/js/owl.carousel.min.js') }}"></script>
+	<script src="{{ asset('Front/js/jquery.magnific-popup.min.js') }}"></script>
+	<script src="{{ asset('Front/js/jquery.easing.1.3.js') }}"></script>
+	<script src="{{ asset('Front/js/isotope.pkgd.min.js') }}"></script>
+	<script src="{{ asset('Front/js/slicknav.min.js') }}"></script>
+	<script src="{{ asset('Front/js/jquery.nicescroll.min.js') }}"></script>
+	<script src="{{ asset('Front/js/main.js') }}"></script>
+    
+{% endblock %}
