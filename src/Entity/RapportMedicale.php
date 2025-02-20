@@ -27,12 +27,8 @@ class RapportMedicale
     )]
     private ?string $prescription = null;
 
-    #[ORM\Column(type: "datetime")]
-    #[Assert\NotNull(message: "La date de création ne peut pas être vide.")]
-    #[Assert\LessThanOrEqual(
-        "now",
-        message: "La date de création ne peut pas être dans le futur."
-    )]
+    #[ORM\Column(type: "datetime" ,nullable:true)]
+    
     private ?\DateTimeInterface $created = null;
 
     #[ORM\Column(length: 255, nullable: true)]
@@ -129,7 +125,7 @@ class RapportMedicale
         return $this->created;
     }
 
-    public function setCreated(\DateTimeInterface $created): self
+    public function setCreated(?\DateTimeInterface $created): self
     {
         $this->created = $created;
         return $this;

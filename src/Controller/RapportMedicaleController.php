@@ -2,10 +2,12 @@
 
 namespace App\Controller;
 
+use App\Entity\DossierMedicale;
 use App\Entity\RapportMedicale;
 use App\Form\RapportMedicaleType;
 use App\Repository\RapportMedicaleRepository;
 use App\Repository\DossierMedicaleRepository;
+use DateTime;
 use Symfony\Component\String\Slugger\SluggerInterface;
 
 use Doctrine\Persistence\ManagerRegistry;
@@ -15,6 +17,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Component\Validator\Constraints\Date;
+
 class RapportMedicaleController extends AbstractController
 {
     #[Route('/rapportMedicale', name: 'app_rapportMedicale')]
@@ -24,8 +28,8 @@ class RapportMedicaleController extends AbstractController
             'controller_name' => 'RapportMedicaleController',
         ]);
     }
-    #[Route('/add_RapportMedicale', name: 'add_RapportMedicale')]
-    public function Add(Request $request, ManagerRegistry $doctrine, SluggerInterface $slugger): Response
+    #[Route('/add_RapportMedicale/{id}', name: 'add_RapportMedicale' )]
+    public function Add(Request $request, ManagerRegistry $doctrine, SluggerInterface $slugger, DossierMedicale $dossierMedicale): Response
     {
         $RapportMedicale = new RapportMedicale();
         $form = $this->createForm(RapportMedicaleType::class, $RapportMedicale);
@@ -33,7 +37,9 @@ class RapportMedicaleController extends AbstractController
         $form->handleRequest($request);
     
         if ($form->isSubmitted() && $form->isValid()) {
-            // Gestion du fichier joint
+            $RapportMedicale->setDossierMedicale($dossierMedicale);
+            $RapportMedicale->setCreated(new DateTime());
+
             $fichierJointFile = $form->get('fichierJoint')->getData();
             if ($fichierJointFile) {
                 $originalFilename = pathinfo($fichierJointFile->getClientOriginalName(), PATHINFO_FILENAME);
@@ -55,7 +61,7 @@ class RapportMedicaleController extends AbstractController
             $em->persist($RapportMedicale);
             $em->flush();
     
-            return $this->redirectToRoute('add_RapportMedicale');
+            return $this->redirectToRoute('show_dossier' , ['id'=>$dossierMedicale->getId()]);
         }
     
         return $this->render('rapportMedicale/frontadd.html.twig', [
@@ -94,7 +100,7 @@ class RapportMedicaleController extends AbstractController
         ]) ;
     }
 
-    #[Route('/delete_adh/{id}', name: 'delete_rap')]
+    #[Route('/delete_adh/{id}', name: 'delete_adh')]
     public function Delete($id,RapportMedicaleRepository $repository , ManagerRegistry $doctrine) : Response {
         $RapportMedicale=$repository->find($id) ;
         $em=$doctrine->getManager() ;
@@ -103,7 +109,7 @@ class RapportMedicaleController extends AbstractController
         return $this->redirectToRoute("afficher_rapportMedicale") ;
 
     }
-    #[Route('/update_adh/{id}', name: 'update_rap')]
+    #[Route('/update_adh/{id}', name: 'update_adh')]
     function update(RapportMedicaleRepository $repo,$id,Request $request , ManagerRegistry $doctrine){
         $RapportMedicale = $repo->find($id) ;
         $form=$this->createForm(RapportMedicaleType::class,$RapportMedicale) ;

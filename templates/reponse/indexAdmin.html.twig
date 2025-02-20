@@ -19,7 +19,9 @@
     {% for response in Reponse %}
     <div class="card mb-3">
         <div class="card-body">
-            <h6 class="card-subtitle mb-2 text-muted">Réclamation: {{ response.reclamations.name }}</h6>
+            <h6 class="card-subtitle mb-2 text-muted">Réclamation: <a href="{{ path('afficher_reclamation', {'search': response.reclamations.name}) }}">
+    {{ response.reclamations.name }}
+</a></h6>
             <p class="card-text">contenu de     Reponse: {{ response.contenuReponse }}</p>
             <h7 class="card-subtitle mb-2 text-muted">date: {{ response.date|date('d-m-Y') }}</h7>
 

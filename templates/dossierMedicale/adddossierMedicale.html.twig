@@ -1,9 +1,10 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}DossierMedicale {% endblock %}
+{% block title %}DossierMedicale | Écotourisme{% endblock %}
 
 
 {% block body %}
+    {% form_theme form 'bootstrap_4_layout.html.twig' %}
     
     <div class="content-page">
         <div class="content">
@@ -34,89 +35,15 @@
                             <div class="card-body">
                                 <h5 class="card-title">Add Dossier</h5>
                                 {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
-                                    <!-- GroupeSanguin -->
-                                    <div class="form-group row">
-                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.GroupeSanguin) }}</label>
-                                        <div class="col-sm-9">
-                                            {{ form_widget(form.GroupeSanguin, {'attr': {'class': 'form-control', 'placeholder': 'GroupeSanguin'}}) }}
-                                            {% if form_errors(form.GroupeSanguin) is not empty %}
-                                                <small class="form-text text-muted">{{ form_errors(form.GroupeSanguin) }}</small>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                     <!-- Image -->
-                                    <div class="form-group row">
-    <label class="col-sm-3 col-form-label text-right">{{ form_label(form.image) }}</label>
-    <div class="col-sm-9">
-        {{ form_widget(form.image, {'attr': {'class': 'form-control'}}) }}
-        {% if form_errors(form.image) is not empty %}
-            <small class="form-text text-danger">{{ form_errors(form.image) }}</small>
-        {% endif %}
-    </div>
-</div>
-
-                            
-                                    <!--date creation -->
-<div class="form-group row">
-    <label class="col-sm-3 col-form-label text-right">{{ form_label(form.datecreation) }}</label>
-    <div class="col-sm-3">
-        {{ form_widget(form.datecreation, {'attr': {'class': 'form-control'}}) }}
-        {% if form_errors(form.datecreation) is not empty %}
-            <small class="form-text text-danger">{{ form_errors(form.datecreation) }}</small>
-        {% endif %}
-    </div>
-</div>
-
-                                    <!-- allergies -->
-                                    <div class="form-group row">
-                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.allergies) }}</label>
-                                        <div class="col-sm-9">
-                                            {{ form_widget(form.allergies, {'attr': {'class': 'form-control', 'placeholder': 'Allergies'}}) }}
-                                            {% if form_errors(form.allergies) is not empty %}
-                                                <small class="form-text text-muted">{{ form_errors(form.allergies) }}</small>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-
-                                    <!-- antecedents Medecaux-->
-                                    <div class="form-group row">
-                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.antecedentsMedecaux) }}</label>
-                                        <div class="col-sm-9">
-                                            {{ form_widget(form.antecedentsMedecaux, {'attr': {'class': 'form-control', 'placeholder': 'Antecedents Medecaux'}}) }}
-                                            {% if form_errors(form.antecedentsMedecaux) is not empty %}
-                                                <small class="form-text text-muted">{{ form_errors(form.antecedentsMedecaux) }}</small>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-
-                                   <!--traitements Actuels -->
-                                    <div class="form-group row">
-                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.traitementsActuels) }}</label>
-                                        <div class="col-sm-9">
-                                            {{ form_widget(form.traitementsActuels, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Traitements Actuels'}}) }}
-                                            {% if form_errors(form.traitementsActuels) is not empty %}
-                                                <small class="form-text text-muted">{{ form_errors(form.traitementsActuels) }}</small>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                    <!--notes -->
-                                    <div class="form-group row">
-                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.notes) }}</label>
-                                        <div class="col-sm-9">
-                                            {{ form_widget(form.notes, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'notes'}}) }}
-                                            {% if form_errors(form.notes) is not empty %}
-                                                <small class="form-text text-muted">{{ form_errors(form.notes) }}</small>
-                                            {% endif %}
-                                        </div>
-                                    </div>
-                                    <!-- Boutons -->
-                                    <div class="form-group row">
-                                        <div class="col-sm-12 text-right">
-                                            <button type="submit" class="btn btn-primary">Ajouter</button>
-                                         <button type="button" class="btn btn-secondary" onclick="window.location.href='{{ path('app_front') }}'">Annuler</button>
-                                        </div>
-                                    </div>
+                                    <!-- Prescription de votre formulaire ici -->
                                 {{ form_end(form) }}
                             </div>
                         </div>
+                    </div>
+                </div>
+                <!-- Fin prescription du formulaire -->
+                
+            </div>
+        </div>
+    </div>
 {% endblock %}

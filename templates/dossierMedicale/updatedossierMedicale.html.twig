@@ -34,8 +34,11 @@
                             <div class="card-body">
                                 <h5 class="card-title">update un DossierMedicale</h5>
                                 {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
-                                    <!-- Contenu de votre formulaire ici -->
-                                {{ form_end(form) }}
+{{ form_widget(form) }}                              
+
+
+    <button type="submit" class="btn btn-success" >update</button>
+  {{ form_end(form) }}
                             </div>
                         </div>
                     </div>

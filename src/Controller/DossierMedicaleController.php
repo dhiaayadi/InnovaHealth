@@ -7,6 +7,8 @@ use App\Entity\RapportMedicale;
 use App\Form\DossierMedicaleType;
 use App\Form\RapportMedicaleType;
 use App\Repository\DossierMedicaleRepository;
+use DateTime;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -24,18 +26,21 @@ class DossierMedicaleController extends AbstractController
 {
 
 
-    #[Route('app_front', name: 'app_front')]
-    public function indexfronte(): Response
-    {
-        return $this->render('base.html.twig', [
-            'controller_name' => 'DossierMedicaleController',
-        ]);
-    }
+
     #[Route('/indexx', name: 'app_indexx')]
     public function indexx(): Response
     {
 
         return $this->render('client/index.html.twig');
+    }
+
+    
+    #[Route('/show/{id}', name: 'show_dossier')]
+    public function show(DossierMedicale $dossierMedicale , ): Response
+    {
+
+        return $this->render('dossierMedicale/show.html.twig',
+        [ "dossierMedicale"=>$dossierMedicale  ]);
     }
     #[Route('/dossierMedicale', name: 'app_dossierMedicale')]
     public function index(): Response
@@ -48,8 +53,9 @@ class DossierMedicaleController extends AbstractController
 
     public function Add(Request  $request , ManagerRegistry $doctrine ,SluggerInterface $slugger, SessionInterface $session) : Response {
 
-        $dossierMedicale =  new DossierMedicale() ;
-        $form =  $this->createForm(DossierMedicaleType::class,$dossierMedicale) ;
+        $DossierMedicale =  new DossierMedicale() ;
+        $form =  $this->createForm(DossierMedicaleType::class,$DossierMedicale) ;
+        $form->add('Ajouter' , SubmitType::class) ;
         $form->handleRequest($request) ;
 
 
@@ -58,10 +64,6 @@ class DossierMedicaleController extends AbstractController
 
 
         if($form->isSubmitted()&& $form->isValid()){
-            if ($dossierMedicale->getDatecreation() === null) {
-                $dossierMedicale->setDatecreation(new \DateTime());
-            }
-
             $brochureFile = $form->get('image')->getData();
             //$file =$DossierMedicale->getImage();
             $originalFilename = pathinfo($brochureFile->getClientOriginalName(), PATHINFO_FILENAME);
@@ -73,21 +75,26 @@ class DossierMedicaleController extends AbstractController
                 $this->getParameter('upload_directory'),
                 $newFilename
             );
-            $dossierMedicale->setImage(($newFilename));
+            $DossierMedicale->setImage(($newFilename));
 
 
               // Censure du contenu du rapportMedicale
+        
+
+
+                $DossierMedicale->setDatecreation(new DateTime('now'));
+
             $em= $doctrine->getManager() ;
-            $em->persist($dossierMedicale);
+            $em->persist($DossierMedicale);
             $em->flush();
-            $dossierMedicaleName = $dossierMedicale->getGroupeSanguin();
+            $dossierMedicaleName = $DossierMedicale->getGroupeSanguin();
 
         // Créer le message de notification
         $notificationMessage = "L'ajout a été effectué pour cet utilisateur, nom de la dossierMedicale : $dossierMedicaleName";
 
         
 
-            return $this ->redirectToRoute('add_dossierMedicale') ;
+            return $this ->redirectToRoute('afficher_dossierMedicale') ;
         }
         return $this->render('dossierMedicale/adddossierMedicale.html.twig' , [
             'form' => $form->createView()
@@ -131,7 +138,7 @@ public function AfficheDossierMedicaleAdmin(DossierMedicaleRepository $repo, Pag
     ]);
 }
 
-    #[Route('/delete_ab/{id}', name: 'delete_dos')]
+    #[Route('/delete_ab/dossier/{id}', name: 'delete_ab_dossier')]
     public function Delete($id,DossierMedicaleRepository $repository , ManagerRegistry $doctrine) : Response {
         $DossierMedicale=$repository->find($id) ;
         $em=$doctrine->getManager() ;
@@ -140,13 +147,11 @@ public function AfficheDossierMedicaleAdmin(DossierMedicaleRepository $repo, Pag
         return $this->redirectToRoute("afficher_dossierMedicale") ;
 
     }
-    #[Route('/update_dos/{id}', name: 'update_dos')]
-    function update(DossierMedicaleRepository $repo, $id, Request $request, ManagerRegistry $doctrine, SluggerInterface $slugger): Response
+    #[Route('/update_ab/dossier/{id}', name: 'update_ab_dossier')]
+    function update(  Request $request, EntityManagerInterface $em, DossierMedicale $dossierMedicale ,SluggerInterface $slugger): Response
     {
-        $DossierMedicale = $repo->find($id);
-        $form = $this->createForm(DossierMedicaleType::class, $DossierMedicale);
-        $form->add('update', SubmitType::class);
-        $form->handleRequest($request);
+         $form = $this->createForm(DossierMedicaleType::class, $dossierMedicale);
+         $form->handleRequest($request) ;
     
         if ($form->isSubmitted() && $form->isValid()) {
             $brochureFile = $form->get('image')->getData();
@@ -157,10 +162,9 @@ public function AfficheDossierMedicaleAdmin(DossierMedicaleRepository $repo, Pag
                 $this->getParameter('upload_directory'),
                 $newFilename
             );
-            $DossierMedicale->setImage($newFilename);
-    
-            $em = $doctrine->getManager();
-            $em->flush();
+            $dossierMedicale->setImage($newFilename);
+            
+             $em->flush();
     
             return $this->redirectToRoute('afficher_dossierMedicale');
         }

@@ -25,17 +25,12 @@ class RapportMedicaleType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('dossierMedicale', EntityType::class, [
-                'class' => DossierMedicale::class,
-                'choice_label' => 'groupeSanguin',
-            ])
+           
             ->add('prescription')
             
            
             
-            ->add('created', DateTimeType::class, [
-                'widget' => 'single_text'
-            ])
+          
             ->add('diagnostic', TextType::class, [
                 'label' => 'Diagnostic',
                 'required' => false, // Rend le champ facultatif

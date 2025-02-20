@@ -36,7 +36,9 @@
                             <div class="card-body">
                                 <h5 class="card-title">Ajouter votre eponse</h5>
                                 {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
-                                    <!-- Contenu de votre formulaire ici -->
+                                    {{ form_row(form) }}
+
+                                <button type="submit" class="btn btn-success">Envoyer </button>
                                 {{ form_end(form) }}
                             </div>
                         </div>

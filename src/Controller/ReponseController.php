@@ -2,9 +2,12 @@
 
 namespace App\Controller;
 
+use App\Entity\Reclamation;
 use App\Entity\Reponse;
 use App\Form\ReponseType;
 use App\Repository\ReponseRepository;
+use DateTime;
+use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -21,24 +24,45 @@ class ReponseController extends AbstractController
             'controller_name' => 'ReponseController',
         ]);
     }
-    #[Route('/add_Reponse', name: 'add_Reponse')]
+    #[Route('/add_Reponse/{id}', name: 'add_Reponse')]
 
-    public function Add(Request  $request , ManagerRegistry $doctrine ) : Response {
+    public function Add(Request  $request ,Reclamation $reclamation, EntityManagerInterface $em ) : Response {
         $Reponse =  new Reponse() ;
         $form =  $this->createForm(ReponseType::class,$Reponse) ;
-        $form->add('Ajouter' , SubmitType::class) ;
-        $form->handleRequest($request) ;
+         $form->handleRequest($request) ;
         if($form->isSubmitted()&& $form->isValid()){
-            $Reponse = $form->getData();
-            $em= $doctrine->getManager() ;
+            $Reponse->setDate(new DateTime('now'));
+            $reclamation->setDateResolution(new DateTime(('now')));
+            $Reponse->setReclamations($reclamation);
             $em->persist($Reponse);
             $em->flush();
-            return $this ->redirectToRoute('add_Reponse') ;
+            return $this ->redirectToRoute('afficher_reclamation') ;
         }
         return $this->render('reponse/frontadd.html.twig' , [
             'form' => $form->createView()
         ]) ;
     }
+
+
+    #[Route('/edit/{id}', name: 'edit_Reponse')]
+
+    public function edit(Request  $request ,Reponse $Reponse, EntityManagerInterface $em ) : Response {
+         $form =  $this->createForm(ReponseType::class,$Reponse) ;
+         $form->handleRequest($request) ;
+        if($form->isSubmitted()&& $form->isValid()){
+            $Reponse->setDate(new DateTime('now'));
+          //  $reclamation->setDateResolution(new DateTime(('now')));
+          //  $Reponse->setReclamations($reclamation);
+            $em->persist($Reponse);
+            $em->flush();
+            return $this ->redirectToRoute('afficher_reclamation') ;
+        }
+        return $this->render('reponse/frontadd.html.twig' , [
+            'form' => $form->createView()
+        ]) ;
+    }
+
+
 
     #[Route('/afficher_reponse', name: 'afficher_reponse')]
     public function AfficheReponse (ReponseRepository $repo ,PaginatorInterface $paginator ,Request $request     ): Response
@@ -75,6 +99,7 @@ class ReponseController extends AbstractController
     public function Delete($id,ReponseRepository $repository , ManagerRegistry $doctrine) : Response {
         $Reponse=$repository->find($id) ;
         $em=$doctrine->getManager() ;
+        $Reponse->getReclamations()->setDateResolution(null);
         $em->remove($Reponse);
         $em->flush();
         return $this->redirectToRoute("afficher_reponseAdmin") ;
@@ -91,7 +116,7 @@ class ReponseController extends AbstractController
             $Reponse = $form->getData();
             $em=$doctrine->getManager() ;
             $em->flush();
-            return $this ->redirectToRoute('afficher_reponseAdmin') ;
+            return $this ->redirectToRoute('afficher_reclamation') ;
         }
         return $this->render('reponse/update.html.twig' , [
             'form' => $form->createView()

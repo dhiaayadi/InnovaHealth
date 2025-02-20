@@ -20,9 +20,10 @@ class Reponse
     #[ORM\ManyToOne(inversedBy: 'reponses')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Reclamation $reclamations = null;
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
 
-#[Assert\GreaterThan("now", message: "La date doit être postérieure à aujourd'hui")]
+
+
+    #[ORM\Column(type: Types::DATE_MUTABLE ,nullable:true)]
     private ?\DateTimeInterface $date = null;
 
     
@@ -62,7 +63,7 @@ class Reponse
         return $this->date;
     }
 
-    public function setDate(\DateTimeInterface $date): self
+    public function setDate(?\DateTimeInterface $date): self
     {
         $this->date = $date;
 

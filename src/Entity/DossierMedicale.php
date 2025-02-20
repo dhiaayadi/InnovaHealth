@@ -9,8 +9,6 @@ use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 use App\Repository\CategorieRepository;
-
-
 #[ORM\Entity(repositoryClass: DossierMedicaleRepository::class)]
 class   DossierMedicale
 {
@@ -18,13 +16,31 @@ class   DossierMedicale
     #[ORM\GeneratedValue]
     #[ORM\Column]
     private ?int $id = null;
- 
-    #[Assert\NotBlank(message:"Veuillez saisir la date de création.")]
-    #[ORM\Column(type: Types::DATETIME_MUTABLE)]
+
+   
+
+
+    
+    #[ORM\Column(type: Types::DATE_MUTABLE)]
+      
     private ?\DateTimeInterface $datecreation = null;
+    
+
+   
+   
+   
+
+    
+
+
+   
+  
 
     #[ORM\OneToMany(mappedBy: 'dossierMedicale', targetEntity: RapportMedicale::class, orphanRemoval: true)]
     private Collection $rapportMedicales;
+
+
+    
 
     #[ORM\Column(length: 255)]
     #[Assert\NotBlank(message: "Le groupe sanguin ne peut pas être vide.")]
@@ -156,6 +172,9 @@ public function setNotes(?string $notes): self
         return $this;
     }
    
+
+   
+
     
     
 
@@ -218,7 +237,8 @@ public function setNotes(?string $notes): self
         return $this;
     }
 
-   
+
+     
 
     
 

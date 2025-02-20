@@ -1,0 +1,93 @@
+{% extends 'base.html.twig' %}
+
+{% block  body%}
+<div class="content-page">
+    <div class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+ 
+                            <!-- Formulaire de recherche -->
+                           
+                            <!-- Fin du formulaire de recherche -->
+
+                            <!-- Tableau des dossierMedicale filtrées -->
+                             <div class="card mb-3">
+                                <div class="card-body">
+                                    <h5 class="card-subtitle mb-2 text-muted">GRP Sanguin: {{ dossierMedicale.groupeSanguin }}</h5>
+                                    <h7 class="card-subtitle mb-2 text-muted">Créé le: {{ dossierMedicale.datecreation|date('d-m-Y') }}</h7>
+                                    <img src="{{ asset('uploads/' ~ dossierMedicale.image) }}" style="width:80px; height:80px;" />
+                                    <div class="mt-3">
+                                        <p class="card-text"><strong>Allergies:</strong> {{ dossierMedicale.allergies ?? 'Non renseigné' }}</p>
+                                        <p class="card-text"><strong>Antécédents médicaux:</strong> {{ dossierMedicale.antecedentsMedecaux ?? 'Non renseigné' }}</p>
+                                        <p class="card-text"><strong>Traitements actuels:</strong> {{ dossierMedicale.traitementsActuels ?? 'Non renseigné' }}</p>
+                                        <p class="card-text"><strong>Notes:</strong> {{ dossierMedicale.notes ?? 'Non renseigné' }}</p>
+                                    </div>
+                                    <!-- Formulaire d'envoi de message -->
+                                   
+
+                                    <div class="btn-group mt-3" role="group" aria-label="Actions">
+                                         <a href="{{ path('update_ab_dossier', {'id': dossierMedicale.id}) }}" class="btn btn-primary">Modifier</a>
+                                         <a href="{{ path('delete_ab_dossier', {'id': dossierMedicale.id}) }}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce dossier médical ?');">Supprimer</a>
+                                        </div><br><br>
+                                        <a href="{{ path ('add_RapportMedicale' , {'id':dossierMedicale.id}) }}" class="btn btn-success">Ajouter un rapport</a>
+
+                                </div>
+                            </div>
+                             <!-- Fin du tableau des dossierMedicale filtrées -->
+                             <hr>
+                                        <h1 class="text-center">Listes des rapports medicale</h1>
+                                        <hr>
+ 
+
+
+                            <div class="card">
+                            <div class="row">
+                                {% for response in dossierMedicale.rapportMedicales %}
+                                <div class="col-12">
+                                    <div class="card mb-3">
+    <div class="card-body">
+        <h6 class="card-subtitle mb-2 text-muted">dossierMedicale: {{ response.dossierMedicale.groupeSanguin }}</h6>
+        <h7 class="card-subtitle mb-2 text-muted">Created: {{ response.created|date('d-m-Y') }}</h7>
+     <h5 class="card-title">prescription: {{ response.prescription }}</h5>
+     <div class="mt-3">
+        <p class="card-text"><strong>Diagnostic:</strong> {{ response.diagnostic ?? 'Non renseigné' }}</p>
+        <p class="card-text"><strong>Notes du médecin:</strong> {{ response.notesMedcin ?? 'Non renseigné' }}</p>
+        <p class="card-text"><strong>Fichier joint:</strong>
+            {% if response.fichierJoint %}
+                <!-- Lien de téléchargement du fichier joint -->
+                <a href="{{ asset('uploads/' ~ response.fichierJoint) }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                    <i class="fas fa-download"></i> Télécharger
+                </a>
+            {% else %}
+                <span class="text-muted">Aucun fichier joint</span>
+            {% endif %}
+        </p>
+    </div>
+       
+        
+        
+      
+       
+        
+       
+    </div>
+</div></div>
+{% endfor %}
+                            
+                            </div>
+                            </div>
+
+
+
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

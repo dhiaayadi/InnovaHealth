@@ -7,6 +7,7 @@ use App\Entity\Reponse;
 use App\Form\ReclamationType;
 use App\Form\ReponseType;
 use App\Repository\ReclamationRepository;
+use DateTime;
 use Doctrine\Persistence\ManagerRegistry;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\Extension\Core\Type\SubmitType;
@@ -52,19 +53,31 @@ class ReclamationController extends AbstractController
 
 
         if($form->isSubmitted()&& $form->isValid()){
+            $brochureFile = $form->get('image')->getData();
+            //$file =$Reclamation->getImage();
+            $originalFilename = pathinfo($brochureFile->getClientOriginalName(), PATHINFO_FILENAME);
+            //$uploads_directory = $this->getParameter('upload_directory');
+            $safeFilename = $slugger->slug($originalFilename);
+            $newFilename = $safeFilename.'-'.uniqid().'.'.$brochureFile->guessExtension();
+            //$fileName = md5(uniqid()).'.'.$file->guessExtension();
+            $brochureFile->move(
+                $this->getParameter('upload_directory'),
+                $newFilename
+            );
+            $Reclamation->setImage(($newFilename));
+
+            $Reclamation->setDateSoumission(new DateTime());
+           
+
+
             
             $em= $doctrine->getManager() ;
             $em->persist($Reclamation);
             $em->flush();
-            $reclamationName = $Reclamation->getName();
+ 
+       
 
-        // Créer le message de notification
-        $notificationMessage = "L'ajout a été effectué pour cet utilisateur, nom de la réclamation : $reclamationName";
-
-        // Ajouter la notification à la session flash
-        $session->getFlashBag()->add('success', $notificationMessage);
-
-            return $this ->redirectToRoute('add_reclamation') ;
+            return $this ->redirectToRoute('afficher_reclamationFront') ;
         }
         return $this->render('reclamation/addreclamations.html.twig' , [
             'form' => $form->createView()
@@ -117,6 +130,15 @@ class ReclamationController extends AbstractController
         return $this->redirectToRoute("afficher_reclamationFront") ;
 
     }
+    #[Route('/delete_ab/{id}/admin', name: 'delete_abadmin')]
+    public function Deleteadmin($id,ReclamationRepository $repository , ManagerRegistry $doctrine) : Response {
+        $Reclamation=$repository->find($id) ;
+        $em=$doctrine->getManager() ;
+        $em->remove($Reclamation);
+        $em->flush();
+        return $this->redirectToRoute("afficher_reclamation") ;
+
+    }
     #[Route('/update_ab/{id}', name: 'update_ab')]
     function update(ReclamationRepository $repo,$id,Request $request , ManagerRegistry $doctrine,SluggerInterface $slugger){
         $Reclamation = $repo->find($id) ;
@@ -124,6 +146,18 @@ class ReclamationController extends AbstractController
         $form->add('update' , SubmitType::class) ;
         $form->handleRequest($request) ;
         if($form->isSubmitted()&& $form->isValid()){
+            $brochureFile = $form->get('image')->getData();
+            //$file =$Reclamation->getImage();
+            $originalFilename = pathinfo($brochureFile->getClientOriginalName(), PATHINFO_FILENAME);
+            //$uploads_directory = $this->getParameter('upload_directory');
+            $safeFilename = $slugger->slug($originalFilename);
+            $newFilename = $safeFilename.'-'.uniqid().'.'.$brochureFile->guessExtension();
+            //$fileName = md5(uniqid()).'.'.$file->guessExtension();
+            $brochureFile->move(
+                $this->getParameter('upload_directory'),
+                $newFilename
+            );
+            $Reclamation->setImage(($newFilename));
 
             $Reclamation = $form->getData();
             $em=$doctrine->getManager() ;

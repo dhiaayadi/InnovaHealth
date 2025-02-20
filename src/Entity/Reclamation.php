@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use phpDocumentor\Reflection\Types\Nullable;
 use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity(repositoryClass: ReclamationRepository::class)]
@@ -20,11 +21,14 @@ class Reclamation
    
 
 
-    #[ORM\Column(type: Types::DATE_MUTABLE)]
+    #[ORM\Column(type: Types::DATE_MUTABLE , nullable:true)]
    
    
-    #[Assert\GreaterThan("now", message: "La date doit être postérieure à aujourd'hui")]
-    private ?\DateTimeInterface $dateSoumission = null;
+     private ?\DateTimeInterface $dateSoumission = null;
+    #[ORM\Column(type: Types::DATE_MUTABLE , nullable:true)]
+     private ?\DateTimeInterface $dateResolution = null;
+   
+    
 
     #[ORM\Column(length: 255)]
     #[Assert\NotNull (message: "Il faut remplire ce chemp")]
@@ -44,7 +48,8 @@ class Reclamation
     #[Assert\NotNull (message: "Il faut remplire ce chemp")]
     private ?string $Name = null;
 
-
+    #[ORM\Column(length: 255)]
+    private ?string $image = null;
 
     public function __construct()
     {
@@ -56,7 +61,17 @@ class Reclamation
         return $this->id;
     }
 
- 
+    public function getDateResolution(): ?\DateTimeInterface
+    {
+        return $this->dateResolution;
+    }
+
+    public function setDateResolution(?\DateTimeInterface $dateResolution): self
+    {
+        $this->dateResolution = $dateResolution;
+        return $this;
+    }
+
 
 
     public function getDateSoumission(): ?\DateTimeInterface
@@ -146,6 +161,16 @@ class Reclamation
         return $this;
     }
 
-    
+    public function getImage(): ?string
+    {
+        return $this->image;
+    }
+
+    public function setImage(string $image): self
+    {
+        $this->image = $image;
+
+        return $this;
+    }
     
 }

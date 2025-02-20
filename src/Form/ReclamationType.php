@@ -22,21 +22,27 @@ class ReclamationType extends AbstractType
     {
         $builder
            ->add('name')
-           ->add('dateSoumission')
-           
+    //       ->add('dateSoumission')
+      //     ->add('dateResolution')
             
             ->add('commentaire')
             
             ->add('type', ChoiceType::class, [
-                'label' => 'Choisissez un type',
+                'label' => 'Type de réclamation',
                 'choices' => [
-                    'Type un' => 'Type un',
-                    'Type deux' => 'Type deux',
-                    'Type trois' => 'Type trois',
-                    'Type quatre' => 'Type quatre',
+                    'Soins médicaux' => 'soins_medicaux',
+                    'Qualité du service' => 'qualite_service',
+                    'Administration' => 'administration',
+                    'Personnel' => 'personnel',
+                    'Équipements et infrastructures' => 'equipements',
+                    'Droits des patients' => 'droits_patients',
                 ],
+                'placeholder' => 'Sélectionnez un type', // Optionnel, ajoute un choix vide
+                'expanded' => false, // false = menu déroulant, true = boutons radio
+                'multiple' => false, // true si plusieurs choix possibles
             ])
-          
+            
+            ->add('image' , FileType::class, array('data_class' => null , 'label'=>"image") )
         ;
          
         

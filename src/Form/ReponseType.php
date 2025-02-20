@@ -18,11 +18,7 @@ class ReponseType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('reclamations',EntityType::class,  [
-                'class' => Reclamation::class,
-                'choice_label' => 'name',
-            ])
-            ->add('date')
+           
 
             
             ->add('contenuReponse')
