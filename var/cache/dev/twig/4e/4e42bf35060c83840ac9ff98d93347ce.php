@@ -1,0 +1,1137 @@
+<?php
+
+use Twig\Environment;
+use Twig\Error\LoaderError;
+use Twig\Error\RuntimeError;
+use Twig\Extension\CoreExtension;
+use Twig\Extension\SandboxExtension;
+use Twig\Markup;
+use Twig\Sandbox\SecurityError;
+use Twig\Sandbox\SecurityNotAllowedTagError;
+use Twig\Sandbox\SecurityNotAllowedFilterError;
+use Twig\Sandbox\SecurityNotAllowedFunctionError;
+use Twig\Source;
+use Twig\Template;
+use Twig\TemplateWrapper;
+
+/* basefront.html.twig */
+class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
+{
+    private Source $source;
+    /**
+     * @var array<string, Template>
+     */
+    private array $macros = [];
+
+    public function __construct(Environment $env)
+    {
+        parent::__construct($env);
+
+        $this->source = $this->getSourceContext();
+
+        $this->parent = false;
+
+        $this->blocks = [
+            'title' => [$this, 'block_title'],
+            'css' => [$this, 'block_css'],
+            'body' => [$this, 'block_body'],
+            'js' => [$this, 'block_js'],
+        ];
+    }
+
+    protected function doDisplay(array $context, array $blocks = []): iterable
+    {
+        $macros = $this->macros;
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2 = $this->extensions["Symfony\\Bundle\\WebProfilerBundle\\Twig\\WebProfilerExtension"];
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2->enter($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "template", "basefront.html.twig"));
+
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "template", "basefront.html.twig"));
+
+        // line 1
+        yield "<!DOCTYPE html>
+
+<!--
+ // WEBSITE: https://themefisher.com
+ // TWITTER: https://twitter.com/themefisher
+ // FACEBOOK: https://www.facebook.com/themefisher
+ // GITHUB: https://github.com/themefisher/
+-->
+
+<html lang=\"en\">
+<head>
+
+  <!-- Basic Page Needs
+  ================================================== -->
+  <meta charset=\"utf-8\">
+  <title>";
+        // line 16
+        yield from $this->unwrap()->yieldBlock('title', $context, $blocks);
+        yield "</title>
+
+  <!-- Mobile Specific Metas
+  ================================================== -->
+  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">
+  <meta name=\"description\" content=\"Health Care Medical Html5 Template\">
+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">
+  <meta name=\"author\" content=\"Themefisher\">
+  <meta name=\"generator\" content=\"Themefisher Novena HTML Template v1.0\">
+
+  <!-- theme meta -->
+  <meta name=\"theme-name\" content=\"innovahealth\" />
+
+  <!-- Favicon -->
+  <link rel=\"shortcut icon\" type=\"image/x-icon\" href=\"";
+        // line 30
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/front-office/images/favicon.png"), "html", null, true);
+        yield "\" />
+";
+        // line 31
+        yield from $this->unwrap()->yieldBlock('css', $context, $blocks);
+        // line 43
+        yield "
+</head>
+
+<body id=\"top\">
+
+<header>
+\t<div class=\"header-top-bar\">
+\t\t<div class=\"container\">
+\t\t\t<div class=\"row align-items-center\">
+\t\t\t\t<div class=\"col-lg-6\">
+\t\t\t\t\t<ul class=\"top-bar-info list-inline-item pl-0 mb-0\">
+\t\t\t\t\t\t<li class=\"list-inline-item\"><a href=\"mailto:support@gmail.com\"><i class=\"icofont-support-faq mr-2\"></i>Aide@InnovaHealth.com</a></li>
+\t\t\t\t\t\t<li class=\"list-inline-item\"><i class=\"icofont-location-pin mr-2\"></i>Address Ta-134/A, New York, USA </li>
+\t\t\t\t\t</ul>
+\t\t\t\t</div>
+\t\t\t\t<div class=\"col-lg-6\">
+\t\t\t\t\t<div class=\"text-lg-right top-right-bar mt-2 mt-lg-0\">
+\t\t\t\t\t\t<a href=\"tel:+23-345-67890\">
+\t\t\t\t\t\t\t<span>Call Now : </span>
+\t\t\t\t\t\t\t<span class=\"h4\">+216-90-229-350</span>
+\t\t\t\t\t\t</a>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+\t<nav class=\"navbar navbar-expand-lg navigation\" id=\"navbar\">
+\t\t<div class=\"container\">
+        <div class=\"row align-items-center\">
+            <div class=\"col-lg-3\">
+                
+                    <img src=\"";
+        // line 74
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/logo1.png"), "html", null, true);
+        yield "\" alt=\"Logo\" class=\"img-fluid\">
+                </a>
+            </div>
+            <div class=\"col-lg-6 col-md-10 \">
+                <div class=\"appoinment-wrap mt-5 mt-lg-0\">
+
+\t\t\t<button class=\"navbar-toggler collapsed\" type=\"button\" data-toggle=\"collapse\" data-target=\"#navbarmain\"
+\t\t\t\taria-controls=\"navbarmain\" aria-expanded=\"false\" aria-label=\"Toggle navigation\">
+\t\t\t\t<span class=\"icofont-navigation-menu\"></span>
+\t\t\t</button>
+
+\t\t\t<div class=\"collapse navbar-collapse\" id=\"navbarmain\">
+\t\t\t\t<ul class=\"navbar-nav ml-auto\">
+\t\t\t\t\t<li class=\"nav-item active\"><a class=\"nav-link\" href=\"#\">Home</a></li>
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">About</a></li>
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"";
+        // line 89
+        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_formation_liste_front");
+        yield "\">Formations</a></li>
+
+\t\t\t\t\t<li class=\"nav-item dropdown\">
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown02\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Departement <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown02\">
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Departement</a></li>
+
+                    
+\t\t\t\t\t\t\t<li class=\"dropdown dropdown-submenu dropright\">
+\t\t\t\t\t\t\t\t<a class=\"dropdown-item dropdown-toggle\" href=\"#!\" id=\"dropdown0301\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Submenu</a>
+\t\t\t
+\t\t\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown0301\">
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 01</a></li>
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 02</a></li>
+\t\t\t\t\t\t\t\t</ul>
+\t\t\t\t\t\t\t</li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</li>
+\t\t\t\t\t<li class=\"nav-item dropdown\">
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown03\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Doctors <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown03\">
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Doctors</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Doctor Single</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Appoinment</a></li>
+
+\t\t\t\t\t\t\t<li class=\"dropdown dropdown-submenu dropleft\">
+\t\t\t\t\t\t\t\t<a class=\"dropdown-item dropdown-toggle\" href=\"#!\" id=\"dropdown0501\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Sub Menu</a>
+\t\t\t
+\t\t\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown0501\">
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 01</a></li>
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 02</a></li>
+\t\t\t\t\t\t\t\t</ul>
+\t\t\t\t\t\t\t</li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</li>
+
+\t\t\t\t\t<li class=\"nav-item dropdown\">
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown05\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Blog <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown05\">
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Blog with Sidebar</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Blog Single</a></li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</li>
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">Contact</a></li>
+\t\t\t\t</ul>
+\t\t\t</div>
+\t\t
+\t\t</div>
+\t</nav>
+</header>
+
+
+<!-- Slider Start -->
+<section class=\"banner\">
+\t<div class=\"container\">
+\t\t<div class=\"row\">
+\t\t\t<div class=\"col-lg-6 col-md-12 col-xl-7\">
+\t\t\t\t<div class=\"block\">
+\t\t\t\t\t<div class=\"divider mb-3\"></div>
+\t\t\t\t\t<span class=\"text-uppercase text-sm letter-spacing \">Total Health care solution</span>
+\t\t\t\t\t<h1 class=\"mb-3 mt-3\">Your most trusted health partner</h1>
+\t\t\t\t\t
+\t\t\t\t\t<p class=\"mb-4 pr-5\">A repudiandae ipsam labore ipsa voluptatum quidem quae laudantium quisquam aperiam maiores sunt fugit, deserunt rem suscipit placeat.</p>
+\t\t\t\t\t<div class=\"btn-container \">
+\t\t\t\t\t\t<a href=\"#\" target=\"_blank\" class=\"btn btn-main-2 btn-icon btn-round-full\">Make appoinment <i class=\"icofont-simple-right ml-2  \"></i></a>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+</section>
+<section class=\"features\">
+\t<div class=\"container\">
+\t\t<div class=\"row\">
+\t\t\t<div class=\"col-lg-12\">
+\t\t\t\t<div class=\"feature-block d-lg-flex\">
+\t\t\t\t\t<div class=\"feature-item mb-5 mb-lg-0\">
+\t\t\t\t\t\t<div class=\"feature-icon mb-4\">
+\t\t\t\t\t\t\t<i class=\"icofont-surgeon-alt\"></i>
+\t\t\t\t\t\t</div>
+\t\t\t\t\t\t<span>24 Hours Service</span>
+\t\t\t\t\t\t<h4 class=\"mb-3\">Online Appoinment</h4>
+\t\t\t\t\t\t<p class=\"mb-4\">Get ALl time support for emergency.We have introduced the principle of family medicine.</p>
+\t\t\t\t\t\t<a href=\"#\" class=\"btn btn-main btn-round-full\">Make a appoinment</a>
+\t\t\t\t\t</div>
+\t\t\t\t
+\t\t\t\t\t<div class=\"feature-item mb-5 mb-lg-0\">
+\t\t\t\t\t\t<div class=\"feature-icon mb-4\">
+\t\t\t\t\t\t\t<i class=\"icofont-ui-clock\"></i>
+\t\t\t\t\t\t</div>
+\t\t\t\t\t\t<span>Timing schedule</span>
+\t\t\t\t\t\t<h4 class=\"mb-3\">Working Hours</h4>
+\t\t\t\t\t\t<ul class=\"w-hours list-unstyled\">
+\t\t\t\t\t\t\t<li class=\"d-flex justify-content-between\">Sun - Wed : <span>8:00 - 17:00</span></li>
+\t\t\t\t\t\t\t<li class=\"d-flex justify-content-between\">Thu - Fri : <span>9:00 - 17:00</span></li>
+\t\t\t\t\t\t\t<li class=\"d-flex justify-content-between\">Sat - sun : <span>10:00 - 17:00</span></li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</div>
+\t\t\t\t
+\t\t\t\t\t<div class=\"feature-item mb-5 mb-lg-0\">
+\t\t\t\t\t\t<div class=\"feature-icon mb-4\">
+\t\t\t\t\t\t\t<i class=\"icofont-support\"></i>
+\t\t\t\t\t\t</div>
+\t\t\t\t\t\t<span>Emegency Cases</span>
+\t\t\t\t\t\t<h4 class=\"mb-3\">1-800-700-6200</h4>
+\t\t\t\t\t\t<p>Get ALl time support for emergency.We have introduced the principle of family medicine.Get Conneted with us for any urgency .</p>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+</section>
+
+
+<section class=\"section about\">
+\t<div class=\"container\">
+\t\t<div class=\"row align-items-center\">
+\t\t\t<div class=\"col-lg-4 col-sm-6\">
+\t\t\t\t<div class=\"about-img\">
+\t\t\t\t\t<img src=\"";
+        // line 211
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/img-1.jpg"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"";
+        // line 212
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/img-2.jpg"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid mt-4\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-4 col-sm-6\">
+\t\t\t\t<div class=\"about-img mt-4 mt-lg-0\">
+\t\t\t\t\t<img src=\"";
+        // line 217
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/img-3.jpg"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-4\">
+\t\t\t\t<div class=\"about-content pl-4 mt-4 mt-lg-0\">
+\t\t\t\t\t<h2 class=\"title-color\">Personal care <br>& healthy living</h2>
+\t\t\t\t\t<p class=\"mt-4 mb-5\">We provide best leading medicle service Nulla perferendis veniam deleniti ipsum officia dolores repellat laudantium obcaecati neque.</p>
+
+\t\t\t\t\t<a href=\"#\" class=\"btn btn-main-2 btn-round-full btn-icon\">Services<i class=\"icofont-simple-right ml-3\"></i></a>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+</section>
+<section class=\"cta-section \">
+\t<div class=\"container\">
+\t\t";
+        // line 233
+        yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
+        // line 236
+        yield "\t</div>
+</section>
+<section class=\"section clients\">
+\t<div class=\"container\">
+\t\t<div class=\"row justify-content-center\">
+\t\t\t<div class=\"col-lg-7\">
+\t\t\t\t<div class=\"section-title text-center\">
+\t\t\t\t\t<h2>Partners who support us</h2>
+\t\t\t\t\t<div class=\"divider mx-auto my-4\"></div>
+\t\t\t\t\t<p>Lets know moreel necessitatibus dolor asperiores illum possimus sint voluptates incidunt molestias nostrum laudantium. Maiores porro cumque quaerat.</p>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+
+\t<div class=\"container\">
+\t\t<div class=\"row clients-logo\">
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"";
+        // line 255
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/1.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"";
+        // line 260
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/2.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"";
+        // line 265
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/3.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"";
+        // line 270
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/4.png"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"";
+        // line 275
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/5.png"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"";
+        // line 280
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/6.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"";
+        // line 285
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/3.png"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"";
+        // line 290
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/4.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"";
+        // line 295
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/5.png"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"";
+        // line 300
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/6.png"), "html", null, true);
+        yield "\"alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+</section>
+<!-- footer Start -->
+<footer class=\"footer section gray-bg\">
+\t<div class=\"container\">
+\t\t<div class=\"row\">
+\t\t\t<div class=\"col-lg-4 mr-auto col-sm-6\">
+\t\t\t\t<div class=\"widget mb-5 mb-lg-0\">
+\t\t\t\t
+\t\t\t\t\t<div class=\"logo mb-4\">
+\t\t\t\t\t\t<img src=\"";
+        // line 314
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/logo1.png"), "html", null, true);
+        yield "\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t</div>
+\t\t\t\t\t<p>Tempora dolorem voluptatum nam vero assumenda voluptate, facilis ad eos obcaecati tenetur veritatis eveniet distinctio possimus.</p>
+
+\t\t\t\t\t<ul class=\"list-inline footer-socials mt-4\">
+\t\t\t\t\t\t<li class=\"list-inline-item\">
+\t\t\t\t\t\t\t<a href=\"https://www.facebook.com/themefisher\"><i class=\"icofont-facebook\"></i></a>
+\t\t\t\t\t\t</li>
+\t\t\t\t\t\t<li class=\"list-inline-item\">
+\t\t\t\t\t\t\t<a href=\"https://twitter.com/themefisher\"><i class=\"icofont-twitter\"></i></a>
+\t\t\t\t\t\t</li>
+\t\t\t\t\t\t<li class=\"list-inline-item\">
+\t\t\t\t\t\t\t<a href=\"https://www.pinterest.com/themefisher/\"><i class=\"icofont-linkedin\"></i></a>
+\t\t\t\t\t\t</li>
+\t\t\t\t\t</ul>
+\t\t\t\t</div>
+\t\t\t</div>
+
+\t\t\t<div class=\"col-lg-2 col-md-6 col-sm-6\">
+\t\t\t\t<div class=\"widget mb-5 mb-lg-0\">
+\t\t\t\t\t<h4 class=\"text-capitalize mb-3\">Department</h4>
+\t\t\t\t\t<div class=\"divider mb-4\"></div>
+
+\t\t\t\t\t<ul class=\"list-unstyled footer-menu lh-35\">
+\t\t\t\t\t\t<li><a href=\"#!\">Surgery </a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Wome's Health</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Radiology</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Cardioc</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Medicine</a></li>
+\t\t\t\t\t</ul>
+\t\t\t\t</div>
+\t\t\t</div>
+
+\t\t\t<div class=\"col-lg-2 col-md-6 col-sm-6\">
+\t\t\t\t<div class=\"widget mb-5 mb-lg-0\">
+\t\t\t\t\t<h4 class=\"text-capitalize mb-3\">Support</h4>
+\t\t\t\t\t<div class=\"divider mb-4\"></div>
+
+\t\t\t\t\t<ul class=\"list-unstyled footer-menu lh-35\">
+\t\t\t\t\t\t<li><a href=\"#!\">Terms & Conditions</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Privacy Policy</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Company Support </a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">FAQuestions</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Company Licence</a></li>
+\t\t\t\t\t</ul>
+\t\t\t\t</div>
+\t\t\t</div>
+
+\t\t\t<div class=\"col-lg-3 col-md-6 col-sm-6\">
+\t\t\t\t<div class=\"widget widget-contact mb-5 mb-lg-0\">
+\t\t\t\t\t<h4 class=\"text-capitalize mb-3\">Get in Touch</h4>
+\t\t\t\t\t<div class=\"divider mb-4\"></div>
+
+\t\t\t\t\t<div class=\"footer-contact-block mb-4\">
+\t\t\t\t\t\t<div class=\"icon d-flex align-items-center\">
+\t\t\t\t\t\t\t<i class=\"icofont-email mr-3\"></i>
+\t\t\t\t\t\t\t<span class=\"h6 mb-0\">Support Available for 24/7</span>
+\t\t\t\t\t\t</div>
+\t\t\t\t\t\t<h4 class=\"mt-2\"><a href=\"mailto:support@email.com\">Support@email.com</a></h4>
+\t\t\t\t\t</div>
+
+\t\t\t\t\t<div class=\"footer-contact-block\">
+\t\t\t\t\t\t<div class=\"icon d-flex align-items-center\">
+\t\t\t\t\t\t\t<i class=\"icofont-support mr-3\"></i>
+\t\t\t\t\t\t\t<span class=\"h6 mb-0\">Mon to Fri : 08:30 - 18:00</span>
+\t\t\t\t\t\t</div>
+\t\t\t\t\t\t<h4 class=\"mt-2\"><a href=\"tel:+23-345-67890\">+23-456-6588</a></h4>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+
+\t\t<div class=\"footer-btm py-4 mt-5\">
+\t\t\t<div class=\"row align-items-center justify-content-between\">
+\t\t\t\t<div class=\"col-lg-6\">
+\t\t\t\t\t<div class=\"copyright\">
+\t\t\t\t\t\tCopyright &copy; 2021, Designed &amp; Developed by <a href=\"https://themefisher.com/\">Themefisher</a>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t\t<div class=\"col-lg-6\">
+\t\t\t\t\t<div class=\"subscribe-form text-lg-right mt-5 mt-lg-0\">
+\t\t\t\t\t\t<form action=\"#\" class=\"subscribe\">
+\t\t\t\t\t\t\t<input type=\"text\" class=\"form-control\" placeholder=\"Your Email address\" required>
+\t\t\t\t\t\t\t<button type=\"submit\" class=\"btn btn-main-2 btn-round-full\">Subscribe</button>
+\t\t\t\t\t\t</form>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t</div>
+
+\t\t\t<div class=\"row\">
+\t\t\t\t<div class=\"col-lg-4\">
+\t\t\t\t\t<a class=\"backtop scroll-top-to\" href=\"#top\">
+\t\t\t\t\t\t<i class=\"icofont-long-arrow-up\"></i>
+\t\t\t\t\t</a>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+</footer>
+
+   
+";
+        // line 415
+        yield from $this->unwrap()->yieldBlock('js', $context, $blocks);
+        // line 430
+        yield "  </body>
+  </html>
+";
+        
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
+
+        
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
+
+        yield from [];
+    }
+
+    // line 16
+    /**
+     * @return iterable<null|scalar|\Stringable>
+     */
+    public function block_title(array $context, array $blocks = []): iterable
+    {
+        $macros = $this->macros;
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2 = $this->extensions["Symfony\\Bundle\\WebProfilerBundle\\Twig\\WebProfilerExtension"];
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2->enter($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
+
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
+
+        yield "Innova Health";
+        
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
+
+        
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
+
+        yield from [];
+    }
+
+    // line 31
+    /**
+     * @return iterable<null|scalar|\Stringable>
+     */
+    public function block_css(array $context, array $blocks = []): iterable
+    {
+        $macros = $this->macros;
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2 = $this->extensions["Symfony\\Bundle\\WebProfilerBundle\\Twig\\WebProfilerExtension"];
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2->enter($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "css"));
+
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "css"));
+
+        // line 32
+        yield "  <!-- 
+  Essential stylesheets
+  =====================================-->
+  <link rel=\"stylesheet\" href=\"";
+        // line 35
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/bootstrap/bootstrap.min.css"), "html", null, true);
+        yield "\">
+  <link rel=\"stylesheet\" href=\"";
+        // line 36
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/icofont/icofont.min.css"), "html", null, true);
+        yield "\">
+  <link rel=\"stylesheet\" href=\"";
+        // line 37
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/slick-carousel/slick/slick.css"), "html", null, true);
+        yield "\">
+  <link rel=\"stylesheet\" href=\"";
+        // line 38
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/slick-carousel/slick/slick-theme.css"), "html", null, true);
+        yield "\">
+
+  <!-- Main Stylesheet -->
+  <link rel=\"stylesheet\" href=\"";
+        // line 41
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/css/style.css"), "html", null, true);
+        yield "\">
+  ";
+        
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
+
+        
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
+
+        yield from [];
+    }
+
+    // line 233
+    /**
+     * @return iterable<null|scalar|\Stringable>
+     */
+    public function block_body(array $context, array $blocks = []): iterable
+    {
+        $macros = $this->macros;
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2 = $this->extensions["Symfony\\Bundle\\WebProfilerBundle\\Twig\\WebProfilerExtension"];
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2->enter($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
+
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
+
+        // line 234
+        yield "
+\t\t";
+        
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
+
+        
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
+
+        yield from [];
+    }
+
+    // line 415
+    /**
+     * @return iterable<null|scalar|\Stringable>
+     */
+    public function block_js(array $context, array $blocks = []): iterable
+    {
+        $macros = $this->macros;
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2 = $this->extensions["Symfony\\Bundle\\WebProfilerBundle\\Twig\\WebProfilerExtension"];
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2->enter($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "js"));
+
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "js"));
+
+        // line 416
+        yield "    <!-- 
+    Essential Scripts
+    =====================================-->
+    <script src=\"";
+        // line 419
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/jquery/jquery.js"), "html", null, true);
+        yield "\"></script>
+    <script src=\"";
+        // line 420
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/bootstrap/bootstrap.min.js"), "html", null, true);
+        yield "\"></script>
+    <script src=\"";
+        // line 421
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/slick-carousel/slick/slick.min.js"), "html", null, true);
+        yield "\"></script>
+    <script src=\"";
+        // line 422
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/shuffle/shuffle.min.js"), "html", null, true);
+        yield "\"></script>
+
+    <!-- Google Map -->
+    <script src=\"https://maps.googleapis.com/maps/api/js?key=AIzaSyAkeLMlsiwzp6b3Gnaxd86lvakimwGA6UA\"></script>
+    <script src=\"";
+        // line 426
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/google-map/gmap.js"), "html", null, true);
+        yield "\"></script>
+    
+    <script src=\"js/script.js\"></script>
+";
+        
+        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
+
+        
+        $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
+
+        yield from [];
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getTemplateName(): string
+    {
+        return "basefront.html.twig";
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function isTraitable(): bool
+    {
+        return false;
+    }
+
+    /**
+     * @codeCoverageIgnore
+     */
+    public function getDebugInfo(): array
+    {
+        return array (  664 => 426,  657 => 422,  653 => 421,  649 => 420,  645 => 419,  640 => 416,  627 => 415,  615 => 234,  602 => 233,  589 => 41,  583 => 38,  579 => 37,  575 => 36,  571 => 35,  566 => 32,  553 => 31,  530 => 16,  517 => 430,  515 => 415,  411 => 314,  394 => 300,  386 => 295,  378 => 290,  370 => 285,  362 => 280,  354 => 275,  346 => 270,  338 => 265,  330 => 260,  322 => 255,  301 => 236,  299 => 233,  280 => 217,  272 => 212,  268 => 211,  143 => 89,  125 => 74,  92 => 43,  90 => 31,  86 => 30,  69 => 16,  52 => 1,);
+    }
+
+    public function getSourceContext(): Source
+    {
+        return new Source("<!DOCTYPE html>
+
+<!--
+ // WEBSITE: https://themefisher.com
+ // TWITTER: https://twitter.com/themefisher
+ // FACEBOOK: https://www.facebook.com/themefisher
+ // GITHUB: https://github.com/themefisher/
+-->
+
+<html lang=\"en\">
+<head>
+
+  <!-- Basic Page Needs
+  ================================================== -->
+  <meta charset=\"utf-8\">
+  <title>{% block title %}Innova Health{% endblock %}</title>
+
+  <!-- Mobile Specific Metas
+  ================================================== -->
+  <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">
+  <meta name=\"description\" content=\"Health Care Medical Html5 Template\">
+  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=5.0\">
+  <meta name=\"author\" content=\"Themefisher\">
+  <meta name=\"generator\" content=\"Themefisher Novena HTML Template v1.0\">
+
+  <!-- theme meta -->
+  <meta name=\"theme-name\" content=\"innovahealth\" />
+
+  <!-- Favicon -->
+  <link rel=\"shortcut icon\" type=\"image/x-icon\" href=\"{{ asset('front-office/front-office/images/favicon.png')}}\" />
+{% block css%}
+  <!-- 
+  Essential stylesheets
+  =====================================-->
+  <link rel=\"stylesheet\" href=\"{{ asset('front-office/plugins/bootstrap/bootstrap.min.css')}}\">
+  <link rel=\"stylesheet\" href=\"{{ asset('front-office/plugins/icofont/icofont.min.css')}}\">
+  <link rel=\"stylesheet\" href=\"{{ asset('front-office/plugins/slick-carousel/slick/slick.css')}}\">
+  <link rel=\"stylesheet\" href=\"{{ asset('front-office/plugins/slick-carousel/slick/slick-theme.css')}}\">
+
+  <!-- Main Stylesheet -->
+  <link rel=\"stylesheet\" href=\"{{ asset('front-office/css/style.css')}}\">
+  {% endblock %}
+
+</head>
+
+<body id=\"top\">
+
+<header>
+\t<div class=\"header-top-bar\">
+\t\t<div class=\"container\">
+\t\t\t<div class=\"row align-items-center\">
+\t\t\t\t<div class=\"col-lg-6\">
+\t\t\t\t\t<ul class=\"top-bar-info list-inline-item pl-0 mb-0\">
+\t\t\t\t\t\t<li class=\"list-inline-item\"><a href=\"mailto:support@gmail.com\"><i class=\"icofont-support-faq mr-2\"></i>Aide@InnovaHealth.com</a></li>
+\t\t\t\t\t\t<li class=\"list-inline-item\"><i class=\"icofont-location-pin mr-2\"></i>Address Ta-134/A, New York, USA </li>
+\t\t\t\t\t</ul>
+\t\t\t\t</div>
+\t\t\t\t<div class=\"col-lg-6\">
+\t\t\t\t\t<div class=\"text-lg-right top-right-bar mt-2 mt-lg-0\">
+\t\t\t\t\t\t<a href=\"tel:+23-345-67890\">
+\t\t\t\t\t\t\t<span>Call Now : </span>
+\t\t\t\t\t\t\t<span class=\"h4\">+216-90-229-350</span>
+\t\t\t\t\t\t</a>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+\t<nav class=\"navbar navbar-expand-lg navigation\" id=\"navbar\">
+\t\t<div class=\"container\">
+        <div class=\"row align-items-center\">
+            <div class=\"col-lg-3\">
+                
+                    <img src=\"{{ asset('front-office/images/logo1.png') }}\" alt=\"Logo\" class=\"img-fluid\">
+                </a>
+            </div>
+            <div class=\"col-lg-6 col-md-10 \">
+                <div class=\"appoinment-wrap mt-5 mt-lg-0\">
+
+\t\t\t<button class=\"navbar-toggler collapsed\" type=\"button\" data-toggle=\"collapse\" data-target=\"#navbarmain\"
+\t\t\t\taria-controls=\"navbarmain\" aria-expanded=\"false\" aria-label=\"Toggle navigation\">
+\t\t\t\t<span class=\"icofont-navigation-menu\"></span>
+\t\t\t</button>
+
+\t\t\t<div class=\"collapse navbar-collapse\" id=\"navbarmain\">
+\t\t\t\t<ul class=\"navbar-nav ml-auto\">
+\t\t\t\t\t<li class=\"nav-item active\"><a class=\"nav-link\" href=\"#\">Home</a></li>
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">About</a></li>
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"{{ path('app_formation_liste_front') }}\">Formations</a></li>
+
+\t\t\t\t\t<li class=\"nav-item dropdown\">
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown02\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Departement <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown02\">
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Departement</a></li>
+
+                    
+\t\t\t\t\t\t\t<li class=\"dropdown dropdown-submenu dropright\">
+\t\t\t\t\t\t\t\t<a class=\"dropdown-item dropdown-toggle\" href=\"#!\" id=\"dropdown0301\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Submenu</a>
+\t\t\t
+\t\t\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown0301\">
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 01</a></li>
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 02</a></li>
+\t\t\t\t\t\t\t\t</ul>
+\t\t\t\t\t\t\t</li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</li>
+\t\t\t\t\t<li class=\"nav-item dropdown\">
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown03\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Doctors <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown03\">
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Doctors</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Doctor Single</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Appoinment</a></li>
+
+\t\t\t\t\t\t\t<li class=\"dropdown dropdown-submenu dropleft\">
+\t\t\t\t\t\t\t\t<a class=\"dropdown-item dropdown-toggle\" href=\"#!\" id=\"dropdown0501\" role=\"button\" data-toggle=\"dropdown\" aria-haspopup=\"true\" aria-expanded=\"false\">Sub Menu</a>
+\t\t\t
+\t\t\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown0501\">
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 01</a></li>
+\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Submenu 02</a></li>
+\t\t\t\t\t\t\t\t</ul>
+\t\t\t\t\t\t\t</li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</li>
+
+\t\t\t\t\t<li class=\"nav-item dropdown\">
+\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"#\" id=\"dropdown05\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Blog <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown05\">
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Blog with Sidebar</a></li>
+\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"#\">Blog Single</a></li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</li>
+\t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">Contact</a></li>
+\t\t\t\t</ul>
+\t\t\t</div>
+\t\t
+\t\t</div>
+\t</nav>
+</header>
+
+
+<!-- Slider Start -->
+<section class=\"banner\">
+\t<div class=\"container\">
+\t\t<div class=\"row\">
+\t\t\t<div class=\"col-lg-6 col-md-12 col-xl-7\">
+\t\t\t\t<div class=\"block\">
+\t\t\t\t\t<div class=\"divider mb-3\"></div>
+\t\t\t\t\t<span class=\"text-uppercase text-sm letter-spacing \">Total Health care solution</span>
+\t\t\t\t\t<h1 class=\"mb-3 mt-3\">Your most trusted health partner</h1>
+\t\t\t\t\t
+\t\t\t\t\t<p class=\"mb-4 pr-5\">A repudiandae ipsam labore ipsa voluptatum quidem quae laudantium quisquam aperiam maiores sunt fugit, deserunt rem suscipit placeat.</p>
+\t\t\t\t\t<div class=\"btn-container \">
+\t\t\t\t\t\t<a href=\"#\" target=\"_blank\" class=\"btn btn-main-2 btn-icon btn-round-full\">Make appoinment <i class=\"icofont-simple-right ml-2  \"></i></a>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+</section>
+<section class=\"features\">
+\t<div class=\"container\">
+\t\t<div class=\"row\">
+\t\t\t<div class=\"col-lg-12\">
+\t\t\t\t<div class=\"feature-block d-lg-flex\">
+\t\t\t\t\t<div class=\"feature-item mb-5 mb-lg-0\">
+\t\t\t\t\t\t<div class=\"feature-icon mb-4\">
+\t\t\t\t\t\t\t<i class=\"icofont-surgeon-alt\"></i>
+\t\t\t\t\t\t</div>
+\t\t\t\t\t\t<span>24 Hours Service</span>
+\t\t\t\t\t\t<h4 class=\"mb-3\">Online Appoinment</h4>
+\t\t\t\t\t\t<p class=\"mb-4\">Get ALl time support for emergency.We have introduced the principle of family medicine.</p>
+\t\t\t\t\t\t<a href=\"#\" class=\"btn btn-main btn-round-full\">Make a appoinment</a>
+\t\t\t\t\t</div>
+\t\t\t\t
+\t\t\t\t\t<div class=\"feature-item mb-5 mb-lg-0\">
+\t\t\t\t\t\t<div class=\"feature-icon mb-4\">
+\t\t\t\t\t\t\t<i class=\"icofont-ui-clock\"></i>
+\t\t\t\t\t\t</div>
+\t\t\t\t\t\t<span>Timing schedule</span>
+\t\t\t\t\t\t<h4 class=\"mb-3\">Working Hours</h4>
+\t\t\t\t\t\t<ul class=\"w-hours list-unstyled\">
+\t\t\t\t\t\t\t<li class=\"d-flex justify-content-between\">Sun - Wed : <span>8:00 - 17:00</span></li>
+\t\t\t\t\t\t\t<li class=\"d-flex justify-content-between\">Thu - Fri : <span>9:00 - 17:00</span></li>
+\t\t\t\t\t\t\t<li class=\"d-flex justify-content-between\">Sat - sun : <span>10:00 - 17:00</span></li>
+\t\t\t\t\t\t</ul>
+\t\t\t\t\t</div>
+\t\t\t\t
+\t\t\t\t\t<div class=\"feature-item mb-5 mb-lg-0\">
+\t\t\t\t\t\t<div class=\"feature-icon mb-4\">
+\t\t\t\t\t\t\t<i class=\"icofont-support\"></i>
+\t\t\t\t\t\t</div>
+\t\t\t\t\t\t<span>Emegency Cases</span>
+\t\t\t\t\t\t<h4 class=\"mb-3\">1-800-700-6200</h4>
+\t\t\t\t\t\t<p>Get ALl time support for emergency.We have introduced the principle of family medicine.Get Conneted with us for any urgency .</p>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+</section>
+
+
+<section class=\"section about\">
+\t<div class=\"container\">
+\t\t<div class=\"row align-items-center\">
+\t\t\t<div class=\"col-lg-4 col-sm-6\">
+\t\t\t\t<div class=\"about-img\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/img-1.jpg')}}\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/img-2.jpg')}}\"alt=\"\" class=\"img-fluid mt-4\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-4 col-sm-6\">
+\t\t\t\t<div class=\"about-img mt-4 mt-lg-0\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/img-3.jpg')}}\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-4\">
+\t\t\t\t<div class=\"about-content pl-4 mt-4 mt-lg-0\">
+\t\t\t\t\t<h2 class=\"title-color\">Personal care <br>& healthy living</h2>
+\t\t\t\t\t<p class=\"mt-4 mb-5\">We provide best leading medicle service Nulla perferendis veniam deleniti ipsum officia dolores repellat laudantium obcaecati neque.</p>
+
+\t\t\t\t\t<a href=\"#\" class=\"btn btn-main-2 btn-round-full btn-icon\">Services<i class=\"icofont-simple-right ml-3\"></i></a>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+</section>
+<section class=\"cta-section \">
+\t<div class=\"container\">
+\t\t{% block body %}
+
+\t\t{% endblock %}
+\t</div>
+</section>
+<section class=\"section clients\">
+\t<div class=\"container\">
+\t\t<div class=\"row justify-content-center\">
+\t\t\t<div class=\"col-lg-7\">
+\t\t\t\t<div class=\"section-title text-center\">
+\t\t\t\t\t<h2>Partners who support us</h2>
+\t\t\t\t\t<div class=\"divider mx-auto my-4\"></div>
+\t\t\t\t\t<p>Lets know moreel necessitatibus dolor asperiores illum possimus sint voluptates incidunt molestias nostrum laudantium. Maiores porro cumque quaerat.</p>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+
+\t<div class=\"container\">
+\t\t<div class=\"row clients-logo\">
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/1.png')}}\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/2.png')}}\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/3.png')}}\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/4.png')}}\"alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/5.png')}}\"alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/6.png')}}\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/3.png')}}\"alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/4.png')}}\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/5.png')}}\"alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t\t<div class=\"col-lg-2\">
+\t\t\t\t<div class=\"client-thumb\">
+\t\t\t\t\t<img src=\"{{ asset('front-office/images/about/6.png')}}\"alt=\"\" class=\"img-fluid\">
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+</section>
+<!-- footer Start -->
+<footer class=\"footer section gray-bg\">
+\t<div class=\"container\">
+\t\t<div class=\"row\">
+\t\t\t<div class=\"col-lg-4 mr-auto col-sm-6\">
+\t\t\t\t<div class=\"widget mb-5 mb-lg-0\">
+\t\t\t\t
+\t\t\t\t\t<div class=\"logo mb-4\">
+\t\t\t\t\t\t<img src=\"{{ asset('front-office/images/logo1.png')}}\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t\t</div>
+\t\t\t\t\t<p>Tempora dolorem voluptatum nam vero assumenda voluptate, facilis ad eos obcaecati tenetur veritatis eveniet distinctio possimus.</p>
+
+\t\t\t\t\t<ul class=\"list-inline footer-socials mt-4\">
+\t\t\t\t\t\t<li class=\"list-inline-item\">
+\t\t\t\t\t\t\t<a href=\"https://www.facebook.com/themefisher\"><i class=\"icofont-facebook\"></i></a>
+\t\t\t\t\t\t</li>
+\t\t\t\t\t\t<li class=\"list-inline-item\">
+\t\t\t\t\t\t\t<a href=\"https://twitter.com/themefisher\"><i class=\"icofont-twitter\"></i></a>
+\t\t\t\t\t\t</li>
+\t\t\t\t\t\t<li class=\"list-inline-item\">
+\t\t\t\t\t\t\t<a href=\"https://www.pinterest.com/themefisher/\"><i class=\"icofont-linkedin\"></i></a>
+\t\t\t\t\t\t</li>
+\t\t\t\t\t</ul>
+\t\t\t\t</div>
+\t\t\t</div>
+
+\t\t\t<div class=\"col-lg-2 col-md-6 col-sm-6\">
+\t\t\t\t<div class=\"widget mb-5 mb-lg-0\">
+\t\t\t\t\t<h4 class=\"text-capitalize mb-3\">Department</h4>
+\t\t\t\t\t<div class=\"divider mb-4\"></div>
+
+\t\t\t\t\t<ul class=\"list-unstyled footer-menu lh-35\">
+\t\t\t\t\t\t<li><a href=\"#!\">Surgery </a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Wome's Health</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Radiology</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Cardioc</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Medicine</a></li>
+\t\t\t\t\t</ul>
+\t\t\t\t</div>
+\t\t\t</div>
+
+\t\t\t<div class=\"col-lg-2 col-md-6 col-sm-6\">
+\t\t\t\t<div class=\"widget mb-5 mb-lg-0\">
+\t\t\t\t\t<h4 class=\"text-capitalize mb-3\">Support</h4>
+\t\t\t\t\t<div class=\"divider mb-4\"></div>
+
+\t\t\t\t\t<ul class=\"list-unstyled footer-menu lh-35\">
+\t\t\t\t\t\t<li><a href=\"#!\">Terms & Conditions</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Privacy Policy</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Company Support </a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">FAQuestions</a></li>
+\t\t\t\t\t\t<li><a href=\"#!\">Company Licence</a></li>
+\t\t\t\t\t</ul>
+\t\t\t\t</div>
+\t\t\t</div>
+
+\t\t\t<div class=\"col-lg-3 col-md-6 col-sm-6\">
+\t\t\t\t<div class=\"widget widget-contact mb-5 mb-lg-0\">
+\t\t\t\t\t<h4 class=\"text-capitalize mb-3\">Get in Touch</h4>
+\t\t\t\t\t<div class=\"divider mb-4\"></div>
+
+\t\t\t\t\t<div class=\"footer-contact-block mb-4\">
+\t\t\t\t\t\t<div class=\"icon d-flex align-items-center\">
+\t\t\t\t\t\t\t<i class=\"icofont-email mr-3\"></i>
+\t\t\t\t\t\t\t<span class=\"h6 mb-0\">Support Available for 24/7</span>
+\t\t\t\t\t\t</div>
+\t\t\t\t\t\t<h4 class=\"mt-2\"><a href=\"mailto:support@email.com\">Support@email.com</a></h4>
+\t\t\t\t\t</div>
+
+\t\t\t\t\t<div class=\"footer-contact-block\">
+\t\t\t\t\t\t<div class=\"icon d-flex align-items-center\">
+\t\t\t\t\t\t\t<i class=\"icofont-support mr-3\"></i>
+\t\t\t\t\t\t\t<span class=\"h6 mb-0\">Mon to Fri : 08:30 - 18:00</span>
+\t\t\t\t\t\t</div>
+\t\t\t\t\t\t<h4 class=\"mt-2\"><a href=\"tel:+23-345-67890\">+23-456-6588</a></h4>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+
+\t\t<div class=\"footer-btm py-4 mt-5\">
+\t\t\t<div class=\"row align-items-center justify-content-between\">
+\t\t\t\t<div class=\"col-lg-6\">
+\t\t\t\t\t<div class=\"copyright\">
+\t\t\t\t\t\tCopyright &copy; 2021, Designed &amp; Developed by <a href=\"https://themefisher.com/\">Themefisher</a>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t\t<div class=\"col-lg-6\">
+\t\t\t\t\t<div class=\"subscribe-form text-lg-right mt-5 mt-lg-0\">
+\t\t\t\t\t\t<form action=\"#\" class=\"subscribe\">
+\t\t\t\t\t\t\t<input type=\"text\" class=\"form-control\" placeholder=\"Your Email address\" required>
+\t\t\t\t\t\t\t<button type=\"submit\" class=\"btn btn-main-2 btn-round-full\">Subscribe</button>
+\t\t\t\t\t\t</form>
+\t\t\t\t\t</div>
+\t\t\t\t</div>
+\t\t\t</div>
+
+\t\t\t<div class=\"row\">
+\t\t\t\t<div class=\"col-lg-4\">
+\t\t\t\t\t<a class=\"backtop scroll-top-to\" href=\"#top\">
+\t\t\t\t\t\t<i class=\"icofont-long-arrow-up\"></i>
+\t\t\t\t\t</a>
+\t\t\t\t</div>
+\t\t\t</div>
+\t\t</div>
+\t</div>
+</footer>
+
+   
+{% block js %}
+    <!-- 
+    Essential Scripts
+    =====================================-->
+    <script src=\"{{ asset('front-office/plugins/jquery/jquery.js')}}\"></script>
+    <script src=\"{{ asset('front-office/plugins/bootstrap/bootstrap.min.js')}}\"></script>
+    <script src=\"{{ asset('front-office/plugins/slick-carousel/slick/slick.min.js')}}\"></script>
+    <script src=\"{{ asset('front-office/plugins/shuffle/shuffle.min.js')}}\"></script>
+
+    <!-- Google Map -->
+    <script src=\"https://maps.googleapis.com/maps/api/js?key=AIzaSyAkeLMlsiwzp6b3Gnaxd86lvakimwGA6UA\"></script>
+    <script src=\"{{ asset('front-office/plugins/google-map/gmap.js')}}\"></script>
+    
+    <script src=\"js/script.js\"></script>
+{% endblock %}
+  </body>
+  </html>
+", "basefront.html.twig", "/Users/elatebourbi/Desktop/pidev/formation/templates/basefront.html.twig");
+    }
+}

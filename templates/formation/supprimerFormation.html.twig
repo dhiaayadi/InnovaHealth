@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Supprimer Formation{% endblock %}
+
+{% block body %}
+    <h1>Êtes-vous sûr de vouloir supprimer cette formation ?</h1>
+
+    <div>
+        <p><strong>Nom de la formation:</strong> {{ formation.nom }}</p>
+        <p><strong>Description:</strong> {{ formation.description }}</p>
+        <p><strong>Date:</strong> {{ formation.date|date('d/m/Y') }}</p>
+    </div>
+
+    <form method="post" action="{{ path('app_formation_supprimer', {'id': formation.id}) }}">
+        <button class="btn btn-danger" type="submit">Supprimer</button>
+    </form>
+
+    <a href="{{ path('app_formation_liste') }}" class="btn btn-secondary">Annuler</a>
+{% endblock %}
