@@ -1,0 +1,19 @@
+les images : 
+declaration des dossier sous public
+declaration sous config/services.yaml pour utiliser dans le controlleur
+en sauvgarde le path de l'image dans la base de donner et l'image sous public /...
+-----------------------------
+random quiz palces : filtre appelé |shuffle
+-----------------------------
+persist($variable) / flush()
+-----------------------------
+affichage du date automatiquement
+prendre les Id automatiquement
+=> en envoie id par l'URL 
+ $entié->setNomdeRelation(ObjetfromUrl)
+-----------------------------
+addFlash('')
+------------------------
+diff entre les methode POST et GET
+-----------------------------
+repository : find() findAll() findby()
