@@ -72,7 +72,7 @@ class DossierMedicaleController extends AbstractController
             $newFilename = $safeFilename.'-'.uniqid().'.'.$brochureFile->guessExtension();
             //$fileName = md5(uniqid()).'.'.$file->guessExtension();
             $brochureFile->move(
-                $this->getParameter('upload_directory'),
+                $this->getParameter('offres_directory'),
                 $newFilename
             );
             $DossierMedicale->setImage(($newFilename));
@@ -159,7 +159,7 @@ public function AfficheDossierMedicaleAdmin(DossierMedicaleRepository $repo, Pag
             $safeFilename = $slugger->slug($originalFilename);
             $newFilename = $safeFilename.'-'.uniqid().'.'.$brochureFile->guessExtension();
             $brochureFile->move(
-                $this->getParameter('upload_directory'),
+                $this->getParameter('offres_directory'),
                 $newFilename
             );
             $dossierMedicale->setImage($newFilename);
@@ -196,7 +196,7 @@ public function sendMessage(Request $request, ManagerRegistry $doctrine, int $id
  
              // Déplace le fichier dans le dossier de téléversement
              $fichierJointFile->move(
-                 $this->getParameter('upload_directory'), // Configurez ce paramètre dans services.yaml
+                 $this->getParameter('offres_directory'), // Configurez ce paramètre dans services.yaml
                  $newFilename
              );
  

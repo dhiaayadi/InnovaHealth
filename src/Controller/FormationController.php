@@ -25,7 +25,7 @@ final class FormationController extends AbstractController
         ]);
     }
 
-    #[Route('app_front', name: 'app_front')]
+    #[Route('/front1', name: 'app_front')]
     public function indexfronte(): Response
     {
         return $this->render('basefront.html.twig', [
@@ -55,7 +55,7 @@ public function ajouterFormation(Request $request, EntityManagerInterface $entit
                 $newFilename = uniqid().'.'.$imageFile->guessExtension();
                 try {
                     $imageFile->move(
-                        $this->getParameter('uploads_directory'),
+                        $this->getParameter('offres_directory'),
                         $newFilename
                     );
                     $formation->setImage($newFilename);
@@ -126,7 +126,7 @@ public function ajouterFormation(Request $request, EntityManagerInterface $entit
                 $newFilename = uniqid() . '.' . $imageFile->guessExtension();
                 try {
                     $imageFile->move(
-                        $this->getParameter('uploads_directory'),
+                        $this->getParameter('offres_directory'),
                         $newFilename
                     );
 

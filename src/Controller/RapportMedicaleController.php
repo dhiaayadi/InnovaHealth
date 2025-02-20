@@ -48,7 +48,7 @@ class RapportMedicaleController extends AbstractController
     
                 // Déplace le fichier dans le dossier de téléversement
                 $fichierJointFile->move(
-                    $this->getParameter('upload_directory'), // Configurez ce paramètre dans services.yaml
+                    $this->getParameter('offres_directory'), // Configurez ce paramètre dans services.yaml
                     $newFilename
                 );
     

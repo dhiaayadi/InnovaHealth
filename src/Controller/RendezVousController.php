@@ -73,7 +73,7 @@ public function add(Request $request, ManagerRegistry $doctrine, SluggerInterfac
 
                 // Move the file to the upload directory
                 $brochureFile->move(
-                    $this->getParameter('upload_directory'),
+                    $this->getParameter('offres_directory'),
                     $newFilename
                 );
 
@@ -164,7 +164,7 @@ public function AfficheRendezVous(RendezVousRepository $repo, PaginatorInterface
                 $safeFilename = $slugger->slug($originalFilename);
                 $newFilename = $safeFilename.'-'.uniqid().'.'.$brochureFile->guessExtension();
                 $brochureFile->move(
-                    $this->getParameter('upload_directory'),
+                    $this->getParameter('offres_directory'),
                     $newFilename
                 );
                 $RendezVous->setImage($newFilename);

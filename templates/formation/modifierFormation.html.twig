@@ -85,7 +85,7 @@
         <label class="col-sm-3 col-form-label text-right">Image actuelle</label>
         <div class="col-sm-9">
             {% if formation.image %}
-                <img src="{{ asset('uploads/' ~ formation.image) }}" alt="Image de la formation" style="width: 100px; height: auto;">
+                <img src="{{ asset('uploads/offres/' ~ formation.image) }}" alt="Image de la formation" style="width: 100px; height: auto;">
             {% else %}
                 <p>Aucune image téléchargée.</p>
             {% endif %}
