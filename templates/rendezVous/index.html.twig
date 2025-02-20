@@ -1,0 +1,83 @@
+{% extends 'home.html.twig' %}
+
+{% block section %}
+    <div class="container mt-4">
+        <h1 class="text-center">Liste des Rendez-vous</h1>
+
+        {# Search Form #}
+        <div class="row mb-4">
+            <div class="col-md-6 offset-md-3">
+                <form action="{{ path('app_search') }}" method="get" class="form-inline">
+                    <div class="input-group w-100">
+                        <input type="text" name="q" class="form-control" placeholder="Rechercher par nom..." value="{{ searchTerm ?? '' }}">
+                        <div class="input-group-append">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-search"></i> Rechercher
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {# Add Rendez-vous Button #}
+        <div class="text-right mb-4">
+            <a href="{{ path('add_rendezVous') }}" class="btn btn-success">
+                <i class="fas fa-plus"></i> Ajouter un Rendez-vous
+            </a>
+        </div>
+
+        {# Display Rendez-vous List #}
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Nom du Client</th>
+                    <th>Date et Heure</th>
+                    <th>Service</th>
+                    <th>adresse</th>
+                    <th>telephone</th>
+                    <th>Image</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rendezVous in RendezVous %}
+                    <tr>
+                        <td>{{ rendezVous.nomClient }}</td>
+                        <td>{{ rendezVous.dateHeure|date('d/m/Y H:i') }}</td>
+                        <td>{{ rendezVous.services.nom }}</td>
+                        <td>{{ rendezVous.adresse}}</td>
+                        <td>{{ rendezVous.telephone}}</td>
+                        <td>
+                            {% if rendezVous.image %}
+                                <img src="{{ asset('uploads/' ~ rendezVous.image) }}" alt="Image" width="100">
+                            {% else %}
+                                Pas d'image
+                            {% endif %}
+                        </td>
+                        <td>
+                            {# Edit Button #}
+                            <a href="{{ path('updaterendez', {'id': rendezVous.id}) }}" class="btn btn-warning btn-sm" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;">
+                                <i class="fas fa-edit"></i> Modifier
+                            </a>
+
+                            {# Delete Button #}
+                            <a href="{{ path('deleterendez', {'id': rendezVous.id}) }}" class="btn btn-danger btn-sm" style="padding: 0.25rem 0.5rem; font-size: 0.875rem;" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce rendez-vous ?');">
+                                <i class="fas fa-trash"></i> Supprimer
+                            </a>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center">Aucun rendez-vous trouvé.</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        {# Pagination #}
+        <div class="d-flex justify-content-center">
+            {{ knp_pagination_render(RendezVous) }}
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,169 @@
+{% extends 'admin.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .form-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1050;
+        }
+
+        .form-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 500px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .avatar-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-container img {
+            margin-right: 10px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    
+
+ {# Form Overlay Container #}
+<div id="form-overlay" class="form-overlay">
+    <div class="form-container">
+        <div class="card">
+            <div class="card-header d-flex justify-content-center align-items-center">
+                <h1 class="fw-bold text-center text-dark display-4 mb-0">Ajouter un service</h1>
+                <button class="btn btn-close position-absolute end-0 me-3" onclick="closeForm()"></button>
+            </div>
+            <div class="card-body">
+                <div class="avatar-container">
+                    <span>veuillez saisir les cordonnées de votre service </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+                    {{ form_start(form, {'attr': {'novalidate': 'novalidate'}}) }}
+
+                    {# Nom Field #}
+                    <div class="form-group">
+                        {{ form_label(form.nom, "Nom") }}
+                        {{ form_widget(form.nom, {'attr': {'class': 'form-control' ~ (form.nom.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                        {% if form.nom.vars.errors|length > 0 %}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.nom) }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {# Content Field #}
+                    <div class="form-group">
+                        {{ form_label(form.content, "Contenu") }}
+                        {{ form_widget(form.content, {'attr': {'class': 'form-control' ~ (form.content.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                        {% if form.content.vars.errors|length > 0 %}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.content) }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {# Created Field #}
+                    <div class="form-group">
+                        {{ form_label(form.created, "Date de création") }}
+                        {{ form_widget(form.created, {'attr': {'class': 'form-control' ~ (form.created.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                        {% if form.created.vars.errors|length > 0 %}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.created) }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {# Updated Field #}
+                    <div class="form-group">
+                        {{ form_label(form.updated, "Date de mise à jour") }}
+                        {{ form_widget(form.updated, {'attr': {'class': 'form-control' ~ (form.updated.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                        {% if form.updated.vars.errors|length > 0 %}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.updated) }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {# Catégorie Field #}
+                    <div class="form-group">
+                        {{ form_label(form.categorie, "Catégorie") }}
+                        {{ form_widget(form.categorie, {'attr': {'class': 'form-control' ~ (form.categorie.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                        {% if form.categorie.vars.errors|length > 0 %}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.categorie) }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {# Disponible à domicile Field #}
+                    <div class="form-group">
+                        {{ form_label(form.dispoDomicile, "Disponible à domicile") }}
+                        {{ form_widget(form.dispoDomicile, {'attr': {'class': 'form-check-input' ~ (form.dispoDomicile.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                        {% if form.dispoDomicile.vars.errors|length > 0 %}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.dispoDomicile) }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {# Durée Field #}
+                    <div class="form-group">
+                        {{ form_label(form.duree, "Durée (en minutes)") }}
+                        {{ form_widget(form.duree, {'attr': {'class': 'form-control' ~ (form.duree.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                        {% if form.duree.vars.errors|length > 0 %}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.duree) }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {# Prix Field #}
+                    <div class="form-group">
+                        {{ form_label(form.prix, "Prix (€)") }}
+                        {{ form_widget(form.prix, {'attr': {'class': 'form-control' ~ (form.prix.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                        {% if form.prix.vars.errors|length > 0 %}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.prix) }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    {# Submit Button #}
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        function closeForm() {
+            console.log("Close form called"); // Debug
+            document.getElementById('form-overlay').style.display = 'none';
+        }
+    </script>
+{% endblock %}
