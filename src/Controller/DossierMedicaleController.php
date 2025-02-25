@@ -21,11 +21,57 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 use Dompdf\Dompdf;
 use Dompdf\Options;
+use Endroid\QrCode\Builder\Builder;
+use Endroid\QrCode\Encoding\Encoding;
+use Endroid\QrCode\ErrorCorrectionLevel;
+use Knp\Snappy\Pdf;
+use Symfony\Component\HttpFoundation\JsonResponse;
+use Twig\Environment;
 
 class DossierMedicaleController extends AbstractController
 {
+    #[Route('/imprimer/{id}', name: 'imprimer_dossier')]
+    public function imprimer(Pdf $pdf, int $id,DossierMedicaleRepository $dr , Environment $twig): Response
+    {
+    $html = $twig->render('dossierMedicale/pdf.html.twig', [
+        'dossierMedicale' => $dr->find($id)
+    ]);
 
+    // Générer le PDF
+    $pdfContent = $pdf->getOutputFromHtml($html);
 
+    // Retourner le fichier PDF en réponse
+    return new Response($pdfContent, 200, [
+        'Content-Type' => 'application/pdf',
+        'Content-Disposition' => 'inline; filename="dossier_medicale.pdf"'
+    ]);
+}
+
+    #[Route('/api/search', name: 'api_search', methods: ['GET'])]
+    public function search(Request $request, DossierMedicaleRepository $repository): JsonResponse
+    {
+        $query = $request->query->get('search', '');
+        
+        if (!$query) {
+            return $this->json([]);
+        }
+
+         $results = $repository->createQueryBuilder('d')
+            ->where('d.GroupeSanguin LIKE :search OR d.allergies LIKE :search') // Adjust fields as needed
+            ->setParameter('search', "%$query%")
+            ->setMaxResults(10)
+            ->getQuery()
+            ->getResult();
+
+        // Convert entities to an array
+        $data = array_map(fn($dossier) => [
+            'id' => $dossier->getId(),
+            'GroupeSanguin' => $dossier->getGroupeSanguin(),
+            'allergies' => $dossier->getAllergies(),
+        ], $results);
+
+        return $this->json($data);
+    }
 
     #[Route('/indexx', name: 'app_indexx')]
     public function indexx(): Response
@@ -39,8 +85,27 @@ class DossierMedicaleController extends AbstractController
     public function show(DossierMedicale $dossierMedicale , ): Response
     {
 
+
+        $data = 'Blood type : ' . $dossierMedicale->getGroupeSanguin() . ' | created : ' . $dossierMedicale->getDatecreation()->format('Y-m-d H:i:s') . ' | with note : ' . $dossierMedicale->getNotes();
+
+        $result = Builder::create()
+        ->writer(new \Endroid\QrCode\Writer\PngWriter())
+        ->data($data)
+         ->encoding(new Encoding('UTF-8'))
+         ->errorCorrectionLevel(ErrorCorrectionLevel::High)
+         ->size(300)
+        // ->logoPath($logoPath) // Add logo
+         //->logoPunchoutBackground(true)
+         ->margin(10)
+         ->build();
+ 
+     // Generate a Data URI to include image data inline
+     $dataUri = $result->getDataUri();
+        
         return $this->render('dossierMedicale/show.html.twig',
-        [ "dossierMedicale"=>$dossierMedicale  ]);
+        [ "dossierMedicale"=>$dossierMedicale  ,
+        "qr"=>$dataUri
+    ]);
     }
     #[Route('/dossierMedicale', name: 'app_dossierMedicale')]
     public function index(): Response

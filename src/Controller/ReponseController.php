@@ -15,6 +15,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Knp\Component\Pager\PaginatorInterface;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Email;
+
 class ReponseController extends AbstractController
 {
     #[Route('/reponse', name: 'app_reponse')]
@@ -26,7 +29,7 @@ class ReponseController extends AbstractController
     }
     #[Route('/add_Reponse/{id}', name: 'add_Reponse')]
 
-    public function Add(Request  $request ,Reclamation $reclamation, EntityManagerInterface $em ) : Response {
+    public function Add(Request  $request ,Reclamation $reclamation, EntityManagerInterface $em  , MailerInterface $mailer) : Response {
         $Reponse =  new Reponse() ;
         $form =  $this->createForm(ReponseType::class,$Reponse) ;
          $form->handleRequest($request) ;
@@ -36,6 +39,20 @@ class ReponseController extends AbstractController
             $Reponse->setReclamations($reclamation);
             $em->persist($Reponse);
             $em->flush();
+          
+          
+            $email = (new Email())
+            ->from('Admin@gmail.com')
+           ->to('User@gmail.com')
+           ->subject('Votre Réclamation est bien traité   ')
+           ->text('Bonjour, votre réclamation a été triaté avec succées.');
+       
+       $mailer->send($email);
+       
+
+
+
+
             return $this ->redirectToRoute('afficher_reclamation') ;
         }
         return $this->render('reponse/frontadd.html.twig' , [

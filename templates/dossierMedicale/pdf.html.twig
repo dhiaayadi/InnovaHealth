@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>Dossier Médical de Client</h1>
+    
+     <p><strong>Groupe Sanguin:</strong> {{ dossierMedicale.groupeSanguin }}</p>
+    <p><strong>Date de Création:</strong> {{ dossierMedicale.datecreation|date('d-m-Y') }}</p>
+    <p><strong>Allergies:</strong> {{ dossierMedicale.allergies ?? 'Non renseigné' }}</p>
+    <p><strong>Antécédents Médicaux:</strong> {{ dossierMedicale.antecedentsMedecaux ?? 'Non renseigné' }}</p>
+    <p><strong>Traitements Actuels:</strong> {{ dossierMedicale.traitementsActuels ?? 'Non renseigné' }}</p>
+ 
+</body>
+</html>

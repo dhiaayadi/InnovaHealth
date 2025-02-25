@@ -20,6 +20,8 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Snipe\BanBuilder\CensorWords;
 use Dompdf\Dompdf;
 use Dompdf\Options;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Email as MimeEmail;
 
 class ReclamationController extends AbstractController
 {
@@ -40,8 +42,7 @@ class ReclamationController extends AbstractController
         ]);
     }
     #[Route('/add_reclamation', name: 'add_reclamation')]
-
-    public function Add(Request  $request , ManagerRegistry $doctrine ,SluggerInterface $slugger, SessionInterface $session) : Response {
+    public function Add(Request  $request ,MailerInterface $mailer , ManagerRegistry $doctrine ,SluggerInterface $slugger, SessionInterface $session) : Response {
 
         $Reclamation =  new Reclamation() ;
         $form =  $this->createForm(ReclamationType::class,$Reclamation) ;
@@ -75,7 +76,14 @@ class ReclamationController extends AbstractController
             $em->persist($Reclamation);
             $em->flush();
  
-       
+            $email = (new MimeEmail())
+             ->from('Admin@gmail.com')
+            ->to('User@gmail.com')
+            ->subject('Réclamation ajoutée avec succès')
+            ->text('Bonjour, votre réclamation a été soumise avec succès.');
+        
+        $mailer->send($email);
+        
 
             return $this ->redirectToRoute('afficher_reclamationFront') ;
         }
