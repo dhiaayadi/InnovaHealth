@@ -89,10 +89,10 @@ class DossierMedicaleController extends AbstractController
         $data = 'Blood type : ' . $dossierMedicale->getGroupeSanguin() . ' | created : ' . $dossierMedicale->getDatecreation()->format('Y-m-d H:i:s') . ' | with note : ' . $dossierMedicale->getNotes();
 
         $result = Builder::create()
-        ->writer(new \Endroid\QrCode\Writer\PngWriter())
+        ->writer(new \Endroid\QrCode\Writer\gWriter())
         ->data($data)
          ->encoding(new Encoding('UTF-8'))
-         ->errorCorrectionLevel(ErrorCorrectionLevel::High)
+         ->errorCorrectionLevel(ErrorCorrectionLevel::Medium)
          ->size(300)
         // ->logoPath($logoPath) // Add logo
          //->logoPunchoutBackground(true)
