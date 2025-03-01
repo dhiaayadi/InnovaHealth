@@ -24,8 +24,8 @@ class UtilisateurRepository extends ServiceEntityRepository
             ->select('COUNT(u.id)')
             ->where('u.createdAt >= :startDate')
             ->andWhere('u.createdAt <= :endDate')
-            ->setParameter('startDate', $date)
-            ->setParameter('endDate', $endDate)
+            ->setParameter('startDate', $date->setTime(0, 0, 0))
+            ->setParameter('endDate',$endDate->setTime(23, 59, 59))
             ->getQuery()
             ->getSingleScalarResult();
     }
@@ -87,6 +87,25 @@ class UtilisateurRepository extends ServiceEntityRepository
             ->getQuery()
             ->getSingleScalarResult();
     }
+    public function findFilteredAndSorted(string $search, string $sortField, string $sortDirection): array
+    {
+        $qb = $this->createQueryBuilder('u');
+    
+        // Recherche sur plusieurs champs
+        if (!empty($search)) {
+            $qb->andWhere('u.id LIKE :search OR u.nom LIKE :search OR u.prenom LIKE :search OR u.age LIKE :search OR u.numerotelephone LIKE :search OR u.email LIKE :search OR u.type LIKE :search')
+               ->setParameter('search', '%' . $search . '%');
+        }
+    
+        // Gestion du tri
+        $allowedFields = ['id', 'nom', 'prenom','age','numerotelephone', 'email', 'type'];
+        if (in_array($sortField, $allowedFields)) {
+            $qb->orderBy('u.' . $sortField, $sortDirection === 'desc' ? 'DESC' : 'ASC');
+        }
+    
+        return $qb->getQuery()->getResult();
+    }
+    
 
     //    /**
     //     * @return Utilisateur[] Returns an array of Utilisateur objects

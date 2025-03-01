@@ -17,10 +17,12 @@ use App\Repository\UtilisateurRepository;
 use App\Form\RegistrationFormType;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use App\Entity\ResetPasswordRequest;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 
 class AdminController extends AbstractController
 {
+    
     #[Route('/admin/login', name: 'app_admin_login')]
     public function login(AuthenticationUtils $authenticationUtils): Response
     {
@@ -75,6 +77,35 @@ class AdminController extends AbstractController
 
             
         ]);
+    }
+    #[Route('/admin/users/ajax', name: 'app_get_users_ajax')]
+    public function getUsersAjax(Request $request,UtilisateurRepository $userRepository): JsonResponse
+    {
+        $search = $request->query->get('search', '');
+    $sortField = $request->query->get('sortField', 'id');
+    $sortDirection = $request->query->get('sortDirection', 'asc');
+
+
+        // Récupérer les utilisateurs filtrés et triés
+        $users = $userRepository->findFilteredAndSorted($search, $sortField, $sortDirection);
+
+        // Convertir les résultats en format JSON
+        $data = [];
+        foreach ($users as $user) {
+            $data[] = [
+                'id' => $user->getId(),
+                'nom' => $user->getNom(),
+                'prenom' => $user->getPrenom(),
+                'age' => $user->getAge(),
+                'numerotelephone' => $user->getNumerotelephone(),
+                'email' => $user->getEmail(),
+                'type' => $user->getType(),
+                'editLink' => $this->generateUrl('app_admin_edit_user', ['id' => $user->getId()]),
+                'deleteLink' => $this->generateUrl('app_admin_delete_user', ['id' => $user->getId()]),
+            ];
+        }
+    
+        return new JsonResponse($data);
     }
     #[Route('/admin/add-user', name: 'app_admin_add_user')]
     public function addUser(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response

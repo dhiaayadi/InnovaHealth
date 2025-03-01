@@ -171,39 +171,43 @@
                 <div class="card card-default">
                   <div class="card-header card-header-border-bottom">
                     <h2>Liste des Utilisateurs</h2>
-                  </div>
-                  <div class="card-body">
-                    <table class="table table-hover" id="users-table">
-                      <thead>
-                        <tr>
-                          <th>ID</th>
-                          <th>Nom</th>
-                          <th>Prénom</th>
-                          <th>Age</th>
-                          <th>Numéro de téléphone</th>
-                          <th>Email</th>
-                          <th>Type</th>
-                          <th>Actions</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {% for user in users %}
-                          <tr>
-                            <td>{{ user.id }}</td>
-                            <td>{{ user.nom }}</td>
-                            <td>{{ user.prenom }}</td>
-                            <td>{{ user.age }}</td>
-                            <td>{{ user.numerotelephone }}</td>
-                            <td>{{ user.email }}</td>
-                            <td>{{ user.type }}</td>
-                            <td>
-                              <a href="{{ path('app_admin_edit_user', {'id': user.id}) }}" class="btn btn-primary">Modifier</a>
-                              <a href="{{ path('app_admin_delete_user', {'id': user.id}) }}" class="btn btn-danger">Supprimer</a>
-                            </td>
-                          </tr>
-                        {% endfor %}
-                      </tbody>
-                    </table>
+                   
+<!-- Formulaire de recherche et tri -->
+<div class="search-form mb-3">
+    <input type="text" id="searchInput" placeholder="Rechercher...">
+    <select id="sortFieldSelect">
+        <option value="id">ID</option>
+        <option value="nom">Nom</option>
+        <option value="prenom">Prénom</option>
+        <option value="age">Age</option>
+         <option value="numerotelephone">Numéro de telephone</option>
+        <option value="email">Email</option>
+        <option value="type">Type</option>
+    </select>
+    <select id="sortDirectionSelect">
+        <option value="asc">Croissant</option>
+        <option value="desc">Décroissant</option>
+    </select>
+</div>
+
+<!-- Tableau des utilisateurs -->
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Age</th>
+            <th>Numéro de téléphone</th>
+            <th>Email</th>
+            <th>Type</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody id="userTableBody">
+        <!-- Contenu dynamique chargé via AJAX -->
+    </tbody>
+</table>
                   </div>
                 </div>
               </div>
@@ -247,21 +251,62 @@
     <!-- DataTables JS -->
     <script type="text/javascript" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
 
-    <script>
-      $(document).ready(function() {
-        $('#users-table').DataTable({
-          "language": {
-            "url": "//cdn.datatables.net/plug-ins/1.11.5/i18n/fr-FR.json" // Traduction en français
-          },
-          "paging": true, // Activer la pagination
-          "lengthChange": true, // Permettre à l'utilisateur de changer le nombre d'entrées affichées
-          "searching": true, // Activer la fonction de recherche
-          "ordering": true, // Activer le tri
-          "info": true, // Afficher les informations sur la pagination
-          "autoWidth": false, // Désactiver l'ajustement automatique de la largeur des colonnes
-          "responsive": true // Activer la responsivité
+   <script src="{{ asset('Back/plugins/jquery/jquery.min.js')}}"></script>
+<script>
+$(document).ready(function () {
+    function loadUsers() {
+        let search = $('#searchInput').val();
+        let sortField = $('#sortFieldSelect').val();
+        let sortDirection = $('#sortDirectionSelect').val();
+
+        $.ajax({
+            url: '{{ path('app_get_users_ajax') }}',
+            type: 'GET',
+            data: {
+                search: search,
+                sortField: sortField,
+                sortDirection: sortDirection
+            },
+            success: function (response) {
+                let userTableBody = $('#userTableBody');
+                userTableBody.empty(); // Effacer le contenu précédent
+
+                if (response.length === 0) {
+                    userTableBody.append('<tr><td colspan="8">Aucun utilisateur trouvé.</td></tr>');
+                } else {
+                    $.each(response, function (index, user) {
+                        userTableBody.append(`
+                            <tr>
+                                <td>${user.id}</td>
+                                <td>${user.nom}</td>
+                                <td>${user.prenom}</td>
+                                <td>${user.age}</td>
+                                <td>${user.numerotelephone}</td>
+                                <td>${user.email}</td>
+                                <td>${user.type}</td>
+                                <td>
+                                    <a href="${user.editLink}" class="btn btn-primary">Modifier</a>
+                                    <a href="${user.deleteLink}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr ?');">Supprimer</a>
+                                </td>
+                            </tr>
+                        `);
+                    });
+                }
+            },
+            error: function () {
+                alert('Erreur lors du chargement des utilisateurs.');
+            }
         });
-      });
-    </script>
+    }
+
+    // Charger les utilisateurs au chargement de la page
+    loadUsers();
+
+    // Appliquer la recherche et le tri dynamiquement
+    $('#searchInput, #sortFieldSelect, #sortDirectionSelect').on('change keyup', function () {
+        loadUsers();
+    });
+});
+</script>
   </body>
 </html>
