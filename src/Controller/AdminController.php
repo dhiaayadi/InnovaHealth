@@ -47,14 +47,33 @@ class AdminController extends AbstractController
     }
     
     #[Route('/admin/dashboard', name: 'app_admin_dashboard')]
-    public function dashboard(): Response
+    public function dashboard(UtilisateurRepository $userRepository): Response
     {
         $this->denyAccessUnlessGranted("IS_AUTHENTICATED_FULLY");
         /** @var Utilisateur $user */
 		$user = $this->getUser();
+        $totalUsers = $userRepository->count([]);
+        $activeUsers = $userRepository->count(['isActive' => true]);
+        $inactiveUsers = $userRepository->count(['isActive' => false]);
+        $newUsers = $userRepository->countNewUsersThisMonth();
+        $userGrowthData = $userRepository->getUserGrowthData();
+        $adminCount = $userRepository->count(['type' => 'admin']);
+        $patientCount= $userRepository->count(['type' => 'patient']);
+        $medecinCount= $userRepository->count(['type' => 'medecin']);
+
 
 		return $this->render("Back office/index.html.twig", [
             'user' => $user,
+            'total_users' => $totalUsers,
+            'active_users' => $activeUsers,
+            'inactive_users' => $inactiveUsers,
+            'new_users' => $newUsers,
+            'user_growth_data' => $userGrowthData,
+            'admin_count' => $adminCount,
+            'patient_count' => $patientCount,
+            'medecin_count' => $medecinCount,
+
+            
         ]);
     }
     #[Route('/admin/add-user', name: 'app_admin_add_user')]

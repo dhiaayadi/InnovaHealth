@@ -58,7 +58,7 @@ class FounderController extends AbstractController
 
                     $this->addFlash('success', 'Un email avec vos identifiants a été envoyé. Vérifiez votre boîte mail.');
                 } else {
-                    $this->addFlash('error', 'Cet utilisateur n\'est pas un administrateur.');
+                    $this->addFlash('error', 'seul les administrateurs peuvent demander l acces au tableau de bord.');
                 }
             } else {
                 $this->addFlash('error', 'Aucun compte trouvé avec cette adresse email.');

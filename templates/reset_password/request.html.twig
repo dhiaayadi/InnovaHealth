@@ -16,12 +16,14 @@
 <link rel="stylesheet" href="{{ asset('Front/css/style.css') }}">
 
 </head>
-
+    <div class="alert alert-danger">
+            {{ app.session.flashbag.get('unsuccess')|first }}
+        </div>
     {% for flash_error in app.flashes('reset_password_error') %}
         <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
     {% endfor %}
      <header>
-         <div class="logo-container">
+         <div class="container">
     <div class="row">
         <div class="col-12 text-left">
             <img src="{{ asset('Front/images/innova.png') }}" alt="InnovaHealth Logo" class="img-fluid mb-4" style="max-width: 400px;">

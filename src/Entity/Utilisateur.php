@@ -7,6 +7,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
+
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
 #[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
 class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
@@ -43,10 +44,20 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $plainPassword = null; // Champ pour le mot de passe en clair
     #[ORM\Column(type: 'boolean')]
     private $isVerified = false;
-    #[ORM\Column(type: 'string', nullable: false)]
+    #[ORM\Column(type: 'string', nullable: true)]
 private ?string $confirmationToken = null;
 #[ORM\Column(type: 'string', nullable: true)]
-    private ?string $resetToken = null;
+private ?string $resetToken = null;
+#[ORM\Column(type: 'boolean')]
+private $isActive = true;
+#[ORM\Column(type :"datetime", nullable: true)]
+private $createdAt;
+public function __construct()
+    {
+        $this->createdAt = new \DateTime(); // Définit la date de création automatiquement
+    }
+
+
     
     public function getId(): ?int
     {
@@ -203,5 +214,24 @@ public function setResetToken(?string $resetToken): self
     $this->resetToken = $resetToken;
     return $this;
 }
+public function getIsActive(): ?bool
+    {
+        return $this->isActive;
+    }
 
+    public function setIsActive(bool $isActive): self
+    {
+        $this->isActive = $isActive;
+        return $this;
+    }
+    public function getCreatedAt(): ?\DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeInterface $createdAt): self
+    {
+        $this->createdAt = $createdAt;
+        return $this;
+    }
 }

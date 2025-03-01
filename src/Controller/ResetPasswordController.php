@@ -5,6 +5,7 @@ namespace App\Controller;
 use App\Entity\Utilisateur;
 use App\Form\ChangePasswordFormType;
 use App\Form\ResetPasswordRequestFormType;
+use App\Repository\UtilisateurRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -21,6 +22,7 @@ use SymfonyCasts\Bundle\ResetPassword\Exception\ResetPasswordExceptionInterface;
 use SymfonyCasts\Bundle\ResetPassword\ResetPasswordHelperInterface;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Routing\RouterInterface;
+use Symfony\Component\Validator\Constraints\Existence;
 
 #[Route('/reset-password')]
 class ResetPasswordController extends AbstractController
@@ -44,17 +46,24 @@ class ResetPasswordController extends AbstractController
      * Display & process form to request a password reset.
      */
     #[Route('', name: 'app_forgot_password_request')]
-    public function request(Request $request, MailerInterface $mailer, TranslatorInterface $translator): Response
+    public function request(Request $request, MailerInterface $mailer, TranslatorInterface $translator,UtilisateurRepository $userRepository): Response
     {
+        $user= new Utilisateur();
         $form = $this->createForm(ResetPasswordRequestFormType::class);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
             /** @var string $email */
             $email = $form->get('email')->getData();
+            $user = $userRepository->findOneBy(['email' => $email]);
+            if (!$user){
+                $this->addFlash('unsuccess', 'Email inexistant ou invalide. Réessayez.');
+            }
 
-            return $this->processSendingPasswordResetEmail($email, $mailer, $translator
-);
+            else{ return $this->processSendingPasswordResetEmail($email, $mailer, $translator
+            );}
+
+           
         }
 
         return $this->render('reset_password/request.html.twig', [

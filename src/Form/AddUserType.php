@@ -3,6 +3,9 @@
 namespace App\Form;
 
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Validator\Constraints\Callback;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
+use App\Validator\Constraints\UniqueTelephoneNumber;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
@@ -43,6 +46,7 @@ class AddUserType extends AbstractType
             ])
             ->add('numerotelephone', TextType::class , [
                 'constraints' => [
+                    new UniqueTelephoneNumber(),
                     new NotBlank(['message' => 'Le numéro de téléphone est requis.']),
                     new Regex([
                         'pattern' => '/^\d{8}$/',
@@ -55,6 +59,17 @@ class AddUserType extends AbstractType
                 'constraints' => [
                     new Email([
                         'message' => 'Veuillez entrer une adresse email valide.',
+                    ]),
+                    new Callback([
+                        'callback' => function ($value, ExecutionContextInterface $context) {
+                            $userRepository = $context->getRoot()->getOption('userRepository');
+                            $existingUser = $userRepository->findOneBy(['email' => $value]);
+                            if ($existingUser) {
+                                $context->buildViolation('Cette adresse email est déjà utilisée essayer d utiliser une autre adresse mail')
+                                    ->addViolation();
+                            }
+                        },
+                        'groups' => ['registration'],
                     ]),
                 ],
             ])

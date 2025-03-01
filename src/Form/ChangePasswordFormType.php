@@ -25,6 +25,7 @@ class ChangePasswordFormType extends AbstractType
                     ],
                 ],
                 'first_options' => [
+                    'label' => 'Nouveau mot de passe',
                     'constraints' => [
                         new NotBlank([
                             'message' => 'Veuillez entrer un mot de passe ',
@@ -38,7 +39,7 @@ class ChangePasswordFormType extends AbstractType
                         new PasswordStrength(),
                         new NotCompromisedPassword(),
                     ],
-                    'label' => 'Nouveau mot de passe',
+                    
                 ],
                 'second_options' => [
                     'label' => 'Confirmer mot de passe',

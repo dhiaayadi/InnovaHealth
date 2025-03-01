@@ -18,7 +18,9 @@ use App\Entity\Utilisateur;
 use Symfony\Component\Validator\Constraints\Email;
 use Symfony\Component\Validator\Constraints\Callback;
 use Symfony\Component\Validator\Context\ExecutionContextInterface;
-
+use Karser\Recaptcha3Bundle\Form\Recaptcha3Type;
+use Karser\Recaptcha3Bundle\Validator\Constraints\Recaptcha3;
+use Symfony\Component\Validator\Constraints\Valid;
 class RegistrationFormType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
@@ -45,7 +47,6 @@ class RegistrationFormType extends AbstractType
             ])
             ->add('numerotelephone', TextType::class, [
                 'constraints' => [
-                    new UniqueTelephoneNumber(),
                     new NotBlank(['message' => 'Le numéro de téléphone est requis.']),
                     new Regex([
                         'pattern' => '/^\d{8}$/',
@@ -98,7 +99,10 @@ class RegistrationFormType extends AbstractType
                         'message' => 'Vous devez accepter les conditions d\'utilisation.',
                     ]),
                 ],
+            
             ]);
+            // Ajouter le champ reCAPTCHA
+             // Ajouter le champ reCAPTCHA
     }
 
     public function configureOptions(OptionsResolver $resolver): void

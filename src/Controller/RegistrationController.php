@@ -24,6 +24,8 @@ use Symfony\Component\Mailer\Mailer;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Symfony\Component\Mailer\Transport;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Symfony\Component\Validator\Validator\ValidatorInterface;
+use Karser\Recaptcha3Bundle\Validator\Constraints\Recaptcha3Validator;
 class RegistrationController extends AbstractController
 {
     private EmailVerifier $emailVerifier;
@@ -42,6 +44,7 @@ public function register(
     AppAuthenticator $authenticator, 
     EntityManagerInterface $entityManager, 
     MailerInterface $mailer, 
+    Recaptcha3Validator $recaptcha3Validator,
     UtilisateurRepository $userRepository,
     UrlGeneratorInterface $router
 ): Response {
@@ -54,6 +57,8 @@ public function register(
     $form->handleRequest($request);
 
     if ($form->isSubmitted() && $form->isValid()) {
+         // Valider le reCAPTCHA
+         //$score = $recaptcha3Validator->getLastResponse()->getScore();
         // Hasher le mot de passe
         $user->setPassword(
             $userPasswordHasher->hashPassword(
