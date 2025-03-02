@@ -14,7 +14,8 @@ use App\Form\FormationUpdateType;
 use Doctrine\ORM\EntityManagerInterface;
 use App\Repository\FormationRepository; 
 use App\Repository\InscriptionFormationRepository;
-
+use App\Entity\Notification;
+use App\Repository\NotificationRepository;
 final class FormationController extends AbstractController
 {
     #[Route('/back', name: 'app_back')]
@@ -26,28 +27,24 @@ final class FormationController extends AbstractController
     }
 
     #[Route('app_front', name: 'app_front')]
-    public function indexfronte(): Response
+    public function indexfronte(NotificationRepository $nr): Response
     {
+        $notifications = $nr->findAll();
+
         return $this->render('basefront.html.twig', [
-            'controller_name' => 'FormationController',
+            'notifications' => $notifications,
         ]);
     }
-
     // Ajouter une formation
-#[Route('/ajouterFormation', name: 'app_ajouter_formation')]
-public function ajouterFormation(Request $request, EntityManagerInterface $entityManager, FormationRepository $formationRepository): Response
-{
-    $formation = new Formation();
-    $form = $this->createForm(FormationType::class, $formation);
-    $form->handleRequest($request);
+    #[Route('/ajouterFormation', name: 'app_ajouter_formation')]
+    public function ajouterFormation(Request $request, EntityManagerInterface $entityManager): Response
+    {
+        $formation = new Formation();
+        $notification = new Notification();
+        $form = $this->createForm(FormationType::class, $formation);
+        $form->handleRequest($request);
 
-    if ($form->isSubmitted() && $form->isValid()) {
-        // Vérifier si une formation avec le même titre existe déjà
-        $existingFormation = $formationRepository->findOneBy(['Titre' => $formation->getTitre()]);
-
-        if ($existingFormation) {
-            $this->addFlash('danger', 'Une formation avec ce titre existe déjà.');
-        } else {
+        if ($form->isSubmitted() && $form->isValid()) {
             /** @var UploadedFile $imageFile */
             $imageFile = $form->get('image')->getData();
 
@@ -71,20 +68,19 @@ public function ajouterFormation(Request $request, EntityManagerInterface $entit
             if ($formation->getDateFin() === null) {
                 $formation->setDateFin(new \DateTime());
             }
-
+            $notification->setMessage("nouvelle formation est ajoutee");
+            $notification->setDate(new \DateTime());
+            $entityManager->persist($notification);
             $entityManager->persist($formation);
             $entityManager->flush();
 
-            $this->addFlash('success', 'Formation ajoutée avec succès.');
             return $this->redirectToRoute('app_formation_liste');
         }
+
+        return $this->render('formation/ajouterFormation.html.twig', [
+            'form' => $form->createView(),
+        ]);
     }
-
-    return $this->render('formation/ajouterFormation.html.twig', [
-        'form' => $form->createView(),
-    ]);
-}
-
     // Lister les formations
     #[Route('/listeformations', name: 'app_formation_liste')]
     public function listeFormations(FormationRepository $formationRepository): Response
@@ -174,5 +170,8 @@ public function supprimerFormation(Formation $formation, EntityManagerInterface 
 
     return $this->redirectToRoute('app_formation_liste');
 }
+
+
+
 
 }

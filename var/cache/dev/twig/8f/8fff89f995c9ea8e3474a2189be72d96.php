@@ -30,7 +30,6 @@ class __TwigTemplate_4da58c2d434475604eee122a589db25d extends Template
         $this->source = $this->getSourceContext();
 
         $this->blocks = [
-            'title' => [$this, 'block_title'],
             'body' => [$this, 'block_body'],
         ];
     }
@@ -58,29 +57,6 @@ class __TwigTemplate_4da58c2d434475604eee122a589db25d extends Template
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
-    }
-
-    // line 3
-    /**
-     * @return iterable<null|scalar|\Stringable>
-     */
-    public function block_title(array $context, array $blocks = []): iterable
-    {
-        $macros = $this->macros;
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2 = $this->extensions["Symfony\\Bundle\\WebProfilerBundle\\Twig\\WebProfilerExtension"];
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2->enter($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
-
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
-
-        yield "Modifier Formation";
-        
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
-
-        
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
-
-        yield from [];
     }
 
     // line 5
@@ -358,14 +334,14 @@ class __TwigTemplate_4da58c2d434475604eee122a589db25d extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  328 => 113,  321 => 109,  312 => 102,  306 => 100,  304 => 99,  300 => 98,  295 => 96,  289 => 92,  285 => 90,  279 => 88,  277 => 87,  268 => 80,  262 => 78,  260 => 77,  256 => 76,  251 => 74,  244 => 69,  238 => 67,  236 => 66,  232 => 65,  227 => 63,  220 => 58,  214 => 56,  212 => 55,  208 => 54,  203 => 52,  196 => 47,  190 => 45,  188 => 44,  184 => 43,  179 => 41,  176 => 40,  170 => 38,  168 => 37,  164 => 36,  159 => 34,  152 => 29,  146 => 27,  144 => 26,  140 => 25,  135 => 23,  128 => 18,  122 => 16,  120 => 15,  116 => 14,  111 => 12,  104 => 8,  100 => 6,  87 => 5,  64 => 3,  41 => 1,);
+        return array (  304 => 113,  297 => 109,  288 => 102,  282 => 100,  280 => 99,  276 => 98,  271 => 96,  265 => 92,  261 => 90,  255 => 88,  253 => 87,  244 => 80,  238 => 78,  236 => 77,  232 => 76,  227 => 74,  220 => 69,  214 => 67,  212 => 66,  208 => 65,  203 => 63,  196 => 58,  190 => 56,  188 => 55,  184 => 54,  179 => 52,  172 => 47,  166 => 45,  164 => 44,  160 => 43,  155 => 41,  152 => 40,  146 => 38,  144 => 37,  140 => 36,  135 => 34,  128 => 29,  122 => 27,  120 => 26,  116 => 25,  111 => 23,  104 => 18,  98 => 16,  96 => 15,  92 => 14,  87 => 12,  80 => 8,  76 => 6,  63 => 5,  40 => 1,);
     }
 
     public function getSourceContext(): Source
     {
         return new Source("{% extends 'base.html.twig' %}
 
-{% block title %}Modifier Formation{% endblock %}
+
 
 {% block body %}
     <h1>Modifier la Formation</h1>

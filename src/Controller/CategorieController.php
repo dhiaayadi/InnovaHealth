@@ -10,6 +10,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\Formation;
+
 
 #[Route('/categorie')]
 final class CategorieController extends AbstractController
@@ -42,13 +44,6 @@ final class CategorieController extends AbstractController
         ]);
     }
 
-    #[Route('/{id}', name: 'app_categorie_show', methods: ['GET'])]
-    public function show(Categorie $categorie): Response
-    {
-        return $this->render('categorie/show.html.twig', [
-            'categorie' => $categorie,
-        ]);
-    }
 
     #[Route('/{id}/edit', name: 'app_categorie_edit', methods: ['GET', 'POST'])]
     public function edit(Request $request, Categorie $categorie, EntityManagerInterface $entityManager): Response
@@ -69,12 +64,17 @@ final class CategorieController extends AbstractController
     }
 
     #[Route('/{id}', name: 'app_categorie_delete', methods: ['POST'])]
-    public function delete(Request $request, Categorie $categorie, EntityManagerInterface $entityManager): Response
-    {
-        if ($this->isCsrfTokenValid('delete'.$categorie->getId(), $request->getPayload()->getString('_token'))) {
-            $entityManager->remove($categorie);
-            $entityManager->flush();
-        }
+    public function delete(Categorie $categorie, EntityManagerInterface $entityManager): Response
+{
+    // Supprimer toutes les formations associées
+    foreach ($categorie->getFormations() as $formation) {
+        $entityManager->remove($formation);
+    }
+    
+    // Ensuite, supprimer la catégorie
+    $entityManager->remove($categorie);
+    $entityManager->flush();
+
 
         return $this->redirectToRoute('app_categorie_index', [], Response::HTTP_SEE_OTHER);
     }

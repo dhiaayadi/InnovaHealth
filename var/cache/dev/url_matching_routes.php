@@ -45,17 +45,16 @@ return [
                     .')'
                 .')'
                 .'|/categorie/([^/]++)(?'
-                    .'|(*:224)'
-                    .'|/edit(*:237)'
-                    .'|(*:245)'
+                    .'|/edit(*:229)'
+                    .'|(*:237)'
                 .')'
-                .'|/modifierFormation/([^/]++)(*:281)'
-                .'|/supprimerFormation/([^/]++)(*:317)'
+                .'|/modifierFormation/([^/]++)(*:273)'
+                .'|/supprimerFormation/([^/]++)(*:309)'
                 .'|/inscription/formation/(?'
-                    .'|newFront/([^/]++)(*:368)'
+                    .'|newFront/([^/]++)(*:360)'
                     .'|([^/]++)(?'
-                        .'|/edit(*:392)'
-                        .'|(*:400)'
+                        .'|/edit(*:384)'
+                        .'|(*:392)'
                     .')'
                 .')'
             .')/?$}sDu',
@@ -69,14 +68,13 @@ return [
         168 => [[['_route' => '_profiler_exception', '_controller' => 'web_profiler.controller.exception_panel::body'], ['token'], null, null, false, false, null]],
         181 => [[['_route' => '_profiler_exception_css', '_controller' => 'web_profiler.controller.exception_panel::stylesheet'], ['token'], null, null, false, false, null]],
         191 => [[['_route' => '_profiler', '_controller' => 'web_profiler.controller.profiler::panelAction'], ['token'], null, null, false, true, null]],
-        224 => [[['_route' => 'app_categorie_show', '_controller' => 'App\\Controller\\CategorieController::show'], ['id'], ['GET' => 0], null, false, true, null]],
-        237 => [[['_route' => 'app_categorie_edit', '_controller' => 'App\\Controller\\CategorieController::edit'], ['id'], ['GET' => 0, 'POST' => 1], null, false, false, null]],
-        245 => [[['_route' => 'app_categorie_delete', '_controller' => 'App\\Controller\\CategorieController::delete'], ['id'], ['POST' => 0], null, false, true, null]],
-        281 => [[['_route' => 'app_formation_modifier', '_controller' => 'App\\Controller\\FormationController::modifierFormation'], ['id'], null, null, false, true, null]],
-        317 => [[['_route' => 'app_formation_supprimer', '_controller' => 'App\\Controller\\FormationController::supprimerFormation'], ['id'], null, null, false, true, null]],
-        368 => [[['_route' => 'app_inscription_formation_new_front', '_controller' => 'App\\Controller\\InscriptionFormationController::newFront'], ['id'], ['GET' => 0, 'POST' => 1], null, false, true, null]],
-        392 => [[['_route' => 'app_inscription_formation_edit', '_controller' => 'App\\Controller\\InscriptionFormationController::edit'], ['id'], ['GET' => 0, 'POST' => 1], null, false, false, null]],
-        400 => [
+        229 => [[['_route' => 'app_categorie_edit', '_controller' => 'App\\Controller\\CategorieController::edit'], ['id'], ['GET' => 0, 'POST' => 1], null, false, false, null]],
+        237 => [[['_route' => 'app_categorie_delete', '_controller' => 'App\\Controller\\CategorieController::delete'], ['id'], ['POST' => 0], null, false, true, null]],
+        273 => [[['_route' => 'app_formation_modifier', '_controller' => 'App\\Controller\\FormationController::modifierFormation'], ['id'], null, null, false, true, null]],
+        309 => [[['_route' => 'app_formation_supprimer', '_controller' => 'App\\Controller\\FormationController::supprimerFormation'], ['id'], null, null, false, true, null]],
+        360 => [[['_route' => 'app_inscription_formation_new_front', '_controller' => 'App\\Controller\\InscriptionFormationController::newFront'], ['id'], ['GET' => 0, 'POST' => 1], null, false, true, null]],
+        384 => [[['_route' => 'app_inscription_formation_edit', '_controller' => 'App\\Controller\\InscriptionFormationController::edit'], ['id'], ['GET' => 0, 'POST' => 1], null, false, false, null]],
+        392 => [
             [['_route' => 'app_inscription_formation_delete', '_controller' => 'App\\Controller\\InscriptionFormationController::delete'], ['id'], ['POST' => 0, 'DELETE' => 1], null, false, true, null],
             [null, null, null, null, false, false, 0],
         ],

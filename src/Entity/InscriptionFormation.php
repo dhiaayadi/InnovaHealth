@@ -4,8 +4,8 @@ namespace App\Entity;
 
 use App\Repository\InscriptionFormationRepository;
 use Doctrine\ORM\Mapping as ORM;
-use App\Entity\Formation;
-use Symfony\Component\Validator\Constraints as Assert; 
+use Symfony\Component\Validator\Constraints as Assert;
+
 #[ORM\Entity(repositoryClass: InscriptionFormationRepository::class)]
 class InscriptionFormation
 {
@@ -15,40 +15,31 @@ class InscriptionFormation
     private ?int $id = null;
     
     #[ORM\ManyToOne(targetEntity: Formation::class, inversedBy: 'inscriptions')]
-#[ORM\JoinColumn(nullable: true)]
-private ?Formation $formation = null;
+    #[ORM\JoinColumn(nullable: false, onDelete: "CASCADE")] // 🔥 Ajout de la suppression en cascade
+    private ?Formation $formation = null;
 
     #[Assert\NotBlank(message:"Veuillez saisir le nom.")]
-    #[ORM\Column(type: "string", length: 255,nullable:true)]
-    
-    private ?string $nom=null;
+    #[ORM\Column(type: "string", length: 255, nullable: true)]
+    private ?string $nom = null;
 
-    #[Assert\NotBlank(message:"Veuillez saisir le prenom.")]
-    #[ORM\Column(type: "string", length: 255,nullable:true)]
-   
-    private ?string $prenom=null;
+    #[Assert\NotBlank(message:"Veuillez saisir le prénom.")]
+    #[ORM\Column(type: "string", length: 255, nullable: true)]
+    private ?string $prenom = null;
 
-  
-    #[ORM\Column(type: "string", length: 255,nullable:true)]
-    private ?string $email=null;
+    #[ORM\Column(type: "string", length: 255, nullable: true)]
+    private ?string $email = null;
 
     #[ORM\Column(type: "string", length: 15)]
-    #[Assert\NotBlank(message: "Le téléphone est obligatoire.")] // Le téléphone ne doit pas être vide
+    #[Assert\NotBlank(message: "Le téléphone est obligatoire.")]
     #[Assert\Regex(
         pattern: "/^[0-9]{8}$/",
         message: "Le téléphone doit contenir exactement 8 chiffres."
-    )] // Validation du téléphone (8chiffres)
+    )]
     private string $telephone;
-    // Getters and Setters
+
     public function getId(): ?int
     {
         return $this->id;
-    }
-
-    public function setId(int $id): self
-    {
-        $this->id = $id;
-        return $this;
     }
 
     public function getFormation(): ?Formation
@@ -58,7 +49,7 @@ private ?Formation $formation = null;
 
     public function setFormation(?Formation $formation): self
     {
-        $this->formation = $formation;  // Correction ici, utilisation de $formation avec une minuscule
+        $this->formation = $formation;
         return $this;
     }
 
@@ -84,7 +75,7 @@ private ?Formation $formation = null;
         return $this;
     }
 
-    public function getEmail(): string
+    public function getEmail(): ?string
     {
         return $this->email;
     }
@@ -110,5 +101,4 @@ private ?Formation $formation = null;
     {
         return $this->nom;
     }
-
 }

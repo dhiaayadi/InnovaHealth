@@ -116,7 +116,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
           <div id=\"sidebar\" class=\"sidebar sidebar-with-footer\">
             <!-- Aplication Brand -->
             <div class=\"app-brand\">
-              <a href=\"/back\" title=\"Sleek Dashboard\">
+              <a href=\"/back\" title=\"Innova Health Dashboard\">
                 <svg
                   class=\"brand-icon\"
                   xmlns=\"http://www.w3.org/2000/svg\"
@@ -1202,7 +1202,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
           <div id=\"sidebar\" class=\"sidebar sidebar-with-footer\">
             <!-- Aplication Brand -->
             <div class=\"app-brand\">
-              <a href=\"/back\" title=\"Sleek Dashboard\">
+              <a href=\"/back\" title=\"Innova Health Dashboard\">
                 <svg
                   class=\"brand-icon\"
                   xmlns=\"http://www.w3.org/2000/svg\"

@@ -8,8 +8,6 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
-
-
 #[ORM\Entity(repositoryClass: CategorieRepository::class)]
 class Categorie
 {
@@ -18,18 +16,18 @@ class Categorie
     #[ORM\Column]
     private ?int $id = null;
 
-    #[Assert\NotBlank(message:"Veuillez saisir le nom.")]
+    #[Assert\NotBlank(message: "Veuillez saisir le nom.")]
     #[ORM\Column(length: 255)]
     private ?string $nom = null;
 
-    #[Assert\NotBlank(message:"Veuillez saisir la description.")]
+    #[Assert\NotBlank(message: "Veuillez saisir la description.")]
     #[ORM\Column(length: 255)]
     private ?string $description = null;
 
     /**
      * @var Collection<int, Formation>
      */
-    #[ORM\OneToMany(targetEntity: Formation::class, mappedBy: 'categorie')]
+    #[ORM\OneToMany(targetEntity: Formation::class, mappedBy: 'categorie', cascade: ['remove'], orphanRemoval: true)]
     private Collection $formations;
 
     public function __construct()
@@ -78,7 +76,7 @@ class Categorie
     {
         if (!$this->formations->contains($formation)) {
             $this->formations->add($formation);
-            $formation->setIdCategorie($this);
+            $formation->setCategorie($this); // Correction ici
         }
 
         return $this;
@@ -88,18 +86,16 @@ class Categorie
     {
         if ($this->formations->removeElement($formation)) {
             // set the owning side to null (unless already changed)
-            if ($formation->getIdCategorie() === $this) {
-                $formation->setIdCategorie(null);
+            if ($formation->getCategorie() === $this) {
+                $formation->setCategorie(null); // Correction ici
             }
         }
 
         return $this;
     }
 
-
     public function __toString(): string
     {
         return $this->nom;
     }
-
 }

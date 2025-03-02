@@ -78,7 +78,8 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
 <div class=\"card card-default\">
                                 <div class=\"card-header card-header-border-bottom\">
                                     <h2>Liste des Categories</h2>
-                                </div>
+                                    </div>
+                                <input type=\"text\" class=\"form-control\" id=\"searchInput\" placeholder=\"Search&hellip;\">
                                 <div class=\"card-body\">
                                     <table class=\"table table-hover\" id=\"formations-table\">
                                         <thead>
@@ -92,9 +93,9 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
                                         </thead>
                                         <tbody>
                                             ";
-        // line 24
+        // line 25
         $context['_parent'] = $context;
-        $context['_seq'] = CoreExtension::ensureTraversable((isset($context["categories"]) || array_key_exists("categories", $context) ? $context["categories"] : (function () { throw new RuntimeError('Variable "categories" does not exist.', 24, $this->source); })()));
+        $context['_seq'] = CoreExtension::ensureTraversable((isset($context["categories"]) || array_key_exists("categories", $context) ? $context["categories"] : (function () { throw new RuntimeError('Variable "categories" does not exist.', 25, $this->source); })()));
         $context['_iterated'] = false;
         $context['loop'] = [
           'parent' => $context['_parent'],
@@ -110,28 +111,28 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
             $context['loop']['last'] = 1 === $length;
         }
         foreach ($context['_seq'] as $context["_key"] => $context["categorie"]) {
-            // line 25
+            // line 26
             yield "                                                <tr>
                                                  
                                                     <td>";
-            // line 27
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "id", [], "any", false, false, false, 27), "html", null, true);
-            yield "</td>
-                                                    <td>";
             // line 28
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "nom", [], "any", false, false, false, 28), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "id", [], "any", false, false, false, 28), "html", null, true);
             yield "</td>
                                                     <td>";
             // line 29
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "description", [], "any", false, false, false, 29), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "nom", [], "any", false, false, false, 29), "html", null, true);
+            yield "</td>
+                                                    <td>";
+            // line 30
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "description", [], "any", false, false, false, 30), "html", null, true);
             yield "</td>
                                                     <td>
                                                         <a href=\"";
-            // line 31
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_categorie_edit", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "id", [], "any", false, false, false, 31)]), "html", null, true);
+            // line 32
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_categorie_edit", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["categorie"], "id", [], "any", false, false, false, 32)]), "html", null, true);
             yield "\" class=\"btn btn-sm btn-primary\">Modifier</a> 
                                                         ";
-            // line 32
+            // line 33
             yield Twig\Extension\CoreExtension::include($this->env, $context, "categorie/_delete_form.html.twig");
             yield "
                                                     </td>
@@ -147,9 +148,9 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
                 $context['loop']['last'] = 0 === $context['loop']['revindex0'];
             }
         }
-        // line 39
+        // line 40
         if (!$context['_iterated']) {
-            // line 36
+            // line 37
             yield "                                                <tr>
                                                     <td colspan=\"7\" class=\"text-center\">Aucune categorie trouvée.</td>
                                                 </tr>
@@ -158,7 +159,7 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
         $_parent = $context['_parent'];
         unset($context['_seq'], $context['_key'], $context['categorie'], $context['_parent'], $context['_iterated'], $context['loop']);
         $context = array_intersect_key($context, $_parent) + $_parent;
-        // line 40
+        // line 41
         yield "                                        </tbody>
                                     </table>
                                    
@@ -166,8 +167,25 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
                                 </div>
                             </div>
 
-
-    
+    <script>
+        function filterTable() {
+            const filter = document.getElementById('searchInput').value.toUpperCase();
+            const rows = document.querySelectorAll('table tr');
+            for (let i = 1; i < rows.length; i++) {
+                const cols = rows[i].querySelectorAll('td');
+                let visible = false;
+                for (let j = 0; j < cols.length; j++) {
+                    const cell = cols[j];
+                    if (cell.innerText.toUpperCase().indexOf(filter) > -1) {
+                        visible = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = visible ? '' : 'none';
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keyup', filterTable);
+\t</script>
 ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
@@ -199,7 +217,7 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  162 => 40,  153 => 36,  151 => 39,  135 => 32,  131 => 31,  126 => 29,  122 => 28,  118 => 27,  114 => 25,  96 => 24,  76 => 6,  63 => 5,  40 => 1,);
+        return array (  163 => 41,  154 => 37,  152 => 40,  136 => 33,  132 => 32,  127 => 30,  123 => 29,  119 => 28,  115 => 26,  97 => 25,  76 => 6,  63 => 5,  40 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -214,7 +232,8 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
 <div class=\"card card-default\">
                                 <div class=\"card-header card-header-border-bottom\">
                                     <h2>Liste des Categories</h2>
-                                </div>
+                                    </div>
+                                <input type=\"text\" class=\"form-control\" id=\"searchInput\" placeholder=\"Search&hellip;\">
                                 <div class=\"card-body\">
                                     <table class=\"table table-hover\" id=\"formations-table\">
                                         <thead>
@@ -250,8 +269,25 @@ class __TwigTemplate_ba08c600d8d9743d96f98faed4f3b76e extends Template
                                 </div>
                             </div>
 
-
-    
+    <script>
+        function filterTable() {
+            const filter = document.getElementById('searchInput').value.toUpperCase();
+            const rows = document.querySelectorAll('table tr');
+            for (let i = 1; i < rows.length; i++) {
+                const cols = rows[i].querySelectorAll('td');
+                let visible = false;
+                for (let j = 0; j < cols.length; j++) {
+                    const cell = cols[j];
+                    if (cell.innerText.toUpperCase().indexOf(filter) > -1) {
+                        visible = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = visible ? '' : 'none';
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keyup', filterTable);
+\t</script>
 {% endblock %}
 ", "categorie/index.html.twig", "/Users/elatebourbi/Desktop/pidev/formation/templates/categorie/index.html.twig");
     }
