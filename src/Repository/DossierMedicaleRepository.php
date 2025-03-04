@@ -29,7 +29,15 @@ class DossierMedicaleRepository extends ServiceEntityRepository
             $this->getEntityManager()->flush();
         }
     }
-
+    public function getStatisticsByBloodGroup(): array
+    {
+        return $this->createQueryBuilder('d')
+            ->select('d.GroupeSanguin as groupeSanguin, COUNT(d.id) as totalRapports')
+             ->groupBy('d.GroupeSanguin')
+            ->getQuery()
+            ->getResult();
+    }
+    
     public function remove(DossierMedicale $entity, bool $flush = false): void
     {
         $this->getEntityManager()->remove($entity);

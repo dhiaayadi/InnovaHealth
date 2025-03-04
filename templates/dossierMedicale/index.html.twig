@@ -68,6 +68,52 @@
                             </div>
                              
                         </div>
+
+                         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<style>
+    .chart-container {
+            width: 50%; /* Réduire à 50% de la largeur de la page */
+            max-width: 400px; /* Taille maximale */
+            margin: auto; /* Centrer */
+        }
+         h2 {
+        font-size: 18px; /* Taille réduite du texte */
+    }</style>
+
+    <h2>Répartition des Dossiers Médicaux par Groupe Sanguin</h2>
+    <div class="chart-container card">
+    <canvas id="pieChart"></canvas>
+</div>
+    <script>
+        var ctx = document.getElementById('pieChart').getContext('2d');
+        var pieChart = new Chart(ctx, {
+            type: 'pie',
+            data: {
+                labels: {{ labels|raw }},
+                datasets: [{
+                    label: 'Nombre de Rapports Médicaux',
+                    data: {{ values|raw }},
+                    backgroundColor: [
+                          'rgba(255, 0, 0, 0.7)',   // Rouge vif
+                'rgba(0, 0, 255, 0.7)',   // Bleu pur
+                'rgba(144, 238, 144, 0.7)', // Vert pastel (plus calme)
+                'rgba(255, 165, 0, 0.7)', // Orange
+                'rgba(128, 0, 128, 0.7)', // Violet
+                'rgba(255, 192, 203, 0.7)', // Rose
+                'rgba(128, 128, 128, 0.7)', // Gris
+                'rgba(0, 255, 255, 0.7)'  // Cyan
+                    ],
+                    borderColor: '#fff',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+    </script>
                     </div>
                 </div>
             </div>

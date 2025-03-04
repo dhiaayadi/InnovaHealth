@@ -47,7 +47,7 @@ class DossierMedicaleController extends AbstractController
     ]);
 }
 
-    #[Route('/api/search', name: 'api_search', methods: ['GET'])]
+    #[Route('/depot/search', name: 'api_search', methods: ['GET'])]
     public function search(Request $request, DossierMedicaleRepository $repository): JsonResponse
     {
         $query = $request->query->get('search', '');
@@ -89,16 +89,15 @@ class DossierMedicaleController extends AbstractController
         $data = 'Blood type : ' . $dossierMedicale->getGroupeSanguin() . ' | created : ' . $dossierMedicale->getDatecreation()->format('Y-m-d H:i:s') . ' | with note : ' . $dossierMedicale->getNotes();
 
         $result = Builder::create()
-        ->writer(new \Endroid\QrCode\Writer\gWriter())
+        ->writer(new \Endroid\QrCode\Writer\SvgWriter())
         ->data($data)
          ->encoding(new Encoding('UTF-8'))
-         ->errorCorrectionLevel(ErrorCorrectionLevel::Medium)
+         ->errorCorrectionLevel(ErrorCorrectionLevel::High)
          ->size(300)
         // ->logoPath($logoPath) // Add logo
          //->logoPunchoutBackground(true)
          ->margin(10)
          ->build();
- 
      // Generate a Data URI to include image data inline
      $dataUri = $result->getDataUri();
         
@@ -170,6 +169,17 @@ class DossierMedicaleController extends AbstractController
    
 public function AfficheDossierMedicale(DossierMedicaleRepository $repo, PaginatorInterface $paginator, Request $request): Response
 {
+    $data = $repo->getStatisticsByBloodGroup();
+
+    $labels = [];
+    $values = [];
+
+    foreach ($data as $row) {
+        $labels[] = $row['groupeSanguin'];
+        $values[] = $row['totalRapports'];
+    }
+
+
     $searchTerm = $request->query->get('search');
     $dossierMedicale = $repo->searchByTypeOrNameOrComment($searchTerm);
 
@@ -181,7 +191,9 @@ public function AfficheDossierMedicale(DossierMedicaleRepository $repo, Paginato
 
     return $this->render('dossierMedicale/index.html.twig', [
         'DossierMedicale' => $pagination,
-        'ajoutA' => $dossierMedicale
+        'ajoutA' => $dossierMedicale,
+        'labels' => json_encode($labels),
+        'values' => json_encode($values),
     ]);
 }
 #[Route('/afficher_dossierMedicaleAdmin', name: 'afficher_dossierMedicaleAdmin')]
