@@ -13,7 +13,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
 use Knp\Component\Pager\PaginatorInterface; // <-- Ajoutez cette ligne
 
-
 class ServicesController extends AbstractController
 {
 
@@ -37,18 +36,14 @@ public function index(ServicesRepository $repository, Request $request, Paginato
     $services = $paginator->paginate(
         $query, // Requête à paginer
         $request->query->getInt('page', 1), // Numéro de page par défaut
-        1 // Nombre d'éléments par page
+        6 // Nombre d'éléments par page
     );
 
     // Calculer les variables pour la pagination
     $currentPage = $services->getCurrentPageNumber();
     $previous = $currentPage > 1 ? $currentPage - 1 : null;
-    $totalItems = $services->getTotalItemCount();
-    $itemsPerPage = 6; // Le nombre défini dans `paginate()`
-    $pageCount = ceil($totalItems / $itemsPerPage);
-    
-    $next = $currentPage < $pageCount ? $currentPage + 1 : null;
-    
+    $next = $currentPage < $services->getPageCount() ? $currentPage + 1 : null;
+
     return $this->render('services/index.html.twig', [
         'services' => $services,
         'currentPage' => $currentPage,
@@ -132,13 +127,8 @@ public function getAllServices(ServicesRepository $repository, Request $request,
     // Calculate pagination variables
     $currentPage = $services->getCurrentPageNumber();
     $previous = $currentPage > 1 ? $currentPage - 1 : null;
-    $totalItems = $services->getTotalItemCount();
-    $itemsPerPage = 6; // Le nombre défini dans `paginate()`
-    $pageCount = ceil($totalItems / $itemsPerPage);
-    
-    $next = $currentPage < $pageCount ? $currentPage + 1 : null;
-    
-    
+    $next = $currentPage < $services->getPageCount() ? $currentPage + 1 : null;
+
     return $this->render('services/allserives.html.twig', [
         'services' => $services,
         'currentPage' => $currentPage,
