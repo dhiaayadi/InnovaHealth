@@ -45,8 +45,8 @@
                 {% for rendezVous in RendezVous %}
                     <tr>
                         <td>{{ rendezVous.NomClient }}</td>
-                        <td>{{ rendezVous.start|date('d/m/Y H:i') }}</td>
-                        <td>{{ rendezVous.end|date('d/m/Y H:i') }}</td>
+                       <td>{{ rendezVous.start|date('d/m/Y H:i') }} ({{ rendezVous.start|date('Y-m-d H:i')|ago }})</td>
+<td>{{ rendezVous.end|date('d/m/Y H:i') }} ({{ rendezVous.end|date('Y-m-d H:i')|ago }})</td>
                         <td>{{ rendezVous.services.nom }}</td>
                         <td>{{ rendezVous.lieu }}</td>
                         <td>{{ rendezVous.adresse }}</td>

@@ -343,6 +343,15 @@
             'aliases' => array(),
             'dev_requirement' => false,
         ),
+        'knplabs/knp-time-bundle' => array(
+            'pretty_version' => 'v2.4.0',
+            'version' => '2.4.0.0',
+            'reference' => '93e9528415b28a19872d74b28e816045c0fd217b',
+            'type' => 'symfony-bundle',
+            'install_path' => __DIR__ . '/../knplabs/knp-time-bundle',
+            'aliases' => array(),
+            'dev_requirement' => false,
+        ),
         'league/uri' => array(
             'pretty_version' => '6.8.0',
             'version' => '6.8.0.0',
