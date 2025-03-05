@@ -11,6 +11,7 @@ use Symfony\Component\Form\Extension\Core\Type\NumberType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
+use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 
 class CommandeType extends AbstractType
 {
@@ -29,25 +30,13 @@ class CommandeType extends AbstractType
                 'label' => 'Montant Total',
                 'attr' => [
                     'class' => 'form-control',
-                    'readonly' => true, // Empêche l'édition du montant
+                    'readonly' => true,
                 ],
-                'mapped' => false, // Empêche de mapper ce champ avec une propriété du formulaire (si tu ne veux pas qu'il soit lié à une entité)
             ])
-            
-            ->add('modePaiement', ChoiceType::class, [
-                'label' => 'Mode de Paiement',
-                'choices' => [
-                    'PayPal' => 'paypal',
-                    'Carte Bancaire' => 'carte_bancaire',
-                ],
-                'expanded' => false, // false = Select | true = Boutons radio
-                'multiple' => false,
-                'attr' => ['class' => 'form-control'],
-            ])
-            ->add('adresseLivraison', TextareaType::class, [
-                'label' => 'Adresse de Livraison',
-                'attr' => ['class' => 'form-control'],
-            ])
+           
+            ->add('latitude', HiddenType::class) // Champ caché pour la latitude
+            ->add('longitude', HiddenType::class) // Champ caché pour la longitude
+            ->add('adresseComplete', HiddenType::class) // Champ caché pour l'adresse complète
             ->add('adresseMail', EmailType::class, [
                 'label' => 'Adresse Email',
                 'attr' => ['class' => 'form-control'],

@@ -151,49 +151,58 @@
                         <h2>Liste des Commandes</h2>
                     </div>
                     <div class="card-body">
-                        <table class="table table-hover" id="commandes-table">
-                            <thead>
-                                <tr>
-                                    <th scope="col">#</th>
-                                    <th scope="col">Nom</th>
-                                    <th scope="col">Prénom</th>
-                                    <th scope="col">Montant Total</th>
-                                    <th scope="col">Mode de Paiement</th>
-                                    <th scope="col">Adresse de Livraison</th>
-                                    <th scope="col">Adresse Email</th>
-                                    <th scope="col">Remarques</th>
-                                    <th scope="col">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                {% for commande in commandes %}
-                                    <tr>
-                                        <th scope="row">{{ loop.index }}</th>
-                                        <td>{{ commande.nom }}</td>
-                                        <td>{{ commande.prenom }}</td>
-                                        <td>{{ commande.montantTotal }}</td>
-                                        <td>{{ commande.modePaiement }}</td>
-                                        <td>{{ commande.adresseLivraison }}</td>
-                                        <td>{{ commande.adresseMail }}</td>
-                                        <td>{{ commande.remarques }}</td>
-                                        <td>
-                                            <a href="{{ path('app_commande_supprimer', {'id': commande.id}) }}" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette commande ?')">Supprimer</a>
-                                        </td>
-                                    </tr>
-                                {% else %}
-                                    <tr>
-                                        <td colspan="9" class="text-center">Aucune commande trouvée.</td>
-                                    </tr>
-                                {% endfor %}
-                            </tbody>
-                        </table>
+                   <table class="table table-hover" id="commandes-table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Nom</th>
+            <th scope="col">Prénom</th>
+            <th scope="col">Montant Total</th>
+            <th scope="col">Adresse de Livraison</th>
+            <th scope="col">Adresse Email</th>
+            <th scope="col">Offres Achetées</th> <!-- Nouvelle colonne pour les offres -->
+            <th scope="col">Remarques</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for commande in commandes %}
+            <tr>
+                <th scope="row">{{ loop.index }}</th>
+                <td>{{ commande.nom }}</td>
+                <td>{{ commande.prenom }}</td>
+                <td>{{ commande.montantTotal }}</td>
+                <td>{{ commande.adresseComplete }}</td>
+                <td>{{ commande.adresseMail }}</td>
+                <td>
+                    {% if commande.offres is not empty %}
+                        <ul>
+                            {% for offre in commande.offres %}
+                                <li>{{ offre.nom }} ({{ offre.prix }} €)</li> <!-- Afficher le nom et le prix de l'offre -->
+                            {% endfor %}
+                        </ul>
+                    {% else %}
+                        Aucune offre associée.
+                    {% endif %}
+                </td>
+                <td>{{ commande.remarques }}</td>
+                <td>
+                    <a href="{{ path('app_commande_supprimer', {'id': commande.id}) }}" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette commande ?')">Supprimer</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="9" class="text-center">Aucune commande trouvée.</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
     <!-- Javascript -->
     <script src="{{ asset('back-office/plugins/jquery/jquery.min.js') }}"></script>
     <script src="{{ asset('back-office/plugins/bootstrap/js/bootstrap.bundle.min.js') }}"></script>

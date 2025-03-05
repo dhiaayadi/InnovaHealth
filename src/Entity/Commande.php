@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\CommandeRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
 
@@ -14,60 +16,52 @@ class Commande
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 50, nullable: false)]
     #[Assert\NotBlank(message: 'Le nom est obligatoire.')]
-    #[Assert\Length(
-        min: 2,
-        max: 50,
-        minMessage: 'Le nom doit contenir au moins {{ limit }} caractères.',
-        maxMessage: 'Le nom ne peut pas dépasser {{ limit }} caractères.'
-    )]
     private ?string $nom = null;
 
-    #[ORM\Column(length: 50)]
+    #[ORM\Column(length: 50, nullable: false)]
     #[Assert\NotBlank(message: 'Le prénom est obligatoire.')]
-    #[Assert\Length(
-        min: 2,
-        max: 50,
-        minMessage: 'Le prénom doit contenir au moins {{ limit }} caractères.',
-        maxMessage: 'Le prénom ne peut pas dépasser {{ limit }} caractères.'
-    )]
     private ?string $prenom = null;
 
-    #[ORM\Column(type: 'decimal', precision: 10, scale: 2)]
+    #[ORM\Column(type: 'decimal', precision: 10, scale: 2, nullable: false)]
     #[Assert\NotBlank(message: 'Le montant total est obligatoire.')]
-    #[Assert\Type(
-        type: 'numeric',
-        message: 'Le montant total doit être un nombre valide.'
-    )]
-    #[Assert\PositiveOrZero(message: 'Le montant total doit être positif ou zéro.')]
-    private ?float $montantTotal = null; // ✅ Changement en float
+    private ?float $montantTotal = null;
 
-    #[ORM\Column(length: 50)]
-    #[Assert\NotBlank(message: 'Le mode de paiement est obligatoire.')]
-    #[Assert\Length(
-        max: 50,
-        maxMessage: 'Le mode de paiement ne peut pas dépasser {{ limit }} caractères.'
-    )]
-    private ?string $modePaiement = null;
+    #[ORM\Column(type: 'float', nullable: true)]
+    private ?float $latitude = null;
 
-    #[ORM\Column(type: 'text')]
-    #[Assert\NotBlank(message: 'L\'adresse de livraison est obligatoire.')]
-    private ?string $adresseLivraison = null;
+    #[ORM\Column(type: 'float', nullable: true)]
+    private ?float $longitude = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(type: 'string', length: 255, nullable: true)]
+    private ?string $adresseComplete = null;
+
+    #[ORM\Column(length: 255, nullable: false)]
     #[Assert\NotBlank(message: 'L\'adresse e-mail est obligatoire.')]
     #[Assert\Email(message: 'Veuillez entrer une adresse e-mail valide.')]
     private ?string $adresseMail = null;
 
     #[ORM\Column(type: 'text', nullable: true)]
-    #[Assert\Length(
-        max: 500,
-        maxMessage: 'Les remarques ne peuvent pas dépasser {{ limit }} caractères.'
-    )]
     private ?string $remarques = null;
 
-    // Getters et Setters
+    #[ORM\Column(type: 'datetime', nullable: false)]
+    private ?\DateTimeInterface $createdAt = null;
+
+    #[ORM\Column(type: 'string', nullable: true)]
+    private ?string $qrCodePath = null;
+
+    #[ORM\ManyToMany(targetEntity: Offre::class)]
+    #[ORM\JoinTable(name: 'commande_offre')]
+    private Collection $offres;
+
+    public function __construct()
+    {
+        $this->createdAt = new \DateTime();
+        $this->offres = new ArrayCollection();
+    }
+
+    // Getters and Setters
 
     public function getId(): ?int
     {
@@ -107,25 +101,36 @@ class Commande
         return $this;
     }
 
-    public function getModePaiement(): ?string
+    public function getLatitude(): ?float
     {
-        return $this->modePaiement;
+        return $this->latitude;
     }
 
-    public function setModePaiement(string $modePaiement): self
+    public function setLatitude(?float $latitude): self
     {
-        $this->modePaiement = $modePaiement;
+        $this->latitude = $latitude;
         return $this;
     }
 
-    public function getAdresseLivraison(): ?string
+    public function getLongitude(): ?float
     {
-        return $this->adresseLivraison;
+        return $this->longitude;
     }
 
-    public function setAdresseLivraison(string $adresseLivraison): self
+    public function setLongitude(?float $longitude): self
     {
-        $this->adresseLivraison = $adresseLivraison;
+        $this->longitude = $longitude;
+        return $this;
+    }
+
+    public function getAdresseComplete(): ?string
+    {
+        return $this->adresseComplete;
+    }
+
+    public function setAdresseComplete(?string $adresseComplete): self
+    {
+        $this->adresseComplete = $adresseComplete;
         return $this;
     }
 
@@ -148,6 +153,50 @@ class Commande
     public function setRemarques(?string $remarques): self
     {
         $this->remarques = $remarques;
+        return $this;
+    }
+
+    public function getCreatedAt(): ?\DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeInterface $createdAt): self
+    {
+        $this->createdAt = $createdAt;
+        return $this;
+    }
+
+    public function getQrCodePath(): ?string
+    {
+        return $this->qrCodePath;
+    }
+
+    public function setQrCodePath(?string $qrCodePath): self
+    {
+        $this->qrCodePath = $qrCodePath;
+        return $this;
+    }
+
+    /**
+     * @return Collection<int, Offre>
+     */
+    public function getOffres(): Collection
+    {
+        return $this->offres;
+    }
+
+    public function addOffre(Offre $offre): self
+    {
+        if (!$this->offres->contains($offre)) {
+            $this->offres[] = $offre;
+        }
+        return $this;
+    }
+
+    public function removeOffre(Offre $offre): self
+    {
+        $this->offres->removeElement($offre);
         return $this;
     }
 }

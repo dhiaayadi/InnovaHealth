@@ -27,6 +27,15 @@
       <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
     <![endif]-->
     <script src="{{ asset('back-office/plugins/nprogress/nprogress.js') }}"></script>
+
+    <style>
+        th.sortable {
+            cursor: pointer;
+        }
+        th.sortable:hover {
+            background-color: #f0f0f0;
+        }
+    </style>
 </head>
 
 <body class="header-fixed sidebar-fixed sidebar-dark header-light" id="body">
@@ -151,18 +160,19 @@
                                     <h2>Liste des Offres</h2>
                                 </div>
                                 <div class="card-body">
+                                    <input type="text" id="offre-search" placeholder="Rechercher dans les offres..." class="form-control mb-3" />
                                     <table class="table table-hover" id="offres-table">
                                         <thead>
                                             <tr>
-                                                <th scope="col">#</th>
-                                                <th scope="col">Titre</th>
-                                                <th scope="col">Description</th>
-                                                <th scope="col">Date de début</th>
-                                                <th scope="col">Date de fin</th>
-                                                <th scope="col">Remise</th>
-                                                 <th scope="col">Prix</th>
+                                                <th scope="col" class="sortable" onclick="sortTable(0, 'offres-table')">#</th>
+                                                <th scope="col" class="sortable" onclick="sortTable(1, 'offres-table')">Titre</th>
+                                                <th scope="col" class="sortable" onclick="sortTable(2, 'offres-table')">Description</th>
+                                                <th scope="col" class="sortable" onclick="sortTable(3, 'offres-table')">Date de début</th>
+                                                <th scope="col" class="sortable" onclick="sortTable(4, 'offres-table')">Date de fin</th>
+                                                <th scope="col" class="sortable" onclick="sortTable(5, 'offres-table')">Remise</th>
+                                                <th scope="col" class="sortable" onclick="sortTable(6, 'offres-table')">Prix</th>
                                                 <th scope="col">Image</th>
-                                                <th scope="col">Nom du Sponsor</th> <!-- Nouvelle colonne -->
+                                                <th scope="col" class="sortable" onclick="sortTable(8, 'offres-table')">Nom du Sponsor</th>
                                                 <th scope="col">Actions</th>
                                             </tr>
                                         </thead>
@@ -175,7 +185,7 @@
                                                     <td>{{ offre.dateDebut|date('d/m/Y') }}</td>
                                                     <td>{{ offre.dateFin|date('d/m/Y') }}</td>
                                                     <td>{{ offre.remise }}%</td>
-                                                     <td>{{ offre.prix }} DT</td>
+                                                    <td>{{ offre.prix }} DT</td>
                                                     <td>
                                                         {% if offre.image %}
                                                             <img src="{{ asset('uploads/offres/' ~ offre.image) }}" alt="Image de l'offre" width="50" height="50">
@@ -183,7 +193,7 @@
                                                             Aucune image
                                                         {% endif %}
                                                     </td>
-                                                    <td>{{ offre.Sponsor ? offre.Sponsor.nom : 'Aucun sponsor' }}</td> <!-- Nom du sponsor via la relation -->
+                                                    <td>{{ offre.Sponsor ? offre.Sponsor.nom : 'Aucun sponsor' }}</td>
                                                     <td>
                                                         <a href="{{ path('app_offre_modifier', {'id': offre.id}) }}" class="btn btn-sm btn-primary">Modifier</a>
                                                         <a href="{{ path('app_offre_supprimer', {'id': offre.id}) }}" class="btn btn-sm btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette offre ?')">Supprimer</a>
@@ -191,7 +201,7 @@
                                                 </tr>
                                             {% else %}
                                                 <tr>
-                                                    <td colspan="9" class="text-center">Aucune offre trouvée.</td>
+                                                    <td colspan="10" class="text-center">Aucune offre trouvée.</td>
                                                 </tr>
                                             {% endfor %}
                                         </tbody>
@@ -209,14 +219,15 @@
                                     <h2>Liste des Sponsors</h2>
                                 </div>
                                 <div class="card-body">
+                                    <input type="text" id="sponsor-search" placeholder="Rechercher dans les sponsors..." class="form-control mb-3" />
                                     <table class="table table-hover" id="sponsors-table">
                                         <thead>
                                             <tr>
-                                                <th scope="col">#</th>
-                                                <th scope="col">Nom</th>
+                                                <th scope="col" class="sortable" onclick="sortTable(0, 'sponsors-table')">#</th>
+                                                <th scope="col" class="sortable" onclick="sortTable(1, 'sponsors-table')">Nom</th>
                                                 <th scope="col">Logo</th>
-                                                <th scope="col">Site web</th>
-                                                <th scope="col">Contact</th>
+                                                <th scope="col" class="sortable" onclick="sortTable(3, 'sponsors-table')">Site web</th>
+                                                <th scope="col" class="sortable" onclick="sortTable(4, 'sponsors-table')">Contact</th>
                                                 <th scope="col">Actions</th>
                                             </tr>
                                         </thead>
@@ -264,25 +275,67 @@
     <script src="{{ asset('back-office/options/optionswitcher.js') }}"></script>
 
     <script>
-        document.getElementById('search-input').addEventListener('input', function() {
-            const searchValue = this.value.toLowerCase();
-            const rows = document.querySelectorAll('#offres-table tbody tr, #sponsors-table tbody tr');
+        // Fonction de recherche pour les offres
+        document.getElementById('offre-search').addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#offres-table tbody tr');
 
             rows.forEach(row => {
                 const cells = row.querySelectorAll('td');
                 let match = false;
                 cells.forEach(cell => {
-                    if (cell.textContent.toLowerCase().includes(searchValue)) {
+                    if (cell.textContent.toLowerCase().includes(searchTerm)) {
                         match = true;
                     }
                 });
-                if (match) {
-                    row.style.display = '';
-                } else {
-                    row.style.display = 'none';
-                }
+                row.style.display = match ? '' : 'none';
             });
         });
+
+        // Fonction de recherche pour les sponsors
+        document.getElementById('sponsor-search').addEventListener('input', function () {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll('#sponsors-table tbody tr');
+
+            rows.forEach(row => {
+                const cells = row.querySelectorAll('td');
+                let match = false;
+                cells.forEach(cell => {
+                    if (cell.textContent.toLowerCase().includes(searchTerm)) {
+                        match = true;
+                    }
+                });
+                row.style.display = match ? '' : 'none';
+            });
+        });
+
+        // Fonction de tri
+        function sortTable(columnIndex, tableId) {
+            const table = document.getElementById(tableId);
+            const tbody = table.querySelector('tbody');
+            const rows = Array.from(tbody.querySelectorAll('tr'));
+            const isAscending = table.querySelector('th').getAttribute('data-asc') !== 'true';
+
+            rows.sort((a, b) => {
+                const aValue = a.querySelectorAll('td')[columnIndex].textContent.trim();
+                const bValue = b.querySelectorAll('td')[columnIndex].textContent.trim();
+
+                if (!isNaN(aValue) && !isNaN(bValue)) {
+                    return isAscending ? aValue - bValue : bValue - aValue;
+                } else if (Date.parse(aValue)) {
+                    return isAscending ? new Date(aValue) - new Date(bValue) : new Date(bValue) - new Date(aValue);
+                } else {
+                    return isAscending ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
+                }
+            });
+
+            // Toggle l'ordre de tri
+            table.querySelector('th').setAttribute('data-asc', isAscending ? 'true' : 'false');
+
+            // Réorganiser les lignes
+            tbody.innerHTML = '';
+            rows.forEach(row => tbody.appendChild(row));
+        }
     </script>
 </body>
 </html>

@@ -23,6 +23,15 @@ use Symfony\Component\Serializer\Normalizer\ObjectNormalizer;
 use Symfony\Component\Serializer\Encoder\JsonEncoder;
 use App\Controller\JsonResponse;
 use Psr\Log\LoggerInterface;
+use App\Service\MailService;
+use Symfony\Component\HttpFoundation\Session\SessionInterface;
+use Symfony\Component\Mailer\MailerInterface;
+use Symfony\Component\Mime\Email;
+use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\TextType;
+use Stripe\Stripe;
+use Stripe\PaymentIntent;
+
 final class OffreController extends AbstractController
 {
     #[Route('/offre', name: 'app_offre')]
@@ -501,9 +510,14 @@ public function augmenterQuantite(Request $request, int $id): JsonResponse
     ], 404);
 }
 #[Route('/commande/new', name: 'app_commande_new')]
-public function commande(Request $request, EntityManagerInterface $entityManager, LoggerInterface $logger): Response
-{
-    $session = $request->getSession();
+public function new(
+    Request $request,
+    EntityManagerInterface $entityManager,
+    SessionInterface $session,
+    MailerInterface $mailer,
+    LoggerInterface $logger
+): Response {
+    // Récupérer le panier depuis la session
     $panier = $session->get('panier', []);
     $totalPanier = 0;
 
@@ -512,6 +526,7 @@ public function commande(Request $request, EntityManagerInterface $entityManager
         return $this->redirectToRoute('app_panier');
     }
 
+    // Calculer le montant total du panier
     foreach ($panier as $id => $details) {
         $offre = $entityManager->getRepository(Offre::class)->find($id);
         if ($offre) {
@@ -520,23 +535,52 @@ public function commande(Request $request, EntityManagerInterface $entityManager
         }
     }
 
+    // Créer une nouvelle commande
     $commande = new Commande();
     $commande->setMontantTotal($totalPanier);
 
+    // Créer le formulaire
     $form = $this->createForm(CommandeType::class, $commande);
     $form->handleRequest($request);
 
     if ($form->isSubmitted() && $form->isValid()) {
         try {
+            // Récupérer le token Stripe
+            $stripeToken = $request->request->get('stripeToken');
+
+            // Configurer Stripe
+            \Stripe\Stripe::setApiKey($_ENV['STRIPE_SECRET_KEY']);
+
+            // Créer une charge Stripe
+            $charge = \Stripe\Charge::create([
+                'amount' => $totalPanier * 100, // Montant en cents
+                'currency' => 'eur',
+                'source' => $stripeToken,
+                'description' => 'Paiement pour la commande',
+            ]);
+
+            // Enregistrer la commande dans la base de données
             $entityManager->persist($commande);
             $entityManager->flush();
 
-            // Vider le panier après commande réussie
+            // Vider le panier
             $session->remove('panier');
 
-            $this->addFlash('success', 'Votre commande a été passée avec succès !');
+            // Envoyer un email de confirmation
+            $email = (new Email())
+                ->from('dhiaayadi25@gmail.com')
+                ->to($commande->getAdresseMail())
+                ->subject('Confirmation de votre commande')
+                ->html(
+                    $this->renderView(
+                        'offre/confirmation_commande.html.twig',
+                        ['commande' => $commande]
+                    )
+                );
 
-            // 🔄 Redirection vers le panier après la validation
+            $mailer->send($email);
+
+            $this->addFlash('success', 'Votre commande a été passée avec succès ! Un email de confirmation a été envoyé.');
             return $this->redirectToRoute('app_offres');
         } catch (\Exception $e) {
             $logger->error('Erreur lors de l\'enregistrement de la commande : ' . $e->getMessage());
@@ -549,6 +593,7 @@ public function commande(Request $request, EntityManagerInterface $entityManager
     return $this->render('offre/commande.html.twig', [
         'form' => $form->createView(),
         'totalPanier' => $totalPanier,
+        'stripe_public_key' => $_ENV['STRIPE_PUBLIC_KEY'],
     ]);
 }
 #[Route('/offre/listes', name: 'app_offre_listes')]
@@ -585,6 +630,43 @@ public function listePatient(CommandeRepository $commandeRepository): Response
         // Redirection vers la liste des commandes
         return $this->redirectToRoute('app_offre_listes');
     }
-}
+    #[Route('/statistique', name: 'app_offre_statistiques')]
+    public function statistique(OffreRepository $offreRepository): Response
+    {
+        // Récupérer le nombre total d'offres
+        $totalOffres = $offreRepository->count([]);
 
-
+        // Récupérer le nombre d'offres actives
+        $offresActives = $offreRepository->count(['active' => true]);
+    
+        // Récupérer le nombre d'offres expirées
+        $offresExpirees = $offreRepository->createQueryBuilder('o')
+            ->select('COUNT(o.id)')
+            ->where('o.dateFin < :now')
+            ->setParameter('now', new \DateTime())
+            ->getQuery()
+            ->getSingleScalarResult();
+    
+        // Récupérer le nombre d'offres par mois
+        $offresParMois = $offreRepository->createQueryBuilder('o')
+            ->select('MONTH(o.dateDebut) as mois, COUNT(o.id) as total')
+            ->groupBy('mois')
+            ->getQuery()
+            ->getResult();
+    
+        // Formater les données pour Chart.js
+        $dataMois = array_fill(0, 12, 0); // Initialiser un tableau de 12 mois avec 0
+        foreach ($offresParMois as $offre) {
+            $mois = (int)$offre['mois'] - 1; // Les mois commencent à 1, on ajuste pour l'index du tableau
+            $dataMois[$mois] = $offre['total'];
+        }
+    
+        return $this->render('offre/statistique.html.twig', [
+            'totalOffres' => $totalOffres,
+            'offresActives' => $offresActives,
+            'offresExpirees' => $offresExpirees,
+            'offresParMois' => $dataMois, // Données mensuelles formatées
+            
+        ]);
+    }
+}   

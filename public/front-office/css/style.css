@@ -1510,3 +1510,24 @@ a:focus {
   padding: 0.25rem 0.5rem; /* Réduire le padding */
 }
 /*# sourceMappingURL=style.css.map */
+.card {
+        border: none;
+        border-radius: 10px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+ }
+
+    .card-header {
+        background-color: #fff;
+        border-bottom: 1px solid #eee;
+        padding: 20px;
+    }
+
+    .card-title {
+        color: #333;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .card-body {
+        padding: 20px;
+    }

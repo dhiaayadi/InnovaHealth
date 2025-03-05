@@ -20,7 +20,7 @@ class Offre
     #[ORM\Column]
     private ?int $id = null;
 
-    #[ORM\Column(length: 255,nullable:true)]
+    #[ORM\Column(length: 255, nullable: true)]
     #[Assert\NotBlank(message: "Le titre est obligatoire.")]
     private ?string $titre = null;
 
@@ -39,6 +39,9 @@ class Offre
         message: "La date de fin doit être postérieure à la date de début."
     )]
     private ?\DateTimeInterface $dateFin = null;
+
+    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    private ?\DateTimeInterface $dateExpiration = null; // Nouveau champ
 
     #[ORM\Column]
     #[Assert\NotBlank(message: "La remise est obligatoire.")]
@@ -63,13 +66,17 @@ class Offre
     #[Assert\Positive(message: "Le prix doit être un nombre positif.")]
     private ?float $prix = null;
 
+    #[ORM\Column(type: Types::BOOLEAN)]
+    private ?bool $active = true;
+
     // ----------------------
     // Constructeur
     // ----------------------
     public function __construct()
     {
-        $this->dateDebut = new \DateTime(); // Date de début par défaut = maintenant
-        $this->dateFin = new \DateTime();   // Date de fin par défaut = maintenant
+        $this->dateDebut = new \DateTime();
+        $this->dateFin = new \DateTime();
+        $this->active = true;
     }
 
     // ----------------------
@@ -121,6 +128,17 @@ class Offre
     public function setDateFin(\DateTimeInterface $dateFin): self
     {
         $this->dateFin = $dateFin;
+        return $this;
+    }
+
+    public function getDateExpiration(): ?\DateTimeInterface
+    {
+        return $this->dateExpiration;
+    }
+
+    public function setDateExpiration(?\DateTimeInterface $dateExpiration): self
+    {
+        $this->dateExpiration = $dateExpiration;
         return $this;
     }
 
@@ -179,10 +197,20 @@ class Offre
         return $this;
     }
 
+    public function isActive(): ?bool
+    {
+        return $this->active;
+    }
+
+    public function setActive(bool $active): self
+    {
+        $this->active = $active;
+        return $this;
+    }
+
     // ----------------------
     // Méthodes Utiles
     // ----------------------
-    // Méthode pour calculer le prix avec la remise appliquée
     public function getPrixAvecRemise(): float
     {
         return $this->prix - ($this->prix * $this->remise / 100);

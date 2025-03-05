@@ -18,7 +18,7 @@ class Sponsor
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\NotBlank(message: "Le nom du sponsor est obligatoire.")]
+   
     #[Assert\Length(max: 255, maxMessage: "Le nom ne doit pas dépasser {{ limit }} caractères.")]
     private ?string $nom = null;
 
@@ -28,13 +28,13 @@ class Sponsor
     private ?string $logo = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\NotBlank(message: "Le site web est obligatoire.")]
+   
     #[Assert\Url(message: "Le site web doit être une URL valide.")]
     #[Assert\Length(max: 255, maxMessage: "L'URL du site web ne doit pas dépasser {{ limit }} caractères.")]
     private ?string $siteweb = null;
 
     #[ORM\Column(length: 255)]
-    #[Assert\NotBlank(message: "Le contact est obligatoire.")]
+
     #[Assert\Length(max: 255, maxMessage: "Le contact ne doit pas dépasser {{ limit }} caractères.")]
     private ?string $contact = null;
 

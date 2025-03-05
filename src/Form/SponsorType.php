@@ -64,7 +64,6 @@ class SponsorType extends AbstractType
                     ]),
                 ],
             ])
-
             // Champ Site web du sponsor
             ->add('siteweb', UrlType::class, [
                 'label' => 'Site web du sponsor',
@@ -98,6 +97,7 @@ class SponsorType extends AbstractType
                     ]),
                 ],
             ]);
+            
     }
 
     public function configureOptions(OptionsResolver $resolver): void
