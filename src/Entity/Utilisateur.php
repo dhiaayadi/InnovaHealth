@@ -50,6 +50,10 @@ private ?string $confirmationToken = null;
 private ?string $resetToken = null;
 #[ORM\Column(type: 'boolean')]
 private $isActive = true;
+#[ORM\Column(type: 'boolean')]
+private $isBlocked = false;
+#[ORM\Column(type: 'boolean')]
+private $isApproved = false;
 #[ORM\Column(type :"datetime", nullable: true)]
 private $createdAt;
 public function __construct()
@@ -214,7 +218,7 @@ public function setResetToken(?string $resetToken): self
     $this->resetToken = $resetToken;
     return $this;
 }
-public function getIsActive(): ?bool
+public function isActive(): ?bool
     {
         return $this->isActive;
     }
@@ -234,4 +238,34 @@ public function getIsActive(): ?bool
         $this->createdAt = $createdAt;
         return $this;
     }
+    public function isBlocked(): bool
+    {
+        return $this->isBlocked;
+    }
+
+    public function setIsBlocked(bool $isBlocked): self
+    {
+        $this->isBlocked = $isBlocked;
+        return $this;
+    }
+
+    public function setIsApproved(bool $isApproved): self
+    {
+        $this->isApproved = $isApproved;
+        return $this;
+    }
+    public function isEnabled(): bool
+{
+    return $this->isActive; // L'utilisateur doit être actif pour se connecter
+}
+
+public function isAccountNonLocked(): bool
+{
+    return !$this->isBlocked; // Si bloqué, l'accès est interdit
+}
+
+public function isApproved(): bool
+{
+    return $this->isApproved; // Pour valider l'inscription (ex: approbation par un admin)
+}
 }

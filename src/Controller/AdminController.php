@@ -6,6 +6,7 @@ use App\Entity\Utilisateur;
 use App\Form\AdminType;
 use App\Form\AddUserType;
 use App\Form\EditUserType;
+use CMEN\GoogleChartsBundle\GoogleCharts\Charts\LineChart;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
@@ -17,7 +18,11 @@ use App\Repository\UtilisateurRepository;
 use App\Form\RegistrationFormType;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use App\Entity\ResetPasswordRequest;
+use CMEN\GoogleChartsBundle\GoogleCharts\Charts\BarChart;
 use Symfony\Component\HttpFoundation\JsonResponse;
+use CMEN\GoogleChartsBundle\GoogleCharts\Charts\PieChart;
+use Sensio\Bundle\FrameworkExtraBundle\Configuration\IsGranted;
+use app\Controller\SecurityController;
 
 
 class AdminController extends AbstractController
@@ -62,7 +67,47 @@ class AdminController extends AbstractController
         $adminCount = $userRepository->count(['type' => 'admin']);
         $patientCount= $userRepository->count(['type' => 'patient']);
         $medecinCount= $userRepository->count(['type' => 'medecin']);
+        $bar = new BarChart();
+    $bar->getData()->setArrayToDataTable([
+        ['Statistiques', 'Valeur'],  // Titre des colonnes
+        ['Nouveaux utilisateurs', $newUsers],
+        ['Utilisateurs totaux', $totalUsers],
+        ['Utilisateurs actifs', $activeUsers],
+        ['Utilisateurs inactifs', $inactiveUsers],
+    ]);
 
+    // Configurer les options du graphique
+    $bar->getOptions()->setTitle('Statistiques des utilisateurs');
+    $bar->getOptions()->getHAxis()->setTitle('Nombre d\'utilisateurs');
+    $bar->getOptions()->getHAxis()->setMinValue(0); // Minimum à 0 sur l'axe X
+    $bar->getOptions()->getVAxis()->setTitle('Type d\'utilisateurs');
+    $bar->getOptions()->setWidth(900);
+    $bar->getOptions()->setHeight(500);
+        $userTypesChart = new PieChart();
+
+        // Définir les données
+        $userTypesChart->getData()->setArrayToDataTable([
+            ['Type', 'Nombre'],
+            ['Admin', $adminCount],
+            ['Patient', $patientCount],
+            ['Médecin', $medecinCount],
+        ]);
+
+        // Configurer les options du graphique
+        $userTypesChart->getOptions()->setTitle('Répartition des types d\'utilisateurs');
+        $userTypesChart->getOptions()->setColors(['#4c84ff', '#80e1c1', '#8061ef']); // Couleurs personnalisées
+        $userTypesChart->getOptions()->setPieHole(0.4); // Optionnel : pour un graphique en donut
+        $chartData = [];
+        $chartData[] = ['Mois', 'Nombre d\'utilisateurs'];  
+        foreach ($userGrowthData as $month => $userCount) {
+            $chartData[] = [$month, $userCount];
+        }
+        $line=new LineChart(); 
+        $line->getData()->setArrayToDataTable($chartData);
+        $line->getOptions()->setTitle('Croissance des utilisateurs par mois');
+        $line->getOptions()->setCurveType('function');
+        $line->getOptions()->setLineWidth(4);
+        $line->getOptions()->getLegend()->setPosition('none');
 
 		return $this->render("Back office/index.html.twig", [
             'user' => $user,
@@ -74,6 +119,9 @@ class AdminController extends AbstractController
             'admin_count' => $adminCount,
             'patient_count' => $patientCount,
             'medecin_count' => $medecinCount,
+            'piechart' => $userTypesChart,
+            'userGrowthData' => $line,
+            'barchart' => $bar
 
             
         ]);
@@ -102,11 +150,41 @@ class AdminController extends AbstractController
                 'type' => $user->getType(),
                 'editLink' => $this->generateUrl('app_admin_edit_user', ['id' => $user->getId()]),
                 'deleteLink' => $this->generateUrl('app_admin_delete_user', ['id' => $user->getId()]),
+                'isActive' => $user->isActive(),
+                'isBlocked' => $user->isBlocked(),
+                'isApproved' => $user->isApproved(),
             ];
         }
     
         return new JsonResponse($data);
     }
+    #[Route('/admin/users/{id}/toggle-activate', name: 'app_admin_toggle_activate')]
+public function toggleActivate(Utilisateur $user, EntityManagerInterface $entityManager): JsonResponse
+{
+    $user->setIsActive(!$user->isActive());
+    $entityManager->flush();
+    return new JsonResponse(['success' => true]);
+}
+
+#[Route('/admin/users/{id}/toggle-block', name: 'app_admin_toggle_block')]
+public function toggleBlock(Utilisateur $user, EntityManagerInterface $entityManager,SecurityController $s): JsonResponse
+{
+    $user->setIsBlocked(!$user->isBlocked());
+    $entityManager->flush();
+    if ($user->isBlocked() && $this->getUser() === $user) {
+        $s->logout($user);
+       
+    }
+    return new JsonResponse(['success' => true]);
+}
+
+#[Route('/admin/users/{id}/toggle-approve', name: 'app_admin_toggle_approve')]
+public function toggleApprove(Utilisateur $user, EntityManagerInterface $entityManager): JsonResponse
+{
+    $user->setIsApproved(!$user->isApproved());
+    $entityManager->flush();
+    return new JsonResponse(['success' => true]);
+}
     #[Route('/admin/add-user', name: 'app_admin_add_user')]
     public function addUser(Request $request, EntityManagerInterface $entityManager, UserPasswordHasherInterface $userPasswordHasher): Response
     {
@@ -145,6 +223,7 @@ class AdminController extends AbstractController
         $this->denyAccessUnlessGranted('ROLE_ADMIN');
 
         $users = $userRepository->findAll();
+       
 
         return $this->render('Back office/user_list.html.twig', [
             'users' => $users,

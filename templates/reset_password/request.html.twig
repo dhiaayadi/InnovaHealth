@@ -19,9 +19,12 @@
     <div class="alert alert-danger">
             {{ app.session.flashbag.get('unsuccess')|first }}
         </div>
-    {% for flash_error in app.flashes('reset_password_error') %}
-        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
-    {% endfor %}
+   {% for flash_error in app.flashes('reset_password_error') %}
+    <div class="alert alert-danger" role="alert">
+        {{ flash_error }}
+    </div>
+{% endfor %}
+
      <header>
          <div class="container">
     <div class="row">

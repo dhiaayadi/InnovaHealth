@@ -9,7 +9,7 @@
     <!-- theme meta -->
     <meta name="theme-name" content="sleek" />
     
-    <title>Ecommerce - Sleek Admin Dashboard Template</title>
+    <title>InnovaHealth - Administration</title>
     
     <!-- GOOGLE FONTS -->
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500|Poppins:400,500,600,700|Roboto:400,500" rel="stylesheet" />
@@ -101,7 +101,7 @@
                   </g>
                 </svg>
 
-                <span class="brand-name text-truncate">Tableau de bord</span>
+                <span class="brand-name text-truncate">Innova Health</span>
               </a>
             </div>
 
@@ -109,66 +109,9 @@
             <div class="" data-simplebar style="height: 100%;">
               <!-- sidebar menu -->
               <ul class="nav sidebar-inner" id="sidebar-menu">
-                <li class="has-sub active expand">
-                  <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#dashboard"
-                    aria-expanded="false" aria-controls="dashboard">
-                    <i class="mdi mdi-view-dashboard-outline"></i>
-                    <span class="nav-text">Dashboard</span> <b class="caret"></b>
-                  </a>
+                
 
-                  <ul class="collapse show" id="dashboard" data-parent="#sidebar-menu">
-                    <div class="sub-menu">
-                      <li class="active">
-                        <a class="sidenav-item-link" href="index.html">
-                          <span class="nav-text">Ecommerce</span>
-                        </a>
-                      </li>
-
-                      <li class="">
-                        <a class="sidenav-item-link" href="analytics.html">
-                          <span class="nav-text">Analytics</span>
-                          <span class="badge badge-success">new</span>
-                        </a>
-                      </li>
-                    </div>
-                  </ul>
-                </li>
-
-                <li class="has-sub ">
-                  <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#app"
-                    aria-expanded="false" aria-controls="app">
-                    <i class="mdi mdi-pencil-box-multiple"></i>
-                    <span class="nav-text">App</span> <b class="caret"></b>
-                  </a>
-
-                  <ul class="collapse " id="app" data-parent="#sidebar-menu">
-                    <div class="sub-menu">
-                      <li class="">
-                        <a class="sidenav-item-link" href="chat.html">
-                          <span class="nav-text">Chat</span>
-                        </a>
-                      </li>
-
-                      <li class="">
-                        <a class="sidenav-item-link" href="contacts.html">
-                          <span class="nav-text">Contacts</span>
-                        </a>
-                      </li>
-
-                      <li class="">
-                        <a class="sidenav-item-link" href="team.html">
-                          <span class="nav-text">Team</span>
-                        </a>
-                      </li>
-
-                      <li class="">
-                        <a class="sidenav-item-link" href="calendar.html">
-                          <span class="nav-text">Calendar</span>
-                        </a>
-                      </li>
-                    </div>
-                  </ul>
-                </li>
+               
 
                 <!-- <li class="section-title">
                   UI Elements
@@ -194,6 +137,11 @@
                           <span class="nav-text">Ajouter utilisateur</span>
                         </a>
                       </li>
+                      <li class="">
+                        <a class="sidenav-item-link"  href="{{ path('app_admin_dashboard') }}">
+                          <span class="nav-text">Statistiques utilisateurs</span>
+                        </a>
+                      </li>
 
                      
 
@@ -207,26 +155,26 @@
               <hr class="separator mb-0" />
               <div class="sidebar-footer-content">
                 <h6 class="text-uppercase">
-                  Administrateurs <span class="float-right">{{admin_count*100/total_users}}%</span>
+                  Administrateurs <span class="float-right">{{admin_count*100//total_users}}%</span>
                 </h6>
 
                 <div class="progress progress-xs">
-      <div class="progress-bar active" style="width: {{ (admin_count * 100 / total_users)|number_format(2) }}%;" role="progressbar"></div>
+      <div class="progress-bar active" style="width: {{ (admin_count * 100 // total_users)|number_format(2) }}%;" role="progressbar"></div>
     </div>
 
                 <h6 class="text-uppercase">
-                 Patients <span class="float-right">{{patient_count*100/total_users}}%</span>
+                 Patients <span class="float-right">{{patient_count*100//total_users}}%</span>
                 </h6>
 
                  <div class="progress progress-xs">
-      <div class="progress-bar progress-bar-warning" style="width: {{ (patient_count * 100 / total_users)|number_format(2) }}%;" role="progressbar"></div>
+      <div class="progress-bar progress-bar-warning" style="width: {{ (patient_count * 100 // total_users)|number_format(2) }}%;" role="progressbar"></div>
     </div>
                 <h6 class="text-uppercase">
-                 Medecins <span class="float-right">{{medecin_count*100/total_users}}%</span>
+                 Medecins <span class="float-right">{{medecin_count*100//total_users}}%</span>
                 </h6>
 
                 <div class="progress progress-xs">
-      <div class="progress-bar progress-bar-warning" style="width: {{ (medecin_count * 100 / total_users)|number_format(2) }}%;" role="progressbar"></div>
+      <div class="progress-bar progress-bar-warning" style="width: {{ (medecin_count * 100 // total_users)|number_format(2) }}%;" role="progressbar"></div>
     </div>
               </div>
             </div>
@@ -746,149 +694,38 @@
 
 
 		
-                  <!-- Top Statistics -->
-                  <div class="row">
-  <div class="col-xl-3 col-sm-6">
-    <div class="card card-mini mb-4">
-      <div class="card-body">
-        <h2 class="mb-1">{{ total_users }}</h2> <!-- Nombre total d'utilisateurs -->
-        <p>Total Users</p>
-        <div class="chartjs-wrapper">
-          <canvas id="barChart"></canvas>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-xl-3 col-sm-6">
-    <div class="card card-mini mb-4">
-      <div class="card-body">
-        <h2 class="mb-1">{{ active_users }}</h2> <!-- Nombre d'utilisateurs actifs -->
-        <p>Active Users</p>
-        <div class="chartjs-wrapper">
-          <canvas id="dual-line"></canvas>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-xl-3 col-sm-6">
-    <div class="card card-mini mb-4">
-      <div class="card-body">
-        <h2 class="mb-1">{{ new_users }}</h2> <!-- Nouveaux utilisateurs ce mois-ci -->
-        <p>New Users This Month</p>
-        <div class="chartjs-wrapper">
-          <canvas id="area-chart"></canvas>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="col-xl-3 col-sm-6">
-    <div class="card card-mini mb-4">
-      <div class="card-body">
-        <h2 class="mb-1">{{ inactive_users }}</h2> <!-- Utilisateurs inactifs -->
-        <p>Inactive Users</p>
-        <div class="chartjs-wrapper">
-          <canvas id="line"></canvas>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
+                  <div id="bar_chart"></div>
+    
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+        {{ gc_draw(barchart, 'bar_chart') }}
+    </script>
 
 		<div class="row">
 			<div class="col-xl-8 col-md-12">
 				
-                      <!-- Sales Graph -->
-                      <div class="card card-default">
-                        <div class="card-header">
-                          <h2>User Growth Over Time</h2>
-                        </div>
-                        <div class="card-body">
-                          <canvas id="linechart" class="chartjs"></canvas>
-                        </div>
-                      </div>
+                     <div id="line_chart"></div>
+    
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+        {{ gc_draw(userGrowthData, 'line_chart') }}
+    </script>
                     
-                        <div class="card-footer d-flex flex-wrap bg-white p-0">
-                          <div class="col-6 px-0">
-                            <div class="text-center p-4">
-                              <h4>$6,308</h4>
-                              <p class="mt-2">Total orders of this year</p>
-                            </div>
-                          </div>
-                          <div class="col-6 px-0">
-                            <div class="text-center p-4 border-left">
-                              <h4>$70,506</h4>
-                              <p class="mt-2">Total revenue of this year</p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
+                        
 
 			</div>
 
-			<div class="col-xl-4 col-md-12">
-				
-                  <div class="card card-default">
-                        <div class="card-header justify-content-center">
-                          <h2>User Types Overview</h2>
-                        </div>
-                        <div class="card-body">
-                          <canvas id="doChart"></canvas>
-                        </div>
-                      </div>
-                    <a href="#" class="pb-5 d-block text-center text-muted"><i class="mdi mdi-download mr-2"></i> Download overall report</a>
-                    <div class="card-footer d-flex flex-wrap bg-white p-0">
-                      <div class="col-6">
-                        <div class="py-4 px-4">
-                          <ul class="d-flex flex-column justify-content-between">
-                            <li class="mb-2"><i class="mdi mdi-checkbox-blank-circle-outline mr-2" style="color: #4c84ff"></i>Order Completed</li>
-                            <li><i class="mdi mdi-checkbox-blank-circle-outline mr-2" style="color: #80e1c1 "></i>{{admin_count}}</li>
-                          </ul>
-                        </div>
-                      </div>
-                      <div class="col-6 border-left">
-                        <div class="py-4 px-4 ">
-                          <ul class="d-flex flex-column justify-content-between">
-                            <li class="mb-2"><i class="mdi mdi-checkbox-blank-circle-outline mr-2" style="color: #8061ef"></i>Order Pending</li>
-                            <li><i class="mdi mdi-checkbox-blank-circle-outline mr-2" style="color: #ffa128"></i>Order Canceled</li>
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+			  <div id="div_chart"></div>
+    
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <script type="text/javascript">
+        {{ gc_draw(piechart, 'div_chart') }}
+    </script>
 
-			</div>
+    
 		</div>
 
-		<div class="row">
-			<div class="col-xl-4 col-lg-6 col-12">
-				
-                  <!-- Polar and Radar Chart -->
-                  <div class="card card-default">
-                    <div class="card-header justify-content-center">
-                      <h2>Sales Overview</h2>
-                    </div>
-                    <div class="card-body pt-0">
-                      <ul class="nav nav-pills mb-5 mt-5 nav-style-fill nav-justified" id="pills-tab" role="tablist">
-                        <li class="nav-item">
-                          <a class="nav-link active" id="pills-home-tab" data-toggle="pill" href="#pills-home" role="tab" aria-controls="pills-home" aria-selected="true">Sales Status</a>
-                        </li>
-                        <li class="nav-item">
-                          <a class="nav-link" id="pills-profile-tab" data-toggle="pill" href="#pills-profile" role="tab" aria-controls="pills-profile" aria-selected="false">Monthly Sales</a>
-                        </li>
-                      </ul>
-                      <div class="tab-content" id="pills-tabContent">
-                        <div class="tab-pane fade show active" id="pills-home" role="tabpanel" aria-labelledby="pills-home-tab">
-                          <canvas id="polar"></canvas>
-                        </div>
-                        <div class="tab-pane fade" id="pills-profile" role="tabpanel" aria-labelledby="pills-profile-tab">
-                          <canvas id="radar"></canvas>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-			</div>
+		
 
 
 		
@@ -972,6 +809,7 @@
     data: userTypesData,
   });
 </script>
+
 </body>
 </html>
 

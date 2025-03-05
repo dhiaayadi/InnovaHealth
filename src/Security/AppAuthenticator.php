@@ -15,6 +15,9 @@ use Symfony\Component\Security\Http\Authenticator\Passport\Credentials\PasswordC
 use Symfony\Component\Security\Http\Authenticator\Passport\Passport;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
 use App\Entity\Utilisateur;
+use App\Repository\UtilisateurRepository;
+use Symfony\Component\Security\Core\Exception\CustomUserMessageAuthenticationException;
+
 
 class AppAuthenticator extends AbstractLoginFormAuthenticator
 {
@@ -23,15 +26,22 @@ class AppAuthenticator extends AbstractLoginFormAuthenticator
     public const LOGIN_ROUTE = 'app_login';
 
     private UrlGeneratorInterface $urlGenerator;
+    private $userRepository;
 
-    public function __construct(UrlGeneratorInterface $urlGenerator)
+    public function __construct(UrlGeneratorInterface $urlGenerator,UtilisateurRepository $userRepository)
     {
         $this->urlGenerator = $urlGenerator;
+        $this->userRepository= $userRepository;
     }
 
     public function authenticate(Request $request): Passport
     {
         $email = $request->request->get('email', '');
+        $user = $this->userRepository->findOneBy(['email' => $email]);
+        if ($user && $user->isBlocked()) {
+            throw new CustomUserMessageAuthenticationException('Votre compte a été bloqué. Veuillez contacter l\'administrateur.');
+        }
+
 
         $request->getSession()->set(Security::LAST_USERNAME, $email);
 

@@ -9,7 +9,7 @@
     <!-- theme meta -->
     <meta name="theme-name" content="sleek" />
     
-    <title>Ecommerce - Sleek Admin Dashboard Template</title>
+    <title>InnovaHealth - Administration</title>
     
     <!-- GOOGLE FONTS -->
     <link href="https://fonts.googleapis.com/css?family=Montserrat:400,500|Poppins:400,500,600,700|Roboto:400,500" rel="stylesheet" />
@@ -94,7 +94,7 @@
                 </g>
               </svg>
 
-              <span class="brand-name text-truncate">Tableau de bord</span>
+              <span class="brand-name text-truncate">Innova Health</span>
             </a>
           </div>
 
@@ -106,27 +106,7 @@
             </ul>
           </div>
 
-          <div class="sidebar-footer">
-            <hr class="separator mb-0" />
-            <div class="sidebar-footer-content">
-              <h6 class="text-uppercase">
-                Cpu Uses <span class="float-right">40%</span>
-              </h6>
-
-              <div class="progress progress-xs">
-                <div class="progress-bar active" style="width: 40%;" role="progressbar"></div>
-              </div>
-
-              <h6 class="text-uppercase">
-                Memory Uses <span class="float-right">65%</span>
-              </h6>
-
-              <div class="progress progress-xs">
-                <div class="progress-bar progress-bar-warning" style="width: 65%;" role="progressbar"></div>
-              </div>
-            </div>
-          </div>
-        </div>
+          
       </aside>
 
       <!-- ====================================
@@ -201,6 +181,7 @@
             <th>Numéro de téléphone</th>
             <th>Email</th>
             <th>Type</th>
+            <th>État</th>
             <th>Actions</th>
         </tr>
     </thead>
@@ -275,6 +256,10 @@ $(document).ready(function () {
                     userTableBody.append('<tr><td colspan="8">Aucun utilisateur trouvé.</td></tr>');
                 } else {
                     $.each(response, function (index, user) {
+                      let isActive = user.isActive ? 'Activer' : 'Désactiver';
+                        let isBlockedText = user.isBlocked ? 'Bloqué' : 'Débloqué';
+                        let isBlockedClass = user.isBlocked ? 'btn-danger' : 'btn-success';
+                        let isApproved = user.isApproved ? 'Refuser' : 'Approuver';
                         userTableBody.append(`
                             <tr>
                                 <td>${user.id}</td>
@@ -284,6 +269,16 @@ $(document).ready(function () {
                                 <td>${user.numerotelephone}</td>
                                 <td>${user.email}</td>
                                 <td>${user.type}</td>
+                                <td>
+                                    <button class="btn btn-sm ${user.isActive ? 'btn-success' : 'btn-danger'}" 
+                                            onclick="toggleActivate(${user.id})">
+                                        ${user.isActive ? 'Actif' : 'Désactivé'}
+                                    </button>
+                                    <button class="btn btn-sm ${isBlockedClass}" 
+                                        onclick="toggleBlock(${user.id})">
+                                    ${isBlockedText}
+                                </button>
+                                </td>
                                 <td>
                                     <a href="${user.editLink}" class="btn btn-primary">Modifier</a>
                                     <a href="${user.deleteLink}" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr ?');">Supprimer</a>
@@ -301,6 +296,46 @@ $(document).ready(function () {
 
     // Charger les utilisateurs au chargement de la page
     loadUsers();
+    // Événements pour les actions
+    function toggleActivate(userId) {
+        $.ajax({
+            url: `{{ path('app_admin_toggle_activate', {'id': 0}) }}`.replace('0', userId),
+            type: 'POST',
+            success: function () {
+                loadUsers(); // Mettre à jour la table
+            },
+            error: function () {
+                alert('Erreur lors de la modification de l’état.');
+            }
+        });
+    }
+
+    function toggleBlock(userId) {
+        $.ajax({
+            url: `{{ path('app_admin_toggle_block', {'id': 0}) }}`.replace('0', userId),
+            type: 'POST',
+            success: function () {
+                loadUsers();
+            },
+            error: function () {
+                alert('Erreur lors du blocage/déblocage.');
+            }
+        });
+    }
+
+    function toggleApprove(userId) {
+        $.ajax({
+            url: `{{ path('app_admin_toggle_approve', {'id': 0}) }}`.replace('0', userId),
+            type: 'POST',
+            success: function () {
+                loadUsers();
+            },
+            error: function () {
+                alert('Erreur lors de l’approbation.');
+            }
+        });
+    }
+
 
     // Appliquer la recherche et le tri dynamiquement
     $('#searchInput, #sortFieldSelect, #sortDirectionSelect').on('change keyup', function () {

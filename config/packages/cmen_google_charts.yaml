@@ -1,0 +1,3 @@
+cmen_google_charts:
+    version: "current" # Utilisez la version actuelle de Google Charts
+    language: "fr"     # Définissez la langue si nécessaire

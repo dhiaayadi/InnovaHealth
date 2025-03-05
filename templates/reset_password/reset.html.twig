@@ -36,9 +36,11 @@
      <div class="form-group">
         {{ form_label(resetForm.plainPassword.first) }}
         {{ form_widget(resetForm.plainPassword.first,{'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(resetForm.plainPassword.first) }}
         {{ form_label(resetForm.plainPassword.second) }}
         {{ form_widget(resetForm.plainPassword.second,{'attr': {'class': 'form-control'}}) }}
-        {{ form_errors(resetForm.plainPassword) }}
+        {{ form_errors(resetForm.plainPassword.second) }}
+        
         
         </div>
         
