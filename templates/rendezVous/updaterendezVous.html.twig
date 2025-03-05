@@ -1,0 +1,93 @@
+{% extends 'home.html.twig' %}
+
+{% block section %}
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm p-3">
+                    <h2 class="text-center">Modifier un Rendez-vous</h2>
+
+                    {# Form Start #}
+                    {{ form_start(form, {'attr': {'novalidate': 'novalidate', 'class': 'needs-validation'}}) }}
+
+                        {# Services Field #}
+                        <div class="form-group mb-3">
+                            {{ form_label(form.services, 'Services', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.services, {'attr': {'class': 'form-control' ~ (form.services.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.services) }}
+                            </div>
+                        </div>
+
+                        {# Nom Client Field #}
+                        <div class="form-group mb-3">
+                            {{ form_label(form.NomClient, 'Nom du Client', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.NomClient, {'attr': {'class': 'form-control' ~ (form.NomClient.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.NomClient) }}
+                            </div>
+                        </div>
+
+                        {# Title Field #}
+                        <div class="form-group mb-3">
+                            {{ form_label(form.title, 'Titre du Rendez-Vous', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.title, {'attr': {'class': 'form-control' ~ (form.title.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.title) }}
+                            </div>
+                        </div>
+
+                        {# Start Field #}
+                        <div class="form-group mb-3">
+                            {{ form_label(form.start, 'Date et Heure de Début', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.start, {'attr': {'class': 'form-control' ~ (form.start.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.start) }}
+                            </div>
+                        </div>
+
+                        {# End Field #}
+                        <div class="form-group mb-3">
+                            {{ form_label(form.end, 'Date et Heure de Fin', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.end, {'attr': {'class': 'form-control' ~ (form.end.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.end) }}
+                            </div>
+                        </div>
+
+                        {# Telephone Field #}
+                        <div class="form-group mb-3">
+                            {{ form_label(form.telephone, 'Téléphone', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.telephone, {'attr': {'class': 'form-control' ~ (form.telephone.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.telephone) }}
+                            </div>
+                        </div>
+
+                        {# Lieu Field #}
+                        <div class="form-group mb-3">
+                            {{ form_label(form.lieu, 'Lieu', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.lieu, {'attr': {'class': 'form-control' ~ (form.lieu.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.lieu) }}
+                            </div>
+                        </div>
+
+                        {# Adresse Field #}
+                        <div class="form-group mb-3">
+                            {{ form_label(form.adresse, 'Adresse', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.adresse, {'attr': {'class': 'form-control' ~ (form.adresse.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.adresse) }}
+                            </div>
+                        </div>
+
+                        {# Submit Button #}
+                        <button type="submit" class="btn btn-primary w-100">Mettre à jour</button>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
