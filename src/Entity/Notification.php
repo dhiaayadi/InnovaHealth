@@ -19,6 +19,7 @@ class Notification
 
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $date = null;
+    
 
     public function getId(): ?int
     {

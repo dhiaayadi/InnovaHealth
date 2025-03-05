@@ -16,6 +16,9 @@ use Symfony\Bridge\Twig\Mime\TemplatedEmail;
 use Symfony\Component\Mime\Address;
 use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 use Twilio\Rest\Client;
+use Stripe\Stripe;
+use Stripe\Charge;
+use Stripe\Exception\ApiErrorException;
 
 #[Route('/inscription/formation')]
 class InscriptionFormationController extends AbstractController
@@ -37,69 +40,92 @@ class InscriptionFormationController extends AbstractController
     }
 
     #[Route('/newFront/{id}', name: 'app_inscription_formation_new_front', methods: ['GET', 'POST'])]
-    public function newFront(
-        Request $request,
-        EntityManagerInterface $entityManager,
-        int $id,
-        FormationRepository $formationRepository,
-        MailerInterface $mailer,
-        Client $twilioClient
-    ): Response {
-        // Trouver la formation par ID
-        $formation = $formationRepository->find($id);
+public function newFront(
+    Request $request,
+    EntityManagerInterface $entityManager,
+    int $id,
+    FormationRepository $formationRepository,
+    MailerInterface $mailer,
+    Client $twilioClient
+): Response {
+    // Trouver la formation par ID
+    $formation = $formationRepository->find($id);
 
-        if (!$formation) {
-            $this->addFlash('error', "La formation avec l'ID $id n'existe pas.");
-            return $this->redirectToRoute('app_formation_liste_front');
+    if (!$formation) {
+        $this->addFlash('error', "La formation avec l'ID $id n'existe pas.");
+        return $this->redirectToRoute('app_formation_liste_front');
+    }
+
+    $inscriptionFormation = new InscriptionFormation();
+    $form = $this->createForm(InscriptionFormationType::class, $inscriptionFormation);
+    $form->handleRequest($request);
+
+    if ($form->isSubmitted() && $form->isValid()) {
+        // Récupérer le token Stripe
+        $stripeToken = $request->request->get('stripeToken');
+
+        if (!$stripeToken) {
+            $this->addFlash('error', 'Le token de paiement est manquant.');
+            return $this->redirectToRoute('app_inscription_formation_new_front', ['id' => $id]);
         }
 
-        $inscriptionFormation = new InscriptionFormation();
-        $form = $this->createForm(InscriptionFormationType::class, $inscriptionFormation);
-        $form->handleRequest($request);
+        // Configurer Stripe
+        Stripe::setApiKey($_ENV['STRIPE_SECRET_KEY']);
 
-        if ($form->isSubmitted() && $form->isValid()) {
+        try {
+            // Créer une charge Stripe
+            $charge = Charge::create([
+                'amount' => $formation->getPrix() * 100, // Montant en cents
+                'currency' => 'eur',
+                'source' => $stripeToken,
+                'description' => 'Paiement pour la formation : ' . $formation->getTitre(),
+            ]);
+
             // Associer la formation à l'inscription
             $inscriptionFormation->setFormation($formation);
 
+            // Enregistrer l'inscription
             $entityManager->persist($inscriptionFormation);
             $entityManager->flush();
+
+            // Envoyer un SMS de confirmation
             $toNumber = '+21628296838';
             $fromNumber = '+14582243253';
             $message = $twilioClient->messages->create(
                 $toNumber,
                 [
                     'from' => $fromNumber,
-                    'body' => 'Votre inscription a ete ajoutee avec succes.',
+                    'body' => 'Votre inscription a été ajoutée avec succès.',
                 ]
             );
+
             // Envoyer un e-mail de confirmation
-            try {
-                $email = (new TemplatedEmail())
-                    ->from(new Address('elatebourbi.21@gmail.com', 'Ela'))
-                    ->to($inscriptionFormation->getEmail())
-                    ->subject('Inscription confirmée')
-                    ->htmlTemplate('inscription_formation/email_template.html.twig') // Le template du mail
-                    ->context([
-                        'nom' => $formation->getTitre(),
-                        'user' => $inscriptionFormation->getNom(), // Exemple de variable
-                    ]);
+            $email = (new TemplatedEmail())
+                ->from(new Address('elatebourbi.21@gmail.com', 'Ela'))
+                ->to($inscriptionFormation->getEmail())
+                ->subject('Inscription confirmée')
+                ->htmlTemplate('inscription_formation/email_template.html.twig')
+                ->context([
+                    'nom' => $formation->getTitre(),
+                    'user' => $inscriptionFormation->getNom(),
+                ]);
 
-                $mailer->send($email);
-                $this->addFlash('success', 'Inscription confirmée et e-mail envoyé.');
-            } catch (TransportExceptionInterface $e) {
-                $this->addFlash('error', 'Une erreur est survenue lors de l\'envoi de l\'e-mail.');
-            }
+            $mailer->send($email);
 
-            return $this->redirectToRoute('app_inscription_formation_index_front', [], Response::HTTP_SEE_OTHER);
+            $this->addFlash('success', 'Inscription confirmée et paiement effectué avec succès.');
+            return $this->redirectToRoute('app_inscription_formation_index_front');
+        } catch (ApiErrorException $e) {
+            $this->addFlash('error', 'Erreur lors du traitement du paiement : ' . $e->getMessage());
         }
-        
-
-        return $this->render('inscription_formation/newFront.html.twig', [
-            'inscription_formation' => $inscriptionFormation,
-            'form' => $form->createView(),
-            'formationName' => $formation->getTitre(),
-        ]);
     }
+
+    return $this->render('inscription_formation/newFront.html.twig', [
+        'inscription_formation' => $inscriptionFormation,
+        'form' => $form->createView(),
+        'formationName' => $formation->getTitre(),
+        'stripe_public_key' => $_ENV['STRIPE_PUBLIC_KEY'], // Passer la clé publique à Twig
+    ]);
+}
 
     #[Route('/{id}/edit', name: 'app_inscription_formation_edit', methods: ['GET', 'POST'])]
     public function edit(
@@ -139,4 +165,4 @@ class InscriptionFormationController extends AbstractController
         $redirectRoute = $request->query->get('redirectRoute', 'app_inscription_formation_index_front');
         return $this->redirectToRoute($redirectRoute, [], Response::HTTP_SEE_OTHER);
     }
-}
+} 

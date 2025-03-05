@@ -7,6 +7,7 @@
         <div class="card-header card-header-border-bottom">
             <h2>Liste des Formations</h2>
         </div>
+        <input type="text" class="form-control" id="searchInput" placeholder="Search&hellip;">
         <div class="card-body">
             <table class="table table-hover" id="formations-table">
                 <thead>
@@ -63,4 +64,23 @@
             </table>
         </div>
     </div>
+    <script>
+        function filterTable() {
+            const filter = document.getElementById('searchInput').value.toUpperCase();
+            const rows = document.querySelectorAll('table tr');
+            for (let i = 1; i < rows.length; i++) {
+                const cols = rows[i].querySelectorAll('td');
+                let visible = false;
+                for (let j = 0; j < cols.length; j++) {
+                    const cell = cols[j];
+                    if (cell.innerText.toUpperCase().indexOf(filter) > -1) {
+                        visible = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = visible ? '' : 'none';
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keyup', filterTable);
+	</script>
 {% endblock %}

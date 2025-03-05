@@ -188,7 +188,7 @@ class __TwigTemplate_ac648825c6e566b51ed6d95713f6d49c extends Template
 ";
         // line 131
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 178
+        // line 220
         yield "
 <section class=\"section cta-page\">
 \t<div class=\"container\">
@@ -361,93 +361,135 @@ class __TwigTemplate_ac648825c6e566b51ed6d95713f6d49c extends Template
                         <span class=\"text-white\">Nos Formations</span>
                         <h1 class=\"text-capitalize mb-5 text-lg\">Découvrez nos formations</h1>
                     </div>
+\t\t\t\t\t
                 </div>
             </div>
         </div>
     </section>
 
     <section class=\"section service-2\">
-        <div class=\"container\">
-            <div class=\"row\">
-                ";
-        // line 149
+    <div class=\"container\">
+        <div class=\"row\" id=\"formationList\">
+            ";
+        // line 150
         $context['_parent'] = $context;
-        $context['_seq'] = CoreExtension::ensureTraversable((isset($context["formations"]) || array_key_exists("formations", $context) ? $context["formations"] : (function () { throw new RuntimeError('Variable "formations" does not exist.', 149, $this->source); })()));
+        $context['_seq'] = CoreExtension::ensureTraversable((isset($context["formations"]) || array_key_exists("formations", $context) ? $context["formations"] : (function () { throw new RuntimeError('Variable "formations" does not exist.', 150, $this->source); })()));
         $context['_iterated'] = false;
         foreach ($context['_seq'] as $context["_key"] => $context["formation"]) {
-            // line 150
-            yield "                    <div class=\"col-lg-4 col-md-6 col-sm-6\">
-                        <div class=\"service-block mb-5\">
-                            ";
-            // line 152
-            if (CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "image", [], "any", false, false, false, 152)) {
-                // line 153
-                yield "                                <img src=\"";
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl(("uploads/" . CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "image", [], "any", false, false, false, 153))), "html", null, true);
+            // line 151
+            yield "                <div class=\"col-lg-4 col-md-6 col-sm-6 formation-item\">
+                    <div class=\"service-block mb-5\">
+                        ";
+            // line 153
+            if (CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "image", [], "any", false, false, false, 153)) {
+                // line 154
+                yield "                            <img src=\"";
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl(("uploads/" . CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "image", [], "any", false, false, false, 154))), "html", null, true);
                 yield "\" alt=\"";
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "Titre", [], "any", false, false, false, 153), "html", null, true);
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "Titre", [], "any", false, false, false, 154), "html", null, true);
                 yield "\" class=\"img-fluid\">
-                            ";
+                        ";
             } else {
-                // line 155
-                yield "                                <img src=\"images/service/default.jpg\" alt=\"Aucune image disponible\" class=\"img-fluid\">
-                            ";
+                // line 156
+                yield "                            <img src=\"images/service/default.jpg\" alt=\"Aucune image disponible\" class=\"img-fluid\">
+                        ";
             }
-            // line 157
-            yield "                            <div class=\"content\">
-                                <h4 class=\"mt-4 mb-2 title-color\">";
             // line 158
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "Titre", [], "any", false, false, false, 158), "html", null, true);
-            yield "</h4>
-                                <p class=\"mb-2\">";
+            yield "                        <div class=\"content\">
+                            <h4 class=\"mt-4 mb-2 title-color\">";
             // line 159
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "Description", [], "any", false, false, false, 159), "html", null, true);
-            yield "</p>
-                                <p><strong>Début :</strong> ";
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "Titre", [], "any", false, false, false, 159), "html", null, true);
+            yield "</h4>
+                            <p class=\"mb-2\">";
             // line 160
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatDate(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "dateDebut", [], "any", false, false, false, 160), "d/m/Y"), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "Description", [], "any", false, false, false, 160), "html", null, true);
             yield "</p>
-                                <p><strong>Fin :</strong> ";
+                            <p><strong>Début :</strong> ";
             // line 161
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatDate(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "dateFin", [], "any", false, false, false, 161), "d/m/Y"), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatDate(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "dateDebut", [], "any", false, false, false, 161), "d/m/Y"), "html", null, true);
             yield "</p>
-                                <p><strong>Lieu :</strong> ";
+                            <p><strong>Fin :</strong> ";
             // line 162
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "lieu", [], "any", false, false, false, 162), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatDate(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "dateFin", [], "any", false, false, false, 162), "d/m/Y"), "html", null, true);
             yield "</p>
-                                <p><strong>Prix :</strong> ";
+                            <p><strong>Lieu :</strong> ";
             // line 163
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "prix", [], "any", false, false, false, 163), "html", null, true);
-            yield " &euro;</p>
-                                <p><strong>Catégorie :</strong> ";
-            // line 164
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "categorie", [], "any", false, false, false, 164), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "lieu", [], "any", false, false, false, 163), "html", null, true);
             yield "</p>
-                                <a href=\"/inscription/formation/newFront/";
+                            <p><strong>Prix :</strong> ";
+            // line 164
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "prix", [], "any", false, false, false, 164), "html", null, true);
+            yield " &euro;</p>
+                            <p><strong>Catégorie :</strong> ";
             // line 165
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "id", [], "any", false, false, false, 165), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "categorie", [], "any", false, false, false, 165), "html", null, true);
+            yield "</p>
+                            <a href=\"/inscription/formation/newFront/";
+            // line 166
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "id", [], "any", false, false, false, 166), "html", null, true);
             yield "\" class=\"btn btn-main-2 btn-round-full\">S'inscrire<i class=\"icofont-simple-right ml-2\"></i></a>
-                            </div>
                         </div>
                     </div>
-                ";
+                </div>
+            ";
             $context['_iterated'] = true;
         }
-        // line 173
+        // line 174
         if (!$context['_iterated']) {
-            // line 170
-            yield "                    <div class=\"col-12 text-center\">
-                        <p class=\"text-danger\">Aucune formation trouvée.</p>
-                    </div>
-                ";
+            // line 171
+            yield "                <div class=\"col-12 text-center\">
+                    <p class=\"text-danger\">Aucune formation trouvée.</p>
+                </div>
+            ";
         }
         $_parent = $context['_parent'];
         unset($context['_seq'], $context['_key'], $context['formation'], $context['_parent'], $context['_iterated']);
         $context = array_intersect_key($context, $_parent) + $_parent;
-        // line 174
-        yield "            </div>
-        </div>
-    </section>
+        // line 175
+        yield "        </div>
+    </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('searchInput');
+    const formationList = document.getElementById('formationList');
+
+    searchInput.addEventListener('keyup', function () {
+        const query = this.value.trim();
+
+        fetch(`/search_formations?q=\${query}`)
+            .then(response => response.json())
+            .then(data => {
+                formationList.innerHTML = ''; // Vider la liste
+                if (data.length === 0) {
+                    formationList.innerHTML = '<div class=\"col-12 text-center\"><p class=\"text-danger\">Aucune formation trouvée.</p></div>';
+                } else {
+                    data.forEach(formation => {
+                        const formationHTML = `
+                            <div class=\"col-lg-4 col-md-6 col-sm-6 formation-item\">
+                                <div class=\"service-block mb-5\">
+                                    <img src=\"/uploads/\${formation.image ? formation.image : 'default.jpg'}\" alt=\"\${formation.titre}\" class=\"img-fluid\">
+                                    <div class=\"content\">
+                                        <h4 class=\"mt-4 mb-2 title-color\">\${formation.titre}</h4>
+                                        <p class=\"mb-2\">\${formation.description}</p>
+                                        <p><strong>Début :</strong> \${formation.dateDebut}</p>
+                                        <p><strong>Fin :</strong> \${formation.dateFin}</p>
+                                        <p><strong>Lieu :</strong> \${formation.lieu}</p>
+                                        <p><strong>Prix :</strong> \${formation.prix} &euro;</p>
+                                        <p><strong>Catégorie :</strong> \${formation.categorie}</p>
+                                        <a href=\"/inscription/formation/newFront/\${formation.id}\" class=\"btn btn-main-2 btn-round-full\">S'inscrire<i class=\"icofont-simple-right ml-2\"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        formationList.innerHTML += formationHTML;
+                    });
+                }
+            })
+            .catch(error => console.error('Erreur lors de la récupération des données:', error));
+    });
+});
+</script>
 ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
@@ -479,7 +521,7 @@ class __TwigTemplate_ac648825c6e566b51ed6d95713f6d49c extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  448 => 174,  439 => 170,  437 => 173,  428 => 165,  424 => 164,  420 => 163,  416 => 162,  412 => 161,  408 => 160,  404 => 159,  400 => 158,  397 => 157,  393 => 155,  385 => 153,  383 => 152,  379 => 150,  374 => 149,  355 => 132,  342 => 131,  192 => 178,  190 => 131,  134 => 78,  129 => 76,  115 => 65,  49 => 1,);
+        return array (  449 => 175,  440 => 171,  438 => 174,  429 => 166,  425 => 165,  421 => 164,  417 => 163,  413 => 162,  409 => 161,  405 => 160,  401 => 159,  398 => 158,  394 => 156,  386 => 154,  384 => 153,  380 => 151,  375 => 150,  355 => 132,  342 => 131,  192 => 220,  190 => 131,  134 => 78,  129 => 76,  115 => 65,  49 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -624,42 +666,84 @@ class __TwigTemplate_ac648825c6e566b51ed6d95713f6d49c extends Template
                         <span class=\"text-white\">Nos Formations</span>
                         <h1 class=\"text-capitalize mb-5 text-lg\">Découvrez nos formations</h1>
                     </div>
+\t\t\t\t\t
                 </div>
             </div>
         </div>
     </section>
 
     <section class=\"section service-2\">
-        <div class=\"container\">
-            <div class=\"row\">
-                {% for formation in formations %}
-                    <div class=\"col-lg-4 col-md-6 col-sm-6\">
-                        <div class=\"service-block mb-5\">
-                            {% if formation.image %}
-                                <img src=\"{{ asset('uploads/' ~ formation.image) }}\" alt=\"{{ formation.Titre }}\" class=\"img-fluid\">
-                            {% else %}
-                                <img src=\"images/service/default.jpg\" alt=\"Aucune image disponible\" class=\"img-fluid\">
-                            {% endif %}
-                            <div class=\"content\">
-                                <h4 class=\"mt-4 mb-2 title-color\">{{ formation.Titre }}</h4>
-                                <p class=\"mb-2\">{{ formation.Description }}</p>
-                                <p><strong>Début :</strong> {{ formation.dateDebut|date('d/m/Y') }}</p>
-                                <p><strong>Fin :</strong> {{ formation.dateFin|date('d/m/Y') }}</p>
-                                <p><strong>Lieu :</strong> {{ formation.lieu }}</p>
-                                <p><strong>Prix :</strong> {{ formation.prix }} &euro;</p>
-                                <p><strong>Catégorie :</strong> {{ formation.categorie }}</p>
-                                <a href=\"/inscription/formation/newFront/{{ formation.id }}\" class=\"btn btn-main-2 btn-round-full\">S'inscrire<i class=\"icofont-simple-right ml-2\"></i></a>
-                            </div>
+    <div class=\"container\">
+        <div class=\"row\" id=\"formationList\">
+            {% for formation in formations %}
+                <div class=\"col-lg-4 col-md-6 col-sm-6 formation-item\">
+                    <div class=\"service-block mb-5\">
+                        {% if formation.image %}
+                            <img src=\"{{ asset('uploads/' ~ formation.image) }}\" alt=\"{{ formation.Titre }}\" class=\"img-fluid\">
+                        {% else %}
+                            <img src=\"images/service/default.jpg\" alt=\"Aucune image disponible\" class=\"img-fluid\">
+                        {% endif %}
+                        <div class=\"content\">
+                            <h4 class=\"mt-4 mb-2 title-color\">{{ formation.Titre }}</h4>
+                            <p class=\"mb-2\">{{ formation.Description }}</p>
+                            <p><strong>Début :</strong> {{ formation.dateDebut|date('d/m/Y') }}</p>
+                            <p><strong>Fin :</strong> {{ formation.dateFin|date('d/m/Y') }}</p>
+                            <p><strong>Lieu :</strong> {{ formation.lieu }}</p>
+                            <p><strong>Prix :</strong> {{ formation.prix }} &euro;</p>
+                            <p><strong>Catégorie :</strong> {{ formation.categorie }}</p>
+                            <a href=\"/inscription/formation/newFront/{{ formation.id }}\" class=\"btn btn-main-2 btn-round-full\">S'inscrire<i class=\"icofont-simple-right ml-2\"></i></a>
                         </div>
                     </div>
-                {% else %}
-                    <div class=\"col-12 text-center\">
-                        <p class=\"text-danger\">Aucune formation trouvée.</p>
-                    </div>
-                {% endfor %}
-            </div>
+                </div>
+            {% else %}
+                <div class=\"col-12 text-center\">
+                    <p class=\"text-danger\">Aucune formation trouvée.</p>
+                </div>
+            {% endfor %}
         </div>
-    </section>
+    </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('searchInput');
+    const formationList = document.getElementById('formationList');
+
+    searchInput.addEventListener('keyup', function () {
+        const query = this.value.trim();
+
+        fetch(`/search_formations?q=\${query}`)
+            .then(response => response.json())
+            .then(data => {
+                formationList.innerHTML = ''; // Vider la liste
+                if (data.length === 0) {
+                    formationList.innerHTML = '<div class=\"col-12 text-center\"><p class=\"text-danger\">Aucune formation trouvée.</p></div>';
+                } else {
+                    data.forEach(formation => {
+                        const formationHTML = `
+                            <div class=\"col-lg-4 col-md-6 col-sm-6 formation-item\">
+                                <div class=\"service-block mb-5\">
+                                    <img src=\"/uploads/\${formation.image ? formation.image : 'default.jpg'}\" alt=\"\${formation.titre}\" class=\"img-fluid\">
+                                    <div class=\"content\">
+                                        <h4 class=\"mt-4 mb-2 title-color\">\${formation.titre}</h4>
+                                        <p class=\"mb-2\">\${formation.description}</p>
+                                        <p><strong>Début :</strong> \${formation.dateDebut}</p>
+                                        <p><strong>Fin :</strong> \${formation.dateFin}</p>
+                                        <p><strong>Lieu :</strong> \${formation.lieu}</p>
+                                        <p><strong>Prix :</strong> \${formation.prix} &euro;</p>
+                                        <p><strong>Catégorie :</strong> \${formation.categorie}</p>
+                                        <a href=\"/inscription/formation/newFront/\${formation.id}\" class=\"btn btn-main-2 btn-round-full\">S'inscrire<i class=\"icofont-simple-right ml-2\"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        formationList.innerHTML += formationHTML;
+                    });
+                }
+            })
+            .catch(error => console.error('Erreur lors de la récupération des données:', error));
+    });
+});
+</script>
 {% endblock %}
 
 <section class=\"section cta-page\">

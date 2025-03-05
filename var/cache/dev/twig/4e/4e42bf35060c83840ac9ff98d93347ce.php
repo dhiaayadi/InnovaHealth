@@ -88,7 +88,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 ";
         // line 31
         yield from $this->unwrap()->yieldBlock('css', $context, $blocks);
-        // line 43
+        // line 46
         yield "
 </head>
 
@@ -121,7 +121,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
             <div class=\"col-lg-3\">
                 
                     <img src=\"";
-        // line 74
+        // line 77
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/logo1.png"), "html", null, true);
         yield "\" alt=\"Logo\" class=\"img-fluid\">
                 </a>
@@ -139,7 +139,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t\t\t<li class=\"nav-item active\"><a class=\"nav-link\" href=\"#\">Home</a></li>
 \t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">About</a></li>
 \t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"";
-        // line 89
+        // line 92
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_formation_liste_front");
         yield "\">Formations</a></li>
 
@@ -188,55 +188,83 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t\t\t\t</ul>
 \t\t\t\t\t</li>
 \t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">Contact</a></li>
-\t\t\t    <li class=\"dropdown notifications-menu custom-dropdown\">
-                    <button class=\"dropdown-toggle notify-toggler custom-dropdown-toggler\">
-                      <i class=\"mdi mdi-bell-outline\"></i>
-                    </button>
+\t\t\t    <li class=\"dropdown notifications-menu custom-dropdown\" style=\"position: relative;\">
+    <button class=\"notify-toggler\" id=\"notifyBtn\">
+        <i class=\"mdi mdi-bell-outline\"></i>
+    </button>
 
-                    <div class=\"card card-default dropdown-notify dropdown-menu-right mb-0\">
-                     
-
-                      <div class=\"tab-content\" id=\"myTabContent3\">
-                          <div class=\"tab-pane fade show active\" id=\"home2\" role=\"tabpanel\" aria-labelledby=\"home2-tab\">
-                            <ul class=\"list-unstyled\" data-simplebar style=\"height: 360px\">
-\t\t\t\t\t\t\t ";
-        // line 147
+    <div class=\"card card-default dropdown-notify dropdown-menu-right mb-0\" 
+         id=\"notificationMenu\" 
+         style=\"display: none; position: absolute; top: 100%; right: 0; z-index: 1000; background: white; border: 1px solid #ccc; border-radius: 5px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);\">
+        <div class=\"tab-content\" id=\"myTabContent3\">
+            <div class=\"tab-pane fade show active\" id=\"home2\" role=\"tabpanel\" aria-labelledby=\"home2-tab\">
+                <ul class=\"list-unstyled\" data-simplebar style=\"height: 360px; overflow-y: auto;\">
+                    ";
+        // line 150
         $context['_parent'] = $context;
-        $context['_seq'] = CoreExtension::ensureTraversable((isset($context["notifications"]) || array_key_exists("notifications", $context) ? $context["notifications"] : (function () { throw new RuntimeError('Variable "notifications" does not exist.', 147, $this->source); })()));
+        $context['_seq'] = CoreExtension::ensureTraversable((isset($context["notifications"]) || array_key_exists("notifications", $context) ? $context["notifications"] : (function () { throw new RuntimeError('Variable "notifications" does not exist.', 150, $this->source); })()));
         foreach ($context['_seq'] as $context["_key"] => $context["notif"]) {
-            // line 148
-            yield "                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                 
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                
-                                      <p class=\"last-msg\">";
-            // line 154
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["notif"], "message", [], "any", false, false, false, 154), "html", null, true);
+            // line 151
+            yield "                    <li>
+                        <a href=\"javascript:void(0)\" class=\"media media-message media-notification\">
+                            <div class=\"media-body d-flex justify-content-between\">
+                                <div class=\"message-contents\">
+                                    <p class=\"last-msg\">";
+            // line 155
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["notif"], "message", [], "any", false, false, false, 155), "html", null, true);
             yield "</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
+                                    <span class=\"font-size-12 font-weight-medium text-secondary\">
                                         <i class=\"mdi mdi-clock-outline\"></i> ";
             // line 157
             yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatDate(CoreExtension::getAttribute($this->env, $this->source, $context["notif"], "date", [], "any", false, false, false, 157), "d/m/Y"), "html", null, true);
             yield "
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-\t\t\t\t\t\t\t  ";
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    ";
         }
         $_parent = $context['_parent'];
         unset($context['_seq'], $context['_key'], $context['notif'], $context['_parent']);
         $context = array_intersect_key($context, $_parent) + $_parent;
         // line 164
-        yield "                            </ul>
-\t\t\t\t\t\t</div>
-\t\t\t\t\t   </div>\t
-\t\t\t\t\t</div>\t
-\t\t\t\t</li>\t
+        yield "                </ul>
+            </div>
+        </div>
+    </div>
+</li>
+
+<script>
+    document.addEventListener(\"DOMContentLoaded\", function () {
+        var notifyBtn = document.getElementById(\"notifyBtn\");
+        var notificationMenu = document.getElementById(\"notificationMenu\");
+
+        notifyBtn.addEventListener(\"click\", function (event) {
+            event.stopPropagation(); // Empêche la propagation immédiate
+
+            // Ajout d'un léger délai pour éviter la fermeture instantanée
+            setTimeout(function () {
+                notificationMenu.style.display = (notificationMenu.style.display === \"none\" || notificationMenu.style.display === \"\") ? \"block\" : \"none\";
+            }, 100);
+        });
+
+        // Fermer le menu si on clique ailleurs
+        document.addEventListener(\"click\", function (event) {
+            if (!notificationMenu.contains(event.target) && event.target !== notifyBtn) {
+                notificationMenu.style.display = \"none\";
+            }
+        });
+
+        // Empêche la fermeture lorsqu'on clique à l'intérieur du menu
+        notificationMenu.addEventListener(\"click\", function (event) {
+            event.stopPropagation();
+        });
+    });
+</script>
+
+
+
 \t\t\t\t\t
 \t\t\t\t</ul>
 \t\t\t</div>
@@ -314,11 +342,11 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-4 col-sm-6\">
 \t\t\t\t<div class=\"about-img\">
 \t\t\t\t\t<img src=\"";
-        // line 245
+        // line 276
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/img-1.jpg"), "html", null, true);
         yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t\t<img src=\"";
-        // line 246
+        // line 277
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/img-2.jpg"), "html", null, true);
         yield "\"alt=\"\" class=\"img-fluid mt-4\">
 \t\t\t\t</div>
@@ -326,7 +354,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-4 col-sm-6\">
 \t\t\t\t<div class=\"about-img mt-4 mt-lg-0\">
 \t\t\t\t\t<img src=\"";
-        // line 251
+        // line 282
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/img-3.jpg"), "html", null, true);
         yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
@@ -345,9 +373,9 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 <section class=\"cta-section \">
 \t<div class=\"container\">
 \t\t";
-        // line 267
+        // line 298
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 270
+        // line 301
         yield "\t</div>
 </section>
 <section class=\"section clients\">
@@ -368,7 +396,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
 \t\t\t\t\t<img src=\"";
-        // line 289
+        // line 320
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/1.png"), "html", null, true);
         yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
@@ -376,7 +404,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
 \t\t\t\t\t<img src=\"";
-        // line 294
+        // line 325
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/2.png"), "html", null, true);
         yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
@@ -384,7 +412,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
 \t\t\t\t\t<img src=\"";
-        // line 299
+        // line 330
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/3.png"), "html", null, true);
         yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
@@ -392,7 +420,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
 \t\t\t\t\t<img src=\"";
-        // line 304
+        // line 335
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/4.png"), "html", null, true);
         yield "\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
@@ -400,7 +428,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
 \t\t\t\t\t<img src=\"";
-        // line 309
+        // line 340
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/5.png"), "html", null, true);
         yield "\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
@@ -408,7 +436,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
 \t\t\t\t\t<img src=\"";
-        // line 314
+        // line 345
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/6.png"), "html", null, true);
         yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
@@ -416,7 +444,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
 \t\t\t\t\t<img src=\"";
-        // line 319
+        // line 350
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/3.png"), "html", null, true);
         yield "\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
@@ -424,7 +452,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
 \t\t\t\t\t<img src=\"";
-        // line 324
+        // line 355
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/4.png"), "html", null, true);
         yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
@@ -432,7 +460,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
 \t\t\t\t\t<img src=\"";
-        // line 329
+        // line 360
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/5.png"), "html", null, true);
         yield "\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
@@ -440,7 +468,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t<div class=\"col-lg-2\">
 \t\t\t\t<div class=\"client-thumb\">
 \t\t\t\t\t<img src=\"";
-        // line 334
+        // line 365
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/about/6.png"), "html", null, true);
         yield "\"alt=\"\" class=\"img-fluid\">
 \t\t\t\t</div>
@@ -457,7 +485,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t\t
 \t\t\t\t\t<div class=\"logo mb-4\">
 \t\t\t\t\t\t<img src=\"";
-        // line 348
+        // line 379
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/logo1.png"), "html", null, true);
         yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t\t</div>
@@ -561,9 +589,9 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 
    
 ";
-        // line 449
+        // line 480
         yield from $this->unwrap()->yieldBlock('js', $context, $blocks);
-        // line 494
+        // line 525
         yield "  </body>
   </html>
 ";
@@ -632,11 +660,17 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
         // line 38
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/slick-carousel/slick/slick-theme.css"), "html", null, true);
         yield "\">
+<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css\">
+
 
   <!-- Main Stylesheet -->
   <link rel=\"stylesheet\" href=\"";
-        // line 41
+        // line 43
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/css/style.css"), "html", null, true);
+        yield "\">
+  <link rel=\"stylesheet\" href=\"";
+        // line 44
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/css/boutton.css"), "html", null, true);
         yield "\">
   ";
         
@@ -648,7 +682,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
         yield from [];
     }
 
-    // line 267
+    // line 298
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -661,7 +695,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
 
-        // line 268
+        // line 299
         yield "
 \t\t";
         
@@ -673,7 +707,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
         yield from [];
     }
 
-    // line 449
+    // line 480
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -686,54 +720,54 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "js"));
 
-        // line 450
+        // line 481
         yield "    <!-- 
     Essential Scripts
     =====================================-->
     <script src=\"";
-        // line 453
+        // line 484
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/jquery/jquery.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 454
+        // line 485
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/bootstrap/bootstrap.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 455
+        // line 486
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/slick-carousel/slick/slick.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 456
+        // line 487
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/shuffle/shuffle.min.js"), "html", null, true);
         yield "\"></script>
 
     <!-- Google Map -->
     <script src=\"https://maps.googleapis.com/maps/api/js?key=AIzaSyAkeLMlsiwzp6b3Gnaxd86lvakimwGA6UA\"></script>
     <script src=\"";
-        // line 460
+        // line 491
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/google-map/gmap.js"), "html", null, true);
         yield "\"></script>
     
     <script src=\"js/script.js\"></script>
 \t<script src=\"";
-        // line 463
+        // line 494
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jquery/jquery.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 464
+        // line 495
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/bootstrap/js/bootstrap.bundle.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 465
+        // line 496
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/simplebar/simplebar.min.js"), "html", null, true);
         yield "\"></script>
  
     <script src=\"";
-        // line 467
+        // line 498
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/charts/Chart.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 468
+        // line 499
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/chart.js"), "html", null, true);
         yield "\"></script>
 
@@ -741,28 +775,28 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
     
 
     <script src=\"";
-        // line 473
+        // line 504
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jvectormap/jquery-jvectormap-2.0.3.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 474
+        // line 505
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jvectormap/jquery-jvectormap-world-mill.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 475
+        // line 506
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/vector-map.js"), "html", null, true);
         yield "\"></script>
 
     <script src=\"";
-        // line 477
+        // line 508
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/daterangepicker/moment.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 478
+        // line 509
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/daterangepicker/daterangepicker.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 479
+        // line 510
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/date-range.js"), "html", null, true);
         yield "\"></script>
 
@@ -774,20 +808,20 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
     
 
     <script src=\"";
-        // line 488
+        // line 519
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/toastr/toastr.min.js"), "html", null, true);
         yield "\"></script>
 
     <script src=\"";
-        // line 490
+        // line 521
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/sleek.js"), "html", null, true);
         yield "\"></script>
     <link href=\"";
-        // line 491
+        // line 522
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/options/optionswitch.css"), "html", null, true);
         yield "\" rel=\"stylesheet\">
     <script src=\"";
-        // line 492
+        // line 523
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/options/optionswitcher.js"), "html", null, true);
         yield "\"></script>
 ";
@@ -821,7 +855,7 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  791 => 492,  787 => 491,  783 => 490,  778 => 488,  766 => 479,  762 => 478,  758 => 477,  753 => 475,  749 => 474,  745 => 473,  737 => 468,  733 => 467,  728 => 465,  724 => 464,  720 => 463,  714 => 460,  707 => 456,  703 => 455,  699 => 454,  695 => 453,  690 => 450,  677 => 449,  665 => 268,  652 => 267,  639 => 41,  633 => 38,  629 => 37,  625 => 36,  621 => 35,  616 => 32,  603 => 31,  580 => 16,  567 => 494,  565 => 449,  461 => 348,  444 => 334,  436 => 329,  428 => 324,  420 => 319,  412 => 314,  404 => 309,  396 => 304,  388 => 299,  380 => 294,  372 => 289,  351 => 270,  349 => 267,  330 => 251,  322 => 246,  318 => 245,  235 => 164,  222 => 157,  216 => 154,  208 => 148,  204 => 147,  143 => 89,  125 => 74,  92 => 43,  90 => 31,  86 => 30,  69 => 16,  52 => 1,);
+        return array (  825 => 523,  821 => 522,  817 => 521,  812 => 519,  800 => 510,  796 => 509,  792 => 508,  787 => 506,  783 => 505,  779 => 504,  771 => 499,  767 => 498,  762 => 496,  758 => 495,  754 => 494,  748 => 491,  741 => 487,  737 => 486,  733 => 485,  729 => 484,  724 => 481,  711 => 480,  699 => 299,  686 => 298,  673 => 44,  669 => 43,  661 => 38,  657 => 37,  653 => 36,  649 => 35,  644 => 32,  631 => 31,  608 => 16,  595 => 525,  593 => 480,  489 => 379,  472 => 365,  464 => 360,  456 => 355,  448 => 350,  440 => 345,  432 => 340,  424 => 335,  416 => 330,  408 => 325,  400 => 320,  379 => 301,  377 => 298,  358 => 282,  350 => 277,  346 => 276,  232 => 164,  219 => 157,  214 => 155,  208 => 151,  204 => 150,  143 => 92,  125 => 77,  92 => 46,  90 => 31,  86 => 30,  69 => 16,  52 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -864,9 +898,12 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
   <link rel=\"stylesheet\" href=\"{{ asset('front-office/plugins/icofont/icofont.min.css')}}\">
   <link rel=\"stylesheet\" href=\"{{ asset('front-office/plugins/slick-carousel/slick/slick.css')}}\">
   <link rel=\"stylesheet\" href=\"{{ asset('front-office/plugins/slick-carousel/slick/slick-theme.css')}}\">
+<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css\">
+
 
   <!-- Main Stylesheet -->
   <link rel=\"stylesheet\" href=\"{{ asset('front-office/css/style.css')}}\">
+  <link rel=\"stylesheet\" href=\"{{ asset('front-office/css/boutton.css')}}\">
   {% endblock %}
 
 </head>
@@ -961,39 +998,67 @@ class __TwigTemplate_3b7352f82a660278c47caf953acfb1e1 extends Template
 \t\t\t\t\t\t</ul>
 \t\t\t\t\t</li>
 \t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">Contact</a></li>
-\t\t\t    <li class=\"dropdown notifications-menu custom-dropdown\">
-                    <button class=\"dropdown-toggle notify-toggler custom-dropdown-toggler\">
-                      <i class=\"mdi mdi-bell-outline\"></i>
-                    </button>
+\t\t\t    <li class=\"dropdown notifications-menu custom-dropdown\" style=\"position: relative;\">
+    <button class=\"notify-toggler\" id=\"notifyBtn\">
+        <i class=\"mdi mdi-bell-outline\"></i>
+    </button>
 
-                    <div class=\"card card-default dropdown-notify dropdown-menu-right mb-0\">
-                     
-
-                      <div class=\"tab-content\" id=\"myTabContent3\">
-                          <div class=\"tab-pane fade show active\" id=\"home2\" role=\"tabpanel\" aria-labelledby=\"home2-tab\">
-                            <ul class=\"list-unstyled\" data-simplebar style=\"height: 360px\">
-\t\t\t\t\t\t\t {% for notif in notifications %}
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                 
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                
-                                      <p class=\"last-msg\">{{notif.message}}</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
+    <div class=\"card card-default dropdown-notify dropdown-menu-right mb-0\" 
+         id=\"notificationMenu\" 
+         style=\"display: none; position: absolute; top: 100%; right: 0; z-index: 1000; background: white; border: 1px solid #ccc; border-radius: 5px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);\">
+        <div class=\"tab-content\" id=\"myTabContent3\">
+            <div class=\"tab-pane fade show active\" id=\"home2\" role=\"tabpanel\" aria-labelledby=\"home2-tab\">
+                <ul class=\"list-unstyled\" data-simplebar style=\"height: 360px; overflow-y: auto;\">
+                    {% for notif in notifications %}
+                    <li>
+                        <a href=\"javascript:void(0)\" class=\"media media-message media-notification\">
+                            <div class=\"media-body d-flex justify-content-between\">
+                                <div class=\"message-contents\">
+                                    <p class=\"last-msg\">{{ notif.message }}</p>
+                                    <span class=\"font-size-12 font-weight-medium text-secondary\">
                                         <i class=\"mdi mdi-clock-outline\"></i> {{ notif.date|date('d/m/Y') }}
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-\t\t\t\t\t\t\t  {% endfor %}
-                            </ul>
-\t\t\t\t\t\t</div>
-\t\t\t\t\t   </div>\t
-\t\t\t\t\t</div>\t
-\t\t\t\t</li>\t
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</li>
+
+<script>
+    document.addEventListener(\"DOMContentLoaded\", function () {
+        var notifyBtn = document.getElementById(\"notifyBtn\");
+        var notificationMenu = document.getElementById(\"notificationMenu\");
+
+        notifyBtn.addEventListener(\"click\", function (event) {
+            event.stopPropagation(); // Empêche la propagation immédiate
+
+            // Ajout d'un léger délai pour éviter la fermeture instantanée
+            setTimeout(function () {
+                notificationMenu.style.display = (notificationMenu.style.display === \"none\" || notificationMenu.style.display === \"\") ? \"block\" : \"none\";
+            }, 100);
+        });
+
+        // Fermer le menu si on clique ailleurs
+        document.addEventListener(\"click\", function (event) {
+            if (!notificationMenu.contains(event.target) && event.target !== notifyBtn) {
+                notificationMenu.style.display = \"none\";
+            }
+        });
+
+        // Empêche la fermeture lorsqu'on clique à l'intérieur du menu
+        notificationMenu.addEventListener(\"click\", function (event) {
+            event.stopPropagation();
+        });
+    });
+</script>
+
+
+
 \t\t\t\t\t
 \t\t\t\t</ul>
 \t\t\t</div>

@@ -1,0 +1,46 @@
+/* Styles pour la section de paiement */
+.payment-section {
+    margin-top: 20px;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #f9f9f9;
+}
+
+.payment-section h4 {
+    margin-bottom: 20px;
+    font-size: 18px;
+    color: #333;
+}
+
+.card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-details .form-group {
+    margin-bottom: 15px;
+}
+
+.card-details .form-control {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.card-details .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.card-logo {
+    text-align: right;
+    margin-top: 10px;
+}
+
+.card-logo img {
+    width: 50px;
+    height: auto;
+}

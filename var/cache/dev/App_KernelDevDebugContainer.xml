@@ -25,7 +25,6 @@
       <parameter key="SecurityBundle">Symfony\Bundle\SecurityBundle\SecurityBundle</parameter>
       <parameter key="MonologBundle">Symfony\Bundle\MonologBundle\MonologBundle</parameter>
       <parameter key="MakerBundle">Symfony\Bundle\MakerBundle\MakerBundle</parameter>
-      <parameter key="StatisticBundle">App\StatisticBundle\StatisticBundle</parameter>
     </parameter>
     <parameter key="kernel.bundles_metadata" type="collection">
       <parameter key="FrameworkBundle" type="collection">
@@ -76,15 +75,13 @@
         <parameter key="path">/Users/elatebourbi/Desktop/pidev/formation/vendor/symfony/maker-bundle</parameter>
         <parameter key="namespace">Symfony\Bundle\MakerBundle</parameter>
       </parameter>
-      <parameter key="StatisticBundle" type="collection">
-        <parameter key="path">/Users/elatebourbi/Desktop/pidev/formation/src/StatisticBundle</parameter>
-        <parameter key="namespace">App\StatisticBundle</parameter>
-      </parameter>
     </parameter>
     <parameter key="kernel.charset">UTF-8</parameter>
     <parameter key="kernel.container_class">App_KernelDevDebugContainer</parameter>
     <parameter key="images_directory">/Users/elatebourbi/Desktop/pidev/formation/public/uploads/images</parameter>
     <parameter key="uploads_directory">/Users/elatebourbi/Desktop/pidev/formation/public/uploads</parameter>
+    <parameter key="stripe_public_key">%env(STRIPE_PUBLIC_KEY)%</parameter>
+    <parameter key="stripe_secret_key">%env(STRIPE_SECRET_KEY)%</parameter>
     <parameter key="event_dispatcher.event_aliases" type="collection">
       <parameter key="Symfony\Component\Console\Event\ConsoleCommandEvent">console.command</parameter>
       <parameter key="Symfony\Component\Console\Event\ConsoleErrorEvent">console.error</parameter>
@@ -383,6 +380,13 @@
         <argument type="service" id=".service_locator.O2p6Lk7.App\Controller\InscriptionFormationController"/>
       </call>
     </service>
+    <service id="App\Controller\StatisticController" class="App\Controller\StatisticController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.O2p6Lk7.App\Controller\StatisticController"/>
+      </call>
+    </service>
     <service id="App\Form\CategorieType" class="App\Form\CategorieType" autowire="true" autoconfigure="true">
       <tag name="form.type"/>
     </service>
@@ -415,17 +419,6 @@
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
     </service>
-    <service id="App\Service\EmailService" class="App\Service\EmailService" autowire="true" autoconfigure="true">
-      <argument type="service" id="mailer.mailer"/>
-    </service>
-    <service id="App\StatisticBundle\Controller\StatisticController" class="App\StatisticBundle\Controller\StatisticController" public="true" autowire="true" autoconfigure="true">
-      <tag name="controller.service_arguments"/>
-      <tag name="container.service_subscriber"/>
-      <call method="setContainer">
-        <argument type="service" id=".service_locator.O2p6Lk7.App\StatisticBundle\Controller\StatisticController"/>
-      </call>
-    </service>
-    <service id="App\StatisticBundle\StatisticBundle" class="App\StatisticBundle\StatisticBundle" autowire="true" autoconfigure="true"/>
     <service id="argument_metadata_factory" class="Symfony\Component\HttpKernel\ControllerMetadata\ArgumentMetadataFactory"/>
     <service id="argument_resolver.backed_enum_resolver" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\BackedEnumValueResolver">
       <tag priority="100" name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\BackedEnumValueResolver">controller.argument_value_resolver</tag>
@@ -453,7 +446,7 @@
     </service>
     <service id="argument_resolver.service" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">
       <tag priority="-50" name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">controller.argument_value_resolver</tag>
-      <argument type="service" id=".service_locator.M3x66gN"/>
+      <argument type="service" id=".service_locator.s56XthP"/>
     </service>
     <service id="argument_resolver.default" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">
       <tag priority="-100" name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">controller.argument_value_resolver</tag>
@@ -2402,7 +2395,6 @@
           <argument>/Users/elatebourbi/Desktop/pidev/formation/vendor/symfony/security-bundle/translations</argument>
           <argument>/Users/elatebourbi/Desktop/pidev/formation/vendor/symfony/monolog-bundle/translations</argument>
           <argument>/Users/elatebourbi/Desktop/pidev/formation/vendor/symfony/maker-bundle/translations</argument>
-          <argument>/Users/elatebourbi/Desktop/pidev/formation/src/StatisticBundle/translations</argument>
         </argument>
         <argument key="cache_vary" type="collection">
           <argument key="scanned_directories" type="collection">
@@ -2422,7 +2414,6 @@
             <argument>vendor/symfony/security-bundle/translations</argument>
             <argument>vendor/symfony/monolog-bundle/translations</argument>
             <argument>vendor/symfony/maker-bundle/translations</argument>
-            <argument>src/StatisticBundle/translations</argument>
           </argument>
         </argument>
       </argument>
@@ -3352,7 +3343,7 @@
     </service>
     <service id="argument_resolver.not_tagged_controller" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\NotTaggedControllerValueResolver">
       <tag name="controller.argument_value_resolver" priority="-200"/>
-      <argument type="service" id=".service_locator.M3x66gN"/>
+      <argument type="service" id=".service_locator.s56XthP"/>
     </service>
     <service id="debug.log_processor" class="Symfony\Bridge\Monolog\Processor\DebugProcessor">
       <tag name="kernel.reset" method="reset"/>
@@ -7096,6 +7087,9 @@
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\InscriptionFormationController" class="App\Controller\InscriptionFormationController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\InscriptionFormationController" class="App\Controller\InscriptionFormationController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\InscriptionFormationController" class="App\Controller\InscriptionFormationController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\StatisticController" class="App\Controller\StatisticController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\StatisticController" class="App\Controller\StatisticController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\StatisticController" class="App\Controller\StatisticController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\CategorieType" class="App\Form\CategorieType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\CategorieType" class="App\Form\CategorieType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\FormationType" class="App\Form\FormationType" autowire="true" abstract="true"/>
@@ -7114,9 +7108,6 @@
     <service id=".abstract.instanceof.App\Repository\NotificationRepository" class="App\Repository\NotificationRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\UserRepository" class="App\Repository\UserRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\UserRepository" class="App\Repository\UserRepository" autowire="true" autoconfigure="true" abstract="true"/>
-    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\StatisticBundle\Controller\StatisticController" class="App\StatisticBundle\Controller\StatisticController" autowire="true" abstract="true"/>
-    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\StatisticBundle\Controller\StatisticController" class="App\StatisticBundle\Controller\StatisticController" autowire="true" abstract="true"/>
-    <service id=".abstract.instanceof.App\StatisticBundle\Controller\StatisticController" class="App\StatisticBundle\Controller\StatisticController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".service_locator.w7.f4fT" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -7608,7 +7599,14 @@
         <argument key="inscriptionFormation" type="service_closure" id=".errored..service_locator.V6697IH.App\Entity\InscriptionFormation"/>
       </argument>
     </service>
-    <service id=".service_locator.M3x66gN" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.nFiUrf6" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+        <argument key="formationRepository" type="service_closure" id="App\Repository\FormationRepository"/>
+      </argument>
+    </service>
+    <service id=".service_locator.s56XthP" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="App\Controller\CategorieController::delete" type="service_closure" id=".service_locator.aw9RHlF"/>
@@ -7620,12 +7618,14 @@
         <argument key="App\Controller\FormationController::listeFormations" type="service_closure" id=".service_locator.SdimP0A"/>
         <argument key="App\Controller\FormationController::listeFormationsFront" type="service_closure" id=".service_locator.SdimP0A"/>
         <argument key="App\Controller\FormationController::modifierFormation" type="service_closure" id=".service_locator.k.bttT5"/>
+        <argument key="App\Controller\FormationController::searchFormations" type="service_closure" id=".service_locator.SdimP0A"/>
         <argument key="App\Controller\FormationController::supprimerFormation" type="service_closure" id=".service_locator.AntuJox"/>
         <argument key="App\Controller\InscriptionFormationController::delete" type="service_closure" id=".service_locator.V6697IH"/>
         <argument key="App\Controller\InscriptionFormationController::edit" type="service_closure" id=".service_locator.V6697IH"/>
         <argument key="App\Controller\InscriptionFormationController::index" type="service_closure" id=".service_locator.eR.cK5k"/>
         <argument key="App\Controller\InscriptionFormationController::indexFront" type="service_closure" id=".service_locator.eR.cK5k"/>
         <argument key="App\Controller\InscriptionFormationController::newFront" type="service_closure" id=".service_locator.GKpZnQ2"/>
+        <argument key="App\Controller\StatisticController::statistiquesbundle" type="service_closure" id=".service_locator.nFiUrf6"/>
         <argument key="App\Kernel::loadRoutes" type="service_closure" id=".service_locator.y4_Zrx."/>
         <argument key="App\Kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.y4_Zrx."/>
         <argument key="kernel::loadRoutes" type="service_closure" id=".service_locator.y4_Zrx."/>
@@ -7639,12 +7639,14 @@
         <argument key="App\Controller\FormationController:listeFormations" type="service_closure" id=".service_locator.SdimP0A"/>
         <argument key="App\Controller\FormationController:listeFormationsFront" type="service_closure" id=".service_locator.SdimP0A"/>
         <argument key="App\Controller\FormationController:modifierFormation" type="service_closure" id=".service_locator.k.bttT5"/>
+        <argument key="App\Controller\FormationController:searchFormations" type="service_closure" id=".service_locator.SdimP0A"/>
         <argument key="App\Controller\FormationController:supprimerFormation" type="service_closure" id=".service_locator.AntuJox"/>
         <argument key="App\Controller\InscriptionFormationController:delete" type="service_closure" id=".service_locator.V6697IH"/>
         <argument key="App\Controller\InscriptionFormationController:edit" type="service_closure" id=".service_locator.V6697IH"/>
         <argument key="App\Controller\InscriptionFormationController:index" type="service_closure" id=".service_locator.eR.cK5k"/>
         <argument key="App\Controller\InscriptionFormationController:indexFront" type="service_closure" id=".service_locator.eR.cK5k"/>
         <argument key="App\Controller\InscriptionFormationController:newFront" type="service_closure" id=".service_locator.GKpZnQ2"/>
+        <argument key="App\Controller\StatisticController:statistiquesbundle" type="service_closure" id=".service_locator.nFiUrf6"/>
         <argument key="kernel:loadRoutes" type="service_closure" id=".service_locator.y4_Zrx."/>
         <argument key="kernel:registerContainerConfiguration" type="service_closure" id=".service_locator.y4_Zrx."/>
       </argument>
@@ -8281,9 +8283,9 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.O2p6Lk7" method="withContext"/>
     </service>
-    <service id=".service_locator.O2p6Lk7.App\StatisticBundle\Controller\StatisticController" class="Symfony\Component\DependencyInjection\ServiceLocator">
-      <tag name="container.service_locator_context" id="App\StatisticBundle\Controller\StatisticController"/>
-      <argument>App\StatisticBundle\Controller\StatisticController</argument>
+    <service id=".service_locator.O2p6Lk7.App\Controller\StatisticController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\StatisticController"/>
+      <argument>App\Controller\StatisticController</argument>
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.O2p6Lk7" method="withContext"/>
     </service>
@@ -8464,7 +8466,7 @@
           <argument>App\Controller\CategorieController</argument>
           <argument>App\Controller\FormationController</argument>
           <argument>App\Controller\InscriptionFormationController</argument>
-          <argument>App\StatisticBundle\Controller\StatisticController</argument>
+          <argument>App\Controller\StatisticController</argument>
           <argument>Doctrine\Bundle\DoctrineBundle\Controller\ProfilerController</argument>
         </argument>
       </call>
@@ -9863,7 +9865,7 @@
     <service id="Psr\Log\LoggerInterface" alias="monolog.logger"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.w7.f4fT" public="true"/>
     <service id="twig.loader.filesystem" alias="twig.loader.native_filesystem"/>
-    <service id="argument_resolver.controller_locator" alias=".service_locator.M3x66gN"/>
+    <service id="argument_resolver.controller_locator" alias=".service_locator.s56XthP"/>
     <service id="doctrine.id_generator_locator" alias=".service_locator.KLVvNIq"/>
     <service id="twig.loader" alias="twig.loader.native_filesystem"/>
     <service id="Psr\Log\LoggerInterface $requestLogger" alias="monolog.logger.request"/>
@@ -9890,7 +9892,8 @@
     <service id=".service_locator.rThOTwR" alias=".service_locator.k.bttT5"/>
     <service id=".service_locator.Bn1QkTE" alias=".service_locator.AntuJox"/>
     <service id=".service_locator.hX6UOO_" alias=".service_locator.V6697IH"/>
-    <service id=".service_locator.J7TdDhc" alias=".service_locator.M3x66gN"/>
+    <service id=".service_locator.f8YYeJ." alias=".service_locator.nFiUrf6"/>
+    <service id=".service_locator.ZTFOk6p" alias=".service_locator.s56XthP"/>
     <service id=".service_locator.BFrsqsn" alias=".service_locator.F9PKc.7"/>
     <service id=".service_locator.YFcDMFc" alias=".service_locator.3Bl_ngu"/>
     <service id=".service_locator.XtmiKbi" alias=".service_locator.MfxSDRP"/>
@@ -9926,6 +9929,7 @@
     <service id=".service_locator.uMzB932" alias=".service_locator.eR.cK5k"/>
     <service id=".service_locator.xVEaExW" alias=".service_locator.GKpZnQ2"/>
     <service id=".service_locator.wJvRyR9" alias=".service_locator.V6697IH"/>
+    <service id=".service_locator.uo36aRl" alias=".service_locator.nFiUrf6"/>
     <service id=".service_locator.Q1z.f9O" alias=".service_locator.O2p6Lk7"/>
     <service id=".service_locator.dGUCsbe" alias=".service_locator.oR77BOj"/>
     <service id=".service_locator._kIAbz1" alias=".service_locator.TpoC7U9"/>

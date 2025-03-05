@@ -24,7 +24,15 @@ class FormationRepository extends ServiceEntityRepository
             $this->getEntityManager()->flush();
         }
     }
-
+    public function searchFormations($query)
+    {
+        return $this->createQueryBuilder('f')
+            ->where('f.Titre LIKE :query OR f.Description LIKE :query OR f.lieu LIKE :query')
+            ->setParameter('query', '%' . $query . '%')
+            ->getQuery()
+            ->getResult();
+    }
+    
 
     //    /**
     //     * @return Formation[] Returns an array of Formation objects

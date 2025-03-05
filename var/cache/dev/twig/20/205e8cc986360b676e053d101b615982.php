@@ -77,6 +77,7 @@ class __TwigTemplate_74e6ee0fef3e50add74ba05d812c8041 extends Template
         <div class=\"card-header card-header-border-bottom\">
             <h2>Liste des Formations</h2>
         </div>
+        <input type=\"text\" class=\"form-control\" id=\"searchInput\" placeholder=\"Search&hellip;\">
         <div class=\"card-body\">
             <table class=\"table table-hover\" id=\"formations-table\">
                 <thead>
@@ -95,9 +96,9 @@ class __TwigTemplate_74e6ee0fef3e50add74ba05d812c8041 extends Template
                 </thead>
                 <tbody>
                     ";
-        // line 27
+        // line 28
         $context['_parent'] = $context;
-        $context['_seq'] = CoreExtension::ensureTraversable((isset($context["formations"]) || array_key_exists("formations", $context) ? $context["formations"] : (function () { throw new RuntimeError('Variable "formations" does not exist.', 27, $this->source); })()));
+        $context['_seq'] = CoreExtension::ensureTraversable((isset($context["formations"]) || array_key_exists("formations", $context) ? $context["formations"] : (function () { throw new RuntimeError('Variable "formations" does not exist.', 28, $this->source); })()));
         $context['_iterated'] = false;
         $context['loop'] = [
           'parent' => $context['_parent'],
@@ -113,70 +114,70 @@ class __TwigTemplate_74e6ee0fef3e50add74ba05d812c8041 extends Template
             $context['loop']['last'] = 1 === $length;
         }
         foreach ($context['_seq'] as $context["_key"] => $context["formation"]) {
-            // line 28
+            // line 29
             yield "                        <tr>
                             <th scope=\"row\">";
-            // line 29
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["loop"], "index", [], "any", false, false, false, 29), "html", null, true);
+            // line 30
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["loop"], "index", [], "any", false, false, false, 30), "html", null, true);
             yield "</th>
 
                             <!-- Image -->
                             <td>
                                 ";
-            // line 33
-            if (CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "image", [], "any", false, false, false, 33)) {
-                // line 34
+            // line 34
+            if (CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "image", [], "any", false, false, false, 34)) {
+                // line 35
                 yield "                                   <img src=\"";
-                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl(("uploads/" . CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "image", [], "any", false, false, false, 34))), "html", null, true);
+                yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl(("uploads/" . CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "image", [], "any", false, false, false, 35))), "html", null, true);
                 yield "\" alt=\"Image de la formation\" style=\"width: 50px; height: auto;\">
 
                                 ";
             } else {
-                // line 37
+                // line 38
                 yield "                                    <span>Aucune image</span>
                                 ";
             }
-            // line 39
+            // line 40
             yield "                            </td>
 
                             <td>";
-            // line 41
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "Titre", [], "any", false, false, false, 41), "html", null, true);
-            yield "</td>
-                            <td>";
             // line 42
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "Description", [], "any", false, false, false, 42), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "Titre", [], "any", false, false, false, 42), "html", null, true);
             yield "</td>
                             <td>";
             // line 43
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatDate(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "dateDebut", [], "any", false, false, false, 43), "d/m/Y"), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "Description", [], "any", false, false, false, 43), "html", null, true);
             yield "</td>
                             <td>";
             // line 44
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatDate(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "dateFin", [], "any", false, false, false, 44), "d/m/Y"), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatDate(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "dateDebut", [], "any", false, false, false, 44), "d/m/Y"), "html", null, true);
             yield "</td>
                             <td>";
             // line 45
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "lieu", [], "any", false, false, false, 45), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Twig\Extension\CoreExtension']->formatDate(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "dateFin", [], "any", false, false, false, 45), "d/m/Y"), "html", null, true);
             yield "</td>
                             <td>";
             // line 46
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "prix", [], "any", false, false, false, 46), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "lieu", [], "any", false, false, false, 46), "html", null, true);
             yield "</td>
                             <td>";
             // line 47
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "categorie", [], "any", false, false, false, 47), "html", null, true);
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "prix", [], "any", false, false, false, 47), "html", null, true);
+            yield "</td>
+                            <td>";
+            // line 48
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape(CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "categorie", [], "any", false, false, false, 48), "html", null, true);
             yield "</td>
                             <td>
                                 <a href=\"";
-            // line 49
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_formation_modifier", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "id", [], "any", false, false, false, 49)]), "html", null, true);
+            // line 50
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_formation_modifier", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "id", [], "any", false, false, false, 50)]), "html", null, true);
             yield "\" class=\"btn btn-sm btn-primary\">
                                     <i class=\"fas fa-edit\"></i> Modifier
                                 </a>
                                 <a href=\"";
-            // line 52
-            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_formation_supprimer", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "id", [], "any", false, false, false, 52)]), "html", null, true);
+            // line 53
+            yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_formation_supprimer", ["id" => CoreExtension::getAttribute($this->env, $this->source, $context["formation"], "id", [], "any", false, false, false, 53)]), "html", null, true);
             yield "\" class=\"btn btn-sm btn-danger\" onclick=\"return confirm('Êtes-vous sûr de vouloir supprimer cette formation ?')\">
                                     <i class=\"fas fa-trash\"></i> Supprimer
                                 </a>
@@ -193,9 +194,9 @@ class __TwigTemplate_74e6ee0fef3e50add74ba05d812c8041 extends Template
                 $context['loop']['last'] = 0 === $context['loop']['revindex0'];
             }
         }
-        // line 61
+        // line 62
         if (!$context['_iterated']) {
-            // line 58
+            // line 59
             yield "                        <tr>
                             <td colspan=\"10\" class=\"text-center\">Aucune formation trouvée.</td>
                         </tr>
@@ -204,11 +205,30 @@ class __TwigTemplate_74e6ee0fef3e50add74ba05d812c8041 extends Template
         $_parent = $context['_parent'];
         unset($context['_seq'], $context['_key'], $context['formation'], $context['_parent'], $context['_iterated'], $context['loop']);
         $context = array_intersect_key($context, $_parent) + $_parent;
-        // line 62
+        // line 63
         yield "                </tbody>
             </table>
         </div>
     </div>
+    <script>
+        function filterTable() {
+            const filter = document.getElementById('searchInput').value.toUpperCase();
+            const rows = document.querySelectorAll('table tr');
+            for (let i = 1; i < rows.length; i++) {
+                const cols = rows[i].querySelectorAll('td');
+                let visible = false;
+                for (let j = 0; j < cols.length; j++) {
+                    const cell = cols[j];
+                    if (cell.innerText.toUpperCase().indexOf(filter) > -1) {
+                        visible = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = visible ? '' : 'none';
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keyup', filterTable);
+\t</script>
 ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
@@ -240,7 +260,7 @@ class __TwigTemplate_74e6ee0fef3e50add74ba05d812c8041 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  208 => 62,  199 => 58,  197 => 61,  179 => 52,  173 => 49,  168 => 47,  164 => 46,  160 => 45,  156 => 44,  152 => 43,  148 => 42,  144 => 41,  140 => 39,  136 => 37,  129 => 34,  127 => 33,  120 => 29,  117 => 28,  99 => 27,  76 => 6,  63 => 5,  40 => 1,);
+        return array (  209 => 63,  200 => 59,  198 => 62,  180 => 53,  174 => 50,  169 => 48,  165 => 47,  161 => 46,  157 => 45,  153 => 44,  149 => 43,  145 => 42,  141 => 40,  137 => 38,  130 => 35,  128 => 34,  121 => 30,  118 => 29,  100 => 28,  76 => 6,  63 => 5,  40 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -254,6 +274,7 @@ class __TwigTemplate_74e6ee0fef3e50add74ba05d812c8041 extends Template
         <div class=\"card-header card-header-border-bottom\">
             <h2>Liste des Formations</h2>
         </div>
+        <input type=\"text\" class=\"form-control\" id=\"searchInput\" placeholder=\"Search&hellip;\">
         <div class=\"card-body\">
             <table class=\"table table-hover\" id=\"formations-table\">
                 <thead>
@@ -310,6 +331,25 @@ class __TwigTemplate_74e6ee0fef3e50add74ba05d812c8041 extends Template
             </table>
         </div>
     </div>
+    <script>
+        function filterTable() {
+            const filter = document.getElementById('searchInput').value.toUpperCase();
+            const rows = document.querySelectorAll('table tr');
+            for (let i = 1; i < rows.length; i++) {
+                const cols = rows[i].querySelectorAll('td');
+                let visible = false;
+                for (let j = 0; j < cols.length; j++) {
+                    const cell = cols[j];
+                    if (cell.innerText.toUpperCase().indexOf(filter) > -1) {
+                        visible = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = visible ? '' : 'none';
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keyup', filterTable);
+\t</script>
 {% endblock %}
 ", "formation/listeFormation.html.twig", "/Users/elatebourbi/Desktop/pidev/formation/templates/formation/listeFormation.html.twig");
     }

@@ -67,16 +67,16 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
     ";
         // line 13
         yield from $this->unwrap()->yieldBlock('css', $context, $blocks);
-        // line 39
+        // line 32
         yield "    <!-- FAVICON -->
     <link href=\"";
-        // line 40
+        // line 33
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/favicon.png"), "html", null, true);
         yield "\" rel=\"shortcut icon\" />
   ";
-        // line 41
+        // line 34
         yield from $this->unwrap()->yieldBlock('js', $context, $blocks);
-        // line 52
+        // line 45
         yield "  </head>
 
   <body class=\"header-fixed sidebar-fixed sidebar-dark header-light\" id=\"body\">
@@ -106,823 +106,288 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
         <i class=\"mdi mdi-github-circle\"></i>
       </a>
 
+      <!-- ====================================
+        ——— LEFT SIDEBAR WITH OUT FOOTER
+      ===================================== -->
+      <aside class=\"left-sidebar bg-sidebar\">
+        <div id=\"sidebar\" class=\"sidebar sidebar-with-footer\">
+          <!-- Aplication Brand -->
+          <div class=\"app-brand\">
+            <a href=\"/back\" title=\"Innova Health Dashboard\">
+              <svg
+                class=\"brand-icon\"
+                xmlns=\"http://www.w3.org/2000/svg\"
+                preserveAspectRatio=\"xMidYMid\"
+                width=\"30\"
+                height=\"33\"
+                viewBox=\"0 0 30 33\">
+                <g fill=\"none\" fill-rule=\"evenodd\">
+                  <path class=\"logo-fill-blue\" fill=\"#7DBCFF\" d=\"M0 4v25l8 4V0zM22 4v25l8 4V0z\" />
+                  <path class=\"logo-fill-white\" fill=\"#FFF\" d=\"M11 4v25l8 4V0z\" />
+                </g>
+              </svg>
 
+              <span class=\"brand-name text-truncate\">Innova Health</span>
+            </a>
+          </div>
 
+          <!-- begin sidebar scrollbar -->
+          <div class=\"\" data-simplebar style=\"height: 100%;\">
+            <!-- sidebar menu -->
+            <ul class=\"nav sidebar-inner\" id=\"sidebar-menu\">
+              <li class=\"has-sub active expand\">
+                <a class=\"sidenav-item-link\" href=\"javascript:void(0)\" data-toggle=\"collapse\" data-target=\"#dashboard\"
+                  aria-expanded=\"false\" aria-controls=\"dashboard\">
+                  <i class=\"mdi mdi-view-dashboard-outline\"></i>
+                  <span class=\"nav-text\">Dashboard</span> 
+                </a>
+              </li>
 
-        <!-- ====================================
-          ——— LEFT SIDEBAR WITH OUT FOOTER
-        ===================================== -->
-        <aside class=\"left-sidebar bg-sidebar\">
-          <div id=\"sidebar\" class=\"sidebar sidebar-with-footer\">
-            <!-- Aplication Brand -->
-            <div class=\"app-brand\">
-              <a href=\"/back\" title=\"Innova Health Dashboard\">
-                <svg
-                  class=\"brand-icon\"
-                  xmlns=\"http://www.w3.org/2000/svg\"
-                  preserveAspectRatio=\"xMidYMid\"
-                  width=\"30\"
-                  height=\"33\"
-                  viewBox=\"0 0 30 33\">
-                  <g fill=\"none\" fill-rule=\"evenodd\">
-                    <path class=\"logo-fill-blue\" fill=\"#7DBCFF\" d=\"M0 4v25l8 4V0zM22 4v25l8 4V0z\" />
-                    <path class=\"logo-fill-white\" fill=\"#FFF\" d=\"M11 4v25l8 4V0z\" />
-                  </g>
-                </svg>
+              <li class=\"has-sub \">
+                <a class=\"sidenav-item-link\" href=\"javascript:void(0)\" data-toggle=\"collapse\" data-target=\"#formation\"
+                  aria-expanded=\"false\" aria-controls=\"formation\">
+                  <i class=\"mdi mdi-pencil-box-multiple\"></i>
+                  <span class=\"nav-text\">Formations</span> <b class=\"caret\"></b>
+                </a>
 
-                <span class=\"brand-name text-truncate\">Innova Health</span>
-              </a>
-            </div>
-
-            <!-- begin sidebar scrollbar -->
-            <div class=\"\" data-simplebar style=\"height: 100%;\">
-              <!-- sidebar menu -->
-              <ul class=\"nav sidebar-inner\" id=\"sidebar-menu\">
-                <li class=\"has-sub active expand\">
-                  <a class=\"sidenav-item-link\" href=\"javascript:void(0)\" data-toggle=\"collapse\" data-target=\"#dashboard\"
-                    aria-expanded=\"false\" aria-controls=\"dashboard\">
-                    <i class=\"mdi mdi-view-dashboard-outline\"></i>
-                    <span class=\"nav-text\">Dashboard</span> 
-                  </a>
-                
-                  
-                  <script>
-                    document.getElementById(\"toggle-offre\").addEventListener(\"click\", function(event) {
-                      event.preventDefault();
-                      let submenu = document.getElementById(\"offre-submenu\");
-                      submenu.classList.toggle(\"show\");
-                    });
-                  </script>
-                  
-                  <style>
-                    #offre-submenu {
-                      display: none;
-                      list-style: none;
-                      padding-left: 20px;
-                    }
-                  
-                    #offre-submenu.show {
-                      display: block;
-                    }
-                  </style>
-                  
-
-                <li class=\"has-sub \">
-                  <a class=\"sidenav-item-link\" href=\"javascript:void(0)\" data-toggle=\"collapse\" data-target=\"#formation\"
-                    aria-expanded=\"false\" aria-controls=\"formation\">
-                    <i class=\"mdi mdi-pencil-box-multiple\"></i>
-                    <span class=\"nav-text\">Formations</span> <b class=\"caret\"></b>
-                  </a>
-
-                  <ul class=\"collapse \" id=\"formation\" data-parent=\"#sidebar-menu\">
-                    <div class=\"sub-menu\">
-                      <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"#\">
-                        <a class=\"sidenav-item-link\" href=\"";
-        // line 153
+                <ul class=\"collapse \" id=\"formation\" data-parent=\"#sidebar-menu\">
+                  <div class=\"sub-menu\">
+                    <li class=\"\">
+                      <a class=\"sidenav-item-link\" href=\"";
+        // line 121
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_ajouter_formation");
         yield "\">
-                          <span class=\"nav-text\">Ajouter une formation</span>
-                        </a>
-                      </li>
+                        <span class=\"nav-text\">Ajouter une formation</span>
+                      </a>
+                    </li>
 
-                      <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"";
-        // line 159
+                    <li class=\"\">
+                      <a class=\"sidenav-item-link\" href=\"";
+        // line 127
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_formation_liste");
         yield "\">
-                          <span class=\"nav-text\">Afficher les formations</span>
-                        </a>
-                      </li>
+                        <span class=\"nav-text\">Afficher les formations</span>
+                      </a>
+                    </li>
 
-                      <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"";
-        // line 165
+                    <li class=\"\">
+                      <a class=\"sidenav-item-link\" href=\"";
+        // line 133
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_inscription_formation_index");
         yield "\">
-                          <span class=\"nav-text\">Liste des participants</span>
-                        </a>
-                      </li>
-                     
-                    </div>
-                  </ul>
-                </li>
-
-                <!-- <li class=\"section-title\">
-                  UI Elements
-                </li> -->
-
-                <li class=\"has-sub \">
-                  <a class=\"sidenav-item-link\" href=\"javascript:void(0)\" data-toggle=\"collapse\" data-target=\"#categorie\"
-                    aria-expanded=\"false\" aria-controls=\"categorie\">
-                    <i class=\"mdi mdi-folder-multiple-outline\"></i>
-                    <span class=\"nav-text\">Catègories</span> <b class=\"caret\"></b>
-                  </a>
-
-                  <ul class=\"collapse \" id=\"categorie\" data-parent=\"#sidebar-menu\">
-                    <div class=\"sub-menu\">
-                      <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"";
-        // line 188
+                        <span class=\"nav-text\">Liste des participants</span>
+                      </a>
+    
+                    <li class=\"\">
+                      <a class=\"sidenav-item-link\" href=\"";
+        // line 138
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_categorie_new");
         yield "\">
-                          <span class=\"nav-text\">Ajouter catègorie</span>
-                        </a>
-                      </li>
+                        <span class=\"nav-text\">Ajouter catègorie</span>
+                      </a>
+                    </li>
 
-                      <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"";
-        // line 194
+                    <li class=\"\">
+                      <a class=\"sidenav-item-link\" href=\"";
+        // line 144
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_categorie_index");
         yield "\">
-                          <span class=\"nav-text\">Afficher catègorie</span>
-                        </a>
-                      </li>
-                    </div>
-                  </ul>
-                   
-                </li>
+                        <span class=\"nav-text\">Afficher catègorie</span>
+                      </a>
+                    </li>
+                    <li class=\"\">
+                <a class=\"sidenav-item-link\" href=\"";
+        // line 149
+        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("statistiques_bundles");
+        yield "\">
+                  <span class=\"nav-text\">Statistiques</span>
+                </a>
+              </li>
+                  </div>
+                </ul>
+              </li>
 
+              
+                   
+             
                 
-                
-                
+          
+
             <div class=\"sidebar-footer\">
               <hr class=\"separator mb-0\" />
               <div class=\"sidebar-footer-content\">
-                
-
-               
-
-               
               </div>
             </div>
           </div>
-        </aside>
+        </div>
+      </aside>
 
-
-          <!-- ====================================
+      <!-- ====================================
         ——— PAGE WRAPPER
-        ===================================== -->
-        <div class=\"page-wrapper\">
-          
-          <!-- Header -->
-          <header class=\"main-header \" id=\"header\">
-            <nav class=\"navbar navbar-static-top navbar-expand-lg\">
-              <!-- Sidebar toggle button -->
-              <button id=\"sidebar-toggler\" class=\"sidebar-toggle\">
-                <span class=\"sr-only\">Toggle navigation</span>
-              </button>
-              <!-- search form -->
-              <div class=\"search-form d-none d-lg-inline-block\">
-                <div class=\"input-group\">
-                  <button type=\"button\" name=\"search\" id=\"search-btn\" class=\"btn btn-flat\">
-                    <i class=\"mdi mdi-magnify\"></i>
-                  </button>
-                  <input type=\"text\" name=\"query\" id=\"search-input\" class=\"form-control\" placeholder=\"'button', 'chart' etc.\"
-                    autofocus autocomplete=\"off\" />
-                </div>
-                <div id=\"search-results-container\">
-                  <ul id=\"search-results\"></ul>
-                </div>
+      ===================================== -->
+      <div class=\"page-wrapper\">
+        <!-- Header -->
+        <header class=\"main-header \" id=\"header\">
+          <nav class=\"navbar navbar-static-top navbar-expand-lg\">
+            <!-- Sidebar toggle button -->
+            <button id=\"sidebar-toggler\" class=\"sidebar-toggle\">
+              <span class=\"sr-only\">Toggle navigation</span>
+            </button>
+            <!-- search form -->
+            <div class=\"search-form d-none d-lg-inline-block\">
+              <div class=\"input-group\">
+                <button type=\"button\" name=\"search\" id=\"search-btn\" class=\"btn btn-flat\">
+                  <i class=\"mdi mdi-magnify\"></i>
+                </button>
+                <input type=\"text\" name=\"query\" id=\"search-input\" class=\"form-control\" placeholder=\"'button', 'chart' etc.\"
+                  autofocus autocomplete=\"off\" />
               </div>
-
-              <div class=\"navbar-right \">
-                <ul class=\"nav navbar-nav\">
-                  <li class=\"dropdown notifications-menu custom-dropdown\">
-                    <button class=\"dropdown-toggle notify-toggler custom-dropdown-toggler\">
-                      <i class=\"mdi mdi-bell-outline\"></i>
-                    </button>
-
-                    <div class=\"card card-default dropdown-notify dropdown-menu-right mb-0\">
-                      <div class=\"card-header card-header-border-bottom px-3\">
-                        <h2>Notifications</h2>
-                      </div>
-
-                      <div class=\"card-body px-0 py-3\">
-                        <ul class=\"nav nav-tabs nav-style-border p-0 justify-content-between\" id=\"myTab\" role=\"tablist\">
-                          <li class=\"nav-item mx-3 my-0 py-0\">
-                            <a class=\"nav-link active pb-3\" id=\"home2-tab\" data-toggle=\"tab\" href=\"#home2\" role=\"tab\" aria-controls=\"home2\" aria-selected=\"true\">All (11)</a>
-                          </li>
-
-                          <li class=\"nav-item mx-3 my-0 py-0\">
-                            <a class=\"nav-link pb-3\" id=\"profile2-tab\" data-toggle=\"tab\" href=\"#profile2\" role=\"tab\" aria-controls=\"profile2\" aria-selected=\"false\">Msgs (6)</a>
-                          </li>
-
-                          <li class=\"nav-item mx-3 my-0 py-0\">
-                            <a class=\"nav-link pb-3\" id=\"contact2-tab\" data-toggle=\"tab\" href=\"#contact2\" role=\"tab\" aria-controls=\"contact2\" aria-selected=\"false\">Others (5)</a>
-                          </li>
-                        </ul>
-
-                        <div class=\"tab-content\" id=\"myTabContent3\">
-                          <div class=\"tab-pane fade show active\" id=\"home2\" role=\"tabpanel\" aria-labelledby=\"home2-tab\">
-                            <ul class=\"list-unstyled\" data-simplebar style=\"height: 360px\">
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"";
-        // line 279
-        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/u2.jpg"), "html", null, true);
-        yield "\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Aaren</h4>
-                                      <p class=\"last-msg\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 30 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification media-active\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"";
-        // line 298
-        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/u1.jpg"), "html", null, true);
-        yield "\" alt=\"Image\">
-                                    <span class=\"status active\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Abril</h4>
-                                      <p class=\"last-msg\">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-white\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> Just now...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"";
-        // line 317
-        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/u5.jpg"), "html", null, true);
-        yield "\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Emma</h4>
-                                      <p class=\"last-msg\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification event-active\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-info text-white\">
-                                    <i class=\"mdi mdi-calendar-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">New event added</h4>
-                                      <p class=\"last-msg font-size-14\">03/Jan/2020 (1pm - 2pm)</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 10 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-warning text-white\">
-                                    <i class=\"mdi mdi-chart-areaspline font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Sales report</h4>
-                                      <p class=\"last-msg font-size-14\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-primary text-white\">
-                                    <i class=\"mdi mdi-account-multiple-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Add request</h4>
-                                      <p class=\"last-msg font-size-14\">Add Dany Jones as your contact consequat nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim.</p>
-
-                                      <button type=\"button\" class=\"my-1 btn btn-sm btn-success\">Accept</button>
-                                      <button type=\"button\" class=\"my-1 btn btn-sm btn-secondary\">Delete</button>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary d-block\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 5 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-danger text-white\">
-                                    <i class=\"mdi mdi-server-network-off font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Server overloaded</h4>
-                                      <p class=\"last-msg font-size-14\">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 30 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-purple text-white\">
-                                    <i class=\"mdi mdi-playlist-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Task complete</h4>
-                                      <p class=\"last-msg font-size-14\">Nam ut nisi erat. Ut quis tortor varius, hendrerit arcu quis, congue nisl. In scelerisque, sem ut ve.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 2 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                            </ul>
-                          </div>
-
-                          <div class=\"tab-pane fade\" id=\"profile2\" role=\"tabpanel\" aria-labelledby=\"profile2-tab\">
-                            <ul class=\"list-unstyled\" data-simplebar style=\"height: 360px\">
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"back-office/img/user/u6.jpg\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">William</h4>
-                                      <p class=\"last-msg\">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"back-office/img/user/u7.jpg\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Camble</h4>
-                                      <p class=\"last-msg\">Nam ut nisi erat. Ut quis tortor varius, hendrerit arcu quis, congue nisl. In scelerisque, sem ut ve.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification media-active\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"back-office/img/user/u1.jpg\" alt=\"Image\">
-                                    <span class=\"status active\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Abril</h4>
-                                      <p class=\"last-msg\">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-white\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> Just now...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"back-office/img/user/u2.jpg\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Aaren</h4>
-                                      <p class=\"last-msg\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"back-office/img/user/u5.jpg\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Emma</h4>
-                                      <p class=\"last-msg\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                            </ul>
-                          </div>
-
-                          <div class=\"tab-pane fade\" id=\"contact2\" role=\"tabpanel\" aria-labelledby=\"contact2-tab\">
-                            <ul class=\"list-unstyled\" data-simplebar style=\"height: 360px\">
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification event-active\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-info text-white\">
-                                    <i class=\"mdi mdi-calendar-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">New event added</h4>
-                                      <p class=\"last-msg font-size-14\">03/Jan/2020 (1pm - 2pm)</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 10 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-warning text-white\">
-                                    <i class=\"mdi mdi-chart-areaspline font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Sales report</h4>
-                                      <p class=\"last-msg font-size-14\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-primary text-white\">
-                                    <i class=\"mdi mdi-account-multiple-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Add request</h4>
-                                      <p class=\"last-msg font-size-14\">Add Dany Jones as your contact consequat nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim.</p>
-
-                                      <button type=\"button\" class=\"my-1 btn btn-sm btn-success\">Accept</button>
-                                      <button type=\"button\" class=\"my-1 btn btn-sm btn-secondary\">Delete</button>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary d-block\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 5 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-danger text-white\">
-                                    <i class=\"mdi mdi-server-network-off font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Server overloaded</h4>
-                                      <p class=\"last-msg font-size-14\">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 30 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-purple text-white\">
-                                    <i class=\"mdi mdi-playlist-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Task complete</h4>
-                                      <p class=\"last-msg font-size-14\">Nam ut nisi erat. Ut quis tortor varius, hendrerit arcu quis, congue nisl. In scelerisque, sem ut ve.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 2 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <ul class=\"dropdown-menu dropdown-menu-right d-none\">
-                      <li class=\"dropdown-header\">You have 5 notifications</li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-account-plus\"></i> New user registered
-                          <span class=\" font-size-12 d-inline-block float-right\"><i class=\"mdi mdi-clock-outline\"></i> 10 AM</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-account-remove\"></i> User deleted
-                          <span class=\" font-size-12 d-inline-block float-right\"><i class=\"mdi mdi-clock-outline\"></i> 07 AM</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-chart-areaspline\"></i> Sales report is ready
-                          <span class=\" font-size-12 d-inline-block float-right\"><i class=\"mdi mdi-clock-outline\"></i> 12 PM</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-account-supervisor\"></i> New client
-                          <span class=\" font-size-12 d-inline-block float-right\"><i class=\"mdi mdi-clock-outline\"></i> 10 AM</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-server-network-off\"></i> Server overloaded
-                          <span class=\" font-size-12 d-inline-block float-right\"><i class=\"mdi mdi-clock-outline\"></i> 05 AM</span>
-                        </a>
-                      </li>
-                      <li class=\"dropdown-footer\">
-                        <a class=\"text-center\" href=\"#\"> View All </a>
-                      </li>
-                    </ul>
-                  </li>
-                  <li class=\"right-sidebar-in right-sidebar-2-menu\">
-                    <i class=\"mdi mdi-settings mdi-spin\"></i>
-                  </li>
-                  <!-- User Account -->
-                  <li class=\"dropdown user-menu\">
-                    <button href=\"#\" class=\"dropdown-toggle nav-link\" data-toggle=\"dropdown\">
-                      <img src=\"";
-        // line 692
+              <div id=\"search-results-container\">
+                <ul id=\"search-results\"></ul>
+              </div>
+            </div>
+
+            <div class=\"navbar-right \">
+              <ul class=\"nav navbar-nav\">
+                <!-- User Account -->
+                <li class=\"dropdown user-menu\">
+                  <button href=\"#\" class=\"dropdown-toggle nav-link\" data-toggle=\"dropdown\">
+                    <img src=\"";
+        // line 202
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/user.png"), "html", null, true);
         yield "\" class=\"user-image\" alt=\"User Image\" />
-                      <span class=\"d-none d-lg-inline-block\">Ela Tebourbi</span>
-                    </button>
-                    <ul class=\"dropdown-menu dropdown-menu-right\">
-                      <!-- User image -->
-                      <li class=\"dropdown-header\">
-                        <img src=\"";
-        // line 698
+                    <span class=\"d-none d-lg-inline-block\">Ela Tebourbi</span>
+                  </button>
+                  <ul class=\"dropdown-menu dropdown-menu-right\">
+                    <!-- User image -->
+                    <li class=\"dropdown-header\">
+                      <img src=\"";
+        // line 208
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/img/user/user.png"), "html", null, true);
         yield "\" class=\"img-circle\" alt=\"User Image\" />
-                        <div class=\"d-inline-block\">
-                          Ela Tebourbi <small class=\"pt-1\">iamabdus@gmail.com</small>
-                        </div>
-                      </li>
+                      <div class=\"d-inline-block\">
+                        Ela Tebourbi <small class=\"pt-1\">iamabdus@gmail.com</small>
+                      </div>
+                    </li>
 
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-account\"></i> My Profile
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-email\"></i> Message
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\"> <i class=\"mdi mdi-diamond-stone\"></i> Projects </a>
-                      </li>
-                      <li class=\"right-sidebar-in\">
-                        <a href=\"javascript:0\"> <i class=\"mdi mdi-settings\"></i> Setting </a>
-                      </li>
+                    <li>
+                      <a href=\"#\">
+                        <i class=\"mdi mdi-account\"></i> My Profile
+                      </a>
+                    </li>
+                    <li>
+                      <a href=\"#\">
+                        <i class=\"mdi mdi-email\"></i> Message
+                      </a>
+                    </li>
+                    <li>
+                      <a href=\"#\"> <i class=\"mdi mdi-diamond-stone\"></i> Projects </a>
+                    </li>
+                    <li class=\"right-sidebar-in\">
+                      <a href=\"javascript:0\"> <i class=\"mdi mdi-settings\"></i> Setting </a>
+                    </li>
 
-                      <li class=\"dropdown-footer\">
-                        <a href=\"#\"> <i class=\"mdi mdi-logout\"></i> Log Out </a>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </nav>
-          </header>
+                    <li class=\"dropdown-footer\">
+                      <a href=\"#\"> <i class=\"mdi mdi-logout\"></i> Log Out </a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </header>
 
-          
-          <!-- ====================================
+        <!-- ====================================
           ——— CONTENT WRAPPER
-          ===================================== -->
-          <div class=\"content-wrapper\">
-            <div class=\"content\">
-
-
-
-
-
-\t
-
-\t\t
-\t\t<div class=\"row\">
-\t\t\t<div class=\"col-12\">
-        ";
-        // line 747
+        ===================================== -->
+        <div class=\"content-wrapper\">
+          <div class=\"content\">
+            <div class=\"row\">
+              <div class=\"col-12\">
+                ";
+        // line 248
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 750
-        yield "
-\t\t\t</div>
-\t\t</div>
-
-\t\t
-
-\t\t\t
-
-\t\t
-
-
-
-
-
-      </div> <!-- End Content -->
-    </div> <!-- End Content Wrapper -->
+        // line 251
+        yield "              </div>
+            </div>
+          </div> <!-- End Content -->
+        </div> <!-- End Content Wrapper -->
     
-    
-    <!-- Footer -->
-    <footer class=\"footer mt-auto\">
-      <div class=\"copyright bg-white\">
-        <p>
-          Copyright &copy; <span id=\"copy-year\"></span> a template by <a class=\"text-primary\" href=\"https://themefisher.com\" target=\"_blank\">Themefisher</a>.
-        </p>
-      </div>
-      <script>
-        var d = new Date();
-        var year = d.getFullYear();
-        document.getElementById(\"copy-year\").innerHTML = year;
-      </script>
-    </footer>
-
-    </div> <!-- End Page Wrapper -->
-  </div> <!-- End Wrapper -->
-
-
-    <!-- <script type=\"module\">
-      import 'https://cdn.jsdelivr.net/npm/@pwabuilder/pwaupdate';
-
-      const el = document.createElement('pwa-update');
-      document.body.appendChild(el);
-    </script> -->
+        <!-- Footer -->
+        <footer class=\"footer mt-auto\">
+          <div class=\"copyright bg-white\">
+            <p>
+              Copyright &copy; <span id=\"copy-year\"></span> a template by <a class=\"text-primary\" href=\"https://themefisher.com\" target=\"_blank\">Themefisher</a>.
+            </p>
+          </div>
+          <script>
+            var d = new Date();
+            var year = d.getFullYear();
+            document.getElementById(\"copy-year\").innerHTML = year;
+          </script>
+        </footer>
+      </div> <!-- End Page Wrapper -->
+    </div> <!-- End Wrapper -->
 
     <!-- Javascript -->
     <script src=\"";
-        // line 794
+        // line 273
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jquery/jquery.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 795
+        // line 274
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/bootstrap/js/bootstrap.bundle.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 796
+        // line 275
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/simplebar/simplebar.min.js"), "html", null, true);
         yield "\"></script>
- 
     <script src=\"";
-        // line 798
+        // line 276
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/charts/Chart.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 799
+        // line 277
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/chart.js"), "html", null, true);
         yield "\"></script>
-
-    
-    
-
     <script src=\"";
-        // line 804
+        // line 278
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jvectormap/jquery-jvectormap-2.0.3.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 805
+        // line 279
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/jvectormap/jquery-jvectormap-world-mill.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 806
+        // line 280
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/vector-map.js"), "html", null, true);
         yield "\"></script>
-
     <script src=\"";
-        // line 808
+        // line 281
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/daterangepicker/moment.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 809
+        // line 282
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/daterangepicker/daterangepicker.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 810
+        // line 283
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/date-range.js"), "html", null, true);
         yield "\"></script>
-
-    
-
-    
-    
-    
-    
-
     <script src=\"";
-        // line 819
+        // line 284
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/toastr/toastr.min.js"), "html", null, true);
         yield "\"></script>
-
     <script src=\"";
-        // line 821
+        // line 285
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/js/sleek.js"), "html", null, true);
         yield "\"></script>
     <link href=\"";
-        // line 822
+        // line 286
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/options/optionswitch.css"), "html", null, true);
         yield "\" rel=\"stylesheet\">
     <script src=\"";
-        // line 823
+        // line 287
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/options/optionswitcher.js"), "html", null, true);
         yield "\"></script>
   </body>
@@ -998,21 +463,14 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/daterangepicker/daterangepicker.css"), "html", null, true);
         yield "\" rel='stylesheet'>
     
-    
     <link href=\"";
-        // line 28
+        // line 27
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/toastr/toastr.min.css"), "html", null, true);
         yield "\" rel='stylesheet'>
     
-    
-    
-    
-    
-    
-
     <!-- SLEEK CSS -->
     <link id=\"sleek-css\" rel=\"stylesheet\" href=\"";
-        // line 37
+        // line 30
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/css/sleek.css"), "html", null, true);
         yield "\" />
   ";
@@ -1025,7 +483,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
         yield from [];
     }
 
-    // line 41
+    // line 34
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -1038,7 +496,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "js"));
 
-        // line 42
+        // line 35
         yield "    <!--
       HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries
     -->
@@ -1048,7 +506,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
       <script src=\"https://oss.maxcdn.com/respond/1.4.2/respond.min.js\"></script>
     <![endif]-->
     <script src=\"";
-        // line 50
+        // line 43
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("back-office/plugins/nprogress/nprogress.js"), "html", null, true);
         yield "\"></script>
     ";
@@ -1061,7 +519,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
         yield from [];
     }
 
-    // line 747
+    // line 248
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -1074,9 +532,9 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
 
-        // line 748
+        // line 249
         yield "
-        ";
+                ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
 
@@ -1107,7 +565,7 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  1078 => 748,  1065 => 747,  1052 => 50,  1042 => 42,  1029 => 41,  1016 => 37,  1004 => 28,  998 => 25,  994 => 24,  988 => 21,  984 => 20,  976 => 14,  963 => 13,  940 => 12,  926 => 823,  922 => 822,  918 => 821,  913 => 819,  901 => 810,  897 => 809,  893 => 808,  888 => 806,  884 => 805,  880 => 804,  872 => 799,  868 => 798,  863 => 796,  859 => 795,  855 => 794,  809 => 750,  807 => 747,  755 => 698,  746 => 692,  368 => 317,  346 => 298,  324 => 279,  236 => 194,  227 => 188,  201 => 165,  192 => 159,  183 => 153,  80 => 52,  78 => 41,  74 => 40,  71 => 39,  69 => 13,  65 => 12,  52 => 1,);
+        return array (  536 => 249,  523 => 248,  510 => 43,  500 => 35,  487 => 34,  474 => 30,  468 => 27,  463 => 25,  459 => 24,  453 => 21,  449 => 20,  441 => 14,  428 => 13,  405 => 12,  391 => 287,  387 => 286,  383 => 285,  379 => 284,  375 => 283,  371 => 282,  367 => 281,  363 => 280,  359 => 279,  355 => 278,  351 => 277,  347 => 276,  343 => 275,  339 => 274,  335 => 273,  311 => 251,  309 => 248,  266 => 208,  257 => 202,  201 => 149,  193 => 144,  184 => 138,  176 => 133,  167 => 127,  158 => 121,  80 => 45,  78 => 34,  74 => 33,  71 => 32,  69 => 13,  65 => 12,  52 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -1138,15 +596,8 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
     <link href=\"{{ asset('back-office/plugins/jvectormap/jquery-jvectormap-2.0.3.css')}}\" rel='stylesheet'>
     <link href=\"{{ asset('back-office/plugins/daterangepicker/daterangepicker.css')}}\" rel='stylesheet'>
     
-    
     <link href=\"{{ asset('back-office/plugins/toastr/toastr.min.css')}}\" rel='stylesheet'>
     
-    
-    
-    
-    
-    
-
     <!-- SLEEK CSS -->
     <link id=\"sleek-css\" rel=\"stylesheet\" href=\"{{ asset('back-office/css/sleek.css')}}\" />
   {% endblock %}
@@ -1192,746 +643,217 @@ class __TwigTemplate_15519e32cf55b525096d38c34e1d2302 extends Template
         <i class=\"mdi mdi-github-circle\"></i>
       </a>
 
+      <!-- ====================================
+        ——— LEFT SIDEBAR WITH OUT FOOTER
+      ===================================== -->
+      <aside class=\"left-sidebar bg-sidebar\">
+        <div id=\"sidebar\" class=\"sidebar sidebar-with-footer\">
+          <!-- Aplication Brand -->
+          <div class=\"app-brand\">
+            <a href=\"/back\" title=\"Innova Health Dashboard\">
+              <svg
+                class=\"brand-icon\"
+                xmlns=\"http://www.w3.org/2000/svg\"
+                preserveAspectRatio=\"xMidYMid\"
+                width=\"30\"
+                height=\"33\"
+                viewBox=\"0 0 30 33\">
+                <g fill=\"none\" fill-rule=\"evenodd\">
+                  <path class=\"logo-fill-blue\" fill=\"#7DBCFF\" d=\"M0 4v25l8 4V0zM22 4v25l8 4V0z\" />
+                  <path class=\"logo-fill-white\" fill=\"#FFF\" d=\"M11 4v25l8 4V0z\" />
+                </g>
+              </svg>
 
+              <span class=\"brand-name text-truncate\">Innova Health</span>
+            </a>
+          </div>
 
+          <!-- begin sidebar scrollbar -->
+          <div class=\"\" data-simplebar style=\"height: 100%;\">
+            <!-- sidebar menu -->
+            <ul class=\"nav sidebar-inner\" id=\"sidebar-menu\">
+              <li class=\"has-sub active expand\">
+                <a class=\"sidenav-item-link\" href=\"javascript:void(0)\" data-toggle=\"collapse\" data-target=\"#dashboard\"
+                  aria-expanded=\"false\" aria-controls=\"dashboard\">
+                  <i class=\"mdi mdi-view-dashboard-outline\"></i>
+                  <span class=\"nav-text\">Dashboard</span> 
+                </a>
+              </li>
 
-        <!-- ====================================
-          ——— LEFT SIDEBAR WITH OUT FOOTER
-        ===================================== -->
-        <aside class=\"left-sidebar bg-sidebar\">
-          <div id=\"sidebar\" class=\"sidebar sidebar-with-footer\">
-            <!-- Aplication Brand -->
-            <div class=\"app-brand\">
-              <a href=\"/back\" title=\"Innova Health Dashboard\">
-                <svg
-                  class=\"brand-icon\"
-                  xmlns=\"http://www.w3.org/2000/svg\"
-                  preserveAspectRatio=\"xMidYMid\"
-                  width=\"30\"
-                  height=\"33\"
-                  viewBox=\"0 0 30 33\">
-                  <g fill=\"none\" fill-rule=\"evenodd\">
-                    <path class=\"logo-fill-blue\" fill=\"#7DBCFF\" d=\"M0 4v25l8 4V0zM22 4v25l8 4V0z\" />
-                    <path class=\"logo-fill-white\" fill=\"#FFF\" d=\"M11 4v25l8 4V0z\" />
-                  </g>
-                </svg>
+              <li class=\"has-sub \">
+                <a class=\"sidenav-item-link\" href=\"javascript:void(0)\" data-toggle=\"collapse\" data-target=\"#formation\"
+                  aria-expanded=\"false\" aria-controls=\"formation\">
+                  <i class=\"mdi mdi-pencil-box-multiple\"></i>
+                  <span class=\"nav-text\">Formations</span> <b class=\"caret\"></b>
+                </a>
 
-                <span class=\"brand-name text-truncate\">Innova Health</span>
-              </a>
-            </div>
+                <ul class=\"collapse \" id=\"formation\" data-parent=\"#sidebar-menu\">
+                  <div class=\"sub-menu\">
+                    <li class=\"\">
+                      <a class=\"sidenav-item-link\" href=\"{{ path('app_ajouter_formation') }}\">
+                        <span class=\"nav-text\">Ajouter une formation</span>
+                      </a>
+                    </li>
 
-            <!-- begin sidebar scrollbar -->
-            <div class=\"\" data-simplebar style=\"height: 100%;\">
-              <!-- sidebar menu -->
-              <ul class=\"nav sidebar-inner\" id=\"sidebar-menu\">
-                <li class=\"has-sub active expand\">
-                  <a class=\"sidenav-item-link\" href=\"javascript:void(0)\" data-toggle=\"collapse\" data-target=\"#dashboard\"
-                    aria-expanded=\"false\" aria-controls=\"dashboard\">
-                    <i class=\"mdi mdi-view-dashboard-outline\"></i>
-                    <span class=\"nav-text\">Dashboard</span> 
-                  </a>
-                
-                  
-                  <script>
-                    document.getElementById(\"toggle-offre\").addEventListener(\"click\", function(event) {
-                      event.preventDefault();
-                      let submenu = document.getElementById(\"offre-submenu\");
-                      submenu.classList.toggle(\"show\");
-                    });
-                  </script>
-                  
-                  <style>
-                    #offre-submenu {
-                      display: none;
-                      list-style: none;
-                      padding-left: 20px;
-                    }
-                  
-                    #offre-submenu.show {
-                      display: block;
-                    }
-                  </style>
-                  
+                    <li class=\"\">
+                      <a class=\"sidenav-item-link\" href=\"{{ path('app_formation_liste') }}\">
+                        <span class=\"nav-text\">Afficher les formations</span>
+                      </a>
+                    </li>
 
-                <li class=\"has-sub \">
-                  <a class=\"sidenav-item-link\" href=\"javascript:void(0)\" data-toggle=\"collapse\" data-target=\"#formation\"
-                    aria-expanded=\"false\" aria-controls=\"formation\">
-                    <i class=\"mdi mdi-pencil-box-multiple\"></i>
-                    <span class=\"nav-text\">Formations</span> <b class=\"caret\"></b>
-                  </a>
+                    <li class=\"\">
+                      <a class=\"sidenav-item-link\" href=\"{{ path('app_inscription_formation_index') }}\">
+                        <span class=\"nav-text\">Liste des participants</span>
+                      </a>
+    
+                    <li class=\"\">
+                      <a class=\"sidenav-item-link\" href=\"{{ path('app_categorie_new') }}\">
+                        <span class=\"nav-text\">Ajouter catègorie</span>
+                      </a>
+                    </li>
 
-                  <ul class=\"collapse \" id=\"formation\" data-parent=\"#sidebar-menu\">
-                    <div class=\"sub-menu\">
-                      <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"#\">
-                        <a class=\"sidenav-item-link\" href=\"{{ path('app_ajouter_formation') }}\">
-                          <span class=\"nav-text\">Ajouter une formation</span>
-                        </a>
-                      </li>
+                    <li class=\"\">
+                      <a class=\"sidenav-item-link\" href=\"{{ path('app_categorie_index') }}\">
+                        <span class=\"nav-text\">Afficher catègorie</span>
+                      </a>
+                    </li>
+                    <li class=\"\">
+                <a class=\"sidenav-item-link\" href=\"{{ path('statistiques_bundles') }}\">
+                  <span class=\"nav-text\">Statistiques</span>
+                </a>
+              </li>
+                  </div>
+                </ul>
+              </li>
 
-                      <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"{{ path('app_formation_liste') }}\">
-                          <span class=\"nav-text\">Afficher les formations</span>
-                        </a>
-                      </li>
-
-                      <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"{{ path('app_inscription_formation_index') }}\">
-                          <span class=\"nav-text\">Liste des participants</span>
-                        </a>
-                      </li>
-                     
-                    </div>
-                  </ul>
-                </li>
-
-                <!-- <li class=\"section-title\">
-                  UI Elements
-                </li> -->
-
-                <li class=\"has-sub \">
-                  <a class=\"sidenav-item-link\" href=\"javascript:void(0)\" data-toggle=\"collapse\" data-target=\"#categorie\"
-                    aria-expanded=\"false\" aria-controls=\"categorie\">
-                    <i class=\"mdi mdi-folder-multiple-outline\"></i>
-                    <span class=\"nav-text\">Catègories</span> <b class=\"caret\"></b>
-                  </a>
-
-                  <ul class=\"collapse \" id=\"categorie\" data-parent=\"#sidebar-menu\">
-                    <div class=\"sub-menu\">
-                      <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"{{ path('app_categorie_new') }}\">
-                          <span class=\"nav-text\">Ajouter catègorie</span>
-                        </a>
-                      </li>
-
-                      <li class=\"\">
-                        <a class=\"sidenav-item-link\" href=\"{{ path('app_categorie_index') }}\">
-                          <span class=\"nav-text\">Afficher catègorie</span>
-                        </a>
-                      </li>
-                    </div>
-                  </ul>
+              
                    
-                </li>
+             
+                
+          
 
-                
-                
-                
             <div class=\"sidebar-footer\">
               <hr class=\"separator mb-0\" />
               <div class=\"sidebar-footer-content\">
-                
-
-               
-
-               
               </div>
             </div>
           </div>
-        </aside>
+        </div>
+      </aside>
 
-
-          <!-- ====================================
+      <!-- ====================================
         ——— PAGE WRAPPER
-        ===================================== -->
-        <div class=\"page-wrapper\">
-          
-          <!-- Header -->
-          <header class=\"main-header \" id=\"header\">
-            <nav class=\"navbar navbar-static-top navbar-expand-lg\">
-              <!-- Sidebar toggle button -->
-              <button id=\"sidebar-toggler\" class=\"sidebar-toggle\">
-                <span class=\"sr-only\">Toggle navigation</span>
-              </button>
-              <!-- search form -->
-              <div class=\"search-form d-none d-lg-inline-block\">
-                <div class=\"input-group\">
-                  <button type=\"button\" name=\"search\" id=\"search-btn\" class=\"btn btn-flat\">
-                    <i class=\"mdi mdi-magnify\"></i>
+      ===================================== -->
+      <div class=\"page-wrapper\">
+        <!-- Header -->
+        <header class=\"main-header \" id=\"header\">
+          <nav class=\"navbar navbar-static-top navbar-expand-lg\">
+            <!-- Sidebar toggle button -->
+            <button id=\"sidebar-toggler\" class=\"sidebar-toggle\">
+              <span class=\"sr-only\">Toggle navigation</span>
+            </button>
+            <!-- search form -->
+            <div class=\"search-form d-none d-lg-inline-block\">
+              <div class=\"input-group\">
+                <button type=\"button\" name=\"search\" id=\"search-btn\" class=\"btn btn-flat\">
+                  <i class=\"mdi mdi-magnify\"></i>
+                </button>
+                <input type=\"text\" name=\"query\" id=\"search-input\" class=\"form-control\" placeholder=\"'button', 'chart' etc.\"
+                  autofocus autocomplete=\"off\" />
+              </div>
+              <div id=\"search-results-container\">
+                <ul id=\"search-results\"></ul>
+              </div>
+            </div>
+
+            <div class=\"navbar-right \">
+              <ul class=\"nav navbar-nav\">
+                <!-- User Account -->
+                <li class=\"dropdown user-menu\">
+                  <button href=\"#\" class=\"dropdown-toggle nav-link\" data-toggle=\"dropdown\">
+                    <img src=\"{{ asset('back-office/img/user/user.png')}}\" class=\"user-image\" alt=\"User Image\" />
+                    <span class=\"d-none d-lg-inline-block\">Ela Tebourbi</span>
                   </button>
-                  <input type=\"text\" name=\"query\" id=\"search-input\" class=\"form-control\" placeholder=\"'button', 'chart' etc.\"
-                    autofocus autocomplete=\"off\" />
-                </div>
-                <div id=\"search-results-container\">
-                  <ul id=\"search-results\"></ul>
-                </div>
-              </div>
-
-              <div class=\"navbar-right \">
-                <ul class=\"nav navbar-nav\">
-                  <li class=\"dropdown notifications-menu custom-dropdown\">
-                    <button class=\"dropdown-toggle notify-toggler custom-dropdown-toggler\">
-                      <i class=\"mdi mdi-bell-outline\"></i>
-                    </button>
-
-                    <div class=\"card card-default dropdown-notify dropdown-menu-right mb-0\">
-                      <div class=\"card-header card-header-border-bottom px-3\">
-                        <h2>Notifications</h2>
+                  <ul class=\"dropdown-menu dropdown-menu-right\">
+                    <!-- User image -->
+                    <li class=\"dropdown-header\">
+                      <img src=\"{{ asset('back-office/img/user/user.png')}}\" class=\"img-circle\" alt=\"User Image\" />
+                      <div class=\"d-inline-block\">
+                        Ela Tebourbi <small class=\"pt-1\">iamabdus@gmail.com</small>
                       </div>
-
-                      <div class=\"card-body px-0 py-3\">
-                        <ul class=\"nav nav-tabs nav-style-border p-0 justify-content-between\" id=\"myTab\" role=\"tablist\">
-                          <li class=\"nav-item mx-3 my-0 py-0\">
-                            <a class=\"nav-link active pb-3\" id=\"home2-tab\" data-toggle=\"tab\" href=\"#home2\" role=\"tab\" aria-controls=\"home2\" aria-selected=\"true\">All (11)</a>
-                          </li>
-
-                          <li class=\"nav-item mx-3 my-0 py-0\">
-                            <a class=\"nav-link pb-3\" id=\"profile2-tab\" data-toggle=\"tab\" href=\"#profile2\" role=\"tab\" aria-controls=\"profile2\" aria-selected=\"false\">Msgs (6)</a>
-                          </li>
-
-                          <li class=\"nav-item mx-3 my-0 py-0\">
-                            <a class=\"nav-link pb-3\" id=\"contact2-tab\" data-toggle=\"tab\" href=\"#contact2\" role=\"tab\" aria-controls=\"contact2\" aria-selected=\"false\">Others (5)</a>
-                          </li>
-                        </ul>
-
-                        <div class=\"tab-content\" id=\"myTabContent3\">
-                          <div class=\"tab-pane fade show active\" id=\"home2\" role=\"tabpanel\" aria-labelledby=\"home2-tab\">
-                            <ul class=\"list-unstyled\" data-simplebar style=\"height: 360px\">
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"{{ asset('back-office/img/user/u2.jpg')}}\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Aaren</h4>
-                                      <p class=\"last-msg\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 30 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification media-active\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"{{ asset('back-office/img/user/u1.jpg')}}\" alt=\"Image\">
-                                    <span class=\"status active\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Abril</h4>
-                                      <p class=\"last-msg\">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-white\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> Just now...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"{{ asset('back-office/img/user/u5.jpg')}}\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Emma</h4>
-                                      <p class=\"last-msg\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification event-active\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-info text-white\">
-                                    <i class=\"mdi mdi-calendar-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">New event added</h4>
-                                      <p class=\"last-msg font-size-14\">03/Jan/2020 (1pm - 2pm)</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 10 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-warning text-white\">
-                                    <i class=\"mdi mdi-chart-areaspline font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Sales report</h4>
-                                      <p class=\"last-msg font-size-14\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-primary text-white\">
-                                    <i class=\"mdi mdi-account-multiple-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Add request</h4>
-                                      <p class=\"last-msg font-size-14\">Add Dany Jones as your contact consequat nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim.</p>
-
-                                      <button type=\"button\" class=\"my-1 btn btn-sm btn-success\">Accept</button>
-                                      <button type=\"button\" class=\"my-1 btn btn-sm btn-secondary\">Delete</button>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary d-block\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 5 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-danger text-white\">
-                                    <i class=\"mdi mdi-server-network-off font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Server overloaded</h4>
-                                      <p class=\"last-msg font-size-14\">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 30 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-purple text-white\">
-                                    <i class=\"mdi mdi-playlist-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Task complete</h4>
-                                      <p class=\"last-msg font-size-14\">Nam ut nisi erat. Ut quis tortor varius, hendrerit arcu quis, congue nisl. In scelerisque, sem ut ve.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 2 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                            </ul>
-                          </div>
-
-                          <div class=\"tab-pane fade\" id=\"profile2\" role=\"tabpanel\" aria-labelledby=\"profile2-tab\">
-                            <ul class=\"list-unstyled\" data-simplebar style=\"height: 360px\">
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"back-office/img/user/u6.jpg\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">William</h4>
-                                      <p class=\"last-msg\">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"back-office/img/user/u7.jpg\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Camble</h4>
-                                      <p class=\"last-msg\">Nam ut nisi erat. Ut quis tortor varius, hendrerit arcu quis, congue nisl. In scelerisque, sem ut ve.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification media-active\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"back-office/img/user/u1.jpg\" alt=\"Image\">
-                                    <span class=\"status active\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Abril</h4>
-                                      <p class=\"last-msg\">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-white\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> Just now...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"back-office/img/user/u2.jpg\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Aaren</h4>
-                                      <p class=\"last-msg\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-                                  <div class=\"position-relative mr-3\">
-                                    <img class=\"rounded-circle\" src=\"back-office/img/user/u5.jpg\" alt=\"Image\">
-                                    <span class=\"status away\"></span>
-                                  </div>
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Emma</h4>
-                                      <p class=\"last-msg\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                            </ul>
-                          </div>
-
-                          <div class=\"tab-pane fade\" id=\"contact2\" role=\"tabpanel\" aria-labelledby=\"contact2-tab\">
-                            <ul class=\"list-unstyled\" data-simplebar style=\"height: 360px\">
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification event-active\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-info text-white\">
-                                    <i class=\"mdi mdi-calendar-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">New event added</h4>
-                                      <p class=\"last-msg font-size-14\">03/Jan/2020 (1pm - 2pm)</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 10 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-warning text-white\">
-                                    <i class=\"mdi mdi-chart-areaspline font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Sales report</h4>
-                                      <p class=\"last-msg font-size-14\">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Nam itaque doloremque odio, eligendi delectus vitae.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 1 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-primary text-white\">
-                                    <i class=\"mdi mdi-account-multiple-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Add request</h4>
-                                      <p class=\"last-msg font-size-14\">Add Dany Jones as your contact consequat nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim.</p>
-
-                                      <button type=\"button\" class=\"my-1 btn btn-sm btn-success\">Accept</button>
-                                      <button type=\"button\" class=\"my-1 btn btn-sm btn-secondary\">Delete</button>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary d-block\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 5 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-danger text-white\">
-                                    <i class=\"mdi mdi-server-network-off font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Server overloaded</h4>
-                                      <p class=\"last-msg font-size-14\">Donec mattis augue a nisl consequat, nec imperdiet ex rutrum. Fusce et vehicula enim. Sed in enim eu odio vehic.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 30 min ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-
-                              <li>
-                                <a href=\"javscript:void(0)\" class=\"media media-message media-notification\">
-
-                                  <div class=\"d-flex rounded-circle align-items-center justify-content-center mr-3 media-icon iconbox-45 bg-purple text-white\">
-                                    <i class=\"mdi mdi-playlist-check font-size-20\"></i>
-                                  </div>
-
-                                  <div class=\"media-body d-flex justify-content-between\">
-                                    <div class=\"message-contents\">
-                                      <h4 class=\"title\">Task complete</h4>
-                                      <p class=\"last-msg font-size-14\">Nam ut nisi erat. Ut quis tortor varius, hendrerit arcu quis, congue nisl. In scelerisque, sem ut ve.</p>
-
-                                      <span class=\"font-size-12 font-weight-medium text-secondary\">
-                                        <i class=\"mdi mdi-clock-outline\"></i> 2 hrs ago...
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-                            </ul>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <ul class=\"dropdown-menu dropdown-menu-right d-none\">
-                      <li class=\"dropdown-header\">You have 5 notifications</li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-account-plus\"></i> New user registered
-                          <span class=\" font-size-12 d-inline-block float-right\"><i class=\"mdi mdi-clock-outline\"></i> 10 AM</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-account-remove\"></i> User deleted
-                          <span class=\" font-size-12 d-inline-block float-right\"><i class=\"mdi mdi-clock-outline\"></i> 07 AM</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-chart-areaspline\"></i> Sales report is ready
-                          <span class=\" font-size-12 d-inline-block float-right\"><i class=\"mdi mdi-clock-outline\"></i> 12 PM</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-account-supervisor\"></i> New client
-                          <span class=\" font-size-12 d-inline-block float-right\"><i class=\"mdi mdi-clock-outline\"></i> 10 AM</span>
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-server-network-off\"></i> Server overloaded
-                          <span class=\" font-size-12 d-inline-block float-right\"><i class=\"mdi mdi-clock-outline\"></i> 05 AM</span>
-                        </a>
-                      </li>
-                      <li class=\"dropdown-footer\">
-                        <a class=\"text-center\" href=\"#\"> View All </a>
-                      </li>
-                    </ul>
-                  </li>
-                  <li class=\"right-sidebar-in right-sidebar-2-menu\">
-                    <i class=\"mdi mdi-settings mdi-spin\"></i>
-                  </li>
-                  <!-- User Account -->
-                  <li class=\"dropdown user-menu\">
-                    <button href=\"#\" class=\"dropdown-toggle nav-link\" data-toggle=\"dropdown\">
-                      <img src=\"{{ asset('back-office/img/user/user.png')}}\" class=\"user-image\" alt=\"User Image\" />
-                      <span class=\"d-none d-lg-inline-block\">Ela Tebourbi</span>
-                    </button>
-                    <ul class=\"dropdown-menu dropdown-menu-right\">
-                      <!-- User image -->
-                      <li class=\"dropdown-header\">
-                        <img src=\"{{ asset('back-office/img/user/user.png')}}\" class=\"img-circle\" alt=\"User Image\" />
-                        <div class=\"d-inline-block\">
-                          Ela Tebourbi <small class=\"pt-1\">iamabdus@gmail.com</small>
-                        </div>
-                      </li>
-
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-account\"></i> My Profile
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\">
-                          <i class=\"mdi mdi-email\"></i> Message
-                        </a>
-                      </li>
-                      <li>
-                        <a href=\"#\"> <i class=\"mdi mdi-diamond-stone\"></i> Projects </a>
-                      </li>
-                      <li class=\"right-sidebar-in\">
-                        <a href=\"javascript:0\"> <i class=\"mdi mdi-settings\"></i> Setting </a>
-                      </li>
-
-                      <li class=\"dropdown-footer\">
-                        <a href=\"#\"> <i class=\"mdi mdi-logout\"></i> Log Out </a>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </nav>
-          </header>
-
-          
-          <!-- ====================================
+                    </li>
+
+                    <li>
+                      <a href=\"#\">
+                        <i class=\"mdi mdi-account\"></i> My Profile
+                      </a>
+                    </li>
+                    <li>
+                      <a href=\"#\">
+                        <i class=\"mdi mdi-email\"></i> Message
+                      </a>
+                    </li>
+                    <li>
+                      <a href=\"#\"> <i class=\"mdi mdi-diamond-stone\"></i> Projects </a>
+                    </li>
+                    <li class=\"right-sidebar-in\">
+                      <a href=\"javascript:0\"> <i class=\"mdi mdi-settings\"></i> Setting </a>
+                    </li>
+
+                    <li class=\"dropdown-footer\">
+                      <a href=\"#\"> <i class=\"mdi mdi-logout\"></i> Log Out </a>
+                    </li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </header>
+
+        <!-- ====================================
           ——— CONTENT WRAPPER
-          ===================================== -->
-          <div class=\"content-wrapper\">
-            <div class=\"content\">
+        ===================================== -->
+        <div class=\"content-wrapper\">
+          <div class=\"content\">
+            <div class=\"row\">
+              <div class=\"col-12\">
+                {% block body %}
 
-
-
-
-
-\t
-
-\t\t
-\t\t<div class=\"row\">
-\t\t\t<div class=\"col-12\">
-        {% block body %}
-
-        {% endblock %}
-
-\t\t\t</div>
-\t\t</div>
-
-\t\t
-
-\t\t\t
-
-\t\t
-
-
-
-
-
-      </div> <!-- End Content -->
-    </div> <!-- End Content Wrapper -->
+                {% endblock %}
+              </div>
+            </div>
+          </div> <!-- End Content -->
+        </div> <!-- End Content Wrapper -->
     
-    
-    <!-- Footer -->
-    <footer class=\"footer mt-auto\">
-      <div class=\"copyright bg-white\">
-        <p>
-          Copyright &copy; <span id=\"copy-year\"></span> a template by <a class=\"text-primary\" href=\"https://themefisher.com\" target=\"_blank\">Themefisher</a>.
-        </p>
-      </div>
-      <script>
-        var d = new Date();
-        var year = d.getFullYear();
-        document.getElementById(\"copy-year\").innerHTML = year;
-      </script>
-    </footer>
-
-    </div> <!-- End Page Wrapper -->
-  </div> <!-- End Wrapper -->
-
-
-    <!-- <script type=\"module\">
-      import 'https://cdn.jsdelivr.net/npm/@pwabuilder/pwaupdate';
-
-      const el = document.createElement('pwa-update');
-      document.body.appendChild(el);
-    </script> -->
+        <!-- Footer -->
+        <footer class=\"footer mt-auto\">
+          <div class=\"copyright bg-white\">
+            <p>
+              Copyright &copy; <span id=\"copy-year\"></span> a template by <a class=\"text-primary\" href=\"https://themefisher.com\" target=\"_blank\">Themefisher</a>.
+            </p>
+          </div>
+          <script>
+            var d = new Date();
+            var year = d.getFullYear();
+            document.getElementById(\"copy-year\").innerHTML = year;
+          </script>
+        </footer>
+      </div> <!-- End Page Wrapper -->
+    </div> <!-- End Wrapper -->
 
     <!-- Javascript -->
     <script src=\"{{ asset('back-office/plugins/jquery/jquery.min.js')}}\"></script>
     <script src=\"{{ asset('back-office/plugins/bootstrap/js/bootstrap.bundle.min.js')}}\"></script>
     <script src=\"{{ asset('back-office/plugins/simplebar/simplebar.min.js')}}\"></script>
- 
     <script src=\"{{ asset('back-office/plugins/charts/Chart.min.js')}}\"></script>
     <script src=\"{{ asset('back-office/js/chart.js')}}\"></script>
-
-    
-    
-
     <script src=\"{{ asset('back-office/plugins/jvectormap/jquery-jvectormap-2.0.3.min.js')}}\"></script>
     <script src=\"{{ asset('back-office/plugins/jvectormap/jquery-jvectormap-world-mill.js')}}\"></script>
     <script src=\"{{ asset('back-office/js/vector-map.js')}}\"></script>
-
     <script src=\"{{ asset('back-office/plugins/daterangepicker/moment.min.js')}}\"></script>
     <script src=\"{{ asset('back-office/plugins/daterangepicker/daterangepicker.js')}}\"></script>
     <script src=\"{{ asset('back-office/js/date-range.js')}}\"></script>
-
-    
-
-    
-    
-    
-    
-
     <script src=\"{{ asset('back-office/plugins/toastr/toastr.min.js')}}\"></script>
-
     <script src=\"{{ asset('back-office/js/sleek.js')}}\"></script>
     <link href=\"{{ asset('back-office/options/optionswitch.css')}}\" rel=\"stylesheet\">
     <script src=\"{{ asset('back-office/options/optionswitcher.js')}}\"></script>

@@ -102,6 +102,47 @@ final class FormationController extends AbstractController
             'formations' => $formations,
         ]);
     }
+    #[Route('/search_formations', name: 'search_formations', methods: ['GET'])]
+    public function searchFormations(Request $request, FormationRepository $formationRepository): JsonResponse
+    {
+        $titre = $request->query->get('titre', ''); // Récupérer la valeur du titre
+        $categorie = $request->query->get('categorie', ''); // Récupérer la valeur de la catégorie
+    
+        $qb = $formationRepository->createQueryBuilder('f');
+    
+        if (!empty($titre)) {
+            $qb->andWhere('f.Titre LIKE :titre')
+               ->setParameter('titre', '%' . $titre . '%');
+        }
+    
+        if (!empty($categorie)) {
+            $qb->andWhere('f.Categorie LIKE :categorie')
+               ->setParameter('categorie', '%' . $categorie . '%');
+        }
+    
+        $formations = $qb->getQuery()->getResult();
+    
+        // Transformer les résultats en JSON
+        $data = array_map(function ($formation) {
+            return [
+                'id' => $formation->getId(),
+                'titre' => $formation->getTitre(),
+                'description' => $formation->getDescription(),
+                'dateDebut' => $formation->getDateDebut()->format('d/m/Y'),
+                'dateFin' => $formation->getDateFin()->format('d/m/Y'),
+                'lieu' => $formation->getLieu(),
+                'prix' => $formation->getPrix(),
+                'categorie' => $formation->getCategorie(),
+                'image' => $formation->getImage(),
+            ];
+        }, $formations);
+    
+        return new JsonResponse($data);
+    }
+    
+
+    
+
 
     // Modifier une formation
     #[Route('/modifierFormation/{id}', name: 'app_formation_modifier')]

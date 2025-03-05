@@ -138,42 +138,84 @@
                         <span class="text-white">Nos Formations</span>
                         <h1 class="text-capitalize mb-5 text-lg">Découvrez nos formations</h1>
                     </div>
+					
                 </div>
             </div>
         </div>
     </section>
 
     <section class="section service-2">
-        <div class="container">
-            <div class="row">
-                {% for formation in formations %}
-                    <div class="col-lg-4 col-md-6 col-sm-6">
-                        <div class="service-block mb-5">
-                            {% if formation.image %}
-                                <img src="{{ asset('uploads/' ~ formation.image) }}" alt="{{ formation.Titre }}" class="img-fluid">
-                            {% else %}
-                                <img src="images/service/default.jpg" alt="Aucune image disponible" class="img-fluid">
-                            {% endif %}
-                            <div class="content">
-                                <h4 class="mt-4 mb-2 title-color">{{ formation.Titre }}</h4>
-                                <p class="mb-2">{{ formation.Description }}</p>
-                                <p><strong>Début :</strong> {{ formation.dateDebut|date('d/m/Y') }}</p>
-                                <p><strong>Fin :</strong> {{ formation.dateFin|date('d/m/Y') }}</p>
-                                <p><strong>Lieu :</strong> {{ formation.lieu }}</p>
-                                <p><strong>Prix :</strong> {{ formation.prix }} &euro;</p>
-                                <p><strong>Catégorie :</strong> {{ formation.categorie }}</p>
-                                <a href="/inscription/formation/newFront/{{ formation.id }}" class="btn btn-main-2 btn-round-full">S'inscrire<i class="icofont-simple-right ml-2"></i></a>
-                            </div>
+    <div class="container">
+        <div class="row" id="formationList">
+            {% for formation in formations %}
+                <div class="col-lg-4 col-md-6 col-sm-6 formation-item">
+                    <div class="service-block mb-5">
+                        {% if formation.image %}
+                            <img src="{{ asset('uploads/' ~ formation.image) }}" alt="{{ formation.Titre }}" class="img-fluid">
+                        {% else %}
+                            <img src="images/service/default.jpg" alt="Aucune image disponible" class="img-fluid">
+                        {% endif %}
+                        <div class="content">
+                            <h4 class="mt-4 mb-2 title-color">{{ formation.Titre }}</h4>
+                            <p class="mb-2">{{ formation.Description }}</p>
+                            <p><strong>Début :</strong> {{ formation.dateDebut|date('d/m/Y') }}</p>
+                            <p><strong>Fin :</strong> {{ formation.dateFin|date('d/m/Y') }}</p>
+                            <p><strong>Lieu :</strong> {{ formation.lieu }}</p>
+                            <p><strong>Prix :</strong> {{ formation.prix }} &euro;</p>
+                            <p><strong>Catégorie :</strong> {{ formation.categorie }}</p>
+                            <a href="/inscription/formation/newFront/{{ formation.id }}" class="btn btn-main-2 btn-round-full">S'inscrire<i class="icofont-simple-right ml-2"></i></a>
                         </div>
                     </div>
-                {% else %}
-                    <div class="col-12 text-center">
-                        <p class="text-danger">Aucune formation trouvée.</p>
-                    </div>
-                {% endfor %}
-            </div>
+                </div>
+            {% else %}
+                <div class="col-12 text-center">
+                    <p class="text-danger">Aucune formation trouvée.</p>
+                </div>
+            {% endfor %}
         </div>
-    </section>
+    </div>
+</section>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('searchInput');
+    const formationList = document.getElementById('formationList');
+
+    searchInput.addEventListener('keyup', function () {
+        const query = this.value.trim();
+
+        fetch(`/search_formations?q=${query}`)
+            .then(response => response.json())
+            .then(data => {
+                formationList.innerHTML = ''; // Vider la liste
+                if (data.length === 0) {
+                    formationList.innerHTML = '<div class="col-12 text-center"><p class="text-danger">Aucune formation trouvée.</p></div>';
+                } else {
+                    data.forEach(formation => {
+                        const formationHTML = `
+                            <div class="col-lg-4 col-md-6 col-sm-6 formation-item">
+                                <div class="service-block mb-5">
+                                    <img src="/uploads/${formation.image ? formation.image : 'default.jpg'}" alt="${formation.titre}" class="img-fluid">
+                                    <div class="content">
+                                        <h4 class="mt-4 mb-2 title-color">${formation.titre}</h4>
+                                        <p class="mb-2">${formation.description}</p>
+                                        <p><strong>Début :</strong> ${formation.dateDebut}</p>
+                                        <p><strong>Fin :</strong> ${formation.dateFin}</p>
+                                        <p><strong>Lieu :</strong> ${formation.lieu}</p>
+                                        <p><strong>Prix :</strong> ${formation.prix} &euro;</p>
+                                        <p><strong>Catégorie :</strong> ${formation.categorie}</p>
+                                        <a href="/inscription/formation/newFront/${formation.id}" class="btn btn-main-2 btn-round-full">S'inscrire<i class="icofont-simple-right ml-2"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                        formationList.innerHTML += formationHTML;
+                    });
+                }
+            })
+            .catch(error => console.error('Erreur lors de la récupération des données:', error));
+    });
+});
+</script>
 {% endblock %}
 
 <section class="section cta-page">

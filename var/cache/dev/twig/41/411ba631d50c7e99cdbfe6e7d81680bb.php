@@ -205,7 +205,7 @@ class __TwigTemplate_92e8238bdd9a5548a0424d8b83640465 extends Template
 ";
         // line 133
         yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
-        // line 171
+        // line 190
         yield "<section class=\"section cta-page\">
 \t<div class=\"container\">
 \t\t<div class=\"row\">
@@ -228,7 +228,7 @@ class __TwigTemplate_92e8238bdd9a5548a0424d8b83640465 extends Template
 \t\t\t\t<div class=\"widget mb-5 mb-lg-0\">
 \t\t\t\t\t<div class=\"logo mb-4\">
 \t\t\t\t\t\t<img src=\"";
-        // line 192
+        // line 211
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/images/logo.png"), "html", null, true);
         yield "\" alt=\"\" class=\"img-fluid\">
 \t\t\t\t\t</div>
@@ -336,26 +336,26 @@ class __TwigTemplate_92e8238bdd9a5548a0424d8b83640465 extends Template
     Essential Scripts
     =====================================-->
     <script src=\"";
-        // line 297
+        // line 316
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/jquery/jquery.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 298
+        // line 317
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/bootstrap/bootstrap.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 299
+        // line 318
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/slick-carousel/slick/slick.min.js"), "html", null, true);
         yield "\"></script>
     <script src=\"";
-        // line 300
+        // line 319
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/shuffle/shuffle.min.js"), "html", null, true);
         yield "\"></script>
 
     <!-- Google Map -->
     <script src=\"https://maps.googleapis.com/maps/api/js?key=AIzaSyAkeLMlsiwzp6b3Gnaxd86lvakimwGA6UA\"></script>
     <script src=\"";
-        // line 304
+        // line 323
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("front-office/plugins/google-map/gmap.js"), "html", null, true);
         yield "\"></script>
     
@@ -388,7 +388,7 @@ class __TwigTemplate_92e8238bdd9a5548a0424d8b83640465 extends Template
 
         // line 134
         yield "    <h1>Ma Liste d'Inscription</h1>
-
+<input type=\"text\" class=\"form-control\" id=\"searchInput\" placeholder=\"Search&hellip;\">
     <table class=\"table\">
         <thead>
             <tr>
@@ -463,6 +463,25 @@ class __TwigTemplate_92e8238bdd9a5548a0424d8b83640465 extends Template
         // line 168
         yield "        </tbody>
     </table>
+\t<script>
+        function filterTable() {
+            const filter = document.getElementById('searchInput').value.toUpperCase();
+            const rows = document.querySelectorAll('table tr');
+            for (let i = 1; i < rows.length; i++) {
+                const cols = rows[i].querySelectorAll('td');
+                let visible = false;
+                for (let j = 0; j < cols.length; j++) {
+                    const cell = cols[j];
+                    if (cell.innerText.toUpperCase().indexOf(filter) > -1) {
+                        visible = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = visible ? '' : 'none';
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keyup', filterTable);
+\t</script>
 ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
@@ -494,7 +513,7 @@ class __TwigTemplate_92e8238bdd9a5548a0424d8b83640465 extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  464 => 168,  455 => 164,  453 => 167,  443 => 158,  439 => 157,  435 => 156,  430 => 154,  426 => 153,  422 => 152,  418 => 151,  414 => 150,  411 => 149,  406 => 148,  390 => 134,  377 => 133,  359 => 304,  352 => 300,  348 => 299,  344 => 298,  340 => 297,  232 => 192,  209 => 171,  207 => 133,  149 => 78,  144 => 76,  130 => 65,  98 => 36,  92 => 33,  88 => 32,  84 => 31,  80 => 30,  49 => 1,);
+        return array (  464 => 168,  455 => 164,  453 => 167,  443 => 158,  439 => 157,  435 => 156,  430 => 154,  426 => 153,  422 => 152,  418 => 151,  414 => 150,  411 => 149,  406 => 148,  390 => 134,  377 => 133,  359 => 323,  352 => 319,  348 => 318,  344 => 317,  340 => 316,  232 => 211,  209 => 190,  207 => 133,  149 => 78,  144 => 76,  130 => 65,  98 => 36,  92 => 33,  88 => 32,  84 => 31,  80 => 30,  49 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -633,7 +652,7 @@ class __TwigTemplate_92e8238bdd9a5548a0424d8b83640465 extends Template
 
 {% block body %}
     <h1>Ma Liste d'Inscription</h1>
-
+<input type=\"text\" class=\"form-control\" id=\"searchInput\" placeholder=\"Search&hellip;\">
     <table class=\"table\">
         <thead>
             <tr>
@@ -668,6 +687,25 @@ class __TwigTemplate_92e8238bdd9a5548a0424d8b83640465 extends Template
         {% endfor %}
         </tbody>
     </table>
+\t<script>
+        function filterTable() {
+            const filter = document.getElementById('searchInput').value.toUpperCase();
+            const rows = document.querySelectorAll('table tr');
+            for (let i = 1; i < rows.length; i++) {
+                const cols = rows[i].querySelectorAll('td');
+                let visible = false;
+                for (let j = 0; j < cols.length; j++) {
+                    const cell = cols[j];
+                    if (cell.innerText.toUpperCase().indexOf(filter) > -1) {
+                        visible = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = visible ? '' : 'none';
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keyup', filterTable);
+\t</script>
 {% endblock %}
 <section class=\"section cta-page\">
 \t<div class=\"container\">

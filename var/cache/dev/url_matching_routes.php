@@ -21,8 +21,11 @@ return [
         '/ajouterFormation' => [[['_route' => 'app_ajouter_formation', '_controller' => 'App\\Controller\\FormationController::ajouterFormation'], null, null, null, false, false, null]],
         '/listeformations' => [[['_route' => 'app_formation_liste', '_controller' => 'App\\Controller\\FormationController::listeFormations'], null, null, null, false, false, null]],
         '/app_formation_liste_front' => [[['_route' => 'app_formation_liste_front', '_controller' => 'App\\Controller\\FormationController::listeFormationsFront'], null, null, null, false, false, null]],
+        '/search_formations' => [[['_route' => 'search_formations', '_controller' => 'App\\Controller\\FormationController::searchFormations'], null, ['GET' => 0], null, false, false, null]],
         '/inscription/formation' => [[['_route' => 'app_inscription_formation_index', '_controller' => 'App\\Controller\\InscriptionFormationController::index'], null, ['GET' => 0], null, true, false, null]],
         '/inscription/formation/front' => [[['_route' => 'app_inscription_formation_index_front', '_controller' => 'App\\Controller\\InscriptionFormationController::indexFront'], null, ['GET' => 0], null, false, false, null]],
+        '/statistiques/bundle' => [[['_route' => 'statistiques_bundle', '_controller' => 'App\\Controller\\StatisticController::statistiquesbundle'], null, null, null, false, false, null]],
+        '/statistiques/bundles' => [[['_route' => 'statistiques_bundles', '_controller' => 'App\\Controller\\StatisticController::statistiquesbundle'], null, null, null, false, false, null]],
     ],
     [ // $regexpList
         0 => '{^(?'

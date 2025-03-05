@@ -36,9 +36,12 @@
   <link rel="stylesheet" href="{{ asset('front-office/plugins/icofont/icofont.min.css')}}">
   <link rel="stylesheet" href="{{ asset('front-office/plugins/slick-carousel/slick/slick.css')}}">
   <link rel="stylesheet" href="{{ asset('front-office/plugins/slick-carousel/slick/slick-theme.css')}}">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font/css/materialdesignicons.min.css">
+
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="{{ asset('front-office/css/style.css')}}">
+  <link rel="stylesheet" href="{{ asset('front-office/css/boutton.css')}}">
   {% endblock %}
 
 </head>
@@ -133,39 +136,67 @@
 						</ul>
 					</li>
 					<li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
-			    <li class="dropdown notifications-menu custom-dropdown">
-                    <button class="dropdown-toggle notify-toggler custom-dropdown-toggler">
-                      <i class="mdi mdi-bell-outline"></i>
-                    </button>
+			    <li class="dropdown notifications-menu custom-dropdown" style="position: relative;">
+    <button class="notify-toggler" id="notifyBtn">
+        <i class="mdi mdi-bell-outline"></i>
+    </button>
 
-                    <div class="card card-default dropdown-notify dropdown-menu-right mb-0">
-                     
-
-                      <div class="tab-content" id="myTabContent3">
-                          <div class="tab-pane fade show active" id="home2" role="tabpanel" aria-labelledby="home2-tab">
-                            <ul class="list-unstyled" data-simplebar style="height: 360px">
-							 {% for notif in notifications %}
-                              <li>
-                                <a href="javscript:void(0)" class="media media-message media-notification">
-                                 
-                                  <div class="media-body d-flex justify-content-between">
-                                    <div class="message-contents">
-                
-                                      <p class="last-msg">{{notif.message}}</p>
-
-                                      <span class="font-size-12 font-weight-medium text-secondary">
+    <div class="card card-default dropdown-notify dropdown-menu-right mb-0" 
+         id="notificationMenu" 
+         style="display: none; position: absolute; top: 100%; right: 0; z-index: 1000; background: white; border: 1px solid #ccc; border-radius: 5px; box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);">
+        <div class="tab-content" id="myTabContent3">
+            <div class="tab-pane fade show active" id="home2" role="tabpanel" aria-labelledby="home2-tab">
+                <ul class="list-unstyled" data-simplebar style="height: 360px; overflow-y: auto;">
+                    {% for notif in notifications %}
+                    <li>
+                        <a href="javascript:void(0)" class="media media-message media-notification">
+                            <div class="media-body d-flex justify-content-between">
+                                <div class="message-contents">
+                                    <p class="last-msg">{{ notif.message }}</p>
+                                    <span class="font-size-12 font-weight-medium text-secondary">
                                         <i class="mdi mdi-clock-outline"></i> {{ notif.date|date('d/m/Y') }}
-                                      </span>
-                                    </div>
-                                  </div>
-                                </a>
-                              </li>
-							  {% endfor %}
-                            </ul>
-						</div>
-					   </div>	
-					</div>	
-				</li>	
+                                    </span>
+                                </div>
+                            </div>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</li>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var notifyBtn = document.getElementById("notifyBtn");
+        var notificationMenu = document.getElementById("notificationMenu");
+
+        notifyBtn.addEventListener("click", function (event) {
+            event.stopPropagation(); // Empêche la propagation immédiate
+
+            // Ajout d'un léger délai pour éviter la fermeture instantanée
+            setTimeout(function () {
+                notificationMenu.style.display = (notificationMenu.style.display === "none" || notificationMenu.style.display === "") ? "block" : "none";
+            }, 100);
+        });
+
+        // Fermer le menu si on clique ailleurs
+        document.addEventListener("click", function (event) {
+            if (!notificationMenu.contains(event.target) && event.target !== notifyBtn) {
+                notificationMenu.style.display = "none";
+            }
+        });
+
+        // Empêche la fermeture lorsqu'on clique à l'intérieur du menu
+        notificationMenu.addEventListener("click", function (event) {
+            event.stopPropagation();
+        });
+    });
+</script>
+
+
+
 					
 				</ul>
 			</div>

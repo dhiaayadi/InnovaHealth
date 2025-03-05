@@ -74,7 +74,7 @@ class __TwigTemplate_3619e0244a34c8fc7faac3d374011699 extends Template
 
         // line 6
         yield "    <h1>Liste des participants</h1>
-
+<input type=\"text\" class=\"form-control\" id=\"searchInput\" placeholder=\"Search&hellip;\">
     <table class=\"table\">
         <thead>
             <tr>
@@ -149,7 +149,25 @@ class __TwigTemplate_3619e0244a34c8fc7faac3d374011699 extends Template
         // line 43
         yield "        </tbody>
     </table>
-
+<script>
+        function filterTable() {
+            const filter = document.getElementById('searchInput').value.toUpperCase();
+            const rows = document.querySelectorAll('table tr');
+            for (let i = 1; i < rows.length; i++) {
+                const cols = rows[i].querySelectorAll('td');
+                let visible = false;
+                for (let j = 0; j < cols.length; j++) {
+                    const cell = cols[j];
+                    if (cell.innerText.toUpperCase().indexOf(filter) > -1) {
+                        visible = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = visible ? '' : 'none';
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keyup', filterTable);
+\t</script>
 ";
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
@@ -192,7 +210,7 @@ class __TwigTemplate_3619e0244a34c8fc7faac3d374011699 extends Template
 
 {% block body %}
     <h1>Liste des participants</h1>
-
+<input type=\"text\" class=\"form-control\" id=\"searchInput\" placeholder=\"Search&hellip;\">
     <table class=\"table\">
         <thead>
             <tr>
@@ -230,7 +248,25 @@ class __TwigTemplate_3619e0244a34c8fc7faac3d374011699 extends Template
         {% endfor %}
         </tbody>
     </table>
-
+<script>
+        function filterTable() {
+            const filter = document.getElementById('searchInput').value.toUpperCase();
+            const rows = document.querySelectorAll('table tr');
+            for (let i = 1; i < rows.length; i++) {
+                const cols = rows[i].querySelectorAll('td');
+                let visible = false;
+                for (let j = 0; j < cols.length; j++) {
+                    const cell = cols[j];
+                    if (cell.innerText.toUpperCase().indexOf(filter) > -1) {
+                        visible = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = visible ? '' : 'none';
+            }
+        }
+        document.getElementById('searchInput').addEventListener('keyup', filterTable);
+\t</script>
 {% endblock %}
 ", "inscription_formation/index.html.twig", "/Users/elatebourbi/Desktop/pidev/formation/templates/inscription_formation/index.html.twig");
     }
