@@ -376,6 +376,10 @@
       <tag name="controller.service_arguments"/>
       <tag name="routing.route_loader"/>
     </service>
+    <service id="app.twilio_client" class="Twilio\Rest\Client" autowire="true" autoconfigure="true">
+      <argument>%env(TWILIO_ACCOUNT_SID)%</argument>
+      <argument>%env(TWILIO_AUTH_TOKEN)%</argument>
+    </service>
     <service id="App\Entity" class="App\Entity" abstract="true">
       <tag name="container.excluded" source="in &quot;config/services.yaml&quot;"/>
     </service>
@@ -386,6 +390,13 @@
         <argument type="service" id=".service_locator.O2p6Lk7.App\Controller\AdminController"/>
       </call>
     </service>
+    <service id="App\Controller\CategorieController" class="App\Controller\CategorieController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.O2p6Lk7.App\Controller\CategorieController"/>
+      </call>
+    </service>
     <service id="App\Controller\FacebookController" class="App\Controller\FacebookController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="container.service_subscriber"/>
@@ -393,11 +404,25 @@
         <argument type="service" id=".service_locator.O2p6Lk7.App\Controller\FacebookController"/>
       </call>
     </service>
+    <service id="App\Controller\FormationController" class="App\Controller\FormationController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.O2p6Lk7.App\Controller\FormationController"/>
+      </call>
+    </service>
     <service id="App\Controller\FounderController" class="App\Controller\FounderController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="container.service_subscriber"/>
       <call method="setContainer">
         <argument type="service" id=".service_locator.O2p6Lk7.App\Controller\FounderController"/>
+      </call>
+    </service>
+    <service id="App\Controller\InscriptionFormationController" class="App\Controller\InscriptionFormationController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.O2p6Lk7.App\Controller\InscriptionFormationController"/>
       </call>
     </service>
     <service id="App\Controller\OffreController" class="App\Controller\OffreController" public="true" autowire="true" autoconfigure="true">
@@ -432,6 +457,13 @@
         <argument type="service" id=".service_locator.O2p6Lk7.App\Controller\SecurityController"/>
       </call>
     </service>
+    <service id="App\Controller\StatisticController" class="App\Controller\StatisticController" public="true" autowire="true" autoconfigure="true">
+      <tag name="controller.service_arguments"/>
+      <tag name="container.service_subscriber"/>
+      <call method="setContainer">
+        <argument type="service" id=".service_locator.O2p6Lk7.App\Controller\StatisticController"/>
+      </call>
+    </service>
     <service id="App\Controller\UtilisateurController" class="App\Controller\UtilisateurController" public="true" autowire="true" autoconfigure="true">
       <tag name="controller.service_arguments"/>
       <tag name="container.service_subscriber"/>
@@ -440,6 +472,9 @@
       </call>
     </service>
     <service id="App\Form\AddUserType" class="App\Form\AddUserType" autowire="true" autoconfigure="true">
+      <tag name="form.type"/>
+    </service>
+    <service id="App\Form\CategorieType" class="App\Form\CategorieType" autowire="true" autoconfigure="true">
       <tag name="form.type"/>
     </service>
     <service id="App\Form\ChangePasswordFormType" class="App\Form\ChangePasswordFormType" autowire="true" autoconfigure="true">
@@ -451,7 +486,16 @@
     <service id="App\Form\EditUserType" class="App\Form\EditUserType" autowire="true" autoconfigure="true">
       <tag name="form.type"/>
     </service>
+    <service id="App\Form\FormationType" class="App\Form\FormationType" autowire="true" autoconfigure="true">
+      <tag name="form.type"/>
+    </service>
+    <service id="App\Form\FormationUpdateType" class="App\Form\FormationUpdateType" autowire="true" autoconfigure="true">
+      <tag name="form.type"/>
+    </service>
     <service id="App\Form\FounderAccessRequestFormType" class="App\Form\FounderAccessRequestFormType" autowire="true" autoconfigure="true">
+      <tag name="form.type"/>
+    </service>
+    <service id="App\Form\InscriptionFormationType" class="App\Form\InscriptionFormationType" autowire="true" autoconfigure="true">
       <tag name="form.type"/>
     </service>
     <service id="App\Form\OffreType" class="App\Form\OffreType" autowire="true" autoconfigure="true">
@@ -466,7 +510,23 @@
     <service id="App\Form\SponsorType" class="App\Form\SponsorType" autowire="true" autoconfigure="true">
       <tag name="form.type"/>
     </service>
+    <service id="App\Repository\CategorieRepository" class="App\Repository\CategorieRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
     <service id="App\Repository\CommandeRepository" class="App\Repository\CommandeRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
+    <service id="App\Repository\FormationRepository" class="App\Repository\FormationRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
+    <service id="App\Repository\InscriptionFormationRepository" class="App\Repository\InscriptionFormationRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
+    <service id="App\Repository\NotificationRepository" class="App\Repository\NotificationRepository" autowire="true" autoconfigure="true">
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
     </service>
@@ -483,6 +543,10 @@
       <argument type="service" id="doctrine"/>
     </service>
     <service id="App\Repository\SponsorRepository" class="App\Repository\SponsorRepository" autowire="true" autoconfigure="true">
+      <tag name="doctrine.repository_service"/>
+      <argument type="service" id="doctrine"/>
+    </service>
+    <service id="App\Repository\UserRepository" class="App\Repository\UserRepository" autowire="true" autoconfigure="true">
       <tag name="doctrine.repository_service"/>
       <argument type="service" id="doctrine"/>
     </service>
@@ -540,7 +604,7 @@
     </service>
     <service id="argument_resolver.service" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">
       <tag priority="-50" name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\ServiceValueResolver">controller.argument_value_resolver</tag>
-      <argument type="service" id=".service_locator.RGZnalX"/>
+      <argument type="service" id=".service_locator.jC0Fuj0"/>
     </service>
     <service id="argument_resolver.default" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">
       <tag priority="-100" name="Symfony\Component\HttpKernel\Controller\ArgumentResolver\DefaultValueResolver">controller.argument_value_resolver</tag>
@@ -1466,10 +1530,14 @@
       </argument>
       <argument type="collection">
         <argument>App\Form\AddUserType</argument>
+        <argument>App\Form\CategorieType</argument>
         <argument>App\Form\ChangePasswordFormType</argument>
         <argument>App\Form\CommandeType</argument>
         <argument>App\Form\EditUserType</argument>
+        <argument>App\Form\FormationType</argument>
+        <argument>App\Form\FormationUpdateType</argument>
         <argument>App\Form\FounderAccessRequestFormType</argument>
+        <argument>App\Form\InscriptionFormationType</argument>
         <argument>App\Form\OffreType</argument>
         <argument>App\Form\RegistrationFormType</argument>
         <argument>App\Form\ResetPasswordRequestFormType</argument>
@@ -3516,7 +3584,7 @@
     </service>
     <service id="argument_resolver.not_tagged_controller" class="Symfony\Component\HttpKernel\Controller\ArgumentResolver\NotTaggedControllerValueResolver">
       <tag name="controller.argument_value_resolver" priority="-200"/>
-      <argument type="service" id=".service_locator.RGZnalX"/>
+      <argument type="service" id=".service_locator.jC0Fuj0"/>
     </service>
     <service id="debug.log_processor" class="Symfony\Bridge\Monolog\Processor\DebugProcessor">
       <tag name="kernel.reset" method="reset"/>
@@ -4005,7 +4073,7 @@
       <argument type="service" id="form.registry"/>
     </service>
     <service id="form.extension" class="Symfony\Component\Form\Extension\DependencyInjection\DependencyInjectionExtension">
-      <argument type="service" id=".service_locator.YoiwfFt"/>
+      <argument type="service" id=".service_locator.7qT5mvI"/>
       <argument type="collection">
         <argument key="Symfony\Component\Form\Extension\Core\Type\FormType" type="iterator">
           <argument type="service" id="form.type_extension.form.transformation_failure_handling"/>
@@ -5266,7 +5334,7 @@
     <service id="doctrine.orm.configuration" class="Doctrine\ORM\Configuration" abstract="true"/>
     <service id="doctrine.orm.entity_manager.abstract" class="Doctrine\ORM\EntityManager" lazy="true" abstract="true"/>
     <service id="doctrine.orm.container_repository_factory" class="Doctrine\Bundle\DoctrineBundle\Repository\ContainerRepositoryFactory">
-      <argument type="service" id=".service_locator.zTRzsF1"/>
+      <argument type="service" id=".service_locator.cpKaqbA"/>
     </service>
     <service id="doctrine.orm.manager_configurator.abstract" class="Doctrine\Bundle\DoctrineBundle\ManagerConfigurator" abstract="true">
       <argument type="collection"/>
@@ -7475,12 +7543,21 @@
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\AdminController" class="App\Controller\AdminController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\AdminController" class="App\Controller\AdminController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\AdminController" class="App\Controller\AdminController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\CategorieController" class="App\Controller\CategorieController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\CategorieController" class="App\Controller\CategorieController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\CategorieController" class="App\Controller\CategorieController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\FacebookController" class="App\Controller\FacebookController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\FacebookController" class="App\Controller\FacebookController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\FacebookController" class="App\Controller\FacebookController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\FormationController" class="App\Controller\FormationController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\FormationController" class="App\Controller\FormationController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\FormationController" class="App\Controller\FormationController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\FounderController" class="App\Controller\FounderController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\FounderController" class="App\Controller\FounderController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\FounderController" class="App\Controller\FounderController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\InscriptionFormationController" class="App\Controller\InscriptionFormationController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\InscriptionFormationController" class="App\Controller\InscriptionFormationController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\InscriptionFormationController" class="App\Controller\InscriptionFormationController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\OffreController" class="App\Controller\OffreController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\OffreController" class="App\Controller\OffreController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\OffreController" class="App\Controller\OffreController" autowire="true" autoconfigure="true" abstract="true"/>
@@ -7493,19 +7570,30 @@
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\SecurityController" class="App\Controller\SecurityController" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\StatisticController" class="App\Controller\StatisticController" autowire="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\StatisticController" class="App\Controller\StatisticController" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Controller\StatisticController" class="App\Controller\StatisticController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Contracts\Service\ServiceSubscriberInterface.0.App\Controller\UtilisateurController" class="App\Controller\UtilisateurController" autowire="true" abstract="true"/>
     <service id=".instanceof.Symfony\Bundle\FrameworkBundle\Controller\AbstractController.0.App\Controller\UtilisateurController" class="App\Controller\UtilisateurController" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Controller\UtilisateurController" class="App\Controller\UtilisateurController" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\AddUserType" class="App\Form\AddUserType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\AddUserType" class="App\Form\AddUserType" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\CategorieType" class="App\Form\CategorieType" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Form\CategorieType" class="App\Form\CategorieType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\ChangePasswordFormType" class="App\Form\ChangePasswordFormType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\ChangePasswordFormType" class="App\Form\ChangePasswordFormType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\CommandeType" class="App\Form\CommandeType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\CommandeType" class="App\Form\CommandeType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\EditUserType" class="App\Form\EditUserType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\EditUserType" class="App\Form\EditUserType" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\FormationType" class="App\Form\FormationType" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Form\FormationType" class="App\Form\FormationType" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\FormationUpdateType" class="App\Form\FormationUpdateType" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Form\FormationUpdateType" class="App\Form\FormationUpdateType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\FounderAccessRequestFormType" class="App\Form\FounderAccessRequestFormType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\FounderAccessRequestFormType" class="App\Form\FounderAccessRequestFormType" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\InscriptionFormationType" class="App\Form\InscriptionFormationType" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Form\InscriptionFormationType" class="App\Form\InscriptionFormationType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\OffreType" class="App\Form\OffreType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\OffreType" class="App\Form\OffreType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\RegistrationFormType" class="App\Form\RegistrationFormType" autowire="true" abstract="true"/>
@@ -7514,8 +7602,16 @@
     <service id=".abstract.instanceof.App\Form\ResetPasswordRequestFormType" class="App\Form\ResetPasswordRequestFormType" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Form\FormTypeInterface.0.App\Form\SponsorType" class="App\Form\SponsorType" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Form\SponsorType" class="App\Form\SponsorType" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\CategorieRepository" class="App\Repository\CategorieRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\CategorieRepository" class="App\Repository\CategorieRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\CommandeRepository" class="App\Repository\CommandeRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\CommandeRepository" class="App\Repository\CommandeRepository" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\FormationRepository" class="App\Repository\FormationRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\FormationRepository" class="App\Repository\FormationRepository" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\InscriptionFormationRepository" class="App\Repository\InscriptionFormationRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\InscriptionFormationRepository" class="App\Repository\InscriptionFormationRepository" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\NotificationRepository" class="App\Repository\NotificationRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\NotificationRepository" class="App\Repository\NotificationRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\OffreRepository" class="App\Repository\OffreRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\OffreRepository" class="App\Repository\OffreRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\PanierRepository" class="App\Repository\PanierRepository" autowire="true" abstract="true"/>
@@ -7524,6 +7620,8 @@
     <service id=".abstract.instanceof.App\Repository\ResetPasswordRequestRepository" class="App\Repository\ResetPasswordRequestRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\SponsorRepository" class="App\Repository\SponsorRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\SponsorRepository" class="App\Repository\SponsorRepository" autowire="true" autoconfigure="true" abstract="true"/>
+    <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\UserRepository" class="App\Repository\UserRepository" autowire="true" abstract="true"/>
+    <service id=".abstract.instanceof.App\Repository\UserRepository" class="App\Repository\UserRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepositoryInterface.0.App\Repository\UtilisateurRepository" class="App\Repository\UtilisateurRepository" autowire="true" abstract="true"/>
     <service id=".abstract.instanceof.App\Repository\UtilisateurRepository" class="App\Repository\UtilisateurRepository" autowire="true" autoconfigure="true" abstract="true"/>
     <service id=".instanceof.Symfony\Component\Validator\ConstraintValidatorInterface.0.App\Validator\Constraints\UniqueTelephoneNumberValidator" class="App\Validator\Constraints\UniqueTelephoneNumberValidator" autowire="true" abstract="true"/>
@@ -7985,6 +8083,25 @@
         <argument key="userPasswordHasher" type="service_closure" id="security.user_password_hasher"/>
       </argument>
     </service>
+    <service id=".service_locator.DFyL8OH" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="categorieRepository" type="service_closure" id="App\Repository\CategorieRepository"/>
+      </argument>
+    </service>
+    <service id=".service_locator.CsMkqUa" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+      </argument>
+    </service>
+    <service id=".service_locator.aw9RHlF" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="categorie" type="service_closure" id=".errored..service_locator.aw9RHlF.App\Entity\Categorie"/>
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+      </argument>
+    </service>
     <service id=".service_locator.hokdgZZ" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -7999,6 +8116,33 @@
         <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
         <argument key="userAuthenticator" type="service_closure" id="security.user_authenticator"/>
         <argument key="userPasswordHasher" type="service_closure" id="security.user_password_hasher"/>
+      </argument>
+    </service>
+    <service id=".service_locator.RASzOsd" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="nr" type="service_closure" id="App\Repository\NotificationRepository"/>
+      </argument>
+    </service>
+    <service id=".service_locator.SdimP0A" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="formationRepository" type="service_closure" id="App\Repository\FormationRepository"/>
+      </argument>
+    </service>
+    <service id=".service_locator.k.bttT5" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+        <argument key="formation" type="service_closure" id=".errored..service_locator.k.bttT5.App\Entity\Formation"/>
+      </argument>
+    </service>
+    <service id=".service_locator.AntuJox" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+        <argument key="formation" type="service_closure" id=".errored..service_locator.AntuJox.App\Entity\Formation"/>
+        <argument key="inscriptionFormationRepository" type="service_closure" id="App\Repository\InscriptionFormationRepository"/>
       </argument>
     </service>
     <service id=".service_locator.i69vAbp" class="Symfony\Component\DependencyInjection\ServiceLocator">
@@ -8016,6 +8160,28 @@
         <argument key="passwordHasher" type="service_closure" id="security.user_password_hasher"/>
       </argument>
     </service>
+    <service id=".service_locator.eR.cK5k" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="inscriptionFormationRepository" type="service_closure" id="App\Repository\InscriptionFormationRepository"/>
+      </argument>
+    </service>
+    <service id=".service_locator.GKpZnQ2" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+        <argument key="formationRepository" type="service_closure" id="App\Repository\FormationRepository"/>
+        <argument key="mailer" type="service_closure" id="mailer.mailer"/>
+        <argument key="twilioClient" type="service_closure" id="app.twilio_client"/>
+      </argument>
+    </service>
+    <service id=".service_locator.V6697IH" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+        <argument key="inscriptionFormation" type="service_closure" id=".errored..service_locator.V6697IH.App\Entity\InscriptionFormation"/>
+      </argument>
+    </service>
     <service id=".service_locator.LNwsF6h" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
@@ -8028,12 +8194,6 @@
       <argument type="collection">
         <argument key="offreRepository" type="service_closure" id="App\Repository\OffreRepository"/>
         <argument key="sponsorRepository" type="service_closure" id="App\Repository\SponsorRepository"/>
-      </argument>
-    </service>
-    <service id=".service_locator.CsMkqUa" class="Symfony\Component\DependencyInjection\ServiceLocator">
-      <tag name="container.service_locator"/>
-      <argument type="collection">
-        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
       </argument>
     </service>
     <service id=".service_locator.kjLqtAK" class="Symfony\Component\DependencyInjection\ServiceLocator">
@@ -8090,7 +8250,21 @@
         <argument key="user" type="service_closure" id=".errored..service_locator.f8ZSE1O.App\Entity\Utilisateur"/>
       </argument>
     </service>
-    <service id=".service_locator.RGZnalX" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.nFiUrf6" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="entityManager" type="service_closure" id="doctrine.orm.default_entity_manager"/>
+        <argument key="formationRepository" type="service_closure" id="App\Repository\FormationRepository"/>
+      </argument>
+    </service>
+    <service id=".service_locator.m90oR4N" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator"/>
+      <argument type="collection">
+        <argument key="nr" type="service_closure" id="App\Repository\NotificationRepository"/>
+        <argument key="userRepository" type="service_closure" id="App\Repository\UtilisateurRepository"/>
+      </argument>
+    </service>
+    <service id=".service_locator.jC0Fuj0" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="App\Controller\AdminController::addUser" type="service_closure" id=".service_locator.V6D1oJY"/>
@@ -8103,10 +8277,26 @@
         <argument key="App\Controller\AdminController::toggleActivate" type="service_closure" id=".service_locator.Fllgtc2"/>
         <argument key="App\Controller\AdminController::toggleApprove" type="service_closure" id=".service_locator.Fllgtc2"/>
         <argument key="App\Controller\AdminController::toggleBlock" type="service_closure" id=".service_locator.FjRkfke"/>
+        <argument key="App\Controller\CategorieController::delete" type="service_closure" id=".service_locator.aw9RHlF"/>
+        <argument key="App\Controller\CategorieController::edit" type="service_closure" id=".service_locator.aw9RHlF"/>
+        <argument key="App\Controller\CategorieController::index" type="service_closure" id=".service_locator.DFyL8OH"/>
+        <argument key="App\Controller\CategorieController::new" type="service_closure" id=".service_locator.CsMkqUa"/>
         <argument key="App\Controller\FacebookController::connectAction" type="service_closure" id=".service_locator.hokdgZZ"/>
         <argument key="App\Controller\FacebookController::connectCheckAction" type="service_closure" id=".service_locator.hzZ0Sal"/>
+        <argument key="App\Controller\FormationController::ajouterFormation" type="service_closure" id=".service_locator.CsMkqUa"/>
+        <argument key="App\Controller\FormationController::indexfronte" type="service_closure" id=".service_locator.RASzOsd"/>
+        <argument key="App\Controller\FormationController::listeFormations" type="service_closure" id=".service_locator.SdimP0A"/>
+        <argument key="App\Controller\FormationController::listeFormationsFront" type="service_closure" id=".service_locator.SdimP0A"/>
+        <argument key="App\Controller\FormationController::modifierFormation" type="service_closure" id=".service_locator.k.bttT5"/>
+        <argument key="App\Controller\FormationController::searchFormations" type="service_closure" id=".service_locator.SdimP0A"/>
+        <argument key="App\Controller\FormationController::supprimerFormation" type="service_closure" id=".service_locator.AntuJox"/>
         <argument key="App\Controller\FounderController::requestAccess" type="service_closure" id=".service_locator.i69vAbp"/>
         <argument key="App\Controller\FounderController::resetFounderPassword" type="service_closure" id=".service_locator.qrNhk2c"/>
+        <argument key="App\Controller\InscriptionFormationController::delete" type="service_closure" id=".service_locator.V6697IH"/>
+        <argument key="App\Controller\InscriptionFormationController::edit" type="service_closure" id=".service_locator.V6697IH"/>
+        <argument key="App\Controller\InscriptionFormationController::index" type="service_closure" id=".service_locator.eR.cK5k"/>
+        <argument key="App\Controller\InscriptionFormationController::indexFront" type="service_closure" id=".service_locator.eR.cK5k"/>
+        <argument key="App\Controller\InscriptionFormationController::newFront" type="service_closure" id=".service_locator.GKpZnQ2"/>
         <argument key="App\Controller\OffreController::ajouter" type="service_closure" id=".service_locator.LNwsF6h"/>
         <argument key="App\Controller\OffreController::ajouterAuPanier" type="service_closure" id=".service_locator.CsMkqUa"/>
         <argument key="App\Controller\OffreController::liste" type="service_closure" id=".service_locator.vpcKVeY"/>
@@ -8127,7 +8317,8 @@
         <argument key="App\Controller\ResetPasswordController::reset" type="service_closure" id=".service_locator.4gMfoYW"/>
         <argument key="App\Controller\SecurityController::login" type="service_closure" id=".service_locator.rSTd.nA"/>
         <argument key="App\Controller\SecurityController::logout" type="service_closure" id=".service_locator.f8ZSE1O"/>
-        <argument key="App\Controller\UtilisateurController::index" type="service_closure" id=".service_locator.997cvdA"/>
+        <argument key="App\Controller\StatisticController::statistiquesbundle" type="service_closure" id=".service_locator.nFiUrf6"/>
+        <argument key="App\Controller\UtilisateurController::index" type="service_closure" id=".service_locator.m90oR4N"/>
         <argument key="App\Kernel::loadRoutes" type="service_closure" id=".service_locator.y4_Zrx."/>
         <argument key="App\Kernel::registerContainerConfiguration" type="service_closure" id=".service_locator.y4_Zrx."/>
         <argument key="kernel::loadRoutes" type="service_closure" id=".service_locator.y4_Zrx."/>
@@ -8142,10 +8333,26 @@
         <argument key="App\Controller\AdminController:toggleActivate" type="service_closure" id=".service_locator.Fllgtc2"/>
         <argument key="App\Controller\AdminController:toggleApprove" type="service_closure" id=".service_locator.Fllgtc2"/>
         <argument key="App\Controller\AdminController:toggleBlock" type="service_closure" id=".service_locator.FjRkfke"/>
+        <argument key="App\Controller\CategorieController:delete" type="service_closure" id=".service_locator.aw9RHlF"/>
+        <argument key="App\Controller\CategorieController:edit" type="service_closure" id=".service_locator.aw9RHlF"/>
+        <argument key="App\Controller\CategorieController:index" type="service_closure" id=".service_locator.DFyL8OH"/>
+        <argument key="App\Controller\CategorieController:new" type="service_closure" id=".service_locator.CsMkqUa"/>
         <argument key="App\Controller\FacebookController:connectAction" type="service_closure" id=".service_locator.hokdgZZ"/>
         <argument key="App\Controller\FacebookController:connectCheckAction" type="service_closure" id=".service_locator.hzZ0Sal"/>
+        <argument key="App\Controller\FormationController:ajouterFormation" type="service_closure" id=".service_locator.CsMkqUa"/>
+        <argument key="App\Controller\FormationController:indexfronte" type="service_closure" id=".service_locator.RASzOsd"/>
+        <argument key="App\Controller\FormationController:listeFormations" type="service_closure" id=".service_locator.SdimP0A"/>
+        <argument key="App\Controller\FormationController:listeFormationsFront" type="service_closure" id=".service_locator.SdimP0A"/>
+        <argument key="App\Controller\FormationController:modifierFormation" type="service_closure" id=".service_locator.k.bttT5"/>
+        <argument key="App\Controller\FormationController:searchFormations" type="service_closure" id=".service_locator.SdimP0A"/>
+        <argument key="App\Controller\FormationController:supprimerFormation" type="service_closure" id=".service_locator.AntuJox"/>
         <argument key="App\Controller\FounderController:requestAccess" type="service_closure" id=".service_locator.i69vAbp"/>
         <argument key="App\Controller\FounderController:resetFounderPassword" type="service_closure" id=".service_locator.qrNhk2c"/>
+        <argument key="App\Controller\InscriptionFormationController:delete" type="service_closure" id=".service_locator.V6697IH"/>
+        <argument key="App\Controller\InscriptionFormationController:edit" type="service_closure" id=".service_locator.V6697IH"/>
+        <argument key="App\Controller\InscriptionFormationController:index" type="service_closure" id=".service_locator.eR.cK5k"/>
+        <argument key="App\Controller\InscriptionFormationController:indexFront" type="service_closure" id=".service_locator.eR.cK5k"/>
+        <argument key="App\Controller\InscriptionFormationController:newFront" type="service_closure" id=".service_locator.GKpZnQ2"/>
         <argument key="App\Controller\OffreController:ajouter" type="service_closure" id=".service_locator.LNwsF6h"/>
         <argument key="App\Controller\OffreController:ajouterAuPanier" type="service_closure" id=".service_locator.CsMkqUa"/>
         <argument key="App\Controller\OffreController:liste" type="service_closure" id=".service_locator.vpcKVeY"/>
@@ -8166,7 +8373,8 @@
         <argument key="App\Controller\ResetPasswordController:reset" type="service_closure" id=".service_locator.4gMfoYW"/>
         <argument key="App\Controller\SecurityController:login" type="service_closure" id=".service_locator.rSTd.nA"/>
         <argument key="App\Controller\SecurityController:logout" type="service_closure" id=".service_locator.f8ZSE1O"/>
-        <argument key="App\Controller\UtilisateurController:index" type="service_closure" id=".service_locator.997cvdA"/>
+        <argument key="App\Controller\StatisticController:statistiquesbundle" type="service_closure" id=".service_locator.nFiUrf6"/>
+        <argument key="App\Controller\UtilisateurController:index" type="service_closure" id=".service_locator.m90oR4N"/>
         <argument key="kernel:loadRoutes" type="service_closure" id=".service_locator.y4_Zrx."/>
         <argument key="kernel:registerContainerConfiguration" type="service_closure" id=".service_locator.y4_Zrx."/>
       </argument>
@@ -8329,14 +8537,18 @@
       <argument type="service" id="argument_resolver.query_parameter_value_resolver"/>
       <argument type="service" id="debug.stopwatch"/>
     </service>
-    <service id=".service_locator.YoiwfFt" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.7qT5mvI" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
         <argument key="App\Form\AddUserType" type="service_closure" id="App\Form\AddUserType"/>
+        <argument key="App\Form\CategorieType" type="service_closure" id="App\Form\CategorieType"/>
         <argument key="App\Form\ChangePasswordFormType" type="service_closure" id="App\Form\ChangePasswordFormType"/>
         <argument key="App\Form\CommandeType" type="service_closure" id="App\Form\CommandeType"/>
         <argument key="App\Form\EditUserType" type="service_closure" id="App\Form\EditUserType"/>
+        <argument key="App\Form\FormationType" type="service_closure" id="App\Form\FormationType"/>
+        <argument key="App\Form\FormationUpdateType" type="service_closure" id="App\Form\FormationUpdateType"/>
         <argument key="App\Form\FounderAccessRequestFormType" type="service_closure" id="App\Form\FounderAccessRequestFormType"/>
+        <argument key="App\Form\InscriptionFormationType" type="service_closure" id="App\Form\InscriptionFormationType"/>
         <argument key="App\Form\OffreType" type="service_closure" id="App\Form\OffreType"/>
         <argument key="App\Form\RegistrationFormType" type="service_closure" id="App\Form\RegistrationFormType"/>
         <argument key="App\Form\ResetPasswordRequestFormType" type="service_closure" id="App\Form\ResetPasswordRequestFormType"/>
@@ -8466,14 +8678,19 @@
         <argument key="turbo.doctrine.event_listener" type="service_closure" id="turbo.doctrine.event_listener"/>
       </argument>
     </service>
-    <service id=".service_locator.zTRzsF1" class="Symfony\Component\DependencyInjection\ServiceLocator">
+    <service id=".service_locator.cpKaqbA" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator"/>
       <argument type="collection">
+        <argument key="App\Repository\CategorieRepository" type="service_closure" id="App\Repository\CategorieRepository"/>
         <argument key="App\Repository\CommandeRepository" type="service_closure" id="App\Repository\CommandeRepository"/>
+        <argument key="App\Repository\FormationRepository" type="service_closure" id="App\Repository\FormationRepository"/>
+        <argument key="App\Repository\InscriptionFormationRepository" type="service_closure" id="App\Repository\InscriptionFormationRepository"/>
+        <argument key="App\Repository\NotificationRepository" type="service_closure" id="App\Repository\NotificationRepository"/>
         <argument key="App\Repository\OffreRepository" type="service_closure" id="App\Repository\OffreRepository"/>
         <argument key="App\Repository\PanierRepository" type="service_closure" id="App\Repository\PanierRepository"/>
         <argument key="App\Repository\ResetPasswordRequestRepository" type="service_closure" id="App\Repository\ResetPasswordRequestRepository"/>
         <argument key="App\Repository\SponsorRepository" type="service_closure" id="App\Repository\SponsorRepository"/>
+        <argument key="App\Repository\UserRepository" type="service_closure" id="App\Repository\UserRepository"/>
         <argument key="App\Repository\UtilisateurRepository" type="service_closure" id="App\Repository\UtilisateurRepository"/>
       </argument>
     </service>
@@ -8814,15 +9031,33 @@
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.O2p6Lk7" method="withContext"/>
     </service>
+    <service id=".service_locator.O2p6Lk7.App\Controller\CategorieController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\CategorieController"/>
+      <argument>App\Controller\CategorieController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.O2p6Lk7" method="withContext"/>
+    </service>
     <service id=".service_locator.O2p6Lk7.App\Controller\FacebookController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\FacebookController"/>
       <argument>App\Controller\FacebookController</argument>
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.O2p6Lk7" method="withContext"/>
     </service>
+    <service id=".service_locator.O2p6Lk7.App\Controller\FormationController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\FormationController"/>
+      <argument>App\Controller\FormationController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.O2p6Lk7" method="withContext"/>
+    </service>
     <service id=".service_locator.O2p6Lk7.App\Controller\FounderController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\FounderController"/>
       <argument>App\Controller\FounderController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.O2p6Lk7" method="withContext"/>
+    </service>
+    <service id=".service_locator.O2p6Lk7.App\Controller\InscriptionFormationController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\InscriptionFormationController"/>
+      <argument>App\Controller\InscriptionFormationController</argument>
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.O2p6Lk7" method="withContext"/>
     </service>
@@ -8847,6 +9082,12 @@
     <service id=".service_locator.O2p6Lk7.App\Controller\SecurityController" class="Symfony\Component\DependencyInjection\ServiceLocator">
       <tag name="container.service_locator_context" id="App\Controller\SecurityController"/>
       <argument>App\Controller\SecurityController</argument>
+      <argument type="service" id="service_container"/>
+      <factory service=".service_locator.O2p6Lk7" method="withContext"/>
+    </service>
+    <service id=".service_locator.O2p6Lk7.App\Controller\StatisticController" class="Symfony\Component\DependencyInjection\ServiceLocator">
+      <tag name="container.service_locator_context" id="App\Controller\StatisticController"/>
+      <argument>App\Controller\StatisticController</argument>
       <argument type="service" id="service_container"/>
       <factory service=".service_locator.O2p6Lk7" method="withContext"/>
     </service>
@@ -9031,12 +9272,16 @@
         <argument type="collection">
           <argument>App\Kernel</argument>
           <argument>App\Controller\AdminController</argument>
+          <argument>App\Controller\CategorieController</argument>
           <argument>App\Controller\FacebookController</argument>
+          <argument>App\Controller\FormationController</argument>
           <argument>App\Controller\FounderController</argument>
+          <argument>App\Controller\InscriptionFormationController</argument>
           <argument>App\Controller\OffreController</argument>
           <argument>App\Controller\RegistrationController</argument>
           <argument>App\Controller\ResetPasswordController</argument>
           <argument>App\Controller\SecurityController</argument>
+          <argument>App\Controller\StatisticController</argument>
           <argument>App\Controller\UtilisateurController</argument>
           <argument>Doctrine\Bundle\DoctrineBundle\Controller\ProfilerController</argument>
         </argument>
@@ -9247,6 +9492,18 @@
     </service>
     <service id=".errored..service_locator.FjRkfke.App\Entity\Utilisateur" class="App\Entity\Utilisateur">
       <tag name="container.error" message="Cannot autowire service &quot;.service_locator.FjRkfke&quot;: it needs an instance of &quot;App\Entity\Utilisateur&quot; but this type has been excluded in &quot;config/services.yaml&quot;."/>
+    </service>
+    <service id=".errored..service_locator.aw9RHlF.App\Entity\Categorie" class="App\Entity\Categorie">
+      <tag name="container.error" message="Cannot autowire service &quot;.service_locator.aw9RHlF&quot;: it needs an instance of &quot;App\Entity\Categorie&quot; but this type has been excluded in &quot;config/services.yaml&quot;."/>
+    </service>
+    <service id=".errored..service_locator.k.bttT5.App\Entity\Formation" class="App\Entity\Formation">
+      <tag name="container.error" message="Cannot autowire service &quot;.service_locator.k.bttT5&quot;: it needs an instance of &quot;App\Entity\Formation&quot; but this type has been excluded in &quot;config/services.yaml&quot;."/>
+    </service>
+    <service id=".errored..service_locator.AntuJox.App\Entity\Formation" class="App\Entity\Formation">
+      <tag name="container.error" message="Cannot autowire service &quot;.service_locator.AntuJox&quot;: it needs an instance of &quot;App\Entity\Formation&quot; but this type has been excluded in &quot;config/services.yaml&quot;."/>
+    </service>
+    <service id=".errored..service_locator.V6697IH.App\Entity\InscriptionFormation" class="App\Entity\InscriptionFormation">
+      <tag name="container.error" message="Cannot autowire service &quot;.service_locator.V6697IH&quot;: it needs an instance of &quot;App\Entity\InscriptionFormation&quot; but this type has been excluded in &quot;config/services.yaml&quot;."/>
     </service>
     <service id=".errored..service_locator.f8ZSE1O.App\Entity\Utilisateur" class="App\Entity\Utilisateur">
       <tag name="container.error" message="Cannot autowire service &quot;.service_locator.f8ZSE1O&quot;: it needs an instance of &quot;App\Entity\Utilisateur&quot; but this type has been excluded in &quot;config/services.yaml&quot;."/>
@@ -10271,6 +10528,7 @@
         <argument key="Symfony\UX\StimulusBundle\Twig\UxControllersTwigRuntime" type="service_closure" id="stimulus.ux_controllers_twig_runtime"/>
       </argument>
     </service>
+    <service id="Twilio\Rest\Client" alias="app.twilio_client"/>
     <service id="App\Kernel" alias="kernel" public="true"/>
     <service id="Symfony\Component\DependencyInjection\ParameterBag\ContainerBagInterface" alias="parameter_bag"/>
     <service id="Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface" alias="parameter_bag"/>
@@ -10442,7 +10700,7 @@
     <service id="KnpU\OAuth2ClientBundle\Client\Provider\FacebookClient" alias="knpu.oauth2.client.facebook_main"/>
     <service id="container.env_var_processors_locator" alias=".service_locator.w7.f4fT" public="true"/>
     <service id="twig.loader.filesystem" alias="twig.loader.native_filesystem"/>
-    <service id="argument_resolver.controller_locator" alias=".service_locator.RGZnalX"/>
+    <service id="argument_resolver.controller_locator" alias=".service_locator.jC0Fuj0"/>
     <service id="doctrine.id_generator_locator" alias=".service_locator.KLVvNIq"/>
     <service id="twig.loader" alias="twig.loader.native_filesystem"/>
     <service id="Psr\Log\LoggerInterface $requestLogger" alias="monolog.logger.request"/>
@@ -10469,12 +10727,17 @@
     <service id=".service_locator.FllHxEn" alias=".service_locator.Fllgtc2"/>
     <service id=".service_locator.bFRI2dw" alias=".service_locator.FjRkfke"/>
     <service id=".service_locator.dIu5soi" alias=".service_locator.hzZ0Sal"/>
+    <service id=".service_locator.rThOTwR" alias=".service_locator.k.bttT5"/>
+    <service id=".service_locator.Bn1QkTE" alias=".service_locator.AntuJox"/>
+    <service id=".service_locator.hX6UOO_" alias=".service_locator.V6697IH"/>
     <service id=".service_locator.A2Zxe2u" alias=".service_locator.cprxzUU"/>
     <service id=".service_locator.12hws1c" alias=".service_locator.j644LAE"/>
     <service id=".service_locator.721IymK" alias=".service_locator.4gMfoYW"/>
-    <service id=".service_locator.UD3m3Q5" alias=".service_locator.RGZnalX"/>
+    <service id=".service_locator.f8YYeJ." alias=".service_locator.nFiUrf6"/>
+    <service id=".service_locator.3KcRwqp" alias=".service_locator.m90oR4N"/>
+    <service id=".service_locator.az1.BKl" alias=".service_locator.jC0Fuj0"/>
     <service id=".service_locator.Q9c.Jw_" alias=".service_locator.q9HFsgh"/>
-    <service id=".service_locator.33lH9_G" alias=".service_locator.YoiwfFt"/>
+    <service id=".service_locator.rQ.XZe5" alias=".service_locator.7qT5mvI"/>
     <service id=".service_locator.XtmiKbi" alias=".service_locator.MfxSDRP"/>
     <service id=".service_locator.O24_MAy" alias=".service_locator.yY.p4P7"/>
     <service id=".service_locator.jUv.zyj" alias=".service_locator.O2p6Lk7"/>
@@ -10503,13 +10766,22 @@
     <service id=".service_locator.JmUXWyE" alias=".service_locator.Fllgtc2"/>
     <service id=".service_locator.rZ4deDI" alias=".service_locator.FjRkfke"/>
     <service id=".service_locator.qnm_CJ1" alias=".service_locator.V6D1oJY"/>
+    <service id=".service_locator.J7lSc4B" alias=".service_locator.DFyL8OH"/>
+    <service id=".service_locator.9e2t_lq" alias=".service_locator.CsMkqUa"/>
+    <service id=".service_locator.n6yy7k1" alias=".service_locator.aw9RHlF"/>
     <service id=".service_locator.Yc1mPPx" alias=".service_locator.hokdgZZ"/>
     <service id=".service_locator.AqzFgU6" alias=".service_locator.hzZ0Sal"/>
+    <service id=".service_locator.soKGN0p" alias=".service_locator.RASzOsd"/>
+    <service id=".service_locator.lIKxIcQ" alias=".service_locator.SdimP0A"/>
+    <service id=".service_locator.aIFLvxy" alias=".service_locator.k.bttT5"/>
+    <service id=".service_locator.JPqOFdg" alias=".service_locator.AntuJox"/>
     <service id=".service_locator.6pA19GC" alias=".service_locator.i69vAbp"/>
     <service id=".service_locator.GEFQPA3" alias=".service_locator.qrNhk2c"/>
+    <service id=".service_locator.uMzB932" alias=".service_locator.eR.cK5k"/>
+    <service id=".service_locator.xVEaExW" alias=".service_locator.GKpZnQ2"/>
+    <service id=".service_locator.wJvRyR9" alias=".service_locator.V6697IH"/>
     <service id=".service_locator.lUJI3Z8" alias=".service_locator.LNwsF6h"/>
     <service id=".service_locator.79N8RMa" alias=".service_locator.vpcKVeY"/>
-    <service id=".service_locator.9e2t_lq" alias=".service_locator.CsMkqUa"/>
     <service id=".service_locator.qKPDMPG" alias=".service_locator.kjLqtAK"/>
     <service id=".service_locator.hIXxuoG" alias=".service_locator.cprxzUU"/>
     <service id=".service_locator.aNfPEkG" alias=".service_locator.RXaRRrV"/>
@@ -10517,6 +10789,8 @@
     <service id=".service_locator.wvLmlWC" alias=".service_locator.d2QvM2r"/>
     <service id=".service_locator.Jae6TIz" alias=".service_locator.4gMfoYW"/>
     <service id=".service_locator.uRVDQwG" alias=".service_locator.f8ZSE1O"/>
+    <service id=".service_locator.uo36aRl" alias=".service_locator.nFiUrf6"/>
+    <service id=".service_locator.9sH8cOq" alias=".service_locator.m90oR4N"/>
     <service id=".service_locator.Q1z.f9O" alias=".service_locator.O2p6Lk7"/>
     <service id=".service_locator.dGUCsbe" alias=".service_locator.oR77BOj"/>
     <service id=".service_locator._kIAbz1" alias=".service_locator.TpoC7U9"/>

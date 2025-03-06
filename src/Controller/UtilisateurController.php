@@ -11,11 +11,11 @@ use CMEN\GoogleChartsBundle\GoogleCharts\Charts\BarChart;
 use CMEN\GoogleChartsBundle\GoogleCharts\Charts\LineChart;
 use DoctrineExtensions\Query\Mysql\Month;
 use phpDocumentor\Reflection\PseudoTypes\True_;
-
+use App\Repository\NotificationRepository;
 final class UtilisateurController extends AbstractController
 {
     #[Route('/index', name: 'app_index')]
-    public function index(UtilisateurRepository $userRepository): Response
+    public function index(UtilisateurRepository $userRepository,NotificationRepository $nr): Response
     {
         $this->denyAccessUnlessGranted("IS_AUTHENTICATED_FULLY");
         /** @var Utilisateur $user */
@@ -86,6 +86,10 @@ final class UtilisateurController extends AbstractController
                 'userGrowthData' => $line,
                 'barchart' => $bar
     
+            ]);}
+            $notifications = $nr->findAll();
+            if($user->getType()=='medecin'){return $this->render("basefront.html.twig", [
+                'notifications' => $notifications,
             ]);}
             if ($user->isBlocked()) {
                 $this->addFlash('erreur', "Votre compte est bloqué. Veuillez contacter l'administrateur.");

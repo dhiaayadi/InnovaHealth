@@ -1,0 +1,58 @@
+{{ form_start(form, {'attr': {'novalidate': 'novalidate', 'class': 'form-horizontal'}}) }}
+
+<!-- Nom -->
+<div class="form-group row">
+    <label class="col-sm-3 col-form-label text-right">{{ form_label(form.nom) }}</label>
+    <div class="col-sm-9">
+        {{ form_widget(form.nom, {'attr': {'class': 'form-control'}}) }}
+        {% if form_errors(form.nom) is not empty %}
+            <small class="form-text text-muted">{{ form_errors(form.nom) }}</small>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Prénom -->
+<div class="form-group row">
+    <label class="col-sm-3 col-form-label text-right">{{ form_label(form.prenom) }}</label>
+    <div class="col-sm-9">
+        {{ form_widget(form.prenom, {'attr': {'class': 'form-control'}}) }}
+        {% if form_errors(form.prenom) is not empty %}
+            <small class="form-text text-muted">{{ form_errors(form.prenom) }}</small>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Email -->
+<div class="form-group row">
+    <label class="col-sm-3 col-form-label text-right">{{ form_label(form.email) }}</label>
+    <div class="col-sm-9">
+        {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+        {% if form_errors(form.email) is not empty %}
+            <small class="form-text text-muted">{{ form_errors(form.email) }}</small>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Téléphone -->
+<div class="form-group row">
+    <label class="col-sm-3 col-form-label text-right">{{ form_label(form.telephone) }}</label>
+    <div class="col-sm-9">
+        {{ form_widget(form.telephone, {'attr': {'class': 'form-control'}}) }}
+        {% if form_errors(form.telephone) is not empty %}
+            <small class="form-text text-muted">{{ form_errors(form.telephone) }}</small>
+        {% endif %}
+    </div>
+</div>
+
+
+
+<!-- Boutons -->
+<div class="form-group row">
+    <div class="col-sm-12 text-right">
+        <button type="submit" class="btn btn-primary">Confirmer</button>
+        <button type="button" class="btn btn-secondary" onclick="window.location.href='{{ path('app_inscription_formation_index_front') }}'">Annuler</button>
+    </div>
+</div>
+
+{{ form_end(form) }}
+

@@ -150,6 +150,54 @@
     </div>
 </ul>
 </li>
+            <li class="has-sub ">
+                <a class="sidenav-item-link" href="javascript:void(0)" data-toggle="collapse" data-target="#formation"
+                  aria-expanded="false" aria-controls="formation">
+                  <i class="mdi mdi-pencil-box-multiple"></i>
+                  <span class="nav-text">Formations</span> <b class="caret"></b>
+                </a>
+
+                <ul class="collapse " id="formation" data-parent="#sidebar-menu">
+                  <div class="sub-menu">
+                    <li class="">
+                      <a class="sidenav-item-link" href="{{ path('app_ajouter_formation') }}">
+                        <span class="nav-text">Ajouter une formation</span>
+                      </a>
+                    </li>
+
+                    <li class="">
+                      <a class="sidenav-item-link" href="{{ path('app_formation_liste') }}">
+                        <span class="nav-text">Afficher les formations</span>
+                      </a>
+                    </li>
+
+                    <li class="">
+                      <a class="sidenav-item-link" href="{{ path('app_inscription_formation_index') }}">
+                        <span class="nav-text">Liste des participants</span>
+                      </a>
+    
+                    <li class="">
+                      <a class="sidenav-item-link" href="{{ path('app_categorie_new') }}">
+                        <span class="nav-text">Ajouter catègorie</span>
+                      </a>
+                    </li>
+
+                    <li class="">
+                      <a class="sidenav-item-link" href="{{ path('app_categorie_index') }}">
+                        <span class="nav-text">Afficher catègorie</span>
+                      </a>
+                    </li>
+                    <li class="">
+                <a class="sidenav-item-link" href="{{ path('statistiques_bundles') }}">
+                  <span class="nav-text">Statistiques</span>
+                </a>
+              </li>
+                  </div>
+                </ul>
+              </li>
+
+              
+                   
                 <!-- <li class="section-title">
                   UI Elements
                 </li> -->

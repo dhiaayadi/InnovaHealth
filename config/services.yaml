@@ -13,6 +13,15 @@ services:
     _defaults:
         autowire: true      # Active l'autowiring
         autoconfigure: true # Active l'autoconfiguration
+    app.twilio_client:
+        class: Twilio\Rest\Client
+        arguments:
+            - '%env(TWILIO_ACCOUNT_SID)%'
+            - '%env(TWILIO_AUTH_TOKEN)%'
+
+    Twilio\Rest\Client:
+        alias: app.twilio_client
+
 
     # Charge automatiquement tous les services dans le dossier src/
     App\:
