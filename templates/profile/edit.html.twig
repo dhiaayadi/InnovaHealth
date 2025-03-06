@@ -1,0 +1,272 @@
+{# templates/registration/register.html.twig #}
+{% extends 'base.html.twig' %}
+{% block title %}Profile{% endblock %}
+{% block body %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novena - Health Care & Medical Template</title>
+    <link rel="stylesheet" href="{{ asset('Front/css/style.css') }}">
+	<link rel="stylesheet" href="{{ asset('Front/plugins/bootstrap/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/icofont/icofont.min.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/slick-carousel/slick/slick.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/slick-carousel/slick/slick-theme.css') }}">
+
+<link rel="stylesheet" href="{{ asset('Front/css/style.css') }}">
+
+</head>
+    <header>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-3">
+                    <img src="{{ asset('Front/images/logo.png') }}" alt="Logo" class="img-fluid">
+                </div>
+                <div class="col-lg-6 col-md-10">
+                    <div class="appoinment-wrap mt-5 mt-lg-0">
+                        <h2 class="mb-2 title-color">Profile</h2>
+                        {% if app.session.flashbag.get('success') is defined %}
+        <div class="alert alert-success">
+            {{ app.session.flashbag.get('success')|first }}
+        </div>
+    {% endif %}
+                        {{ form_start(registrationForm,{'attr':{'novalidate':'novalidate'}}, {'attr': {'class': 'registration-form'}}) }}
+                            {{ form_errors(registrationForm) }}
+                            <div class="form-group">
+                                {{ form_label(registrationForm.nom, 'Nom') }}
+                                {{ form_widget(registrationForm.nom, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(registrationForm.nom) }}
+                            </div>
+                            <div class="form-group">
+                                {{ form_label(registrationForm.prenom, 'Prénom') }}
+                                {{ form_widget(registrationForm.prenom, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(registrationForm.prenom) }}
+                            </div>
+                            <div class="form-group">
+                                {{ form_label(registrationForm.age, 'Age') }}
+                                {{ form_widget(registrationForm.age, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(registrationForm.age) }}
+                            </div>
+                            <div class="form-group">
+                                {{ form_label(registrationForm.numerotelephone, 'Numero de telephone') }}
+                                {{ form_widget(registrationForm.numerotelephone, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(registrationForm.numerotelephone) }}
+                            </div>
+                            <button type="submit" class="btn btn-main btn-round-full">Mettre A Jour Profile</button>
+                        {{ form_end(registrationForm) }}
+                        <p class="mt-3"><a href="{{ path('app_index') }}">Cliquer ici pour retouner a la page d'acceuil </a></p>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </header>
+    <footer class="footer section gray-bg">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-4 mr-auto col-sm-6">
+                <div class="widget mb-5 mb-lg-0">
+                    <div class="logo mb-4">
+                        <img src="{{ asset('Front/images/logo.png') }}" alt="" class="img-fluid">
+                    </div>
+                    <p>Tempora dolorem voluptatum nam vero assumenda voluptate, facilis ad eos obcaecati tenetur veritatis eveniet distinctio possimus.</p>
+
+                    <ul class="list-inline footer-socials mt-4">
+                        <li class="list-inline-item">
+                            <a href="https://www.facebook.com/themefisher"><i class="icofont-facebook"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="https://twitter.com/themefisher"><i class="icofont-twitter"></i></a>
+                        </li>
+                        <li class="list-inline-item">
+                            <a href="https://www.pinterest.com/themefisher/"><i class="icofont-linkedin"></i></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6 col-sm-6">
+                <div class="widget mb-5 mb-lg-0">
+                    <h4 class="text-capitalize mb-3">Department</h4>
+                    <div class="divider mb-4"></div>
+
+                    <ul class="list-unstyled footer-menu lh-35">
+                        <li><a href="#!">Surgery </a></li>
+                        <li><a href="#!">Wome's Health</a></li>
+                        <li><a href="#!">Radiology</a></li>
+                        <li><a href="#!">Cardioc</a></li>
+                        <li><a href="#!">Medicine</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-6 col-sm-6">
+                <div class="widget mb-5 mb-lg-0">
+                    <h4 class="text-capitalize mb-3">Support</h4>
+                    <div class="divider mb-4"></div>
+
+                    <ul class="list-unstyled footer-menu lh-35">
+                        <li><a href="#!">Terms & Conditions</a></li>
+                        <li><a href="#!">Privacy Policy</a></li>
+                        <li><a href="#!">Company Support </a></li>
+                        <li><a href="#!">FAQuestions</a></li>
+                        <li><a href="#!">Company Licence</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6 col-sm-6">
+                <div class="widget widget-contact mb-5 mb-lg-0">
+                    <h4 class="text-capitalize mb-3">Get in Touch</h4>
+                    <div class="divider mb-4"></div>
+
+                    <div class="footer-contact-block mb-4">
+                        <div class="icon d-flex align-items-center">
+                            <i class="icofont-email mr-3"></i>
+                            <span class="h6 mb-0">Support Available for 24/7</span>
+                        </div>
+                        <h4 class="mt-2"><a href="mailto:support@email.com">Support@email.com</a></h4>
+                    </div>
+
+                    <div class="footer-contact-block">
+                        <div class="icon d-flex align-items-center">
+                            <i class="icofont-support mr-3"></i>
+                            <span class="h6 mb-0">Mon to Fri : 08:30 - 18:00</span>
+                        </div>
+                        <h4 class="mt-2"><a href="tel:+23-345-67890">+23-456-6588</a></h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-btm py-4 mt-5">
+            <div class="row align-items-center justify-content-between">
+                <div class="col-lg-6">
+                    <div class="copyright">
+                        Copyright &copy; 2021, Designed &amp; Developed by <a href="https://themefisher.com/">Themefisher</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="subscribe-form text-lg-right mt-5 mt-lg-0">
+                        <form action="#" class="subscribe">
+                            <input type="text" class="form-control" placeholder="Your Email address" required>
+                            <button type="submit" class="btn btn-main-2 btn-round-full">Subscribe</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <a class="backtop scroll-top-to" href="#top">
+                        <i class="icofont-long-arrow-up"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+{% endblock %}
+{% block javascripts %}
+    <script>
+document.addEventListener('DOMContentLoaded', (event) => {
+    const nomInput = document.getElementById('registration_form_nom');
+    const prenomInput = document.getElementById('registration_form_prenom');
+    const emailInput = document.getElementById('registration_form_email');
+    const ageInput = document.getElementById('registration_form_age');
+    const numerotelephoneInput = document.getElementById('registration_form_numerotelephone');
+    const passwordInput = document.getElementById('registration-form_plainPassword');
+    const agreeTermsInput = document.getElementById('registration_form_agreeTerms');
+
+    nomInput.addEventListener('input', validateNom);
+    prenomInput.addEventListener('input', validatePrenom);
+    emailInput.addEventListener('input', validateEmail);
+    ageInput.addEventListener('input', validateAge);
+    numerotelephoneInput.addEventListener('input', validateNumerotelephone);
+    passwordInput.addEventListener('input', validatePassword);
+    agreeTermsInput.addEventListener('change', validateAgreeTerms);
+});
+
+function validateNom() {
+    const nomInput = document.getElementById('registration_form_nom');
+    const nomValue = nomInput.value.trim();
+    if (nomValue === '') {
+        nomInput.setCustomValidity('Le nom est requis.');
+    } else {
+        nomInput.setCustomValidity('');
+    }
+}
+
+function validatePrenom() {
+    const prenomInput = document.getElementById('registration_form_prenom');
+    const prenomValue = prenomInput.value.trim();
+    if (prenomValue === '') {
+        prenomInput.setCustomValidity('Le prénom est requis.');
+    } else {
+        prenomInput.setCustomValidity('');
+    }
+}
+
+function validateEmail() {
+    const emailInput = document.getElementById('registration_form_email');
+    const emailValue = emailInput.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailPattern.test(emailValue)) {
+        emailInput.setCustomValidity('Veuillez entrer une adresse email valide.');
+    } else {
+        emailInput.setCustomValidity('');
+    }
+}
+
+function validateAge() {
+    const ageInput = document.getElementById('registration_form_age');
+    const ageValue = ageInput.value.trim();
+    if (ageValue === '' || isNaN(ageValue) || ageValue <= 0) {
+        ageInput.setCustomValidity('L\'âge doit être un nombre positif.');
+    } else {
+        ageInput.setCustomValidity('');
+    }
+}
+
+function validateNumerotelephone() {
+    const numerotelephoneInput = document.getElementById('registration_form_numerotelephone');
+    const numerotelephoneNumber = numerotelephoneInput.value.trim();
+    const phonePattern = /^\d{10}$/; // Exemple pour un numéro de téléphone de 10 chiffres
+    if (!phonePattern.test(numerotelephoneNumber)) {
+        numerotelephoneInput.setCustomValidity('Veuillez entrer un numéro de téléphone valide.');
+    } else {
+        numerotelephoneInput.setCustomValidity('');
+    }
+}
+
+function validatePassword() {
+    const passwordInput = document.getElementById('registration_form_plainPassword');
+    const passwordValue = passwordInput.value.trim();
+    if (passwordValue.length < 8) {
+        passwordInput.setCustomValidity('Le mot de passe doit contenir au moins 8 caractères.');
+    } else {
+        passwordInput.setCustomValidity('');
+    }
+}
+
+function validateAgreeTerms() {
+    const agreeTermsInput = document.getElementById('registration_form_agreeTerms');
+    if (!agreeTermsInput.checked) {
+        agreeTermsInput.setCustomValidity('Vous devez accepter les conditions d\'utilisation.');
+    } else {
+        agreeTermsInput.setCustomValidity('');
+    }
+}
+</script>
+
+        <script src="{{ asset('Front/js/jquery-3.3.1.min.js') }}"></script>
+	<script src="{{ asset('Front/js/popper.min.js') }}"></script>
+	<script src="{{ asset('Front/js/bootstrap.min.js') }}"></script>
+	<script src="{{ asset('Front/js/owl.carousel.min.js') }}"></script>
+	<script src="{{ asset('Front/js/jquery.magnific-popup.min.js') }}"></script>
+	<script src="{{ asset('Front/js/jquery.easing.1.3.js') }}"></script>
+	<script src="{{ asset('Front/js/isotope.pkgd.min.js') }}"></script>
+	<script src="{{ asset('Front/js/slicknav.min.js') }}"></script>
+	<script src="{{ asset('Front/js/jquery.nicescroll.min.js') }}"></script>
+	<script src="{{ asset('Front/js/main.js') }}"></script>
+    
+{% endblock %}

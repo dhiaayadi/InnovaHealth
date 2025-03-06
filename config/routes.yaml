@@ -1,6 +1,16 @@
 controllers:
-    resource:
-        path: ../src/Controller/
-        namespace: App\Controller
-    type: attribute
-    
+    resource: ../src/Controller/
+    type: annotation
+
+kernel:
+    resource: ../src/Kernel.php
+    type: annotation
+# config/routes.yaml
+app_verify_email:
+    path: '/verify/email/{id}/{token}'
+    controller: App\Controller\RegistrationController::verifyUserEmail
+# app_reset_password:
+    # path: '/reset-password/reset/{token}'
+   #  controller: App\Controller\ResetPasswordController::reset
+    # requirements:
+        # token: '.+'
