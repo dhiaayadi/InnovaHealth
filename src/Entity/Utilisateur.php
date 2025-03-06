@@ -7,6 +7,7 @@ use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
 
+
 #[ORM\Entity(repositoryClass: UtilisateurRepository::class)]
 #[UniqueEntity(fields: ['email'], message: 'There is already an account with this email')]
 class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
@@ -43,10 +44,24 @@ class Utilisateur implements UserInterface, PasswordAuthenticatedUserInterface
     private ?string $plainPassword = null; // Champ pour le mot de passe en clair
     #[ORM\Column(type: 'boolean')]
     private $isVerified = false;
-    #[ORM\Column(type: 'string', nullable: false)]
+    #[ORM\Column(type: 'string', nullable: true)]
 private ?string $confirmationToken = null;
 #[ORM\Column(type: 'string', nullable: true)]
-    private ?string $resetToken = null;
+private ?string $resetToken = null;
+#[ORM\Column(type: 'boolean')]
+private $isActive = true;
+#[ORM\Column(type: 'boolean')]
+private $isBlocked = false;
+#[ORM\Column(type: 'boolean')]
+private $isApproved = false;
+#[ORM\Column(type :"datetime", nullable: true)]
+private $createdAt;
+public function __construct()
+    {
+        $this->createdAt = new \DateTime(); // Définit la date de création automatiquement
+    }
+
+
     
     public function getId(): ?int
     {
@@ -203,5 +218,54 @@ public function setResetToken(?string $resetToken): self
     $this->resetToken = $resetToken;
     return $this;
 }
+public function isActive(): ?bool
+    {
+        return $this->isActive;
+    }
 
+    public function setIsActive(bool $isActive): self
+    {
+        $this->isActive = $isActive;
+        return $this;
+    }
+    public function getCreatedAt(): ?\DateTimeInterface
+    {
+        return $this->createdAt;
+    }
+
+    public function setCreatedAt(\DateTimeInterface $createdAt): self
+    {
+        $this->createdAt = $createdAt;
+        return $this;
+    }
+    public function isBlocked(): bool
+    {
+        return $this->isBlocked;
+    }
+
+    public function setIsBlocked(bool $isBlocked): self
+    {
+        $this->isBlocked = $isBlocked;
+        return $this;
+    }
+
+    public function setIsApproved(bool $isApproved): self
+    {
+        $this->isApproved = $isApproved;
+        return $this;
+    }
+    public function isEnabled(): bool
+{
+    return $this->isActive; // L'utilisateur doit être actif pour se connecter
+}
+
+public function isAccountNonLocked(): bool
+{
+    return !$this->isBlocked; // Si bloqué, l'accès est interdit
+}
+
+public function isApproved(): bool
+{
+    return $this->isApproved; // Pour valider l'inscription (ex: approbation par un admin)
+}
 }

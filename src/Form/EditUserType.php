@@ -56,6 +56,16 @@ class EditUserType extends AbstractType
                     'message' => 'Le numéro de téléphone doit contenir exactement 8 chiffres.',
                 ]),
             ],
+        
+        
+        ])
+        ->add('isActive', CheckboxType::class, [
+            'label' => 'Actif',
+            'required' => false,
+        ])
+        ->add('isBlocked', CheckboxType::class, [
+            'label' => 'Bloqué',
+            'required' => false,
         ]);
     }
 

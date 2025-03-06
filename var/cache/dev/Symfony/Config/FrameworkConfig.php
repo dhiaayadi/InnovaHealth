@@ -303,12 +303,23 @@ class FrameworkConfig implements \Symfony\Component\Config\Builder\ConfigBuilder
     }
 
     /**
+     * @template TValue
+     * @param TValue $value
      * form configuration
-     * @default {"enabled":true,"csrf_protection":{"enabled":null,"field_name":"_token"}}
-    */
-    public function form(array $value = []): \Symfony\Config\Framework\FormConfig
+     * @default {"enabled":false,"csrf_protection":{"enabled":null,"field_name":"_token"}}
+     * @return \Symfony\Config\Framework\FormConfig|$this
+     * @psalm-return (TValue is array ? \Symfony\Config\Framework\FormConfig : static)
+     */
+    public function form(array $value = []): \Symfony\Config\Framework\FormConfig|static
     {
-        if (null === $this->form) {
+        if (!\is_array($value)) {
+            $this->_usedProperties['form'] = true;
+            $this->form = $value;
+
+            return $this;
+        }
+
+        if (!$this->form instanceof \Symfony\Config\Framework\FormConfig) {
             $this->_usedProperties['form'] = true;
             $this->form = new \Symfony\Config\Framework\FormConfig($value);
         } elseif (0 < \func_num_args()) {
@@ -612,7 +623,7 @@ class FrameworkConfig implements \Symfony\Component\Config\Builder\ConfigBuilder
      * @template TValue
      * @param TValue $value
      * validation configuration
-     * @default {"enabled":true,"enable_attributes":true,"static_method":["loadValidatorMetadata"],"translation_domain":"validators","mapping":{"paths":[]},"not_compromised_password":{"enabled":true,"endpoint":null},"auto_mapping":[]}
+     * @default {"enabled":false,"enable_attributes":true,"static_method":["loadValidatorMetadata"],"translation_domain":"validators","mapping":{"paths":[]},"not_compromised_password":{"enabled":true,"endpoint":null},"auto_mapping":[]}
      * @return \Symfony\Config\Framework\ValidationConfig|$this
      * @psalm-return (TValue is array ? \Symfony\Config\Framework\ValidationConfig : static)
      */
@@ -1214,7 +1225,7 @@ class FrameworkConfig implements \Symfony\Component\Config\Builder\ConfigBuilder
 
         if (array_key_exists('form', $value)) {
             $this->_usedProperties['form'] = true;
-            $this->form = new \Symfony\Config\Framework\FormConfig($value['form']);
+            $this->form = \is_array($value['form']) ? new \Symfony\Config\Framework\FormConfig($value['form']) : $value['form'];
             unset($value['form']);
         }
 
@@ -1482,7 +1493,7 @@ class FrameworkConfig implements \Symfony\Component\Config\Builder\ConfigBuilder
             $output['csrf_protection'] = $this->csrfProtection->toArray();
         }
         if (isset($this->_usedProperties['form'])) {
-            $output['form'] = $this->form->toArray();
+            $output['form'] = $this->form instanceof \Symfony\Config\Framework\FormConfig ? $this->form->toArray() : $this->form;
         }
         if (isset($this->_usedProperties['httpCache'])) {
             $output['http_cache'] = $this->httpCache instanceof \Symfony\Config\Framework\HttpCacheConfig ? $this->httpCache->toArray() : $this->httpCache;

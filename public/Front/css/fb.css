@@ -1,0 +1,31 @@
+.fb-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1877F2; /* Couleur officielle de Facebook */
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 24px;
+    border-radius: 4px;
+    text-decoration: none;
+    width: 370px; /* Ajuste selon ton besoin */
+    height: 40px;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.fb-button i {
+    margin-right: 20px;
+    font-size: 20px;
+}
+
+.fb-button:hover {
+    background-color: #166fe5;
+}
+
+.fb-button:active {
+    background-color: #0e5ab8;
+}
