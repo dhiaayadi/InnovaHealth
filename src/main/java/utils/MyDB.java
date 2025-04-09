@@ -6,9 +6,9 @@ import java.sql.SQLException;
 
 public class MyDB {
 
-    final String url="jdbc:mysql://localhost:3306/Formation";
-    final String username="root";
-    final String pwd="";
+    String url = "jdbc:mysql://localhost:3306/Formation?useSSL=false&serverTimezone=UTC";
+    String username = "root";      // Default XAMPP MySQL user
+    String pwd = "";           // Default XAMPP MySQL password is empty
     private Connection conx;
 
     public static MyDB instance;
