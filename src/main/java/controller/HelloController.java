@@ -1,4 +1,4 @@
-package gui;
+package controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -34,11 +34,11 @@ public class HelloController implements Initializable {
     @FXML
     void switchForm(ActionEvent event) throws IOException {
         if(event.getSource()== btnFormation){
-            Parent fxml= FXMLLoader.load(getClass().getResource("gestionFormation.fxml"));
+            Parent fxml= FXMLLoader.load(getClass().getResource("/gui/gestionFormation.fxml"));
             view_pages.getChildren().removeAll();
             view_pages.getChildren().setAll(fxml);
         }else if(event.getSource()==btnCateg){
-            Parent fxml= FXMLLoader.load(getClass().getResource("gestionCategorie.fxml"));
+            Parent fxml= FXMLLoader.load(getClass().getResource("/gui/gestionCategorie.fxml"));
             view_pages.getChildren().removeAll();
             view_pages.getChildren().setAll(fxml);
         }

@@ -1,10 +1,12 @@
 package services;
 
+import entities.Categorie;
 import entities.CrudFormation;
 import entities.Formation;
 import utils.MyDB;
 
 import java.sql.*;
+import java.text.Format;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -98,4 +100,25 @@ public class ServiceFormation implements CrudFormation<Formation> {
         }
         return list;
     }
+
+    public Formation getById(int id) throws SQLException {
+        Formation voi = null;
+        String sql = "SELECT * FROM formation WHERE id = ?";
+        try {
+            PreparedStatement pst = conx.prepareStatement(sql);
+            pst.setInt(1, id);
+            ResultSet rs = pst.executeQuery();
+            while (rs.next()) {
+                voi=new Formation(rs.getInt("id"), rs.getInt("categorie_id"),
+                        rs.getString("titre"),rs.getString("description"),
+                        rs.getDate("date_debut"),rs.getDate("date_fin"),
+                        rs.getString("lieu"),rs.getInt("prix"),rs.getString("image"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return voi;
+    }
+
+
 }

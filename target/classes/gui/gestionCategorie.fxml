@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="gestionCategoriePane" prefHeight="574.0" prefWidth="811.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.gestionCategorieController">
+<AnchorPane fx:id="gestionCategoriePane" prefHeight="574.0" prefWidth="811.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.gestionCategorieController">
     <children>
         <HBox layoutX="203.0" layoutY="281.0" prefHeight="46.0" prefWidth="414.0">
             <children>

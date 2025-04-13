@@ -5,6 +5,8 @@ module tn.esprit.projetpi {
     requires java.desktop;
 
 
-    opens gui to javafx.fxml;
-    exports gui;
+    opens controller to javafx.fxml;
+    exports controller;
+    exports Test;
+    opens Test to javafx.fxml;
 }

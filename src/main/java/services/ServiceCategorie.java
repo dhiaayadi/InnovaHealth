@@ -83,4 +83,21 @@ public class ServiceCategorie implements CrudCategorie<Categorie> {
         }
         return list;
     }
+
+    public Categorie getById(int id) throws SQLException {
+        Categorie voi = null;
+        String sql = "SELECT * FROM categorie WHERE id = ?";
+        try {
+            PreparedStatement pst = conx.prepareStatement(sql);
+            pst.setInt(1, id);
+            ResultSet rs = pst.executeQuery();
+            while (rs.next()) {
+                voi=new Categorie(rs.getInt("id"), rs.getString("nom"),
+                        rs.getString("description"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return voi;
+    }
 }

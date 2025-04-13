@@ -1,4 +1,4 @@
-package gui;
+package controller;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -33,11 +33,11 @@ public class gestionFormationController implements Initializable {
     @FXML
     void goToPages(ActionEvent event) throws IOException {
         if(event.getSource()== btnAddFormation){
-            Parent fxml= FXMLLoader.load(getClass().getResource("addFormation.fxml"));
+            Parent fxml= FXMLLoader.load(getClass().getResource("/gui/addFormation.fxml"));
             gestionFormationPane.getChildren().removeAll();
             gestionFormationPane.getChildren().setAll(fxml);
         }else if(event.getSource()==btnListFormation){
-            Parent fxml= FXMLLoader.load(getClass().getResource("listFormation.fxml"));
+            Parent fxml= FXMLLoader.load(getClass().getResource("/gui/listFormation.fxml"));
             gestionFormationPane.getChildren().removeAll();
             gestionFormationPane.getChildren().setAll(fxml);
         }

@@ -1,4 +1,4 @@
-package gui;
+package controller;
 
 import entities.Categorie;
 import entities.Formation;
@@ -142,7 +142,6 @@ public class addFormationController implements Initializable {
 
     @FXML
     void clearFieldFormation() {
-        txtCateg.getItems().clear();
         txtTitre.clear();
         txtDescription.clear();
         txtDateDebut.getEditor().clear();
