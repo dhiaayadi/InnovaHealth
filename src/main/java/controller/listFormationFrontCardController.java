@@ -3,12 +3,17 @@ package controller;
 import entities.Formation;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
 import services.ServiceCategorie;
 
+import java.io.IOException;
 import java.net.URL;
 import java.sql.SQLException;
 import java.util.ResourceBundle;
@@ -44,7 +49,7 @@ public class listFormationFrontCardController implements Initializable {
         labelDateDebut.setText(String.valueOf(form.getDate_debut()));
         labelLieu.setText(form.getLieu());
         labelPrix.setText(String.valueOf(form.getPrix()));
-        labelImg.setImage(new Image("file:/Users/elatebourbi/Desktop/projetpi_gestionformation/src/main/java/uploads/"+form.getImage()));
+        labelImg.setImage(new Image("file:/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/uploads/"+form.getImage()));
         this.id=form.getId();
     }
 
@@ -56,7 +61,19 @@ public class listFormationFrontCardController implements Initializable {
 
 
     @FXML
-    void open_ajouterInscription(ActionEvent event) {
+    void open_ajouterInscription(ActionEvent event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/inscription.fxml"));
+        Parent fxml = loader.load();
 
+        // Get the controller of the next page
+        inscriptionController controller = loader.getController();
+
+        // Pass the id of the formation
+        controller.setIdFor(this.getId());
+
+        Stage stage = new Stage();
+        stage.setTitle("Add Inscription | Formation : " + this.getId());
+        stage.setScene(new Scene(fxml));
+        stage.showAndWait();
     }
 }

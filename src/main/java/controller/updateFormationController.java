@@ -161,7 +161,7 @@ public class updateFormationController implements Initializable {
 
             txtLieu.setText(form.getLieu());
             txtPrix.setText(String.valueOf(form.getPrix()));
-            imageInput.setImage(new Image("file:/Users/elatebourbi/Desktop/projetpi_gestionformation/src/main/java/uploads/"+form.getImage()));
+            imageInput.setImage(new Image("file:/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/uploads/"+form.getImage()));
             imageName = form.getImage();
 
         } catch (IOException ex) {

@@ -22,6 +22,9 @@ public class HelloController implements Initializable {
     private Button btnFormation;
 
     @FXML
+    private Button btnInscrit;
+
+    @FXML
     private AnchorPane view_pages;
 
 
@@ -33,6 +36,7 @@ public class HelloController implements Initializable {
 
     @FXML
     void switchForm(ActionEvent event) throws IOException {
+
         if(event.getSource()== btnFormation){
             Parent fxml= FXMLLoader.load(getClass().getResource("/gui/gestionFormation.fxml"));
             view_pages.getChildren().removeAll();
@@ -41,6 +45,11 @@ public class HelloController implements Initializable {
             Parent fxml= FXMLLoader.load(getClass().getResource("/gui/gestionCategorie.fxml"));
             view_pages.getChildren().removeAll();
             view_pages.getChildren().setAll(fxml);
+        }else if(event.getSource()==btnInscrit){
+            Parent fxml= FXMLLoader.load(getClass().getResource("/gui/listFormationInscritBack.fxml"));
+            view_pages.getChildren().removeAll();
+            view_pages.getChildren().setAll(fxml);
         }
+
     }
 }

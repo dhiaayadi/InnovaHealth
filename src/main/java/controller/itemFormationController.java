@@ -80,7 +80,7 @@ public class itemFormationController implements Initializable {
         labelDateFin.setText(String.valueOf(form.getDate_fin()));
         labelLieu.setText(form.getLieu());
         labelPrix.setText(String.valueOf(form.getPrix()));
-        imgFormation.setImage(new Image("file:/Users/elatebourbi/Desktop/projetpi_gestionformation/src/main/java/uploads/"+form.getImage()));
+        imgFormation.setImage(new Image("file:/Users/elatebourbi/Desktop/projetpi_gestionformation 2/src/main/java/uploads/"+form.getImage()));
         this.id=form.getId();
     }
 

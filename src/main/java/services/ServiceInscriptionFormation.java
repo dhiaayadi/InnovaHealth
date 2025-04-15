@@ -2,6 +2,7 @@ package services;
 
 import entities.Categorie;
 import entities.CrudInscriptionFormation;
+import entities.Formation;
 import entities.InscriptionFormation;
 import utils.MyDB;
 
@@ -89,6 +90,25 @@ public class ServiceInscriptionFormation implements CrudInscriptionFormation<Ins
             System.err.println(e.getMessage());
         }
         return list;
+    }
+
+
+    public InscriptionFormation getById(int id) throws SQLException {
+        InscriptionFormation voi = null;
+        String sql = "SELECT * FROM inscription_formation WHERE id = ?";
+        try {
+            PreparedStatement pst = conx.prepareStatement(sql);
+            pst.setInt(1, id);
+            ResultSet rs = pst.executeQuery();
+            while (rs.next()) {
+                voi=new InscriptionFormation(rs.getInt("id"), rs.getInt("formation_id"),
+                        rs.getString("nom"), rs.getString("prenom"),
+                        rs.getString("email"), rs.getString("telephone"));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return voi;
     }
 
 }
