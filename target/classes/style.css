@@ -1,158 +1,131 @@
-.search-box{
-    -fx-background-color:#FFFFFF;
-    -fx-background-radius: 100;
+/* Styles de base */
+.root {
+    -fx-font-family: 'Arial';
+    -fx-base: #f0f0f0;
 }
 
-.transparent{
-    -fx-background-color: rgba(0,0,0,0);
+/* Barre latérale */
+.right-bar {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50, #3498db);
 }
 
-.search-button{
-    -fx-background-color: #828282;
-    -fx-background-radius: 30;
+/* Boutons de navigation */
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 30px;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
 }
 
-.right-bar{
-    -fx-background-color: #1d255c;
+.nav-btn:hover {
+    -fx-background-color: #3a3a3a;
 }
 
-.shadow{
-    -fx-effect: dropShadow(three-pass-box,rgba(0,0,0,0.1), 10.0 , 0.0 , 0.0 ,10.0);
+/* Titres */
+.form-title {
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: bold;
 }
 
-.chosen-fruit-card{
-    -fx-background-color: #F16C31;
-    -fx-background-radius: 30;
+/* Labels de formulaire */
+.form-label {
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
 }
 
-.comboBox{
-    -fx-background-color: rgba(255,255,255,0.3);
-    -fx-background-radius: 30;
-}
-
-.add-btn{
-    -fx-background-color: #FFFFFF;
-    -fx-background-radius: 100;
-}
-
-.free-delivery-card{
-    -fx-background-color: #880e2f;
-    -fx-background-radius: 30;
-}
-
-.shopping-online-card{
-    -fx-background-color: #1d255c;
-    -fx-background-radius: 30;
-}
-
-.fruit-item{
-    -fx-background-color: #FFFFFF;
-    -fx-background-radius: 30;
-}
-
-.nav-btn{
-    -fx-background-color: #1d255c;
-    -fx-cursor: hand;
-    -fx-font-family: "Cambria";
-    -fx-font-size: 20px;
-    -fx-text-fill: #fff;
-    -fx-alignment: left;
-}
-
-.nav-btn:hover{
-    -fx-background-color: #233388;
-    -fx-text-fill: #fff;
-}
-
-.btn{
-    -fx-background-color: #1d255c;
-    -fx-background-radius: 8px;
-    -fx-text-fill: #fff;
-    -fx-font-size:14px;
-    -fx-font-family:"System";
-    -fx-font-weight:800;
-    -fx-cursor: hand;
-}
-
-.btn:hover{
-    -fx-background-color: #233388;
-    -fx-text-fill: #fff;
-}
-
-
-.comboBox{
-    -fx-background-color: linear-gradient(to bottom, #efefef, #eee);
-    -fx-border-color: #1d255c;
-    -fx-border-width: .8px;
-    -fx-font-family: "Cambria";
+/* Champs de texte */
+.form-textfield {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
     -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px;
+    -fx-font-size: 14px;
 }
 
-.comboBox:selected{
-    -fx-border-width: 2px;
+.form-textfield:focused {
+    -fx-border-color: #3498db;
 }
 
-.textfield{
-    -fx-background-color: linear-gradient(to bottom, #efefef, #eee);
-    -fx-border-color: #1d255c;
-    -fx-border-width: .8px;
-    -fx-font-family: "Cambria";
+/* Boutons */
+.form-btn {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 16px;
+    -fx-font-size: 14px;
+}
+
+.form-btn:hover {
+    -fx-background-color: #2980b9;
+}
+
+.form-btn-submit {
+    -fx-background-color: #2ecc71;
+    -fx-min-width: 150px;
+}
+
+.form-btn-submit:hover {
+    -fx-background-color: #27ae60;
+}
+
+.form-btn-cancel {
+    -fx-background-color: #e74c3c;
+    -fx-min-width: 150px;
+}
+
+.form-btn-cancel:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* ComboBox */
+.form-combo {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
     -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 4px;
+    -fx-font-size: 14px;
 }
 
-.textarea{
-    -fx-background-color: linear-gradient(to bottom, #efefef, #eee);
-    -fx-border-color: #1d255c;
-    -fx-border-width: .8px;
-    -fx-font-family: "Cambria";
-    -fx-border-radius: 4px;
+.form-combo .list-cell {
+    -fx-padding: 8px;
 }
 
-.textarea:focused{
-    -fx-border-width: 1.8px;
-    -fx-background-color: #fff;
+/* Label pour les fichiers */
+.file-label {
+    -fx-text-fill: #7f8c8d;
+    -fx-font-style: italic;
+    -fx-font-size: 13px;
+    -fx-padding: 8px 0;
 }
 
-.label-ajout{
-    -fx-text-fill: #1d255c;
-    -fx-font-size:18px;
-    -fx-font-family:"Cambria";
-    -fx-font-weight: 800;
+/* Titre tableau de bord */
+.dashboard-title {
+    -fx-text-fill: white;
+    -fx-padding: 10 0 10 0;
 }
 
-.btn-update{
-    -fx-background-color: #259d02;
-    -fx-background-radius: 8px;
-    -fx-text-fill: #878787;
-    -fx-font-size:14px;
-    -fx-font-family:"System";
-    -fx-font-weight:800;
+/* Style pour le bouton Supprimer */
+.delete-btn {
+    -fx-background-color: #ff4d4d;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.delete-btn:hover {
+    -fx-background-color: #ff1a1a;
     -fx-cursor: hand;
 }
 
-.btn-update:hover{
-    -fx-background-color: #197703;
-    -fx-text-fill: #fff;
-}
-
-.btn-delete{
-    -fx-background-color: #d50505;
-    -fx-background-radius: 8px;
-    -fx-text-fill: #878787;
-    -fx-font-size:14px;
-    -fx-font-family:"System";
-    -fx-font-weight:800;
-    -fx-cursor: hand;
-}
-
-.btn-delete:hover{
-    -fx-background-color: #720000;
-    -fx-text-fill: #fff;
-}
-
-.label-item{
-    -fx-text-fill: #1d255c;
-    -fx-font-size:18px;
-    -fx-font-family:"Cambria";
-    -fx-font-weight: 800;
+.delete-btn:pressed {
+    -fx-background-color: #cc0000;
 }

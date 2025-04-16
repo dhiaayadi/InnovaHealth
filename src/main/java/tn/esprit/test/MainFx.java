@@ -19,7 +19,7 @@ public class MainFx extends Application {
     @Override
     public void start(Stage primaryStage) {
 //admin
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Reclamation/IndexReclamation.fxml"));
+       // FXMLLoader loader = new FXMLLoader(getClass().getResource("/Reclamation/IndexReclamation.fxml"));
 //client
 
 
@@ -28,7 +28,7 @@ public class MainFx extends Application {
         //  FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));
 
         //client
-     //   FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));
+       FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));
      //   FXMLLoader loader = new FXMLLoader(getClass().getResource("/test.fxml"));
 
         try {
