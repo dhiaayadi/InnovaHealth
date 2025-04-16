@@ -14,7 +14,6 @@ import java.util.ResourceBundle;
 
 public class inscriptionController implements Initializable {
 
-
     @FXML
     private Button btnAddInscription;
 
@@ -36,32 +35,30 @@ public class inscriptionController implements Initializable {
     @FXML
     private TextField txtTelephone;
 
+    private int idFor;
+
     @FXML
     public void AjoutInscriptions(ActionEvent event) {
-        //check if not empty
-        if(event.getSource() == btnAddInscription){
-            if (txtNomm.getText().isEmpty() || txtPrenom.getText().isEmpty()
-                    || txtEmail.getText().isEmpty() || txtTelephone.getText().isEmpty()
-                    || idFor == 0)
-            {
-                Alert alert = new Alert(Alert.AlertType.WARNING);
-                alert.setTitle("Information manquante");
-                alert.setHeaderText(null);
-                alert.setContentText("Vous devez remplir tous les détails concernant votre Inscription.");
-                Optional<ButtonType> option = alert.showAndWait();
+        if (event.getSource() == btnAddInscription) {
+            String nom = txtNomm.getText();
+            String prenom = txtPrenom.getText();
+            String email = txtEmail.getText();
+            String telephone = txtTelephone.getText();
 
+            if (nom.isEmpty() || prenom.isEmpty() || email.isEmpty() || telephone.isEmpty() || idFor == 0) {
+                showAlert(Alert.AlertType.WARNING, "Information manquante", "Vous devez remplir tous les champs.");
+            } else if (!isValidEmail(email)) {
+                showAlert(Alert.AlertType.ERROR, "Email invalide", "Veuillez saisir une adresse email valide.");
+            } else if (!isValidPhone(telephone)) {
+                showAlert(Alert.AlertType.ERROR, "Téléphone invalide", "Le numéro de téléphone doit contenir exactement 8 chiffres.");
             } else {
                 addinscription();
-                Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-                alert.setTitle("Ajouté avec succès");
-                alert.setHeaderText(null);
-                alert.setContentText("Votre Inscription a été ajoutée avec succès.");
-                Optional<ButtonType> option = alert.showAndWait();
-
+                showAlert(Alert.AlertType.CONFIRMATION, "Ajouté avec succès", "Votre Inscription a été ajoutée avec succès.");
                 clearFieldInscription();
             }
         }
-        if(event.getSource() == btnClearInscription){
+
+        if (event.getSource() == btnClearInscription) {
             clearFieldInscription();
         }
     }
@@ -74,29 +71,43 @@ public class inscriptionController implements Initializable {
         txtEmail.clear();
     }
 
-    private int idFor;
-
-    public void setIdFor(int idFor) {
-        this.idFor = idFor;
-        System.out.println("Received idFor: " + idFor); // Debugging purpose
-    }
-
-    @Override
-    public void initialize(URL url, ResourceBundle resourceBundle) {
-
-    }
-
     private void addinscription() {
-        // From Formulaire
         String nom = txtNomm.getText();
         String prenom = txtPrenom.getText();
         String email = txtEmail.getText();
         String telephone = txtTelephone.getText();
 
-        InscriptionFormation i = new InscriptionFormation (
-                    this.idFor,nom,prenom,email,telephone);
-
+        InscriptionFormation i = new InscriptionFormation(this.idFor, nom, prenom, email, telephone);
         ServiceInscriptionFormation si = new ServiceInscriptionFormation();
         si.ajouter(i);
+    }
+
+    private boolean isValidEmail(String email) {
+        // Expression régulière pour valider le format email
+        String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$";
+        return email.matches(emailRegex);
+    }
+
+    private boolean isValidPhone(String phone) {
+        // Doit contenir exactement 8 chiffres
+        return phone.matches("\\d{8}");
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    public void setIdFor(int idFor) {
+        this.idFor = idFor;
+        System.out.println("Received idFor: " + idFor); // Pour le débogage
+    }
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+        // Initialisation si besoin
     }
 }

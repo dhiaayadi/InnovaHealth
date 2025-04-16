@@ -17,7 +17,6 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.*;
-import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.*;
@@ -135,10 +134,21 @@ public class addFormationController implements Initializable {
                 return false;
             }
 
+            int prix;
+            try {
+                prix = Integer.parseInt(txtPrix.getText());
+                if (prix <= 0) {
+                    showAlert(Alert.AlertType.ERROR, "Erreur de saisie", "Le prix doit être un entier strictement positif.");
+                    return false;
+                }
+            } catch (NumberFormatException e) {
+                showAlert(Alert.AlertType.ERROR, "Erreur de saisie", "Veuillez entrer un prix valide (entier positif).");
+                return false;
+            }
+
             Date date_debut = Date.from(localDateDebut.atStartOfDay(ZoneId.systemDefault()).toInstant());
             Date date_fin = Date.from(localDateFin.atStartOfDay(ZoneId.systemDefault()).toInstant());
             String lieu = txtLieu.getText();
-            int prix = Integer.parseInt(txtPrix.getText());
             String image = imageName;
 
             Formation formation = new Formation(
