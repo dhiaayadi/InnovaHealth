@@ -63,7 +63,7 @@
                             <Button fx:id="homeBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
                                     stylesheets="@style.css" text="  Home"/>
                             <Button fx:id="servicesBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
-                                    stylesheets="@style.css" text="  Services"/>
+                                    stylesheets="@style.css" text="  Services" onAction="#handleServicesButton"/>
                             <Button fx:id="rendezVousBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
                                     stylesheets="@style.css" text="  RendezVous" onAction="#handleRendezVousButton"/>
                         </children>
@@ -80,7 +80,8 @@
                 <VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 20 40 40 40;">
                     <Pane prefHeight="50"/> <!-- Espace vide pour descendre le formulaire -->
 
-                    <Label text="AJOUTER UN SERVICE" styleClass="form-title" stylesheets="@style.css">
+                    <!-- Form Title -->
+                    <Label fx:id="formTitle" styleClass="form-title" stylesheets="@style.css">
                         <font>
                             <Font name="System Bold" size="24.0"/>
                         </font>
@@ -90,39 +91,53 @@
                         <columnConstraints>
                             <ColumnConstraints halignment="RIGHT" minWidth="150" prefWidth="150"/>
                             <ColumnConstraints minWidth="300" prefWidth="300"/>
+                            <ColumnConstraints minWidth="200" prefWidth="200"/> <!-- Column for error labels -->
                         </columnConstraints>
 
+                        <!-- Nom -->
                         <Label text="Nom du Service" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
                         <TextField fx:id="nomField" promptText="Nom du service" styleClass="form-textfield" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Label fx:id="nomErrorLabel" styleClass="error-label" stylesheets="@style.css" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
 
+                        <!-- Contenu -->
                         <Label text="Contenu" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
                         <TextArea fx:id="contentArea" promptText="Contenu du service" styleClass="form-textfield" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label fx:id="contentErrorLabel" styleClass="error-label" stylesheets="@style.css" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
 
+                        <!-- Date de création -->
                         <Label text="Date de création" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
                         <DatePicker fx:id="createdPicker" styleClass="form-datepicker" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
 
+                        <!-- Catégorie -->
                         <Label text="Catégorie" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
                         <ComboBox fx:id="categorieCombo" styleClass="form-combo" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        <Label fx:id="categorieErrorLabel" styleClass="error-label" stylesheets="@style.css" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
 
+                        <!-- Disponible à domicile -->
                         <Label text="Disponible à domicile" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
                         <CheckBox fx:id="dispoDomicileCheck" styleClass="form-checkbox" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
 
+                        <!-- Durée -->
                         <Label text="Durée (minutes)" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
                         <Spinner fx:id="dureeSpinner" styleClass="form-spinner" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
 
+                        <!-- Prix -->
                         <Label text="Prix" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
                         <TextField fx:id="prixField" promptText="Prix du service" styleClass="form-textfield" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                        <Label fx:id="prixErrorLabel" styleClass="error-label" stylesheets="@style.css" GridPane.columnIndex="2" GridPane.rowIndex="6"/>
 
+                        <!-- Image -->
                         <Label text="Image" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
                         <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="7">
                             <TextField fx:id="imageField" promptText="Chemin de l'image" styleClass="form-textfield" stylesheets="@style.css" editable="false"/>
                             <Button text="Parcourir" onAction="#handleChooseImage" styleClass="form-btn-submit" stylesheets="@style.css"/>
                         </HBox>
+                        <Label fx:id="imageErrorLabel" styleClass="error-label" stylesheets="@style.css" GridPane.columnIndex="2" GridPane.rowIndex="7"/>
                     </GridPane>
 
                     <HBox spacing="20" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
-                        <Button text="Annuler" onAction="#handleAnnuler" styleClass="form-btn-cancel" stylesheets="@style.css"/>
-                        <Button text="Ajouter" onAction="#handleSave" styleClass="form-btn-submit" stylesheets="@style.css"/>
+                        <Button fx:id="annulerBtn" text="Annuler" onAction="#handleAnnuler" styleClass="form-btn-cancel" stylesheets="@style.css"/>
+                        <Button fx:id="enregistrerBtn" text="Enregistrer" onAction="#handleSave" styleClass="form-btn-submit" stylesheets="@style.css"/>
                     </HBox>
 
                     <Label fx:id="errorLabel" styleClass="error-label" stylesheets="@style.css"/>
