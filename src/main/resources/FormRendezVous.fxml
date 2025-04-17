@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/23.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.FormRendezVousController"
+           prefWidth="1233" prefHeight="760">
+
+    <children>
+        <ImageView fitWidth="1233" fitHeight="760">
+            <image>
+                <Image url="@bgfront.jpg"/>
+            </image>
+        </ImageView>
+
+        <VBox spacing="30" alignment="TOP_CENTER" style="-fx-padding: 40;">
+            <!-- Barre de navigation -->
+            <HBox spacing="20" style="-fx-background-color: #1d255c;" prefHeight="60.0" alignment="CENTER_LEFT">
+                <children>
+                    <Label text="InnovaHealth"
+                           style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;" />
+                    <Pane HBox.hgrow="ALWAYS"/>
+                    <Button text="Home" styleClass="nav-btn"/>
+                    <Button text="Offres" styleClass="nav-btn"/>
+                    <Button text="Inscriptions" styleClass="nav-btn"/>
+                </children>
+            </HBox>
+
+            <!-- Titre -->
+            <Label text="Ajouter un Rendez-vous"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1d255c;" />
+
+            <!-- ✅ Formulaire principal -->
+            <GridPane hgap="15" vgap="8" alignment="CENTER" style="-fx-background-color: rgba(255,255,255,0.95); -fx-background-radius: 12; -fx-padding: 30;">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="160" maxWidth="160" halignment="RIGHT"/>
+                    <ColumnConstraints minWidth="300" maxWidth="400" hgrow="NEVER"/>
+                </columnConstraints>
+
+                <!-- Nom Client -->
+                <Label text="Nom client:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="nomClientField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label fx:id="nomError" style="-fx-text-fill: red;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <!-- Titre -->
+                <Label text="Titre:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <TextField fx:id="titleField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label fx:id="titleError" style="-fx-text-fill: red;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <!-- Lieu -->
+                <Label text="Lieu:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <TextField fx:id="lieuField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                <Label fx:id="lieuError" style="-fx-text-fill: red;" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <!-- Adresse -->
+                <Label text="Adresse:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <TextField fx:id="adresseField" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                <Label fx:id="adresseError" style="-fx-text-fill: red;" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                <!-- Téléphone -->
+                <Label text="Téléphone:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                <TextField fx:id="telephoneField" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+                <Label fx:id="telephoneError" style="-fx-text-fill: red;" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+                <!-- Service -->
+                <Label text="Service associé:" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="serviceComboBox" promptText="Choisissez un service" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+                <Label fx:id="serviceError" style="-fx-text-fill: red;" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+
+                <!-- Date début -->
+                <Label text="Date début:" GridPane.rowIndex="12" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="startDatePicker" GridPane.rowIndex="12" GridPane.columnIndex="1"/>
+                <Label fx:id="startDateError" style="-fx-text-fill: red;" GridPane.rowIndex="13" GridPane.columnIndex="1"/>
+
+                <!-- Heure début -->
+                <Label text="Heure début:" GridPane.rowIndex="14" GridPane.columnIndex="0"/>
+                <TextField fx:id="startHourField" promptText="Ex: 10:00" GridPane.rowIndex="14" GridPane.columnIndex="1"/>
+                <Label fx:id="startHourError" style="-fx-text-fill: red;" GridPane.rowIndex="15" GridPane.columnIndex="1"/>
+
+                <!-- Date fin -->
+                <Label text="Date fin:" GridPane.rowIndex="16" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="endDatePicker" GridPane.rowIndex="16" GridPane.columnIndex="1"/>
+                <Label fx:id="endDateError" style="-fx-text-fill: red;" GridPane.rowIndex="17" GridPane.columnIndex="1"/>
+
+                <!-- Heure fin -->
+                <Label text="Heure fin:" GridPane.rowIndex="18" GridPane.columnIndex="0"/>
+                <TextField fx:id="endHourField" promptText="Ex: 11:00" GridPane.rowIndex="18" GridPane.columnIndex="1"/>
+                <Label fx:id="endHourError" style="-fx-text-fill: red;" GridPane.rowIndex="19" GridPane.columnIndex="1"/>
+
+                <!-- Bouton -->
+                <Button text="Ajouter"
+                        fx:id="ajouterButton"
+                        onAction="#handleAddRendezVous"
+                        styleClass="form-btn-submit"
+                        GridPane.rowIndex="20"
+                        GridPane.columnIndex="1"
+                        GridPane.halignment="CENTER"/>
+            </GridPane>
+        </VBox>
+    </children>
+</StackPane>

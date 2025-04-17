@@ -43,11 +43,49 @@ public class RendezVousService {
     public boolean delete(RendezVous rv) {
         String query = "DELETE FROM rendez_vous WHERE id = ?";
         try (PreparedStatement pst = conn.prepareStatement(query)) {
-            pst.setInt(1, rv.getId());  // Utilisez rv.getId() au lieu de rv
+            pst.setInt(1, rv.getId());
             return pst.executeUpdate() > 0;
         } catch (SQLException e) {
             System.err.println("Erreur suppression: " + e.getMessage());
             return false;
         }
     }
+
+    public boolean add(RendezVous rv) {
+        String query = "INSERT INTO rendez_vous (services_id, nom_client, title, lieu, adresse, start, end, telephone) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement pst = conn.prepareStatement(query)) {
+            pst.setInt(1, rv.getServicesId());
+            pst.setString(2, rv.getNomClient());
+            pst.setString(3, rv.getTitle());
+            pst.setString(4, rv.getLieu());
+            pst.setString(5, rv.getAdresse());
+            pst.setTimestamp(6, rv.getStart());
+            pst.setTimestamp(7, rv.getEnd());
+            pst.setString(8, rv.getTelephone());
+            return pst.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Erreur insertion: " + e.getMessage());
+            return false;
+        }
+    }
+    public boolean update(RendezVous rv) {
+        String query = "UPDATE rendez_vous SET services_id=?, nom_client=?, title=?, lieu=?, adresse=?, start=?, end=?, telephone=? WHERE id=?";
+        try (PreparedStatement pst = conn.prepareStatement(query)) {
+            pst.setInt(1, rv.getServicesId());
+            pst.setString(2, rv.getNomClient());
+            pst.setString(3, rv.getTitle());
+            pst.setString(4, rv.getLieu());
+            pst.setString(5, rv.getAdresse());
+            pst.setTimestamp(6, rv.getStart());
+            pst.setTimestamp(7, rv.getEnd());
+            pst.setString(8, rv.getTelephone());
+            pst.setInt(9, rv.getId());
+
+            return pst.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Erreur update: " + e.getMessage());
+            return false;
+        }
+    }
+
 }

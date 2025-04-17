@@ -1,131 +1,184 @@
-/* Styles de base */
+/* === Styles de base === */
 .root {
-    -fx-font-family: 'Arial';
-    -fx-base: #f0f0f0;
-}
-
-/* Barre latérale */
-.right-bar {
-    -fx-background-color: linear-gradient(to bottom, #2c3e50, #3498db);
-}
-
-/* Boutons de navigation */
-.nav-btn {
+    -fx-font-family: 'Segoe UI';
     -fx-background-color: transparent;
-    -fx-text-fill: white;
-    -fx-font-size: 16px;
-    -fx-alignment: CENTER_LEFT;
-    -fx-padding: 0 0 0 30px;
-    -fx-border-radius: 0;
-    -fx-background-radius: 0;
 }
 
-.nav-btn:hover {
-    -fx-background-color: #3a3a3a;
+/* Conteneur principal des cartes */
+.card-container {
+    -fx-padding: 20 40;
+    -fx-spacing: 40;
+    -fx-alignment: CENTER;
+    -fx-max-width: 1200px;
+    -fx-min-width: 800px;
 }
 
-/* Titres */
-.form-title {
-    -fx-text-fill: #2c3e50;
-    -fx-font-weight: bold;
+/* === Carte individuelle avec fond foncé === */
+.card {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50, #34495e);
+    -fx-border-color: #ffffff22;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 12, 0, 0, 6);
+    -fx-padding: 20;
+    -fx-spacing: 15;
+    -fx-min-width: 300;
+    -fx-max-width: 320;
+    -fx-min-height: 450;
+    -fx-alignment: CENTER;
+    -fx-cursor: hand;
+    -fx-scale-x: 1;
+    -fx-scale-y: 1;
+    -fx-transition: all 0.3s ease-in-out;
 }
 
-/* Labels de formulaire */
-.form-label {
-    -fx-text-fill: #2c3e50;
-    -fx-font-size: 14px;
-    -fx-font-weight: bold;
-}
-
-/* Champs de texte */
-.form-textfield {
-    -fx-background-color: white;
-    -fx-border-color: #bdc3c7;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-    -fx-padding: 8px;
-    -fx-font-size: 14px;
-}
-
-.form-textfield:focused {
+.card:hover {
+    -fx-scale-x: 1.06;
+    -fx-scale-y: 1.06;
     -fx-border-color: #3498db;
+    -fx-effect: dropshadow(three-pass-box, rgba(52,152,219,0.3), 15, 0, 0, 6);
 }
 
-/* Boutons */
-.form-btn {
+.card-image {
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 5, 0, 0, 1);
+    -fx-max-height: 200px;
+    -fx-min-height: 200px;
+    -fx-fit-width: 280;
+    -fx-fit-height: 200;
+}
+
+.card-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ecf0f1;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+.card-price {
+    -fx-font-size: 16px;
+    -fx-text-fill: #f39c12;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-text-alignment: center;
+}
+
+.card-button, .reserve-button {
     -fx-background-color: #3498db;
     -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-background-radius: 4px;
-    -fx-padding: 8px 16px;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14;
     -fx-font-size: 14px;
-}
-
-.form-btn:hover {
-    -fx-background-color: #2980b9;
-}
-
-.form-btn-submit {
-    -fx-background-color: #2ecc71;
-    -fx-min-width: 150px;
-}
-
-.form-btn-submit:hover {
-    -fx-background-color: #27ae60;
-}
-
-.form-btn-cancel {
-    -fx-background-color: #e74c3c;
-    -fx-min-width: 150px;
-}
-
-.form-btn-cancel:hover {
-    -fx-background-color: #c0392b;
-}
-
-/* ComboBox */
-.form-combo {
-    -fx-background-color: white;
-    -fx-border-color: #bdc3c7;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-    -fx-padding: 4px;
-    -fx-font-size: 14px;
-}
-
-.form-combo .list-cell {
-    -fx-padding: 8px;
-}
-
-/* Label pour les fichiers */
-.file-label {
-    -fx-text-fill: #7f8c8d;
-    -fx-font-style: italic;
-    -fx-font-size: 13px;
-    -fx-padding: 8px 0;
-}
-
-/* Titre tableau de bord */
-.dashboard-title {
-    -fx-text-fill: white;
-    -fx-padding: 10 0 10 0;
-}
-
-/* Style pour le bouton Supprimer */
-.delete-btn {
-    -fx-background-color: #ff4d4d;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-padding: 5 10;
-    -fx-border-radius: 4;
-    -fx-background-radius: 4;
-}
-
-.delete-btn:hover {
-    -fx-background-color: #ff1a1a;
     -fx-cursor: hand;
 }
 
-.delete-btn:pressed {
-    -fx-background-color: #cc0000;
+.card-button:hover, .reserve-button:hover {
+    -fx-background-color: #2980b9;
+}
+
+.pagination-controls {
+    -fx-alignment: CENTER;
+    -fx-spacing: 10;
+    -fx-padding: 20;
+}
+
+.page-button {
+    -fx-background-color: #ecf0f1;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+    -fx-font-size: 14px;
+    -fx-text-fill: #2c3e50;
+}
+
+.page-button:hover {
+    -fx-background-color: #bdc3c7;
+}
+
+.page-button.selected {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.transparent-overlay-text {
+    -fx-opacity: 0.02;
+    -fx-font-size: 120px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+    -fx-translate-y: -150px;
+    -fx-alignment: CENTER;
+}
+
+/* 🔵 NAVIGATION */
+.nav-btn {
+    -fx-background-color: linear-gradient(to bottom, #f0f0f0, #dcdcdc);
+    -fx-text-fill: #1d255c;
+    -fx-font-weight: bold;
+    -fx-padding: 8 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+
+.nav-btn:hover {
+    -fx-background-color: #c0c0c0;
+}
+
+/* 🔷 Carte design */
+.card {
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.15), 12, 0, 0, 4);
+    -fx-padding: 20;
+    -fx-spacing: 15;
+    -fx-alignment: CENTER;
+    -fx-transition: all 0.3s ease-in-out;
+}
+
+.card:hover {
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+    -fx-border-color: #3498db;
+    -fx-effect: dropshadow(three-pass-box, rgba(52,152,219,0.35), 18, 0, 0, 8);
+}
+
+.card-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.card-price {
+    -fx-font-size: 16px;
+    -fx-text-fill: #e67e22;
+    -fx-font-weight: bold;
+}
+
+.card-button, .reserve-button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.card-button:hover, .reserve-button:hover {
+    -fx-background-color: #2980b9;
+}
+
+.card-image {
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 8, 0, 0, 2);
+}
+/* 🎯 Hover Zoom */
+.card:hover .card-image {
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
 }

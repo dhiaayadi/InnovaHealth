@@ -126,4 +126,10 @@ public class ServiceService implements IService<Service> {
             System.err.println("Erreur lors de la suppression : " + e.getMessage());
         }
     }
+
+    // Alias pour éviter les erreurs si on appelle findById()
+    public Service findById(int id) {
+        return readById(id);
+    }
+
 }
