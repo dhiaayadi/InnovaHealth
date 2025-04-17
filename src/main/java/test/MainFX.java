@@ -13,7 +13,7 @@ public class MainFX extends Application {
     public void start(Stage primaryStage) throws Exception {
         try {
             // Charger le fichier FXML
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FrontRendezVousList.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FrontRendezVousCombined.fxml"));
 
             // Utiliser Parent au lieu de VBox spécifique (plus flexible)
             Parent root = loader.load();

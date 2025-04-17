@@ -26,7 +26,8 @@ public class FormRendezVousController {
     private final RendezVousService rendezVousService = new RendezVousService();
     private final ServiceService serviceService = new ServiceService();
 
-    private RendezVous selectedRendezVous = null; // 💡 null = ajout ; non null = modification
+    private RendezVous selectedRendezVous = null;
+    private Runnable onFormSubmittedCallback;  // ✅ pour recharger la liste
 
     @FXML
     public void initialize() {
@@ -65,7 +66,6 @@ public class FormRendezVousController {
         LocalTime startTime = null;
         LocalTime endTime = null;
 
-        // 🔍 VALIDATIONS
         if (nom.isEmpty()) {
             showError(nomClientField, nomError, "Le nom du client est requis.");
             isValid = false;
@@ -139,7 +139,6 @@ public class FormRendezVousController {
 
         if (!isValid) return;
 
-        // 🧩 Ajout ou modification
         Timestamp startTs = Timestamp.valueOf(LocalDateTime.of(startDate, startTime));
         Timestamp endTs = Timestamp.valueOf(LocalDateTime.of(endDate, endTime));
 
@@ -161,11 +160,16 @@ public class FormRendezVousController {
 
             rendezVousService.update(selectedRendezVous);
             showAlert("✏️ Rendez-vous modifié avec succès !");
-            selectedRendezVous = null; // reset après modif
+            selectedRendezVous = null;
             ajouterButton.setText("Ajouter");
         }
 
         clearForm();
+
+        // ✅ Appel automatique au callback pour rafraîchir la liste
+        if (onFormSubmittedCallback != null) {
+            onFormSubmittedCallback.run();
+        }
     }
 
     public void loadRendezVousForEdit(RendezVous rv) {
@@ -180,7 +184,6 @@ public class FormRendezVousController {
         startHourField.setText(rv.getStart().toLocalDateTime().toLocalTime().toString());
         endHourField.setText(rv.getEnd().toLocalDateTime().toLocalTime().toString());
 
-        // Retrouver le bon service depuis la liste
         for (Service s : serviceComboBox.getItems()) {
             if (s.getId() == rv.getServicesId()) {
                 serviceComboBox.setValue(s);
@@ -224,28 +227,8 @@ public class FormRendezVousController {
         alert.showAndWait();
     }
 
-    public void prefillForm(RendezVous rv) {
-        nomClientField.setText(rv.getNomClient());
-        titleField.setText(rv.getTitle());
-        lieuField.setText(rv.getLieu());
-        adresseField.setText(rv.getAdresse());
-        telephoneField.setText(rv.getTelephone());
-
-        // Dates & heures
-        LocalDateTime start = rv.getStart().toLocalDateTime();
-        LocalDateTime end = rv.getEnd().toLocalDateTime();
-        startDatePicker.setValue(start.toLocalDate());
-        startHourField.setText(start.toLocalTime().toString());
-        endDatePicker.setValue(end.toLocalDate());
-        endHourField.setText(end.toLocalTime().toString());
-
-        // Sélection du service dans la ComboBox
-        for (Service s : serviceComboBox.getItems()) {
-            if (s.getId() == rv.getServicesId()) {
-                serviceComboBox.setValue(s);
-                break;
-            }
-        }
+    // ✅ Méthode pour le callback
+    public void setOnFormSubmitted(Runnable callback) {
+        this.onFormSubmittedCallback = callback;
     }
-
 }
