@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Line?>
+
+<StackPane xmlns="http://javafx.com/javafx/17"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.CommandeController"
+           stylesheets="@styles.css"
+           prefWidth="1233" prefHeight="760">
+
+    <!-- Background Image Layer -->
+    <ImageView fitHeight="760" fitWidth="1233">
+        <image>
+            <Image url="@bgfront.png" />
+        </image>
+    </ImageView>
+
+    <!-- Main Layout Container -->
+    <AnchorPane prefWidth="1233" prefHeight="760">
+        <!-- Top Contact Bar -->
+        <HBox layoutY="0" prefHeight="30" prefWidth="1233" styleClass="top-bar">
+            <children>
+                <Label text="✉️ Aide@novenaHealth.com" styleClass="top-bar-text">
+                    <padding>
+                        <Insets left="50" />
+                    </padding>
+                </Label>
+                <Label text="📍 Address Ta-134/A, New York, USA" styleClass="top-bar-text" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets left="20" />
+                    </padding>
+                </Label>
+                <Label text="📞 823-4565-13456" styleClass="top-bar-text">
+                    <padding>
+                        <Insets right="50" />
+                    </padding>
+                </Label>
+            </children>
+        </HBox>
+
+        <!-- Header Section with Logo -->
+        <HBox layoutY="30" prefHeight="80" prefWidth="1233" styleClass="header">
+            <children>
+                <!-- Logo -->
+                <HBox alignment="CENTER_LEFT">
+                    <padding>
+                        <Insets left="50" />
+                    </padding>
+                    <children>
+                        <Label text="🏥" styleClass="hospital-icon" />
+                        <Label text="Novena" styleClass="header-title" />
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
+
+        <!-- Main Content Section -->
+        <VBox layoutX="100" layoutY="150" spacing="25" styleClass="content-container">
+            <children>
+                <!-- Tagline with Red Line -->
+                <HBox alignment="CENTER_LEFT" spacing="15" styleClass="tagline-container">
+                    <children>
+                        <Line styleClass="tagline-line" startX="0" startY="0" endX="48" endY="0" />
+                        <Label text="FINALISER VOTRE COMMANDE" styleClass="tagline" />
+                    </children>
+                </HBox>
+
+                <!-- Main Title -->
+                <VBox spacing="5">
+                    <children>
+                        <Label text="Entrez vos" styleClass="main-title" />
+                        <Label text="Informations" styleClass="main-title" />
+                    </children>
+                </VBox>
+            </children>
+        </VBox>
+
+        <!-- Form and Cart Display -->
+        <HBox layoutX="100" layoutY="250" prefWidth="1033" spacing="50">
+            <!-- Form for Commande Details -->
+            <VBox spacing="15" prefWidth="500">
+                <children>
+                    <HBox spacing="10">
+                        <Label text="Nom:" styleClass="detail-label" prefWidth="120" />
+                        <TextField fx:id="nomField" prefWidth="350" styleClass="form-field" />
+                    </HBox>
+                    <HBox spacing="10">
+                        <Label text="Prénom:" styleClass="detail-label" prefWidth="120" />
+                        <TextField fx:id="prenomField" prefWidth="350" styleClass="form-field" />
+                    </HBox>
+                    <HBox spacing="10">
+                        <Label text="Email:" styleClass="detail-label" prefWidth="120" />
+                        <TextField fx:id="emailField" prefWidth="350" styleClass="form-field" />
+                    </HBox>
+                    <HBox spacing="10">
+                        <Label text="Adresse:" styleClass="detail-label" prefWidth="120" />
+                        <TextField fx:id="adresseField" prefWidth="350" styleClass="form-field" />
+                    </HBox>
+                    <HBox spacing="10">
+                        <Label text="Latitude:" styleClass="detail-label" prefWidth="120" />
+                        <TextField fx:id="latitudeField" prefWidth="350" styleClass="form-field" />
+                    </HBox>
+                    <HBox spacing="10">
+                        <Label text="Longitude:" styleClass="detail-label" prefWidth="120" />
+                        <TextField fx:id="longitudeField" prefWidth="350" styleClass="form-field" />
+                    </HBox>
+                    <HBox spacing="10" alignment="TOP_LEFT">
+                        <Label text="Remarques:" styleClass="detail-label" prefWidth="120" />
+                        <TextArea fx:id="remarquesArea" prefWidth="350" prefHeight="100" wrapText="true" styleClass="form-textarea" />
+                    </HBox>
+                </children>
+            </VBox>
+
+            <!-- Cart Items Display -->
+            <ScrollPane fx:id="cartScrollPane" prefWidth="450" prefHeight="350" styleClass="scroll-pane">
+                <content>
+                    <VBox fx:id="cartItemsList" spacing="15" styleClass="offers-container" />
+                </content>
+            </ScrollPane>
+        </HBox>
+
+        <!-- Total and Confirm Button -->
+        <VBox layoutX="100" layoutY="620" spacing="15" prefWidth="1033">
+            <children>
+                <Label fx:id="totalLabel" text="Total: 0.00 TND" styleClass="checkout-total-price" />
+                <Button fx:id="confirmButton" text="Confirmer la Commande" styleClass="checkout-proceed-button" onAction="#handleConfirmOrder" prefWidth="300" />
+            </children>
+        </VBox>
+    </AnchorPane>
+</StackPane>

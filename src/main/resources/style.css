@@ -1,0 +1,214 @@
+/* Styles de base */
+.root {
+    -fx-font-family: 'Arial';
+    -fx-base: #f0f0f0;
+}
+
+/* Barre latérale */
+.right-bar {
+    -fx-background-color: linear-gradient(to bottom, #2c3e50, #3498db);
+}
+
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 0 0 30px;
+    -fx-border-radius: 0;
+    -fx-background-radius: 0;
+}
+
+.nav-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Titres */
+.form-title {
+    -fx-text-fill: #2c3e50;
+    -fx-font-weight: bold;
+}
+
+.form-label {
+    -fx-text-fill: #2c3e50;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Champs de formulaire */
+.form-textfield {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px;
+    -fx-font-size: 14px;
+}
+
+.form-textfield:focused {
+    -fx-border-color: #3498db;
+}
+
+/* Boutons */
+.form-btn {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 16px;
+    -fx-font-size: 14px;
+}
+
+.form-btn:hover {
+    -fx-background-color: #2980b9;
+}
+
+.form-btn-submit {
+    -fx-background-color: #2ecc71;
+    -fx-min-width: 150px;
+}
+
+.form-btn-submit:hover {
+    -fx-background-color: #27ae60;
+}
+
+.form-btn-cancel {
+    -fx-background-color: #e74c3c;
+    -fx-min-width: 150px;
+}
+
+.form-btn-cancel:hover {
+    -fx-background-color: #c0392b;
+}
+
+/* ComboBox */
+.form-combo {
+    -fx-background-color: white;
+    -fx-border-color: #bdc3c7;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 4px;
+    -fx-font-size: 14px;
+}
+
+.form-combo .list-cell {
+    -fx-padding: 8px;
+}
+
+/* Label fichier */
+.file-label {
+    -fx-text-fill: #7f8c8d;
+    -fx-font-style: italic;
+    -fx-font-size: 13px;
+    -fx-padding: 8px 0;
+}
+
+/* Dashboard title */
+.dashboard-title {
+    -fx-text-fill: white;
+    -fx-padding: 10 0 10 0;
+}
+
+/* Style pour les boutons de modification */
+.button-modifier {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 4;
+}
+
+.button-modifier:hover {
+    -fx-background-color: #388E3C;
+}
+
+/* Style pour les boutons de suppression */
+.button-supprimer {
+    -fx-background-color: #ff4444;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10 5 10;
+    -fx-background-radius: 4;
+}
+
+.button-supprimer:hover {
+    -fx-background-color: #cc0000;
+}
+
+/* Style pour le tableau */
+.form-table {
+    -fx-padding: 10px;
+    -fx-background-color: white;
+    -fx-border-color: #ddd;
+    -fx-border-radius: 5px;
+}
+
+/* Style pour les labels d'erreur */
+.error-label {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+}
+/* Offers Page Specific Styles */
+.offers-scroll {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-fit-to-width: true;
+}
+
+.offers-grid {
+    -fx-hgap: 20px;
+    -fx-vgap: 20px;
+    -fx-padding: 10px;
+}
+
+.offer-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+    -fx-padding: 20px;
+    -fx-spacing: 10px;
+    -fx-pref-width: 350px;
+}
+
+.offer-title {
+    -fx-text-fill: #1e3a8a;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.offer-price {
+    -fx-text-fill: #ef4444;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.offer-description {
+    -fx-text-fill: #4b5563;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+}
+
+.offer-button {
+    -fx-background-color: #1e3a8a;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-padding: 8px 16px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.offer-button:hover {
+    -fx-background-color: #1d4ed8;
+}
+
+/* Footer Styles */
+.footer {
+    -fx-background-color: #1e3a8a;
+    -fx-alignment: center;
+}
+
+.footer-text {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+}
