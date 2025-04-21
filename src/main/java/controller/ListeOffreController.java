@@ -2,6 +2,7 @@ package controller;
 
 import entite.Offre;
 import service.OffreService;
+import javafx.animation.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
@@ -13,6 +14,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.*;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import java.io.File;
 import java.io.IOException;
 import java.util.HashMap;
@@ -21,13 +23,15 @@ import java.util.Map;
 public class ListeOffreController {
 
     // Constantes de style
-    private static final String PRIMARY_COLOR = "#1e3a8a"; // Dark blue
-    private static final String SECONDARY_COLOR = "#ef4444"; // Red
-    private static final String TEXT_COLOR = "#4b5563"; // Gray
+    private static final String PRIMARY_COLOR = "#1e3a8a";
+    private static final String SECONDARY_COLOR = "#ef4444";
+    private static final String TEXT_COLOR = "#4b5563";
     private static final String CARD_BACKGROUND = "#ffffff";
     private static final int CARD_WIDTH = 350;
     private static final int IMAGE_HEIGHT = 180;
     private static final int OFFERS_PER_ROW = 3;
+    private static final Duration CARD_ANIMATION_DELAY = Duration.millis(100);
+    private static final Duration CARD_ANIMATION_DURATION = Duration.millis(300);
 
     @FXML private ScrollPane scrollPane;
     @FXML private GridPane offersGrid;
@@ -42,16 +46,35 @@ public class ListeOffreController {
 
     private final OffreService offreService = new OffreService();
     private int cartItemCount = 0;
-    private final Map<Offre, Integer> cartItems = new HashMap<>(); // Track offers and their quantities
+    private final Map<Offre, Integer> cartItems = new HashMap<>();
+    private Timeline badgeAnimation;
 
     @FXML
     public void initialize() {
         configureStyles();
         setupScrollPane();
         setupCartButton();
+        setupAnimations();
         loadOffers();
         userMenu.setVisible(false);
         updateCartBadge();
+    }
+
+    private void setupAnimations() {
+        badgeAnimation = new Timeline(
+                new KeyFrame(Duration.ZERO,
+                        new KeyValue(cartBadge.scaleXProperty(), 1),
+                        new KeyValue(cartBadge.scaleYProperty(), 1)
+                ),
+                new KeyFrame(Duration.millis(100),
+                        new KeyValue(cartBadge.scaleXProperty(), 1.5),
+                        new KeyValue(cartBadge.scaleYProperty(), 1.5)
+                ),
+                new KeyFrame(Duration.millis(200),
+                        new KeyValue(cartBadge.scaleXProperty(), 1),
+                        new KeyValue(cartBadge.scaleYProperty(), 1)
+                )
+        );
     }
 
     private void configureStyles() {
@@ -70,6 +93,20 @@ public class ListeOffreController {
     private void setupCartButton() {
         Tooltip tooltip = new Tooltip("Voir votre panier");
         Tooltip.install(cartButton, tooltip);
+
+        cartButton.setOnMouseEntered(e -> {
+            ScaleTransition st = new ScaleTransition(Duration.millis(150), cartButton);
+            st.setToX(1.05);
+            st.setToY(1.05);
+            st.play();
+        });
+
+        cartButton.setOnMouseExited(e -> {
+            ScaleTransition st = new ScaleTransition(Duration.millis(150), cartButton);
+            st.setToX(1.0);
+            st.setToY(1.0);
+            st.play();
+        });
     }
 
     private void setupScrollPane() {
@@ -79,37 +116,70 @@ public class ListeOffreController {
 
         offersGrid.setHgap(20);
         offersGrid.setVgap(30);
-        offersGrid.setAlignment(Pos.CENTER); // Center the GridPane content
+        offersGrid.setAlignment(Pos.CENTER);
         offersGrid.setStyle("-fx-padding: 20;");
     }
 
     private void loadOffers() {
-        java.util.List<Offre> allOffers = offreService.readAllWithSponsor();
-        if (allOffers == null || allOffers.isEmpty()) {
-            showNoOffersMessage();
-            return;
-        }
-        displayOffersInGrid(allOffers);
+        ProgressIndicator loadingIndicator = new ProgressIndicator();
+        loadingIndicator.setMaxSize(50, 50);
+        offersGrid.add(loadingIndicator, 0, 0);
+        GridPane.setColumnSpan(loadingIndicator, OFFERS_PER_ROW);
+
+        PauseTransition delay = new PauseTransition(Duration.seconds(0.5));
+        delay.setOnFinished(event -> {
+            java.util.List<Offre> allOffers = offreService.readAllWithSponsor();
+            offersGrid.getChildren().clear();
+
+            if (allOffers == null || allOffers.isEmpty()) {
+                showNoOffersMessage();
+            } else {
+                displayOffersInGrid(allOffers);
+            }
+        });
+        delay.play();
     }
 
     private void showNoOffersMessage() {
         Label message = new Label("Aucune offre disponible pour le moment");
         message.setStyle("-fx-text-fill: " + PRIMARY_COLOR + "; -fx-font-size: 16px; -fx-font-weight: bold;");
+
+        FadeTransition ft = new FadeTransition(Duration.millis(500), message);
+        ft.setFromValue(0);
+        ft.setToValue(1);
+
         offersGrid.add(message, 0, 0);
+        ft.play();
     }
 
     private void displayOffersInGrid(java.util.List<Offre> offers) {
         int row = 0;
         int col = 0;
+        int delayIndex = 0;
+
         for (Offre offer : offers) {
             VBox card = createOfferCard(offer);
-            GridPane.setHalignment(card, javafx.geometry.HPos.CENTER); // Center each card horizontally
+            GridPane.setHalignment(card, javafx.geometry.HPos.CENTER);
+
+            FadeTransition ft = new FadeTransition(CARD_ANIMATION_DURATION, card);
+            ft.setFromValue(0);
+            ft.setToValue(1);
+            ft.setDelay(CARD_ANIMATION_DELAY.multiply(delayIndex));
+
+            TranslateTransition tt = new TranslateTransition(CARD_ANIMATION_DURATION, card);
+            tt.setFromY(20);
+            tt.setToY(0);
+            tt.setDelay(CARD_ANIMATION_DELAY.multiply(delayIndex));
+
+            ParallelTransition pt = new ParallelTransition(ft, tt);
+            pt.play();
+
             offersGrid.add(card, col, row);
             col = (col + 1) % OFFERS_PER_ROW;
             if (col == 0) row++;
+            delayIndex++;
         }
 
-        // Adjust GridPane width based on the number of columns
         int numCols = Math.min(offers.size(), OFFERS_PER_ROW);
         offersGrid.setPrefWidth(numCols * (CARD_WIDTH + offersGrid.getHgap()));
     }
@@ -120,6 +190,7 @@ public class ListeOffreController {
         card.getStyleClass().add("offer-card");
         card.setPrefWidth(CARD_WIDTH);
         card.setMaxWidth(CARD_WIDTH);
+        card.setOpacity(0);
 
         ImageView offerImage = createImageView(offer);
         Label titleLabel = createTitleLabel(offer);
@@ -127,7 +198,27 @@ public class ListeOffreController {
         Button detailsButton = createDetailsButton(offer);
 
         card.getChildren().addAll(offerImage, titleLabel, detailsBox, detailsButton);
+        setupCardHoverAnimation(card);
+
         return card;
+    }
+
+    private void setupCardHoverAnimation(VBox card) {
+        card.setOnMouseEntered(e -> {
+            ScaleTransition st = new ScaleTransition(Duration.millis(100), card);
+            st.setToX(1.02);
+            st.setToY(1.02);
+            st.play();
+            card.setStyle("-fx-background-color: #f8fafc; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 0);");
+        });
+
+        card.setOnMouseExited(e -> {
+            ScaleTransition st = new ScaleTransition(Duration.millis(100), card);
+            st.setToX(1.0);
+            st.setToY(1.0);
+            st.play();
+            card.setStyle("-fx-background-color: " + CARD_BACKGROUND + "; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 0);");
+        });
     }
 
     private ImageView createImageView(Offre offer) {
@@ -136,7 +227,21 @@ public class ListeOffreController {
         imageView.setFitHeight(IMAGE_HEIGHT);
         imageView.setPreserveRatio(false);
         imageView.getStyleClass().add("offer-image");
-        loadOfferImage(offer, imageView);
+
+        try {
+            if (offer.getImage() != null && !offer.getImage().isEmpty()) {
+                File file = new File(offer.getImage());
+                if (file.exists()) {
+                    imageView.setImage(new Image(file.toURI().toString()));
+                    return imageView;
+                }
+            }
+            Image placeholder = new Image(getClass().getResourceAsStream("/images/placeholder.png"));
+            imageView.setImage(placeholder);
+        } catch (Exception e) {
+            imageView.setStyle("-fx-background-color: #e0e0e0; -fx-background-radius: 10;");
+        }
+
         return imageView;
     }
 
@@ -145,12 +250,14 @@ public class ListeOffreController {
         label.getStyleClass().add("offer-title");
         label.setWrapText(true);
         label.setMaxWidth(CARD_WIDTH - 30);
+        label.setStyle("-fx-font-weight: bold; -fx-font-size: 16px; -fx-text-fill: " + PRIMARY_COLOR + ";");
         return label;
     }
 
     private VBox createDetailsBox(Offre offer) {
         VBox detailsBox = new VBox(8);
         detailsBox.setAlignment(Pos.TOP_LEFT);
+        detailsBox.setStyle("-fx-padding: 0 15;");
 
         addDetailRow(detailsBox, "Date de début:", offer.getDateDebut());
         addDetailRow(detailsBox, "Date de fin:", offer.getDateFin());
@@ -163,12 +270,18 @@ public class ListeOffreController {
         return detailsBox;
     }
 
-    private double getDiscountedPriceValue(Offre offer) {
-        if (offer.getPrix() >= 0 && offer.getRemise() >= 0) {
-            double discount = offer.getPrix() * (offer.getRemise() / 100.0);
-            return offer.getPrix() - discount;
-        }
-        return 0.0; // Return 0 if price or discount is invalid
+    private void addDetailRow(VBox container, String label, Object value) {
+        HBox row = new HBox(5);
+        row.setAlignment(Pos.CENTER_LEFT);
+
+        Label nameLabel = new Label(label);
+        nameLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: " + TEXT_COLOR + ";");
+
+        Label valueLabel = new Label(value != null ? value.toString() : "N/A");
+        valueLabel.setStyle("-fx-text-fill: " + TEXT_COLOR + ";");
+
+        row.getChildren().addAll(nameLabel, valueLabel);
+        container.getChildren().add(row);
     }
 
     private String calculateDiscountedPrice(Offre offer) {
@@ -185,9 +298,27 @@ public class ListeOffreController {
         button.getStyleClass().add("details-button");
         button.setOnAction(e -> {
             cartItemCount++;
-            cartItems.put(offer, cartItems.getOrDefault(offer, 0) + 1); // Increment quantity
+            cartItems.put(offer, cartItems.getOrDefault(offer, 0) + 1);
             updateCartBadge();
-            System.out.println("Offre ajoutée au panier: " + offer.getTitre() + " (Quantité: " + cartItems.get(offer) + ")");
+
+            Label confirmation = new Label("✓ Ajouté");
+            confirmation.getStyleClass().add("confirmation-label");
+            confirmation.setTranslateY(-20);
+
+            VBox card = (VBox) button.getParent();
+            card.getChildren().add(confirmation);
+
+            FadeTransition ft = new FadeTransition(Duration.millis(1000), confirmation);
+            ft.setFromValue(1);
+            ft.setToValue(0);
+
+            TranslateTransition tt = new TranslateTransition(Duration.millis(1000), confirmation);
+            tt.setFromY(-20);
+            tt.setToY(-40);
+
+            ParallelTransition pt = new ParallelTransition(ft, tt);
+            pt.setOnFinished(event -> card.getChildren().remove(confirmation));
+            pt.play();
         });
 
         Label plusIcon = new Label("+");
@@ -197,53 +328,26 @@ public class ListeOffreController {
         return button;
     }
 
-    private void addDetailRow(VBox container, String label, Object value) {
-        HBox row = new HBox(5);
-        row.setAlignment(Pos.CENTER_LEFT);
-
-        Label nameLabel = new Label(label);
-        nameLabel.getStyleClass().add("detail-label");
-
-        Label valueLabel = new Label(value != null ? value.toString() : "N/A");
-        valueLabel.getStyleClass().add("detail-value");
-
-        row.getChildren().addAll(nameLabel, valueLabel);
-        container.getChildren().add(row);
-    }
-
-    private void loadOfferImage(Offre offer, ImageView imageView) {
-        try {
-            if (offer.getImage() != null && !offer.getImage().isEmpty()) {
-                File file = new File(offer.getImage());
-                if (file.exists()) {
-                    imageView.setImage(new Image(file.toURI().toString()));
-                    return;
-                }
-            }
-            setPlaceholderImage(imageView);
-        } catch (Exception e) {
-            setPlaceholderImage(imageView);
-        }
-    }
-
-    private void setPlaceholderImage(ImageView imageView) {
-        try {
-            Image placeholder = new Image(getClass().getResourceAsStream("/images/placeholder.png"));
-            imageView.setImage(placeholder);
-        } catch (Exception e) {
-            imageView.setStyle("-fx-background-color: #e0e0e0; -fx-background-radius: 10;");
-        }
-    }
-
     private void updateCartBadge() {
         if (cartBadge != null) {
             cartBadge.setText(String.valueOf(cartItemCount));
+            badgeAnimation.play();
         }
     }
 
     @FXML
     private void handleUserButtonAction() {
-        userMenu.setVisible(!userMenu.isVisible());
+        FadeTransition ft = new FadeTransition(Duration.millis(200), userMenu);
+        if (userMenu.isVisible()) {
+            ft.setFromValue(1);
+            ft.setToValue(0);
+            ft.setOnFinished(e -> userMenu.setVisible(false));
+        } else {
+            userMenu.setVisible(true);
+            ft.setFromValue(0);
+            ft.setToValue(1);
+        }
+        ft.play();
     }
 
     @FXML
@@ -256,11 +360,105 @@ public class ListeOffreController {
         showCheckoutDialog();
     }
 
+    private void showCheckoutDialog() {
+        Dialog<Void> dialog = new Dialog<>();
+        dialog.initModality(Modality.APPLICATION_MODAL);
+        dialog.setTitle("Votre Panier");
+
+        DialogPane dialogPane = new DialogPane();
+        dialogPane.getStyleClass().add("checkout-dynamic-dialog");
+
+        VBox content = new VBox(20);
+        content.setAlignment(Pos.CENTER);
+        content.setStyle("-fx-padding: 20;");
+
+        Label headerLabel = new Label("Résumé de votre panier");
+        headerLabel.getStyleClass().add("checkout-header");
+
+        ScrollPane itemsScroll = new ScrollPane();
+        itemsScroll.setFitToWidth(true);
+        itemsScroll.setPrefHeight(200);
+        itemsScroll.getStyleClass().add("checkout-items-scroll");
+
+        VBox itemsList = new VBox(5);
+        itemsScroll.setContent(itemsList);
+
+        Label totalItemsLabel = new Label();
+        totalItemsLabel.getStyleClass().add("checkout-total-label");
+
+        Label totalPriceLabel = new Label();
+        totalPriceLabel.getStyleClass().add("checkout-total-price");
+
+        HBox buttonBox = new HBox(15);
+        buttonBox.setAlignment(Pos.CENTER);
+
+        Button clearButton = new Button("Vider le panier");
+        clearButton.getStyleClass().add("checkout-clear-button");
+        Label clearIcon = new Label("\uf2ed");
+        clearIcon.getStyleClass().add("checkout-button-icon");
+        clearButton.setGraphic(clearIcon);
+        clearButton.setOnAction(e -> {
+            cartItems.clear();
+            cartItemCount = 0;
+            updateCartBadge();
+            updateDialogContent(itemsList, totalItemsLabel, totalPriceLabel);
+        });
+
+        Button proceedButton = new Button("Passer à la caisse");
+        proceedButton.getStyleClass().add("checkout-proceed-button");
+        Label proceedIcon = new Label("\uf058");
+        proceedIcon.getStyleClass().add("checkout-button-icon");
+        proceedButton.setGraphic(proceedIcon);
+        proceedButton.setOnAction(e -> {
+            if (cartItems.isEmpty()) {
+                Alert alert = new Alert(Alert.AlertType.ERROR);
+                alert.setTitle("Erreur");
+                alert.setHeaderText(null);
+                alert.setContentText("Votre panier est vide. Veuillez ajouter des offres avant de passer à la caisse.");
+                alert.showAndWait();
+            } else {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/Commande.fxml"));
+                    Parent root = loader.load();
+
+                    CommandeController commandeController = loader.getController();
+                    commandeController.setCartItems(cartItems);
+
+                    Stage stage = new Stage();
+                    stage.setTitle("Commande");
+                    Scene scene = new Scene(root, 1233, 760);
+                    stage.setScene(scene);
+                    stage.initModality(Modality.APPLICATION_MODAL);
+                    stage.show();
+
+                    dialog.close();
+                } catch (IOException ex) {
+                    ex.printStackTrace();
+                    Alert alert = new Alert(Alert.AlertType.ERROR);
+                    alert.setTitle("Erreur");
+                    alert.setHeaderText(null);
+                    alert.setContentText("Erreur lors du chargement de la page de commande.");
+                    alert.showAndWait();
+                }
+            }
+        });
+
+        buttonBox.getChildren().addAll(clearButton, proceedButton);
+        content.getChildren().addAll(headerLabel, itemsScroll, totalItemsLabel, totalPriceLabel, buttonBox);
+        dialogPane.setContent(content);
+
+        updateDialogContent(itemsList, totalItemsLabel, totalPriceLabel);
+
+        ButtonType closeButtonType = new ButtonType("Fermer", ButtonBar.ButtonData.CANCEL_CLOSE);
+        dialogPane.getButtonTypes().add(closeButtonType);
+
+        dialog.setDialogPane(dialogPane);
+        dialog.showAndWait();
+    }
+
     private void updateDialogContent(VBox itemsList, Label totalItemsLabel, Label totalPriceLabel) {
-        // Clear current items
         itemsList.getChildren().clear();
 
-        // Add header row for cart items
         HBox headerRow = new HBox(10);
         headerRow.getStyleClass().add("checkout-item-header");
         headerRow.setAlignment(Pos.CENTER_LEFT);
@@ -284,7 +482,6 @@ public class ListeOffreController {
         headerRow.getChildren().addAll(headerTitle, headerQuantity, headerPrice, headerAction);
         itemsList.getChildren().add(headerRow);
 
-        // Update cart items
         if (cartItems.isEmpty()) {
             Label emptyLabel = new Label("Votre panier est vide.");
             emptyLabel.getStyleClass().add("checkout-empty-label");
@@ -314,10 +511,9 @@ public class ListeOffreController {
                 priceLabel.getStyleClass().add("checkout-item-price");
                 priceLabel.setPrefWidth(100);
 
-                // Decrease Button
                 Button decreaseButton = new Button();
                 decreaseButton.getStyleClass().add("checkout-decrease-button");
-                Label decreaseIcon = new Label("\uf068"); // FontAwesome minus icon
+                Label decreaseIcon = new Label("\uf068");
                 decreaseIcon.getStyleClass().add("checkout-button-icon");
                 decreaseButton.setGraphic(decreaseIcon);
                 decreaseButton.setOnAction(e -> {
@@ -329,7 +525,7 @@ public class ListeOffreController {
                     }
                     cartItemCount--;
                     updateCartBadge();
-                    updateDialogContent(itemsList, totalItemsLabel, totalPriceLabel); // Update content
+                    updateDialogContent(itemsList, totalItemsLabel, totalPriceLabel);
                 });
 
                 itemRow.getChildren().addAll(titleLabel, quantityLabel, priceLabel, decreaseButton);
@@ -338,10 +534,8 @@ public class ListeOffreController {
             }
         }
 
-        // Update total items
         totalItemsLabel.setText("Total des articles: " + cartItemCount);
 
-        // Update total price
         double totalPrice = 0.0;
         for (Map.Entry<Offre, Integer> entry : cartItems.entrySet()) {
             Offre offer = entry.getKey();
@@ -352,113 +546,12 @@ public class ListeOffreController {
         totalPriceLabel.setText("Prix total des offres: " + String.format("%.2f TND", totalPrice));
     }
 
-    private void showCheckoutDialog() {
-        Dialog<Void> dialog = new Dialog<>();
-        dialog.initModality(Modality.APPLICATION_MODAL);
-        dialog.setTitle("Votre Panier");
-
-        DialogPane dialogPane = new DialogPane();
-        dialogPane.getStyleClass().add("checkout-dynamic-dialog");
-
-        // Main content container
-        VBox content = new VBox(20);
-        content.setAlignment(Pos.CENTER);
-        content.setStyle("-fx-padding: 20;");
-
-        // Header
-        Label headerLabel = new Label("Résumé de votre panier");
-        headerLabel.getStyleClass().add("checkout-header");
-
-        // Cart Items List
-        ScrollPane itemsScroll = new ScrollPane();
-        itemsScroll.setFitToWidth(true);
-        itemsScroll.setPrefHeight(200);
-        itemsScroll.getStyleClass().add("checkout-items-scroll");
-
-        VBox itemsList = new VBox(5); // Reduced spacing between rows
-        itemsScroll.setContent(itemsList);
-
-        // Total Items Label
-        Label totalItemsLabel = new Label();
-        totalItemsLabel.getStyleClass().add("checkout-total-label");
-
-        // Total Price Label
-        Label totalPriceLabel = new Label();
-        totalPriceLabel.getStyleClass().add("checkout-total-price");
-
-        // Buttons
-        HBox buttonBox = new HBox(15);
-        buttonBox.setAlignment(Pos.CENTER);
-
-        Button clearButton = new Button("Vider le panier");
-        clearButton.getStyleClass().add("checkout-clear-button");
-        Label clearIcon = new Label("\uf2ed"); // FontAwesome trash icon
-        clearIcon.getStyleClass().add("checkout-button-icon");
-        clearButton.setGraphic(clearIcon);
-        clearButton.setOnAction(e -> {
-            cartItems.clear();
-            cartItemCount = 0;
-            updateCartBadge();
-            updateDialogContent(itemsList, totalItemsLabel, totalPriceLabel); // Update content
-        });
-
-        Button proceedButton = new Button("Passer à la caisse");
-        proceedButton.getStyleClass().add("checkout-proceed-button");
-        Label proceedIcon = new Label("\uf058"); // FontAwesome check-circle icon
-        proceedIcon.getStyleClass().add("checkout-button-icon");
-        proceedButton.setGraphic(proceedIcon);
-        proceedButton.setOnAction(e -> {
-            if (cartItems.isEmpty()) {
-                // Show error message if cart is empty
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Erreur");
-                alert.setHeaderText(null);
-                alert.setContentText("Votre panier est vide. Veuillez ajouter des offres avant de passer à la caisse.");
-                alert.showAndWait();
-            } else {
-                try {
-                    // Load the Commande.fxml
-                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/Commande.fxml"));
-                    Parent root = loader.load();
-
-                    // Get the CommandeController and pass the cart items
-                    CommandeController commandeController = loader.getController();
-                    commandeController.setCartItems(cartItems);
-
-                    // Create a new stage for the Commande page
-                    Stage stage = new Stage();
-                    stage.setTitle("Commande");
-                    stage.setScene(new Scene(root, 600, 400));
-                    stage.initModality(Modality.APPLICATION_MODAL);
-                    stage.show();
-
-                    // Close the checkout dialog
-                    dialog.close();
-                } catch (IOException ex) {
-                    ex.printStackTrace();
-                    Alert alert = new Alert(Alert.AlertType.ERROR);
-                    alert.setTitle("Erreur");
-                    alert.setHeaderText(null);
-                    alert.setContentText("Erreur lors du chargement de la page de commande.");
-                    alert.showAndWait();
-                }
-            }
-        });
-
-        buttonBox.getChildren().addAll(clearButton, proceedButton);
-
-        // Add all components to the content
-        content.getChildren().addAll(headerLabel, itemsScroll, totalItemsLabel, totalPriceLabel, buttonBox);
-        dialogPane.setContent(content);
-
-        // Initial content update
-        updateDialogContent(itemsList, totalItemsLabel, totalPriceLabel);
-
-        ButtonType closeButtonType = new ButtonType("Fermer", ButtonBar.ButtonData.CANCEL_CLOSE);
-        dialogPane.getButtonTypes().add(closeButtonType);
-
-        dialog.setDialogPane(dialogPane);
-        dialog.showAndWait();
+    private double getDiscountedPriceValue(Offre offer) {
+        if (offer.getPrix() >= 0 && offer.getRemise() >= 0) {
+            double discount = offer.getPrix() * (offer.getRemise() / 100.0);
+            return offer.getPrix() - discount;
+        }
+        return 0.0;
     }
 
     @FXML

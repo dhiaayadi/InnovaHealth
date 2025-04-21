@@ -13,6 +13,7 @@
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
+<?import javafx.scene.web.WebView?>
 
 <StackPane xmlns="http://javafx.com/javafx/17"
            xmlns:fx="http://javafx.com/fxml/1"
@@ -28,7 +29,7 @@
     </ImageView>
 
     <!-- Main Layout Container -->
-    <AnchorPane prefWidth="1233" prefHeight="760">
+    <AnchorPane prefWidth="1233" prefHeight="760" StackPane.alignment="CENTER">
         <!-- Top Contact Bar -->
         <HBox layoutY="0" prefHeight="30" prefWidth="1233" styleClass="top-bar">
             <children>
@@ -63,11 +64,26 @@
                         <Label text="Novena" styleClass="header-title" />
                     </children>
                 </HBox>
+                <!-- Navigation Links -->
+                <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                    <padding>
+                        <Insets right="50" />
+                    </padding>
+                    <children>
+                        <Button text="Home" styleClass="nav-button" />
+                        <Button text="About" styleClass="nav-button" />
+                        <Button text="Offres" styleClass="nav-button" style="-fx-background-color: #ef4444; -fx-text-fill: white;" />
+                        <Button text="Department" styleClass="nav-button" />
+                        <Button text="Doctors" styleClass="nav-button" />
+                        <Button text="Blog" styleClass="nav-button" />
+                        <Button text="Contact" styleClass="nav-button" />
+                    </children>
+                </HBox>
             </children>
         </HBox>
 
         <!-- Main Content Section -->
-        <VBox layoutX="100" layoutY="150" spacing="25" styleClass="content-container">
+        <VBox layoutX="50" layoutY="130" spacing="20" styleClass="content-container" prefWidth="1133">
             <children>
                 <!-- Tagline with Red Line -->
                 <HBox alignment="CENTER_LEFT" spacing="15" styleClass="tagline-container">
@@ -88,55 +104,57 @@
         </VBox>
 
         <!-- Form and Cart Display -->
-        <HBox layoutX="100" layoutY="250" prefWidth="1033" spacing="50">
-            <!-- Form for Commande Details -->
-            <VBox spacing="15" prefWidth="500">
+        <HBox layoutX="50" layoutY="230" prefWidth="1133" spacing="50" alignment="CENTER">
+            <!-- Form for Commande Details (Styled as a Card) -->
+            <VBox spacing="15" prefWidth="550" styleClass="offer-card">
                 <children>
+                    <Label text="Détails de la Commande" styleClass="offer-title" />
                     <HBox spacing="10">
                         <Label text="Nom:" styleClass="detail-label" prefWidth="120" />
-                        <TextField fx:id="nomField" prefWidth="350" styleClass="form-field" />
+                        <TextField fx:id="nomField" prefWidth="400" styleClass="form-field" />
                     </HBox>
                     <HBox spacing="10">
                         <Label text="Prénom:" styleClass="detail-label" prefWidth="120" />
-                        <TextField fx:id="prenomField" prefWidth="350" styleClass="form-field" />
+                        <TextField fx:id="prenomField" prefWidth="400" styleClass="form-field" />
                     </HBox>
                     <HBox spacing="10">
                         <Label text="Email:" styleClass="detail-label" prefWidth="120" />
-                        <TextField fx:id="emailField" prefWidth="350" styleClass="form-field" />
+                        <TextField fx:id="emailField" prefWidth="400" styleClass="form-field" />
                     </HBox>
                     <HBox spacing="10">
                         <Label text="Adresse:" styleClass="detail-label" prefWidth="120" />
-                        <TextField fx:id="adresseField" prefWidth="350" styleClass="form-field" />
-                    </HBox>
-                    <HBox spacing="10">
-                        <Label text="Latitude:" styleClass="detail-label" prefWidth="120" />
-                        <TextField fx:id="latitudeField" prefWidth="350" styleClass="form-field" />
-                    </HBox>
-                    <HBox spacing="10">
-                        <Label text="Longitude:" styleClass="detail-label" prefWidth="120" />
-                        <TextField fx:id="longitudeField" prefWidth="350" styleClass="form-field" />
+                        <TextField fx:id="adresseField" prefWidth="400" styleClass="form-field" />
                     </HBox>
                     <HBox spacing="10" alignment="TOP_LEFT">
                         <Label text="Remarques:" styleClass="detail-label" prefWidth="120" />
-                        <TextArea fx:id="remarquesArea" prefWidth="350" prefHeight="100" wrapText="true" styleClass="form-textarea" />
+                        <TextArea fx:id="remarquesArea" prefWidth="400" prefHeight="80" wrapText="true" styleClass="form-textarea" />
+                    </HBox>
+                    <HBox spacing="10">
+                        <Label text="Localisation:" styleClass="detail-label" prefWidth="120" />
+                        <WebView fx:id="mapView" prefWidth="400" prefHeight="200" />
                     </HBox>
                 </children>
             </VBox>
 
-            <!-- Cart Items Display -->
-            <ScrollPane fx:id="cartScrollPane" prefWidth="450" prefHeight="350" styleClass="scroll-pane">
-                <content>
-                    <VBox fx:id="cartItemsList" spacing="15" styleClass="offers-container" />
-                </content>
-            </ScrollPane>
+            <!-- Cart Items Display (Styled as a Card) -->
+            <VBox spacing="15" prefWidth="550" styleClass="offer-card">
+                <children>
+                    <Label text="Résumé du Panier" styleClass="offer-title" />
+                    <ScrollPane fx:id="cartScrollPane" prefWidth="500" prefHeight="300" styleClass="scroll-pane">
+                        <content>
+                            <VBox fx:id="cartItemsList" spacing="10" styleClass="offers-container" />
+                        </content>
+                    </ScrollPane>
+                </children>
+            </VBox>
         </HBox>
 
         <!-- Total and Confirm Button -->
-        <VBox layoutX="100" layoutY="620" spacing="15" prefWidth="1033">
+        <HBox layoutX="50" layoutY="680" prefWidth="1133" spacing="20" alignment="CENTER_RIGHT">
             <children>
                 <Label fx:id="totalLabel" text="Total: 0.00 TND" styleClass="checkout-total-price" />
                 <Button fx:id="confirmButton" text="Confirmer la Commande" styleClass="checkout-proceed-button" onAction="#handleConfirmOrder" prefWidth="300" />
             </children>
-        </VBox>
+        </HBox>
     </AnchorPane>
 </StackPane>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Interactive Map</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        #map { height: 200px; width: 100%; }
+    </style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+    // Initialize the map
+    var map = L.map('map').setView([36.8065, 10.1815], 13); // Default to Tunis, Tunisia
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    var marker;
+
+    // Function to fetch address from Nominatim
+    function getAddress(lat, lng) {
+        var url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`;
+        fetch(url, {
+            headers: {
+                'User-Agent': 'NovenaHealth/1.0'
+            }
+        })
+            .then(response => response.json())
+            .then(data => {
+                var address = data.display_name || 'Adresse inconnue';
+                // Send coordinates and address to JavaFX
+                window.alert('location:' + lat + ',' + lng + ',' + address);
+            })
+            .catch(error => {
+                window.alert('location:' + lat + ',' + lng + ',Erreur lors de la récupération de l\'adresse');
+            });
+    }
+
+    // Handle map click
+    map.on('click', function(e) {
+        var lat = e.latlng.lat;
+        var lng = e.latlng.lng;
+
+        // Remove previous marker if exists
+        if (marker) {
+            map.removeLayer(marker);
+        }
+
+        // Add new marker
+        marker = L.marker([lat, lng]).addTo(map);
+
+        // Get address for the clicked location
+        getAddress(lat, lng);
+    });
+</script>
+</body>
+</html>
