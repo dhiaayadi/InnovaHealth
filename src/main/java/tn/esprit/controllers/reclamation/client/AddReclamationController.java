@@ -27,7 +27,7 @@ public class AddReclamationController {
     @FXML private Button saveBtn;
     @FXML private Button cancelBtn;
     private File selectedImageFile;
-    private final String USER_EMAIL = "chourabiaziz007@gmail.com" ;
+    private final String USER_EMAIL = "yasminetebib4@gmail.com" ;
     private final ReclamationService reclamationService = new ReclamationService();
 
     @FXML
@@ -101,7 +101,7 @@ public class AddReclamationController {
 
         String clientEmail = USER_EMAIL; // Remplacez par l'email réel du client
 
-         boolean emailSent = EmailSender.sendReclamationConfirmation(
+        boolean emailSent = EmailSender.sendReclamationConfirmation(
                 clientEmail,
                 clientName,
                 reclamationType,
