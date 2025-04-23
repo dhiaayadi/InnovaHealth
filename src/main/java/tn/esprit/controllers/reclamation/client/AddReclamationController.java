@@ -6,6 +6,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import tn.esprit.entities.Reclamation;
 import tn.esprit.services.ReclamationService;
+import tn.esprit.utils.EmailSender;
 
 import java.io.File;
 import java.io.IOException;
@@ -26,7 +27,7 @@ public class AddReclamationController {
     @FXML private Button saveBtn;
     @FXML private Button cancelBtn;
     private File selectedImageFile;
-
+    private final String USER_EMAIL = "chourabiaziz007@gmail.com" ;
     private final ReclamationService reclamationService = new ReclamationService();
 
     @FXML
@@ -87,6 +88,7 @@ public class AddReclamationController {
 
             // Sauvegarde dans la base de données
             reclamationService.create(reclamation);
+            sendReclamationConfirmationEmail(name, reclamation.getType(), commentaire);
 
             // Fermeture de la fenêtre
             ((Stage) saveBtn.getScene().getWindow()).close();
@@ -94,6 +96,25 @@ public class AddReclamationController {
             showAlert("Erreur", "image ne peut pas etre null : " + e.getMessage(), Alert.AlertType.ERROR);
         }
     }
+
+    private void sendReclamationConfirmationEmail(String clientName, String reclamationType, String reclamationDetails) {
+
+        String clientEmail = USER_EMAIL; // Remplacez par l'email réel du client
+
+         boolean emailSent = EmailSender.sendReclamationConfirmation(
+                clientEmail,
+                clientName,
+                reclamationType,
+                reclamationDetails
+        );
+
+        if (!emailSent) {
+            System.err.println("Failed to send reclamation confirmation email");
+
+        }
+    }
+
+
 
     private String saveImageFile(File imageFile) {
         try {

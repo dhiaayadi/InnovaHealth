@@ -10,10 +10,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.sql.*;
+import java.sql.Date;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class DossierMedicaleService {
     private Connection connection = MyDataBase.getInstance().getCnx();
@@ -49,6 +48,32 @@ public class DossierMedicaleService {
         return rapport;
     }
 
+    public Map<String, Long> getBloodGroupStatistics() {
+        Map<String, Long> stats = new LinkedHashMap<>();
+
+        // Initialiser tous les groupes sanguins possibles
+        String[] bloodGroups = {"A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"};
+        for (String group : bloodGroups) {
+            stats.put(group, 0L);
+        }
+
+        // Compter les dossiers par groupe sanguin
+        String query = "SELECT groupe_sanguin, COUNT(*) FROM dossier_medicale GROUP BY groupe_sanguin";
+        try (
+             Statement stmt = connection.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+
+            while (rs.next()) {
+                String group = rs.getString(1);
+                long count = rs.getLong(2);
+                stats.put(group, count);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return stats;
+    }
     // CRUD pour DossierMedicale
     public void add(DossierMedicale dossier) {
         String query = "INSERT INTO dossier_medicale (datecreation, groupe_sanguin, image, allergies, " +

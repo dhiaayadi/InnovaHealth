@@ -1,5 +1,6 @@
 C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\controllers\DossierMedicale\ShowDossierMedicaleController.java
 C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\controllers\DossierMedicale\EditDossierMedicaleController.java
+C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\utils\DossierMedicalPDFGenerator.java
 C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\controllers\reclamation\EditReclamationController.java
 C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\services\ReponseService.java
 C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\entities\RapportMedicale.java
@@ -10,6 +11,7 @@ C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\utils\Navigatio
 C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\entities\Reclamation.java
 C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\entities\DossierMedicale.java
 C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\services\RapportMedicaleService.java
+C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\utils\EmailSender.java
 C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\A.java
 C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\entities\Reponse.java
 C:\Users\Admin\Desktop\yassmine\yassmine\src\main\java\tn\esprit\controllers\DossierMedicale\AddDossierMedicaleController.java

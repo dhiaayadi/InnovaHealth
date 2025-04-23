@@ -4,6 +4,9 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import tn.esprit.entities.DossierMedicale;
@@ -30,6 +33,7 @@ public class AddDossierMedicaleController {
     @FXML private TextArea notesField;
     @FXML private Button saveBtn;
     @FXML private Button cancelBtn;
+    @FXML private VBox errorContainer;
 
     private File selectedImageFile;
     private final DossierMedicaleService dossierService = new DossierMedicaleService();
@@ -72,54 +76,66 @@ public class AddDossierMedicaleController {
     }
 
     private void handleSave() {
+        boolean isValid = true;
+        clearAllErrors();
+
+        // Validate date
+        if (dateField.getValue() == null) {
+            showError("La date de création est obligatoire");
+            isValid = false;
+        }
+
+        // Validate blood group
+        if (bloodGroupField.getValue() == null || bloodGroupField.getValue().isEmpty()) {
+            showError("Le groupe sanguin est obligatoire");
+            isValid = false;
+        }
+
+        // Validate allergies
+        if (allergiesField.getText() == null || allergiesField.getText().trim().isEmpty()) {
+            showError("Le champ allergies est obligatoire");
+            isValid = false;
+        }
+
+        // Validate antecedents
+        if (antecedentsField.getText() == null || antecedentsField.getText().trim().isEmpty()) {
+            showError("Le champ antécédents médicaux est obligatoire");
+            isValid = false;
+        }
+
+        // Validate traitements
+        if (traitementsField.getText() == null || traitementsField.getText().trim().isEmpty()) {
+            showError("Le champ traitements actuels est obligatoire");
+            isValid = false;
+        }
+
+        // Validate notes
+        if (notesField.getText() == null || notesField.getText().trim().isEmpty()) {
+            showError("Le champ notes est obligatoire");
+            isValid = false;
+        }
+
+        if (!isValid) {
+            return;
+        }
+
         try {
-            // Vérification des champs obligatoires
-            if (dateField.getValue() == null) {
-                showAlert("Erreur", "La date de création est obligatoire", Alert.AlertType.ERROR);
-                return;
-            }
-
-            if (bloodGroupField.getValue() == null || bloodGroupField.getValue().isEmpty()) {
-                showAlert("Erreur", "Le groupe sanguin est obligatoire", Alert.AlertType.ERROR);
-                return;
-            }
-
-            if (allergiesField.getText() == null || allergiesField.getText().trim().isEmpty()) {
-                showAlert("Erreur", "Le champ allergies est obligatoire", Alert.AlertType.ERROR);
-                return;
-            }
-
-            if (antecedentsField.getText() == null || antecedentsField.getText().trim().isEmpty()) {
-                showAlert("Erreur", "Le champ antécédents médicaux est obligatoire", Alert.AlertType.ERROR);
-                return;
-            }
-
-            if (traitementsField.getText() == null || traitementsField.getText().trim().isEmpty()) {
-                showAlert("Erreur", "Le champ traitements actuels est obligatoire", Alert.AlertType.ERROR);
-                return;
-            }
-
-            if (notesField.getText() == null || notesField.getText().trim().isEmpty()) {
-                showAlert("Erreur", "Le champ notes est obligatoire", Alert.AlertType.ERROR);
-                return;
-            }
-
-            // Gestion de l'image
+            // Handle image upload
             String savedImageName = null;
             if (selectedImageFile != null) {
                 try {
                     savedImageName = saveUploadedImage(selectedImageFile);
                 } catch (IOException e) {
-                    showAlert("Erreur", "Échec de l'enregistrement de l'image: " + e.getMessage(), Alert.AlertType.ERROR);
+                    showError("Échec de l'enregistrement de l'image");
                     return;
                 }
             }
 
-            // Création et sauvegarde du dossier
+            // Create and save medical record
             DossierMedicale dossier = new DossierMedicale();
             dossier.setDatecreation(dateField.getValue());
             dossier.setGroupe_sanguin(bloodGroupField.getValue());
-            dossier.setImage(savedImageName); // Peut être null si aucune image
+            dossier.setImage(savedImageName);
             dossier.setAllergies(allergiesField.getText().trim());
             dossier.setAntecedents_medecaux(antecedentsField.getText().trim());
             dossier.setTraitements_actuels(traitementsField.getText().trim());
@@ -127,13 +143,16 @@ public class AddDossierMedicaleController {
 
             dossierService.add(dossier);
 
-            showAlert("Succès", "Dossier médical créé avec succès", Alert.AlertType.INFORMATION);
+            // Show success message
+            showSuccess("Dossier médical créé avec succès");
             closeWindow();
         } catch (Exception e) {
-            showAlert("Erreur", "Erreur lors de la création du dossier: " + e.getMessage(), Alert.AlertType.ERROR);
+            showError("Erreur lors de la création du dossier");
             e.printStackTrace();
         }
     }
+
+
 
     private String saveUploadedImage(File imageFile) throws IOException {
         // Create upload directory if it doesn't exist
@@ -167,5 +186,31 @@ public class AddDossierMedicaleController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    private void showError(String message) {
+        Text errorText = new Text(message);
+        errorText.setFill(Color.RED);
+        errorText.setStyle("-fx-font-size: 14; -fx-font-weight: bold;");
+        errorContainer.getChildren().add(errorText);
+        errorContainer.setStyle("-fx-padding: 10; -fx-background-color: #ffeeee; -fx-border-color: #ffcccc; -fx-border-width: 1; -fx-border-radius: 5;");
+    }
+
+    private void showSuccess(String message) {
+        Text successText = new Text(message);
+        successText.setFill(Color.GREEN);
+        successText.setStyle("-fx-font-size: 14; -fx-font-weight: bold;");
+
+        errorContainer.getChildren().add(successText);
+        errorContainer.setStyle("-fx-padding: 10; -fx-background-color: #eeffee; -fx-border-color: #ccffcc; -fx-border-width: 1; -fx-border-radius: 5;");
+    }
+
+    private void clearAllErrors() {
+        errorContainer.getChildren().clear();
+        errorContainer.setStyle("");
+    }
+
+    private void clearError(String fieldName) {
+        // Implement if you want field-specific error clearing
     }
 }

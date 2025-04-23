@@ -1,7 +1,13 @@
 package tn.esprit.controllers.DossierMedicale;
 
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.EncodeHintType;
+import com.google.zxing.MultiFormatWriter;
+import com.google.zxing.client.j2se.MatrixToImageWriter;
+import com.google.zxing.common.BitMatrix;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.*;
@@ -21,11 +27,13 @@ import javafx.stage.Stage;
 import tn.esprit.entities.DossierMedicale;
 import tn.esprit.entities.RapportMedicale;
 import tn.esprit.services.RapportMedicaleService;
+import tn.esprit.utils.DossierMedicalPDFGenerator;
 
 import java.awt.*;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -33,15 +41,58 @@ import java.nio.file.StandardCopyOption;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.*;
 import java.util.List;
-import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 
-public class ShowDossierMedicaleController {
+public class ShowDossierMedicaleController implements Initializable {
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        downloadDossierBtn.setOnAction(e -> downloadDossierMedical());
+
+    }
+    private void downloadDossierMedical() {
+        try {
+            // Générer le PDF
+            File pdfFile = DossierMedicalPDFGenerator.generateDossierMedicalPDF(dossier);
+
+            // Demander où sauvegarder
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Enregistrer le dossier médical");
+            fileChooser.setInitialFileName("dossier_medical_" + dossier.getId() + ".pdf");
+            fileChooser.getExtensionFilters().add(
+                    new FileChooser.ExtensionFilter("Fichiers PDF", "*.pdf"));
+
+            File destination = fileChooser.showSaveDialog(downloadDossierBtn.getScene().getWindow());
+
+            if (destination != null) {
+                // Copier le fichier temporaire vers la destination choisie
+                Files.copy(pdfFile.toPath(), destination.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                alert.setTitle("Téléchargement réussi");
+                alert.setHeaderText(null);
+                alert.setContentText("Le dossier médical a été sauvegardé avec succès.");
+                alert.showAndWait();
+            }
+
+            // Supprimer le fichier temporaire
+            pdfFile.delete();
+        } catch (Exception e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Erreur");
+            alert.setHeaderText("Erreur lors de la génération du PDF");
+            alert.setContentText("Une erreur est survenue : " + e.getMessage());
+            alert.showAndWait();
+            e.printStackTrace();
+        }
+    }
     private static final String IMAGES_DIR = "/images/";
     private static final String DEFAULT_IMAGE = IMAGES_DIR + "default-patient.png";
 
     // FXML Injections
+    @FXML private Button downloadDossierBtn;
+
     @FXML private Label dossierIdLabel;
     @FXML private Label dateLabel;
     @FXML private Label bloodLabel;
@@ -54,6 +105,7 @@ public class ShowDossierMedicaleController {
     @FXML private Label noRapportsLabel;
     @FXML private Button addRapportBtn;
     @FXML private VBox imageContainer;
+    @FXML private ImageView imageview;
 
     // Data
     private DossierMedicale dossier;
@@ -67,7 +119,53 @@ public class ShowDossierMedicaleController {
         this.dossier = dossier;
         loadDossierData();
         loadRapports();
+        setqrcode(imageview);
     }
+
+
+
+
+    public void setqrcode(ImageView qrCodeImageView){
+        qrCodeImageView.setFitWidth(100);
+        qrCodeImageView.setFitHeight(100);
+        try {
+            String qrData = "Groupe sanguin: " + dossier.getGroupe_sanguin() + "\n" +
+                    "Note: " + dossier.getNotes() + "\n" +
+                    "Date cretion : " + dossier.getDatecreation() + "\n" ;
+
+            File qrCodeFile = generateQRCodeImage(qrData);
+            Image qrImage = new Image(qrCodeFile.toURI().toString());
+            qrCodeImageView.setImage(qrImage);
+
+            // Add hover effect
+            qrCodeImageView.setOnMouseEntered(e -> qrCodeImageView.setStyle("-fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 10, 0, 0, 0);"));
+            qrCodeImageView.setOnMouseExited(e -> qrCodeImageView.setStyle(""));
+
+            qrCodeFile.delete(); // Clean up temporary file
+        } catch (Exception e) {
+            System.err.println("Error generating QR code: " + e.getMessage());
+            qrCodeImageView.setImage(null);
+        }
+
+    }
+
+
+    private File generateQRCodeImage(String text) throws Exception {
+        String filePath = System.getProperty("java.io.tmpdir") + "/formation-qr-" + System.currentTimeMillis() + ".png";
+        int width = 300;
+        int height = 300;
+        String fileType = "png";
+
+        Map<EncodeHintType, Object> hints = new HashMap<>();
+        hints.put(EncodeHintType.MARGIN, 2);
+
+        BitMatrix bitMatrix = new MultiFormatWriter().encode(text, BarcodeFormat.QR_CODE, width, height, hints);
+        File qrFile = new File(filePath);
+        MatrixToImageWriter.writeToPath(bitMatrix, fileType, qrFile.toPath());
+
+        return qrFile;
+    }
+
 
 
     private void setTextAreaContent(TextArea area, String content, String defaultText) {
