@@ -548,3 +548,103 @@
     -fx-text-fill: #1e3a8a;
     -fx-background-color: #f3f4f6;
 }
+/* Recommendations Section */
+.recommendations-container {
+    -fx-padding: 20;
+    -fx-background-color: transparent;
+}
+
+.recommendations-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e3a8a;
+}
+
+.recommendations-grid {
+    -fx-padding: 10;
+}
+
+/* ScrollPane for Recommendations */
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: none;
+}
+
+/* Ensure offer cards are styled consistently */
+.offer-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 0);
+    -fx-padding: 15;
+    -fx-alignment: center;
+}
+.recommended-card {
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 2px;
+    -fx-border-radius: 5px;
+}
+
+.recommendation-badge {
+    -fx-background-color: #3b82f6;
+    -fx-background-radius: 10px;
+    -fx-text-fill: white;
+    -fx-padding: 2px 6px;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+#adresseField {
+    -fx-font-size: 14px;
+    -fx-padding: 5px;
+}
+/* Dans votre fichier CSS */
+.cart-header {
+    -fx-background-color: #f0f0f0;
+    -fx-padding: 10px;
+    -fx-font-weight: bold;
+}
+
+.cart-item {
+    -fx-padding: 10px;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.offer-title {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.offer-desc {
+    -fx-text-fill: #666;
+    -fx-font-size: 12px;
+}
+
+.quantity-label {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.price-label {
+    -fx-text-fill: #333;
+    -fx-font-size: 14px;
+}
+
+.total-price-label {
+    -fx-font-weight: bold;
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 14px;
+}
+
+.cart-footer {
+    -fx-background-color: #f8f8f8;
+    -fx-padding: 10px;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+}
+
+/* Other existing styles remain unchanged */

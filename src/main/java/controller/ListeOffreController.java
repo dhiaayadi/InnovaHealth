@@ -1,7 +1,10 @@
 package controller;
 
 import entite.Offre;
+import javafx.geometry.HPos;
+import javafx.scene.Node;
 import service.OffreService;
+import service.RecommendationService;
 import javafx.animation.*;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,12 +20,11 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import java.io.File;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
+import java.util.stream.Collectors;
 
 public class ListeOffreController {
 
-    // Constantes de style
     private static final String PRIMARY_COLOR = "#1e3a8a";
     private static final String SECONDARY_COLOR = "#ef4444";
     private static final String TEXT_COLOR = "#4b5563";
@@ -32,6 +34,7 @@ public class ListeOffreController {
     private static final int OFFERS_PER_ROW = 3;
     private static final Duration CARD_ANIMATION_DELAY = Duration.millis(100);
     private static final Duration CARD_ANIMATION_DURATION = Duration.millis(300);
+    private final Set<Integer> recommendedOfferIds = new HashSet<>();
 
     @FXML private ScrollPane scrollPane;
     @FXML private GridPane offersGrid;
@@ -45,9 +48,11 @@ public class ListeOffreController {
     @FXML private Button logoutButton;
 
     private final OffreService offreService = new OffreService();
+    private final RecommendationService recommendationService = new RecommendationService();
     private int cartItemCount = 0;
     private final Map<Offre, Integer> cartItems = new HashMap<>();
     private Timeline badgeAnimation;
+    private int currentUserId = 1;
 
     @FXML
     public void initialize() {
@@ -79,7 +84,7 @@ public class ListeOffreController {
 
     private void configureStyles() {
         navBar.getStyleClass().add("nav-bar-container");
-        for (javafx.scene.Node node : navBar.getChildren()) {
+        for (Node node : navBar.getChildren()) {
             if (node instanceof Button && !node.equals(userButton)) {
                 Button btn = (Button) node;
                 btn.getStyleClass().add("nav-button");
@@ -128,16 +133,64 @@ public class ListeOffreController {
 
         PauseTransition delay = new PauseTransition(Duration.seconds(0.5));
         delay.setOnFinished(event -> {
-            java.util.List<Offre> allOffers = offreService.readAllWithSponsor();
-            offersGrid.getChildren().clear();
+            try {
+                // Vérifier d'abord si le service est disponible
+                String healthStatus = recommendationService.checkHealth();
+                boolean useRecommendations = "Service healthy".equals(healthStatus);
 
-            if (allOffers == null || allOffers.isEmpty()) {
-                showNoOffersMessage();
-            } else {
-                displayOffersInGrid(allOffers);
+                List<Offre> allOffers = offreService.readAllWithSponsor();
+
+                // Trier les offres par prix remisé (du moins cher au plus cher)
+                List<Offre> sortedOffers = allOffers.stream()
+                        .sorted(Comparator.comparingDouble(this::getDiscountedPriceValue))
+                        .collect(Collectors.toList());
+
+                // Marquer les 9 premières offres (meilleurs prix) comme recommandées
+                List<Offre> recommendedOffers = sortedOffers.stream()
+                        .limit(9)
+                        .peek(offre -> recommendedOfferIds.add(offre.getId()))
+                        .collect(Collectors.toList());
+
+                // Les autres offres
+                List<Offre> otherOffers = sortedOffers.stream()
+                        .skip(9)
+                        .collect(Collectors.toList());
+
+                // Combiner les listes (recommandés d'abord)
+                List<Offre> offersToDisplay = new ArrayList<>();
+                offersToDisplay.addAll(recommendedOffers);
+                offersToDisplay.addAll(otherOffers);
+
+                offersGrid.getChildren().clear();
+
+                if (offersToDisplay.isEmpty()) {
+                    showNoOffersMessage();
+                } else {
+                    displayOffersInGrid(offersToDisplay);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+                // Fallback aux offres normales
+                List<Offre> allOffers = offreService.readAllWithSponsor();
+                offersGrid.getChildren().clear();
+                recommendedOfferIds.clear();
+
+                if (allOffers == null || allOffers.isEmpty()) {
+                    showNoOffersMessage();
+                } else {
+                    displayOffersInGrid(allOffers);
+                }
             }
         });
         delay.play();
+    }
+
+    private double getDiscountedPriceValue(Offre offer) {
+        if (offer.getPrix() >= 0 && offer.getRemise() >= 0) {
+            double discount = offer.getPrix() * (offer.getRemise() / 100.0);
+            return offer.getPrix() - discount;
+        }
+        return offer.getPrix() >= 0 ? offer.getPrix() : Double.MAX_VALUE;
     }
 
     private void showNoOffersMessage() {
@@ -152,14 +205,14 @@ public class ListeOffreController {
         ft.play();
     }
 
-    private void displayOffersInGrid(java.util.List<Offre> offers) {
+    private void displayOffersInGrid(List<Offre> offers) {
         int row = 0;
         int col = 0;
         int delayIndex = 0;
 
         for (Offre offer : offers) {
             VBox card = createOfferCard(offer);
-            GridPane.setHalignment(card, javafx.geometry.HPos.CENTER);
+            GridPane.setHalignment(card, HPos.CENTER);
 
             FadeTransition ft = new FadeTransition(CARD_ANIMATION_DURATION, card);
             ft.setFromValue(0);
@@ -191,6 +244,13 @@ public class ListeOffreController {
         card.setPrefWidth(CARD_WIDTH);
         card.setMaxWidth(CARD_WIDTH);
         card.setOpacity(0);
+
+        if (recommendedOfferIds.contains(offer.getId())) {
+            Label recommendedLabel = new Label("MEILLEUR PRIX");
+            recommendedLabel.setStyle("-fx-background-color: #10b981; -fx-text-fill: white; "
+                    + "-fx-font-weight: bold; -fx-padding: 2 5; -fx-background-radius: 3;");
+            card.getChildren().add(recommendedLabel);
+        }
 
         ImageView offerImage = createImageView(offer);
         Label titleLabel = createTitleLabel(offer);
@@ -297,28 +357,20 @@ public class ListeOffreController {
         Button button = new Button();
         button.getStyleClass().add("details-button");
         button.setOnAction(e -> {
-            cartItemCount++;
-            cartItems.put(offer, cartItems.getOrDefault(offer, 0) + 1);
-            updateCartBadge();
+            try {
+                recommendationService.logInteraction(currentUserId, offer.getId(), "add_to_cart");
 
-            Label confirmation = new Label("✓ Ajouté");
-            confirmation.getStyleClass().add("confirmation-label");
-            confirmation.setTranslateY(-20);
+                cartItemCount++;
+                cartItems.put(offer, cartItems.getOrDefault(offer, 0) + 1);
+                updateCartBadge();
 
-            VBox card = (VBox) button.getParent();
-            card.getChildren().add(confirmation);
-
-            FadeTransition ft = new FadeTransition(Duration.millis(1000), confirmation);
-            ft.setFromValue(1);
-            ft.setToValue(0);
-
-            TranslateTransition tt = new TranslateTransition(Duration.millis(1000), confirmation);
-            tt.setFromY(-20);
-            tt.setToY(-40);
-
-            ParallelTransition pt = new ParallelTransition(ft, tt);
-            pt.setOnFinished(event -> card.getChildren().remove(confirmation));
-            pt.play();
+                showAddToCartConfirmation(button);
+            } catch (Exception ex) {
+                cartItemCount++;
+                cartItems.put(offer, cartItems.getOrDefault(offer, 0) + 1);
+                updateCartBadge();
+                showAddToCartConfirmation(button);
+            }
         });
 
         Label plusIcon = new Label("+");
@@ -326,6 +378,27 @@ public class ListeOffreController {
         button.setGraphic(plusIcon);
 
         return button;
+    }
+
+    private void showAddToCartConfirmation(Button button) {
+        Label confirmation = new Label("✓ Ajouté");
+        confirmation.getStyleClass().add("confirmation-label");
+        confirmation.setTranslateY(-20);
+
+        VBox card = (VBox) button.getParent();
+        card.getChildren().add(confirmation);
+
+        FadeTransition ft = new FadeTransition(Duration.millis(1000), confirmation);
+        ft.setFromValue(1);
+        ft.setToValue(0);
+
+        TranslateTransition tt = new TranslateTransition(Duration.millis(1000), confirmation);
+        tt.setFromY(-20);
+        tt.setToY(-40);
+
+        ParallelTransition pt = new ParallelTransition(ft, tt);
+        pt.setOnFinished(event -> card.getChildren().remove(confirmation));
+        pt.play();
     }
 
     private void updateCartBadge() {
@@ -352,7 +425,7 @@ public class ListeOffreController {
 
     @FXML
     private void handleCartButtonAction() {
-        System.out.println("Panier cliqué");
+        showCheckoutDialog();
     }
 
     @FXML
@@ -394,9 +467,6 @@ public class ListeOffreController {
 
         Button clearButton = new Button("Vider le panier");
         clearButton.getStyleClass().add("checkout-clear-button");
-        Label clearIcon = new Label("\uf2ed");
-        clearIcon.getStyleClass().add("checkout-button-icon");
-        clearButton.setGraphic(clearIcon);
         clearButton.setOnAction(e -> {
             cartItems.clear();
             cartItemCount = 0;
@@ -406,39 +476,36 @@ public class ListeOffreController {
 
         Button proceedButton = new Button("Passer à la caisse");
         proceedButton.getStyleClass().add("checkout-proceed-button");
-        Label proceedIcon = new Label("\uf058");
-        proceedIcon.getStyleClass().add("checkout-button-icon");
-        proceedButton.setGraphic(proceedIcon);
         proceedButton.setOnAction(e -> {
             if (cartItems.isEmpty()) {
-                Alert alert = new Alert(Alert.AlertType.ERROR);
-                alert.setTitle("Erreur");
-                alert.setHeaderText(null);
-                alert.setContentText("Votre panier est vide. Veuillez ajouter des offres avant de passer à la caisse.");
-                alert.showAndWait();
+                showAlert("Erreur", "Votre panier est vide. Veuillez ajouter des offres avant de passer à la caisse.");
             } else {
                 try {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/Commande.fxml"));
                     Parent root = loader.load();
 
                     CommandeController commandeController = loader.getController();
-                    commandeController.setCartItems(cartItems);
+                    commandeController.setCartItems(new HashMap<>(cartItems));
 
                     Stage stage = new Stage();
                     stage.setTitle("Commande");
                     Scene scene = new Scene(root, 1233, 760);
                     stage.setScene(scene);
                     stage.initModality(Modality.APPLICATION_MODAL);
-                    stage.show();
 
+                    // Lorsque la fenêtre de commande se ferme, vider le panier et mettre à jour le badge
+                    stage.setOnHidden(event -> {
+                        cartItems.clear();
+                        cartItemCount = 0;
+                        updateCartBadge();
+                        dialog.close();
+                    });
+
+                    stage.show();
                     dialog.close();
                 } catch (IOException ex) {
                     ex.printStackTrace();
-                    Alert alert = new Alert(Alert.AlertType.ERROR);
-                    alert.setTitle("Erreur");
-                    alert.setHeaderText(null);
-                    alert.setContentText("Erreur lors du chargement de la page de commande.");
-                    alert.showAndWait();
+                    showAlert("Erreur", "Erreur lors du chargement de la page de commande.");
                 }
             }
         });
@@ -455,6 +522,7 @@ public class ListeOffreController {
         dialog.setDialogPane(dialogPane);
         dialog.showAndWait();
     }
+
 
     private void updateDialogContent(VBox itemsList, Label totalItemsLabel, Label totalPriceLabel) {
         itemsList.getChildren().clear();
@@ -511,11 +579,8 @@ public class ListeOffreController {
                 priceLabel.getStyleClass().add("checkout-item-price");
                 priceLabel.setPrefWidth(100);
 
-                Button decreaseButton = new Button();
+                Button decreaseButton = new Button("-");
                 decreaseButton.getStyleClass().add("checkout-decrease-button");
-                Label decreaseIcon = new Label("\uf068");
-                decreaseIcon.getStyleClass().add("checkout-button-icon");
-                decreaseButton.setGraphic(decreaseIcon);
                 decreaseButton.setOnAction(e -> {
                     int currentQuantity = cartItems.get(offer);
                     if (currentQuantity > 1) {
@@ -546,12 +611,12 @@ public class ListeOffreController {
         totalPriceLabel.setText("Prix total des offres: " + String.format("%.2f TND", totalPrice));
     }
 
-    private double getDiscountedPriceValue(Offre offer) {
-        if (offer.getPrix() >= 0 && offer.getRemise() >= 0) {
-            double discount = offer.getPrix() * (offer.getRemise() / 100.0);
-            return offer.getPrix() - discount;
-        }
-        return 0.0;
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
     @FXML

@@ -12,6 +12,8 @@ import java.io.IOException;
 public class homeFrontController {
 
     @FXML private Button offresButton;
+    @FXML private Button rendezVousButton;
+    @FXML private Button gestionSuiviButton;
     @FXML private Button userButton;
     @FXML private VBox userMenu;
     @FXML private Button editProfileButton;
@@ -24,7 +26,19 @@ public class homeFrontController {
 
     @FXML
     private void handleOffresButtonAction() {
-        loadView("/ListOffres.fxml"); // Corrected file name
+        loadView("/ListOffres.fxml");
+    }
+
+    @FXML
+    private void handleRendezVousButtonAction() {
+        System.out.println("Rendez_Vous cliqué");
+        // loadView("/RendezVous.fxml");
+    }
+
+    @FXML
+    private void handleGestionSuiviButtonAction() {
+        System.out.println("Gestion de suivi cliqué");
+        // loadView("/GestionSuivi.fxml");
     }
 
     @FXML

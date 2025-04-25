@@ -68,9 +68,9 @@
                     </padding>
                     <children>
                         <Button text="Home" styleClass="nav-button" />
-                        <Button text="About" styleClass="nav-button" />
+                        <Button text="Rendez_Vous" styleClass="nav-button" />
                         <Button fx:id="offresButton" text="Offres" styleClass="nav-button" onAction="#handleOffresButtonAction" />
-                        <Button text="Department" styleClass="nav-button" />
+                        <Button text="suivi" styleClass="nav-button" />
                         <Button text="Doctors" styleClass="nav-button" />
                         <Button text="Blog" styleClass="nav-button" />
                         <Button text="Contact" styleClass="nav-button" />

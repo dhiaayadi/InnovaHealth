@@ -66,6 +66,8 @@
                                     stylesheets="@style.css" text="  Offres" onAction="#afficherOffres"/>
                             <Button fx:id="sponsorsBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
                                     stylesheets="@style.css" text="  Sponsors" onAction="#afficherSponsors"/>
+                            <Button fx:id="commandesBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    stylesheets="@style.css" text="  Commandes" onAction="#afficherCommandes"/>
                         </children>
                     </VBox>
 

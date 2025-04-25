@@ -3,6 +3,7 @@ package controller;
 import entite.Offre;
 import entite.Sponsor;
 import javafx.animation.FadeTransition;
+import javafx.application.Platform;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -25,11 +26,16 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import service.OffreService;
 import service.SponsorService;
+import utils.ArduinoManager;
 
 import java.io.File;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.Optional;
+import java.util.Timer;
+import java.util.TimerTask;
 import java.util.regex.Pattern;
 
 public class OffreController {
@@ -63,10 +69,11 @@ public class OffreController {
     @FXML private Button homeBtn;
     @FXML private Button offresBtn;
     @FXML private Button sponsorsBtn;
+    @FXML private Button Commandes;
 
     private final OffreService offreService = new OffreService();
     private final SponsorService sponsorService = new SponsorService();
-    private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+    private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private Stage primaryStage;
     private boolean navVisible = true;
     private ObservableList<Offre> offresList;
@@ -89,6 +96,9 @@ public class OffreController {
         this.primaryStage = primaryStage;
     }
 
+    private final ArduinoManager arduinoManager = new ArduinoManager();
+    private Timer expirationCheckTimer;
+
     @FXML
     public void initialize() {
         chargerSponsors();
@@ -103,6 +113,56 @@ public class OffreController {
 
         // Setup real-time validation listeners
         setupValidation();
+        initExpirationCheck();
+    }
+
+    private void initExpirationCheck() {
+        // Vérifier toutes les 30 minutes
+        expirationCheckTimer = new Timer();
+        expirationCheckTimer.scheduleAtFixedRate(new TimerTask() {
+            @Override
+            public void run() {
+                checkExpiredOffers();
+            }
+        }, 0, 30 * 60 * 1000); // 30 minutes
+
+        // Vérifier aussi au démarrage
+        checkExpiredOffers();
+    }
+
+    private void checkExpiredOffers() {
+        Platform.runLater(() -> {
+            LocalDateTime now = LocalDateTime.now();
+            boolean hasExpiredOffers = false;
+
+            for (Offre offre : offresList) {
+                try {
+                    LocalDateTime dateFin = LocalDateTime.parse(offre.getDateFin(), dateFormatter);
+                    if (dateFin.isBefore(now) && offre.isActive()) {
+                        hasExpiredOffers = true;
+                        offre.setActive(false);
+                        offreService.update(offre);
+
+                        // Afficher alerte dans l'application
+                        afficherAlerteExpiree(offre);
+                    }
+                } catch (Exception e) {
+                    System.err.println("Erreur vérification offre " + offre.getId() + ": " + e.getMessage());
+                }
+            }
+
+            if (hasExpiredOffers && arduinoManager.isConnected()) {
+                arduinoManager.sendAlert();
+            }
+        });
+    }
+
+    private void afficherAlerteExpiree(Offre offre) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setTitle("Offre expirée");
+        alert.setHeaderText(null);
+        alert.setContentText("L'offre \"" + offre.getTitre() + "\" a expiré le " + offre.getDateFin());
+        alert.show();
     }
 
     private void setupValidation() {
@@ -339,9 +399,41 @@ public class OffreController {
 
         TableColumn<Offre, String> dateDebutCol = new TableColumn<>("Date Début");
         dateDebutCol.setCellValueFactory(new PropertyValueFactory<>("dateDebut"));
+        dateDebutCol.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    try {
+                        LocalDateTime dateTime = LocalDateTime.parse(item, dateFormatter);
+                        setText(dateTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+                    } catch (Exception e) {
+                        setText(item);
+                    }
+                }
+            }
+        });
 
         TableColumn<Offre, String> dateFinCol = new TableColumn<>("Date Fin");
         dateFinCol.setCellValueFactory(new PropertyValueFactory<>("dateFin"));
+        dateFinCol.setCellFactory(column -> new TableCell<>() {
+            @Override
+            protected void updateItem(String item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty || item == null) {
+                    setText(null);
+                } else {
+                    try {
+                        LocalDateTime dateTime = LocalDateTime.parse(item, dateFormatter);
+                        setText(dateTime.format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")));
+                    } catch (Exception e) {
+                        setText(item);
+                    }
+                }
+            }
+        });
 
         TableColumn<Offre, Integer> remiseCol = new TableColumn<>("Remise");
         remiseCol.setCellValueFactory(new PropertyValueFactory<>("remise"));
@@ -427,7 +519,8 @@ public class OffreController {
 
         try {
             if (offre.getDateDebut() != null && !offre.getDateDebut().isEmpty()) {
-                dateDebutField.setValue(LocalDate.parse(offre.getDateDebut(), dateFormatter));
+                LocalDateTime dateDebut = LocalDateTime.parse(offre.getDateDebut(), dateFormatter);
+                dateDebutField.setValue(dateDebut.toLocalDate());
             } else {
                 dateDebutField.setValue(null);
             }
@@ -438,7 +531,8 @@ public class OffreController {
 
         try {
             if (offre.getDateFin() != null && !offre.getDateFin().isEmpty()) {
-                dateFinField.setValue(LocalDate.parse(offre.getDateFin(), dateFormatter));
+                LocalDateTime dateFin = LocalDateTime.parse(offre.getDateFin(), dateFormatter);
+                dateFinField.setValue(dateFin.toLocalDate());
             } else {
                 dateFinField.setValue(null);
             }
@@ -499,8 +593,17 @@ public class OffreController {
 
             offre.setTitre(titreField.getText().trim());
             offre.setDescription(descriptionField.getText().trim());
-            offre.setDateDebut(dateDebutField.getValue().format(dateFormatter));
-            offre.setDateFin(dateFinField.getValue().format(dateFormatter));
+
+            // Ajouter l'heure par défaut à dateDebut (00:00:00)
+            LocalDate dateDebut = dateDebutField.getValue();
+            LocalDateTime dateDebutWithTime = dateDebut.atStartOfDay(); // 00:00:00
+            offre.setDateDebut(dateDebutWithTime.format(dateFormatter));
+
+            // Ajouter l'heure par défaut à dateFin (23:59:59)
+            LocalDate dateFin = dateFinField.getValue();
+            LocalDateTime dateFinWithTime = dateFin.atTime(23, 59, 59); // 23:59:59
+            offre.setDateFin(dateFinWithTime.format(dateFormatter));
+
             offre.setRemise(Integer.parseInt(remiseField.getText().trim()));
             offre.setPrix(Integer.parseInt(prixField.getText().trim()));
             offre.setImage(imageField.getText().trim());
@@ -635,6 +738,40 @@ public class OffreController {
     }
 
     @FXML
+    public void afficherCommandes(ActionEvent actionEvent) {
+        try {
+            // Récupérer la fenêtre principale
+            Stage primaryStage;
+            if (actionEvent.getSource() instanceof Node) {
+                Node node = (Node) actionEvent.getSource();
+                primaryStage = (Stage) node.getScene().getWindow();
+            } else {
+                // Si on ne peut pas récupérer la fenêtre depuis l'événement, en créer une nouvelle
+                primaryStage = new Stage();
+            }
+
+            // Charger le fichier FXML
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/ListeCommande.fxml"));
+            Parent root = loader.load();
+
+            // Configurer la scène
+            Scene scene = new Scene(root);
+            primaryStage.setScene(scene);
+
+            // Optionnel: configurer le contrôleur si nécessaire
+            ListeCommandeController controller = loader.getController();
+            // controller.initialize(); // Si vous avez besoin d'initialiser des données
+
+            // Afficher la fenêtre
+            primaryStage.show();
+        } catch (Exception e) {
+            e.printStackTrace(); // Pour le débogage
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur",
+                    "Impossible de charger la page des commandes: " + e.getMessage());
+        }
+    }
+
+    @FXML
     public void afficherDashboard(ActionEvent event) {
         try {
             Node source = (Node) event.getSource();
@@ -660,5 +797,30 @@ public class OffreController {
 
     public void selectionnerSponsor(Sponsor sponsor) {
         sponsorCombo.getSelectionModel().select(sponsor);
+    }
+
+    public void connectToArduino(String portName) {
+        if (arduinoManager.connect(portName)) {
+            afficherAlerte(Alert.AlertType.INFORMATION, "Succès", "Connecté à Arduino sur " + portName);
+        } else {
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Échec de la connexion à Arduino");
+        }
+    }
+
+    public void showArduinoConnectionDialog() {
+        List<String> ports = arduinoManager.getAvailablePorts();
+
+        if (ports.isEmpty()) {
+            afficherAlerte(Alert.AlertType.WARNING, "Avertissement", "Aucun port série détecté");
+            return;
+        }
+
+        ChoiceDialog<String> dialog = new ChoiceDialog<>(ports.get(0), ports);
+        dialog.setTitle("Connexion Arduino");
+        dialog.setHeaderText("Sélectionnez le port Arduino");
+        dialog.setContentText("Port:");
+
+        Optional<String> result = dialog.showAndWait();
+        result.ifPresent(port -> connectToArduino(port));
     }
 }
