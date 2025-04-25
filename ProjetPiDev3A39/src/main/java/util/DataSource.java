@@ -7,7 +7,7 @@ public class DataSource {
 
     private final String USER = "root";
     private final String PWD = "";
-    private final String URL = "jdbc:mysql://localhost:3306/innovahealth2";
+    private final String URL = "jdbc:mysql://localhost:3306/innovahealthh";
 
     private static DataSource instance;
 

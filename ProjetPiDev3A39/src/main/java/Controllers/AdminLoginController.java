@@ -6,10 +6,12 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.UtilisateurService;
 
 public class AdminLoginController {
+    @FXML private AnchorPane rootPane;
 
     @FXML
     private TextField adminEmail;
@@ -18,6 +20,11 @@ public class AdminLoginController {
     private TextField adminPassword;
 
     private UtilisateurService utilisateurService = new UtilisateurService();
+    public void initialize()
+    {
+        rootPane.setPrefWidth(javafx.stage.Screen.getPrimary().getBounds().getWidth());
+        rootPane.setPrefHeight(javafx.stage.Screen.getPrimary().getBounds().getHeight());
+    }
 
     @FXML
     private void handleAdminLogin() {

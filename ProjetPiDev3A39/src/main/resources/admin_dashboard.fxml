@@ -6,9 +6,10 @@
 <?import java.net.URL?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.image.*?>
+<?import javafx.scene.chart.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0"
-            prefWidth="1315.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
+<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0"
+            prefWidth="800.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="Controllers.AdminDashboardController">
     <stylesheets>
         <URL value="@style.css"/>
@@ -72,16 +73,36 @@
         </left>
         <center>
             <VBox alignment="CENTER" spacing="20" style="-fx-padding: 20 40 40 40;">
-                <Label text="Bienvenue dans le Backoffice" styleClass="form-title" stylesheets="@style.css">
+                <!-- Label pour le message de bienvenue -->
+                <Label fx:id="lblBienvenue" styleClass="form-title" stylesheets="@style.css">
                     <font>
                         <Font name="System Bold" size="24.0"/>
                     </font>
                 </Label>
-                <Label text="Utilisez le menu à gauche pour naviguer." styleClass="form-label" stylesheets="@style.css">
-                    <font>
-                        <Font name="System" size="16.0"/>
-                    </font>
-                </Label>
+
+                <!-- Section pour la répartition des utilisateurs (PieChart) -->
+                <VBox spacing="10">
+                    <Label text="Répartition des Utilisateurs" styleClass="form-label"/>
+                    <PieChart fx:id="userDistributionChart" prefHeight="300.0" prefWidth="600.0" labelsVisible="true"/>
+                    <!-- Nouveau PieChart pour les utilisateurs bloqués/non bloqués -->
+                    <PieChart fx:id="blockedUsersChart" prefWidth="600.0" prefHeight="300" title="Répartition des Utilisateurs Bloqués"/>
+
+                    <!-- Nouveau PieChart pour les utilisateurs ayant utilisé la reconnaissance faciale -->
+                    <PieChart fx:id="faceRecognitionUsageChart" prefWidth="600" prefHeight="300" title="Utilisation de la Reconnaissance Faciale"/>
+                </VBox>
+
+                <!-- Section pour les inscriptions mensuelles (LineChart) -->
+                <VBox spacing="10">
+                    <Label text="Inscriptions Mensuelles" styleClass="form-label"/>
+                    <LineChart fx:id="monthlyRegistrationsChart" prefHeight="300.0" prefWidth="600.0">
+                        <xAxis>
+                            <CategoryAxis label="Mois"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="Nombre d'Inscriptions"/>
+                        </yAxis>
+                    </LineChart>
+                </VBox>
             </VBox>
         </center>
     </BorderPane>

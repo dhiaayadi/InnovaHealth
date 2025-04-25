@@ -10,8 +10,8 @@
 
 <?import javafx.collections.FXCollections?>
 <?import java.lang.String?>
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0"
-            prefWidth="1315.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
+<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0"
+            prefWidth="800.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="Controllers.GestionUtilisateursController">
     <stylesheets>
         <URL value="@style.css"/>
@@ -74,103 +74,69 @@
             </VBox>
         </left>
         <center>
-            <ScrollPane fitToWidth="true" BorderPane.alignment="CENTER">
+            <ScrollPane fitToWidth="true" fitToHeight="true" BorderPane.alignment="CENTER">
                 <VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 20 40 40 40;">
-                    <Pane prefHeight="50"/> <!-- Espace vide pour descendre le formulaire -->
+                    <children>
+                        <!-- Espace vide pour descendre le formulaire -->
+                        <Pane prefHeight="50"/>
 
-                    <!-- Label pour le message de bienvenue -->
-                    <Label fx:id="lblBienvenue" styleClass="form-title" stylesheets="@style.css">
-                        <font>
-                            <Font name="System Bold" size="24.0"/>
-                        </font>
-                    </Label>
+                        <!-- Formulaire d'ajout d'utilisateur -->
+                        <Label text="AJOUTER UN UTILISATEUR" styleClass="form-title" stylesheets="@style.css">
+                            <font>
+                                <Font name="System Bold" size="24.0"/>
+                            </font>
+                        </Label>
 
-                    <Label text="AJOUTER UN UTILISATEUR" styleClass="form-title" stylesheets="@style.css">
-                        <font>
-                            <Font name="System Bold" size="24.0"/>
-                        </font>
-                    </Label>
+                        <GridPane hgap="20" vgap="15" alignment="CENTER">
+                            <columnConstraints>
+                                <ColumnConstraints halignment="RIGHT" minWidth="150" prefWidth="150"/>
+                                <ColumnConstraints minWidth="300" prefWidth="300"/>
+                            </columnConstraints>
 
-                    <GridPane hgap="20" vgap="15" alignment="CENTER">
-                        <columnConstraints>
-                            <ColumnConstraints halignment="RIGHT" minWidth="150" prefWidth="150"/>
-                            <ColumnConstraints minWidth="300" prefWidth="300"/>
-                        </columnConstraints>
-
-                        <Label text="Email" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-                        <TextField fx:id="emailField" promptText="Email de l'utilisateur" GridPane.columnIndex="1" GridPane.rowIndex="0"
-                                   styleClass="form-textfield" stylesheets="@style.css"/>
-
-                        <Label text="Mot de passe" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-                        <PasswordField fx:id="passwordField" promptText="Mot de passe" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                            <Label text="Email" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                            <TextField fx:id="emailField" promptText="Email de l'utilisateur" GridPane.columnIndex="1" GridPane.rowIndex="0"
                                        styleClass="form-textfield" stylesheets="@style.css"/>
 
-                        <Label text="Nom" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-                        <TextField fx:id="nomField" promptText="Nom de l'utilisateur" GridPane.columnIndex="1" GridPane.rowIndex="2"
-                                   styleClass="form-textfield" stylesheets="@style.css"/>
+                            <Label text="Mot de passe" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                            <PasswordField fx:id="passwordField" promptText="Mot de passe" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                                           styleClass="form-textfield" stylesheets="@style.css"/>
 
-                        <Label text="Prénom" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-                        <TextField fx:id="prenomField" promptText="Prénom de l'utilisateur" GridPane.columnIndex="1" GridPane.rowIndex="3"
-                                   styleClass="form-textfield" stylesheets="@style.css"/>
+                            <Label text="Nom" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                            <TextField fx:id="nomField" promptText="Nom de l'utilisateur" GridPane.columnIndex="1" GridPane.rowIndex="2"
+                                       styleClass="form-textfield" stylesheets="@style.css"/>
 
-                        <Label text="Âge" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
-                        <TextField fx:id="ageField" promptText="Âge de l'utilisateur" GridPane.columnIndex="1" GridPane.rowIndex="4"
-                                   styleClass="form-textfield" stylesheets="@style.css"/>
+                            <Label text="Prénom" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                            <TextField fx:id="prenomField" promptText="Prénom de l'utilisateur" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                                       styleClass="form-textfield" stylesheets="@style.css"/>
 
-                        <Label text="Type" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
-                        <ComboBox fx:id="typeCombo" prefWidth="200" styleClass="form-combo" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="5">
-                            <items>
-                                <FXCollections fx:factory="observableArrayList">
-                                    <String fx:value="admin" />
-                                    <String fx:value="patient" />
-                                    <String fx:value="medecin" />
-                                </FXCollections>
-                            </items>
-                        </ComboBox>
+                            <Label text="Âge" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                            <TextField fx:id="ageField" promptText="Âge de l'utilisateur" GridPane.columnIndex="1" GridPane.rowIndex="4"
+                                       styleClass="form-textfield" stylesheets="@style.css"/>
 
-                        <Label text="Numéro de téléphone" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
-                        <TextField fx:id="numeroTelephoneField" promptText="Numéro de téléphone" GridPane.columnIndex="1" GridPane.rowIndex="6"
-                                   styleClass="form-textfield" stylesheets="@style.css"/>
-                    </GridPane>
+                            <Label text="Type" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                            <ComboBox fx:id="typeCombo" prefWidth="200" styleClass="form-combo" stylesheets="@style.css" GridPane.columnIndex="1" GridPane.rowIndex="5">
+                                <items>
+                                    <FXCollections fx:factory="observableArrayList">
+                                        <String fx:value="admin" />
+                                        <String fx:value="patient" />
+                                        <String fx:value="medecin" />
+                                    </FXCollections>
+                                </items>
+                            </ComboBox>
 
-                    <HBox spacing="20" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
-                        <Button text="Annuler" onAction="#reinitialiserFormulaire" styleClass="form-btn-cancel" stylesheets="@style.css"/>
-                        <Button text="Ajouter Utilisateur" onAction="#ajouterUtilisateur" styleClass="form-btn-submit" stylesheets="@style.css"/>
-                    </HBox>
+                            <Label text="Numéro de téléphone" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                            <TextField fx:id="numeroTelephoneField" promptText="Numéro de téléphone" GridPane.columnIndex="1" GridPane.rowIndex="6"
+                                       styleClass="form-textfield" stylesheets="@style.css"/>
+                        </GridPane>
 
-                    <!-- Tableau des utilisateurs existants -->
-                    <Label text="LISTE DES UTILISATEURS EXISTANTS" styleClass="form-title" stylesheets="@style.css">
-                        <font>
-                            <Font name="System Bold" size="20.0"/>
-                        </font>
-                    </Label>
+                        <HBox spacing="20" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
+                            <Button text="Annuler" onAction="#reinitialiserFormulaire" styleClass="form-btn-cancel" stylesheets="@style.css"/>
+                            <Button text="Ajouter Utilisateur" onAction="#ajouterUtilisateur" styleClass="form-btn-submit" stylesheets="@style.css"/>
+                        </HBox>
 
-                    <TableView fx:id="utilisateurTable" styleClass="form-table" stylesheets="@style.css" prefHeight="300">
-                        <columns>
-                            <TableColumn fx:id="idColumn" text="ID" prefWidth="50">
-                                <cellValueFactory><PropertyValueFactory property="id"/></cellValueFactory>
-                            </TableColumn>
-                            <TableColumn fx:id="emailColumn" text="Email" prefWidth="200">
-                                <cellValueFactory><PropertyValueFactory property="email"/></cellValueFactory>
-                            </TableColumn>
-                            <TableColumn fx:id="nomColumn" text="Nom" prefWidth="150">
-                                <cellValueFactory><PropertyValueFactory property="nom"/></cellValueFactory>
-                            </TableColumn>
-                            <TableColumn fx:id="prenomColumn" text="Prénom" prefWidth="150">
-                                <cellValueFactory><PropertyValueFactory property="prenom"/></cellValueFactory>
-                            </TableColumn>
-                            <TableColumn fx:id="ageColumn" text="Âge" prefWidth="70">
-                                <cellValueFactory><PropertyValueFactory property="age"/></cellValueFactory>
-                            </TableColumn>
-                            <TableColumn fx:id="typeColumn" text="Type" prefWidth="100">
-                                <cellValueFactory><PropertyValueFactory property="type"/></cellValueFactory>
-                            </TableColumn>
-                            <TableColumn fx:id="numeroTelephoneColumn" text="Numéro de téléphone" prefWidth="150">
-                                <cellValueFactory><PropertyValueFactory property="numeroTelephone"/></cellValueFactory>
-                            </TableColumn>
-                            <TableColumn fx:id="actionColumn" text="Actions" prefWidth="150"/>
-                        </columns>
-                    </TableView>
+                        <!-- Bouton pour consulter la liste des utilisateurs -->
+                        <Button text="Consulter la liste des utilisateurs" onAction="#openListeUtilisateurs" styleClass="form-btn-submit" stylesheets="@style.css"/>
+                    </children>
                 </VBox>
             </ScrollPane>
         </center>

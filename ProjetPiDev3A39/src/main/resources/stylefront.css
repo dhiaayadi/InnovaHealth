@@ -1,11 +1,37 @@
 /*=== JavaFX CSS adapté pour les interfaces ===*/
 
-/* Importer les polices (assurez-vous que les polices sont disponibles localement ou via JavaFX) */
+/* Importer les polices */
 .root {
     -fx-font-family: "Roboto", sans-serif;
     -fx-font-size: 16px;
     -fx-text-fill: #6F8BA4;
     -fx-background-color: #fff; /* bg-gray */
+}
+
+/* Style général de l'AnchorPane */
+AnchorPane {
+    -fx-background-image: url("background-login.jpg"); /* Ajoutez une image de fond */
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+
+/* Conteneur du formulaire */
+.form-container {
+    -fx-background-color: rgba(255, 255, 255, 0.9); /* Fond blanc semi-transparent */
+    -fx-padding: 40px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 42, 106, 0.1), 30, 0, 0, 0);
+    -fx-max-width: 400px;
+    -fx-alignment: center;
+}
+
+/* Logo à l'intérieur du formulaire */
+ImageView {
+    -fx-background-color: rgba(255, 255, 255, 0.9); /* Même couleur que form-container */
+    -fx-padding: 10px;
+    -fx-background-radius: 10px;
+    -fx-margin-bottom: 20px; /* Espacement entre le logo et le titre */
 }
 
 /* Titres */
@@ -15,21 +41,24 @@
     -fx-text-fill: #222;
 }
 
+/* Titre du formulaire */
 .form-title {
     -fx-font-family: "Exo", sans-serif;
     -fx-font-weight: bold;
     -fx-font-size: 24px;
-    -fx-text-fill: #223a66; /* title-color */
+    -fx-text-fill: #223a66;
+    -fx-padding: 0 0 10px 0;
 }
 
+/* Labels des champs */
 .form-label {
     -fx-font-size: 14px;
     -fx-text-fill: #6F8BA4;
 }
 
-/* Champs de saisie (TextField, PasswordField) */
-.text-field, .password-field {
-    -fx-background-color: #f4f9fc; /* bg pour les champs de saisie */
+/* Champs de texte et mot de passe */
+.text-field, .password-field, TextField, PasswordField {
+    -fx-background-color: #f4f9fc;
     -fx-border-color: rgba(0, 0, 0, 0.05);
     -fx-border-width: 1px;
     -fx-background-radius: 5px;
@@ -38,7 +67,7 @@
     -fx-padding: 0 10 0 10;
 }
 
-.text-field:focused, .password-field:focused {
+.text-field:focused, .password-field:focused, TextField:focused, PasswordField:focused {
     -fx-border-color: #223a66;
     -fx-border-width: 1px;
 }
@@ -62,7 +91,7 @@
     -fx-background-radius: 5px;
     -fx-padding: 10 20 10 20;
     -fx-cursor: hand;
-    -fx-background-color: #223a66; /* btn-main */
+    -fx-background-color: #223a66;
     -fx-border-color: #223a66;
     -fx-border-width: 2px;
 }
@@ -73,9 +102,15 @@
 }
 
 .form-btn-submit {
-    -fx-background-color: #223a66; /* btn-main */
+    -fx-background-color: #223a66;
     -fx-border-color: #223a66;
     -fx-text-fill: #fff;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
 }
 
 .form-btn-submit:hover {
@@ -96,134 +131,23 @@
 }
 
 /* Boutons spécifiques pour le tableau (Modifier, Supprimer) */
-.form-btn-modifier {
-    -fx-background-color: #4CAF50;
-    -fx-text-fill: #fff;
+.form-btn-mo
+    /* Nouveaux styles pour le captcha */
+.form-btn-secondary {
+    -fx-background-color: #50C878;
+    -fx-text-fill: #FFFFFF;
     -fx-font-size: 12px;
-    -fx-padding: 5 10 5 10;
+    -fx-padding: 5 10;
+    -fx-background-radius: 5;
 }
 
-.form-btn-supprimer {
-    -fx-background-color: #F44336;
-    -fx-text-fill: #fff;
-    -fx-font-size: 12px;
-    -fx-padding: 5 10 5 10;
+.form-btn-secondary:hover {
+    -fx-background-color: #3FAE61;
 }
 
-/* Tableau */
-.form-table {
-    -fx-background-color: #fff;
-    -fx-border-color: #EEF2F6;
-    -fx-border-width: 1px;
-    -fx-font-size: 14px;
-}
-
-.form-table .column-header {
-    -fx-background-color: #223a66;
-    -fx-text-fill: #fff;
-}
-
-.form-table .table-row-cell {
-    -fx-background-color: #f4f9fc;
-    -fx-border-color: #EEF2F6;
-}
-
-/* Barre latérale (pour les pages comme gestion_utilisateurs.fxml) */
-.right-bar {
-    -fx-background-color: #223a66; /* bg-primary */
-}
-
-.nav-btn {
-    -fx-background-color: transparent;
-    -fx-text-fill: #fff;
-    -fx-font-size: 16px;
-    -fx-padding: 10 20 10 20;
-    -fx-alignment: CENTER_LEFT;
-}
-
-.nav-btn:hover {
-    -fx-background-color: #e12454;
-}
-
-/* Page d'accueil (style général) */
-.page-container {
-    -fx-background-color: #fff;
-    -fx-padding: 100 0 100 0; /* section */
-}
-
-/* Style pour les liens */
-.hyperlink {
-    -fx-text-fill: #222;
-    -fx-underline: false;
-}
-
-.hyperlink:hover {
-    -fx-text-fill: #e12454;
-}
-
-/* Bouton de retour en haut (backtop) */
-.backtop {
-    -fx-background-color: #223a66;
-    -fx-background-radius: 50px;
-    -fx-pref-width: 50px;
-    -fx-pref-height: 50px;
-    -fx-alignment: center;
-}
-
-.backtop:hover {
-    -fx-background-color: #e12454;
-}
-
-/* Conteneur de la page de connexion/inscription */
-.form-container {
-    -fx-background-color: #fff;
-    -fx-padding: 40 40 40 40;
-    -fx-effect: dropshadow(gaussian, rgba(0, 42, 106, 0.1), 30, 0, 0, 0);
-    -fx-background-radius: 5px;
-}
-
-/* Conteneur de la bannière (page d'accueil) */
-.banner-container {
-    -fx-background-image: url("/images/bg/slider-bg-1.jpg");
-    -fx-background-size: cover;
-    -fx-background-position: center;
-    -fx-min-height: 550px;
-    -fx-padding: 80 0 160 0;
-}
-
-/* Texte de la bannière */
-.banner-title {
-    -fx-font-family: "Exo", sans-serif;
-    -fx-font-size: 60px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #223a66;
-    -fx-line-spacing: 1.2;
-}
-
-@media (max-width: 480px) {
-    .banner-title {
-        -fx-font-size: 38px;
-    }
-}
-
-/* Conteneur pour le logo */
-.logo-container {
-    -fx-alignment: TOP_RIGHT;
-    -fx-padding: 30 30 0 0;
-    -fx-background-color: #fff; /* Fond blanc pour le conteneur */
-    -fx-background-radius: 10; /* Coins arrondis */
-}
-
-/* Style pour l'ImageView du logo */
-.logo-image {
-    -fx-background-color: #fff; /* Fond blanc pour l'image */
-    -fx-padding: 10;
-    -fx-background-radius: 10;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.2), 10, 0, 0, 2);
-}
-
-/* Conteneur pour l'en-tête */
-.header-container {
-    -fx-alignment: TOP_RIGHT;
-    -fx-padding: 10 20 0 0;
+.captcha-image {
+    -fx-border-color: #4A90E2;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-background-color: #F5F7FA;
 }

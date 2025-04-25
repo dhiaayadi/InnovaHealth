@@ -9,7 +9,7 @@
 
 <?import javafx.collections.FXCollections?>
 <?import java.lang.String?>
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0"
+<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0"
             prefWidth="1315.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="Controllers.ModifierUtilisateurController">
     <stylesheets>
@@ -77,12 +77,7 @@
                 <VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 20 40 40 40;">
                     <Pane prefHeight="50"/> <!-- Espace vide pour descendre le formulaire -->
 
-                    <!-- Label pour le message de bienvenue -->
-                    <Label fx:id="lblBienvenue" styleClass="form-title" stylesheets="@style.css">
-                        <font>
-                            <Font name="System Bold" size="24.0"/>
-                        </font>
-                    </Label>
+
 
                     <Label text="MODIFIER UN UTILISATEUR" styleClass="form-title" stylesheets="@style.css">
                         <font>

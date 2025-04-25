@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.UtilisateurService;
 import util.SessionManager;
@@ -13,9 +14,10 @@ import util.SessionManager;
 import java.io.IOException;
 
 public class ModifierUtilisateurController {
+    @FXML private AnchorPane rootPane;
 
-    @FXML
-    private Label lblBienvenue;
+
+
 
     @FXML
     private TextField emailField;
@@ -65,10 +67,8 @@ public class ModifierUtilisateurController {
     @FXML
     private void initialize() {
         // Afficher le message de bienvenue
-        if (SessionManager.getCurrentUser() != null) {
-            String nom = SessionManager.getCurrentUser().getNom();
-            lblBienvenue.setText("Bienvenue, " + nom + " !");
-        }
+        rootPane.setPrefWidth(javafx.stage.Screen.getPrimary().getBounds().getWidth());
+        rootPane.setPrefHeight(javafx.stage.Screen.getPrimary().getBounds().getHeight());
     }
 
     @FXML
@@ -116,6 +116,7 @@ public class ModifierUtilisateurController {
         utilisateur.setAge(age);
         utilisateur.setType(type);
         utilisateur.setNumeroTelephone(numeroTelephone);
+
 
         boolean success = utilisateurService.modifierUtilisateur(utilisateur);
         if (success) {

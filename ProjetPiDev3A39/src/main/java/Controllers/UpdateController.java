@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import service.UtilisateurService;
 import util.SessionManager;
@@ -18,6 +19,7 @@ import java.net.URL;
 import java.util.ResourceBundle;
 
 public class UpdateController implements Initializable {
+    @FXML private AnchorPane rootPane;
 
     @FXML private TextField txtNom;
     @FXML private TextField txtPrenom;
@@ -31,6 +33,8 @@ public class UpdateController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        rootPane.setPrefWidth(javafx.stage.Screen.getPrimary().getBounds().getWidth());
+        rootPane.setPrefHeight(javafx.stage.Screen.getPrimary().getBounds().getHeight());
         // Initialiser l'utilisateur avec les données de la session
         utilisateur = SessionManager.getCurrentUser();
         if (utilisateur != null) {
@@ -119,7 +123,7 @@ public class UpdateController implements Initializable {
     @FXML
     private void handleCancel() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/acceuil.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/HomeFront.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) updateButton.getScene().getWindow();
             stage.setScene(new Scene(root));

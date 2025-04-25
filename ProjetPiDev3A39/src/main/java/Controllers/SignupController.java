@@ -1,23 +1,29 @@
 package Controllers;
 
 import entite.PasswordHasher;
+import entite.PasswordUtil;
 import entite.Utilisateur;
+import javafx.animation.FadeTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import service.EmailService;
 import service.UtilisateurService;
+import util.SessionManager;
 
 import java.io.IOException;
 import java.net.URL;
+import java.time.LocalDateTime;
 import java.util.ResourceBundle;
 import java.util.UUID;
 
-public class SignupController {
+public class SignupController implements Initializable {
 
     @FXML private TextField txtNom;
     @FXML private TextField txtPrenom;
@@ -27,8 +33,22 @@ public class SignupController {
     @FXML private TextField txtEmail;
     @FXML private PasswordField pwdMotDePasse;
     @FXML private Button btnSignup;
+    @FXML private ImageView logoImage;
+
+
 
     private final UtilisateurService utilisateurService = new UtilisateurService();
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+
+        // Animation de fade-in pour le logo
+        FadeTransition fadeTransition = new FadeTransition(Duration.millis(4000), logoImage);
+        fadeTransition.setFromValue(0.0);
+        fadeTransition.setToValue(1.0);
+        fadeTransition.setCycleCount(1);
+        fadeTransition.setAutoReverse(false);
+        fadeTransition.play();
+    }
 
 
     private boolean isAgeValid(String ageStr) {
@@ -46,6 +66,34 @@ public class SignupController {
 
     private boolean isEmailValid(String email) {
         return email.matches("^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$");
+    }
+    private boolean isStrongPassword(String password) {
+        // Vérifier la longueur minimale
+        if (password.length() < 8) {
+            return false;
+        }
+
+        // Vérifier les différents types de caractères avec des expressions régulières
+        boolean hasUppercase = false;
+        boolean hasLowercase = false;
+        boolean hasDigit = false;
+        boolean hasSpecialChar = false;
+
+        String specialChars = "!@#$%^&*()_+-=[]{}|;:,.<>?";
+
+        for (char c : password.toCharArray()) {
+            if (Character.isUpperCase(c)) {
+                hasUppercase = true;
+            } else if (Character.isLowerCase(c)) {
+                hasLowercase = true;
+            } else if (Character.isDigit(c)) {
+                hasDigit = true;
+            } else if (specialChars.indexOf(c) != -1) {
+                hasSpecialChar = true;
+            }
+        }
+
+        return hasUppercase && hasLowercase && hasDigit && hasSpecialChar;
     }
 
     @FXML
@@ -93,15 +141,25 @@ public class SignupController {
             return;
         }
         utilisateur.setEmail(email);
+        // Vérifier la force du mot de passe
+        if (!isStrongPassword(plainPassword)) {
+            showAlert("Erreur", "Le mot de passe doit contenir au moins 8 caractères, incluant une majuscule, une minuscule, un chiffre et un caractère spécial (!@#$%^&*()_+-=[]{}|;:,.<>?)");
+            return;
+        }
 
-        String hashedPassword = PasswordHasher.hash(plainPassword);
+        String hashedPassword = PasswordUtil.hashPassword(plainPassword);
         utilisateur.setMotDePasse(hashedPassword);
         utilisateur.setVerified(false);
         String verificationCode = UUID.randomUUID().toString();
         utilisateur.setVerificationCode(verificationCode);
 
+        utilisateur.setCreatedAt(LocalDateTime.now());
         boolean registered = utilisateurService.signup(utilisateur);
         if (registered) {
+            Utilisateur savedUser = utilisateurService.getUtilisateurByEmail(email);
+            if (savedUser != null) {
+                SessionManager.setCurrentUser(savedUser);
+            }
             // Envoyer un email de vérification
             boolean emailSent = EmailService.sendVerificationEmail(email, verificationCode);
             if (emailSent) {
@@ -121,8 +179,10 @@ public class SignupController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/verify.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) txtEmail.getScene().getWindow();
+            stage.setMaximized(true);
             stage.setScene(new Scene(root));
             stage.setTitle("Vérification du compte");
+            stage.setMaximized(true);
             stage.show();
         } catch (IOException e) {
             e.printStackTrace();
