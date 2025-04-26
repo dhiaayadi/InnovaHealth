@@ -3,6 +3,7 @@ module tn.esprit.projetpi {
     requires javafx.fxml;
     requires java.sql;
     requires java.desktop;
+    requires java.management;
 
 
     opens controller to javafx.fxml;

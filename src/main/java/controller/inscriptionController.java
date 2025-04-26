@@ -108,6 +108,6 @@ public class inscriptionController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        // Initialisation si besoin
+
     }
 }

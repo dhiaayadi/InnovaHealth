@@ -1,0 +1,231 @@
+/* Base Styles */
+.root {
+    -fx-font-family: "Arial", sans-serif;
+}
+
+/* Top Bar Styles */
+.top-bar {
+    -fx-background-color: #1e3a8a; /* Dark blue */
+    -fx-alignment: center;
+}
+
+.top-bar-text {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+}
+
+/* Header Styles */
+.header {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 0);
+}
+
+.hospital-icon {
+    -fx-font-size: 24px;
+    -fx-text-fill: #ef4444; /* Red */
+}
+
+.header-title {
+    -fx-text-fill: #1e3a8a; /* Dark blue */
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 0 8px;
+}
+
+/* Navigation Bar Background */
+.nav-bar-container {
+    -fx-background-color: #f3f4f6; /* Light gray background */
+    -fx-padding: 0 50px 0 0;
+}
+
+.nav-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #4b5563; /* Gray */
+    -fx-font-weight: 600;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+    -fx-border-radius: 20px;
+    -fx-background-radius: 20px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0), 0, 0, 0, 0);
+    -fx-transition: all 0.2s;
+}
+
+.nav-button:hover {
+    -fx-text-fill: #1e3a8a; /* Dark blue */
+    -fx-background-color: #e5e7eb; /* Light gray hover */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.active-nav {
+    -fx-text-fill: white !important;
+    -fx-background-color: #ef4444 !important; /* Red background for active */
+    -fx-effect: dropshadow(gaussian, rgba(239,68,68,0.3), 5, 0, 0, 2) !important;
+}
+
+/* Content Container Styles */
+.content-container {
+    -fx-alignment: top-left;
+}
+
+.tagline-container {
+    -fx-alignment: center-left;
+}
+
+.tagline-line {
+    -fx-stroke: #ef4444; /* Red */
+    -fx-stroke-width: 2;
+}
+
+.tagline {
+    -fx-text-fill: #1e3a8a; /* Dark blue */
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+}
+
+.main-title {
+    -fx-text-fill: #1e3a8a; /* Dark blue */
+    -fx-font-size: 48px;
+    -fx-font-weight: bold;
+}
+
+.description {
+    -fx-text-fill: #4b5563; /* Gray */
+    -fx-font-size: 16px;
+}
+
+.appointment-button {
+    -fx-background-color: #ef4444; /* Red */
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+    -fx-padding: 12px 24px;
+    -fx-background-radius: 100px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+    -fx-transition: all 0.2s;
+}
+
+.appointment-button:hover {
+    -fx-background-color: #dc2626; /* Darker red */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);
+}
+
+.button-arrow {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-padding: 0 0 0 5px;
+}
+/* Styles pour le bouton utilisateur et menu */
+.user-button {
+    -fx-background-color: transparent;
+    -fx-border-radius: 50%;
+    -fx-background-radius: 50%;
+    -fx-padding: 5px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0), 0, 0, 0, 0);
+}
+
+.user-button:hover {
+    -fx-background-color: #e5e7eb;
+}
+
+.user-icon {
+    -fx-font-size: 20px;
+}
+
+.user-menu {
+    -fx-background-color: white;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+    -fx-padding: 5px;
+    -fx-spacing: 5px;
+}
+
+.user-menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #4b5563;
+    -fx-font-size: 12px;
+    -fx-padding: 5px 10px;
+    -fx-alignment: center-left;
+    -fx-cursor: hand;
+    -fx-border-radius: 3px;
+    -fx-background-radius: 3px;
+}
+
+.user-menu-button:hover {
+    -fx-background-color: #f3f4f6;
+    -fx-text-fill: #1e3a8a;
+}
+/* Styles pour les notifications */
+.notification-button {
+    -fx-background-color: transparent;
+    -fx-padding: 5;
+    -fx-cursor: hand;
+}
+
+.notification-badge {
+    -fx-background-color: red;
+    -fx-text-fill: white;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 50%;
+    -fx-padding: 2 5 2 5;
+    -fx-alignment: center;
+}
+
+.notification-menu {
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
+    -fx-padding: 10;
+    -fx-spacing: 5;
+    -fx-pref-width: 300;
+    -fx-pref-height: 400;
+}
+
+.notification-header {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 10 0;
+}
+
+.notification-list {
+    -fx-background-color: transparent;
+    -fx-pref-height: 320;
+}
+
+.notification-list .list-cell {
+    -fx-padding: 10;
+    -fx-background-color: #f8f8f8;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-margin: 5 0 5 0;
+}
+
+.notification-list .list-cell:filled:hover {
+    -fx-background-color: #e8e8e8;
+}
+
+.mark-all-read-button {
+    -fx-background-color: #1d255c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 5;
+    -fx-padding: 8 15;
+    -fx-cursor: hand;
+}
+
+.mark-all-read-button:hover {
+    -fx-background-color: #f04e3c;
+}
+.notification-badge {
+    -fx-background-color: red;
+    -fx-text-fill: white;
+    -fx-font-size: 8px; /* <-- diminue un peu */
+    -fx-font-weight: bold;
+    -fx-background-radius: 50%;
+    -fx-padding: 1 4 1 4; /* <-- réduit un peu les paddings */
+    -fx-alignment: center;
+}
