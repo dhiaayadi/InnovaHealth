@@ -182,3 +182,19 @@
     -fx-scale-x: 1.05;
     -fx-scale-y: 1.05;
 }
+
+.form-btn-cancel {
+    -fx-background-color: #f44336;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 5 15;
+}
+
+.form-btn-return {
+    -fx-background-color: #9e9e9e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 5 15;
+}

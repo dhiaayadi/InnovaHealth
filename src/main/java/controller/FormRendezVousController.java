@@ -3,14 +3,21 @@ package controller;
 import entite.RendezVous;
 import entite.Service;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.stage.Stage;
 import service.RendezVousService;
 import service.ServiceService;
+import service.SmsService;
 
+import java.io.IOException;
 import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
 
 public class FormRendezVousController {
 
@@ -92,8 +99,8 @@ public class FormRendezVousController {
         if (telephone.isEmpty()) {
             showError(telephoneField, telephoneError, "Le téléphone est requis.");
             isValid = false;
-        } else if (!telephone.matches("\\d+")) {
-            showError(telephoneField, telephoneError, "Doit contenir uniquement des chiffres.");
+        } else if (!telephone.matches("[+]?\\d+")) {
+            showError(telephoneField, telephoneError, "Doit contenir uniquement des chiffres et éventuellement un + au début.");
             isValid = false;
         }
 
@@ -147,7 +154,18 @@ public class FormRendezVousController {
                     selectedService.getId(), nom, titre, lieu, adresse, startTs, endTs, telephone
             );
             rendezVousService.add(rv);
-            showAlert("✅ Rendez-vous ajouté avec succès !");
+
+            // Envoi SMS
+            String message = String.format(
+                    "Bonjour %s,\nVotre rendez-vous pour %s a été confirmé.\nDate: %s\nHeure: %s\nLieu: %s\nAdresse: %s",
+                    nom, titre,
+                    startDate.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")),
+                    startTime.format(DateTimeFormatter.ofPattern("HH:mm")),
+                    lieu, adresse
+            );
+            SmsService.sendSms(telephone, message);
+
+            showAlert("✅ Rendez-vous ajouté avec succès ! Un SMS de confirmation a été envoyé.");
         } else {
             selectedRendezVous.setNomClient(nom);
             selectedRendezVous.setTitle(titre);
@@ -166,7 +184,7 @@ public class FormRendezVousController {
 
         clearForm();
 
-        // ✅ Appel automatique au callback pour rafraîchir la liste
+        // 🔄 Refresh la liste si nécessaire
         if (onFormSubmittedCallback != null) {
             onFormSubmittedCallback.run();
         }
@@ -227,8 +245,29 @@ public class FormRendezVousController {
         alert.showAndWait();
     }
 
-    // ✅ Méthode pour le callback
     public void setOnFormSubmitted(Runnable callback) {
         this.onFormSubmittedCallback = callback;
+    }
+
+    // ✅ Ajouté : bouton Annuler
+    @FXML
+    private void handleClearForm() {
+        clearForm();
+    }
+
+    // ✅ Ajouté : bouton Retour
+    @FXML
+    private void handleRetour(javafx.event.ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Home.fxml"));
+            Parent homePage = loader.load();
+
+            Button retourBtn = (Button) event.getSource();
+            Scene scene = retourBtn.getScene();
+            scene.setRoot(homePage);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

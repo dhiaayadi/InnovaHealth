@@ -77,13 +77,26 @@
                 <Label fx:id="endHourError" style="-fx-text-fill: red;" GridPane.rowIndex="19" GridPane.columnIndex="1"/>
 
                 <!-- ✅ Bouton Ajouter -->
-                <Button text="Ajouter"
-                        fx:id="ajouterButton"
-                        onAction="#handleAddRendezVous"
-                        style="-fx-background-color: #1d255c; -fx-text-fill: white; -fx-padding: 6 12;"
-                        GridPane.rowIndex="20"
-                        GridPane.columnIndex="1"
-                        GridPane.halignment="CENTER"/>
+                <HBox spacing="15" GridPane.rowIndex="20" GridPane.columnIndex="1" alignment="CENTER">
+                    <children>
+                        <Button text="Ajouter"
+                                fx:id="ajouterButton"
+                                onAction="#handleAddRendezVous"
+                                styleClass="form-btn-submit"
+                                style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8;"
+                        />
+
+                        <Button text="Annuler"
+                                fx:id="annulerButton"
+                                onAction="#handleClearForm"
+                                styleClass="form-btn-cancel"/>
+
+                        <Button text="Retour"
+                                onAction="#handleRetour"
+                                styleClass="form-btn-return"/>
+                    </children>
+                </HBox>
+
             </GridPane>
         </VBox>
     </children>

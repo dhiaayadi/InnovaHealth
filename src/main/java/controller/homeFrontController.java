@@ -1,66 +1,113 @@
 package controller;
 
-import entite.Service;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
-import javafx.scene.control.Pagination;
-import javafx.scene.layout.GridPane;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
-import service.ServiceService;
-
+import javafx.stage.Stage;
 import java.io.IOException;
-import java.util.List;
 
 public class homeFrontController {
 
-    @FXML
-    private Pagination pag;
-
-    private final int itemsPerPage = 3;
-    private List<Service> services;
+    @FXML private Button offresButton;
+    @FXML private Button rendezVousButton;
+    @FXML private Button gestionSuiviButton;
+    @FXML private Button userButton;
+    @FXML private VBox userMenu;
+    @FXML private Button editProfileButton;
+    @FXML private Button logoutButton;
 
     @FXML
     public void initialize() {
-        ServiceService ss = new ServiceService();
-        services = ss.readAll();
-
-        int pageCount = (int) Math.ceil((double) services.size() / itemsPerPage);
-        pag.setPageCount(pageCount);
-        pag.setCurrentPageIndex(0);
-        pag.setPageFactory(this::createPage);
+        userMenu.setVisible(false);
     }
 
-    private VBox createPage(int pageIndex) {
-        GridPane grid = new GridPane();
-        grid.setHgap(40);
-        grid.setVgap(30);
-        grid.setStyle("-fx-alignment: center;");
+    @FXML
+    private void handleOffresButtonAction() {
+        loadView("/ListOffres.fxml");
+    }
 
-        int column = 0;
+    @FXML
+    private void handleRendezVousButtonAction() {
+        System.out.println("Rendez_Vous cliqué");
+        // loadView("/RendezVous.fxml");
+    }
 
-        int start = pageIndex * itemsPerPage;
-        int end = Math.min(start + itemsPerPage, services.size());
+    @FXML
+    private void handleGestionSuiviButtonAction() {
+        System.out.println("Gestion de suivi cliqué");
+        // loadView("/GestionSuivi.fxml");
+    }
 
+    @FXML
+    private void handleUserButtonAction() {
+        userMenu.setVisible(!userMenu.isVisible());
+    }
+
+    @FXML
+    private void handleEditProfileAction() {
+        System.out.println("Modifier profil cliqué");
+        // loadView("/EditProfile.fxml");
+    }
+
+    @FXML
+    private void handleLogoutAction() {
+        System.out.println("Déconnexion cliquée");
+        // loadView("/Login.fxml");
+    }
+
+    @FXML
+    private void goToFormRendezVous(javafx.event.ActionEvent event) {
         try {
-            for (int i = start; i < end; i++) {
-                Service s = services.get(i);
-                FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/card.fxml"));
-                VBox card = fxmlLoader.load();
-                card.getStyleClass().add("form-card");
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FormRendezVous.fxml"));
+            Parent formPage = loader.load();
 
-                CardController cc = fxmlLoader.getController();
-                cc.setData(s);
+            // Récupérer la scène depuis le bouton cliqué
+            Button clickedButton = (Button) event.getSource();
+            Scene scene = clickedButton.getScene();
 
-                grid.add(card, column++, 0);
-                GridPane.setMargin(card, new Insets(10));
-            }
+            // Changer la racine (root) de la scène
+            scene.setRoot(formPage);
+
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
 
-        VBox container = new VBox(grid);
-        container.setStyle("-fx-alignment: center;");
-        return container;
+    @FXML
+    private void handleMakeAppointment() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FormRendezVous.fxml")); // ✅ seulement FormRendezVous.fxml ici
+            Scene scene = new Scene(loader.load());
+
+            // Récupérer la fenêtre actuelle
+            Stage stage = (Stage) userButton.getScene().getWindow(); // ✅ n'importe quel bouton dans Home.fxml
+
+            // Changer la scène
+            stage.setScene(scene);
+            stage.setTitle("Ajouter un Rendez-vous"); // ✅ titre facultatif
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+
+
+    private void loadView(String fxmlPath) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Parent root = loader.load();
+            Stage stage = (Stage) offresButton.getScene().getWindow();
+            Scene scene = new Scene(root, 1233, 760);
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.err.println("Error loading FXML file: " + fxmlPath);
+        }
     }
 }
