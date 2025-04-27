@@ -26,7 +26,7 @@ public class MainFx extends Application {
 
 
 // admin
-         FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));
+         FXMLLoader loader = new FXMLLoader(getClass().getResource("/homeFront.fxml"));
 
         //client
      //   FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));

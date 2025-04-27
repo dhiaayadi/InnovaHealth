@@ -27,7 +27,7 @@ public class AddReclamationController {
     @FXML private Button saveBtn;
     @FXML private Button cancelBtn;
     private File selectedImageFile;
-    private final String USER_EMAIL = "yasminetebib4@gmail.com" ;
+    private final String USER_EMAIL = "tebib.yasmine@esprit.tn" ;
     private final ReclamationService reclamationService = new ReclamationService();
 
     @FXML
@@ -145,7 +145,7 @@ public class AddReclamationController {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Sélectionner une image");
         fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.gif")
+                new FileChooser.ExtensionFilter("Images", ".png", ".jpg", ".jpeg", ".gif")
         );
 
         selectedImageFile = fileChooser.showOpenDialog(null);
