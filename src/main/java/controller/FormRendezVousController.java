@@ -217,6 +217,8 @@ public class FormRendezVousController {
         errorLabel.setText(message);
     }
 
+
+
     private void resetFieldStyles() {
         TextField[] fields = { nomClientField, titleField, lieuField, adresseField, telephoneField, startHourField, endHourField };
         for (TextField field : fields) field.setStyle(null);

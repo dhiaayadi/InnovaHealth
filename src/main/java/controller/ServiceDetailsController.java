@@ -2,12 +2,17 @@ package controller;
 
 import entite.Service;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+
 import java.io.File;
 
 public class ServiceDetailsController {
@@ -77,10 +82,17 @@ public class ServiceDetailsController {
 
     @FXML
     private void onReserve() {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Réservation");
-        alert.setHeaderText(null);
-        alert.setContentText("Vous avez réservé le service: " + service.getNom());
-        alert.showAndWait();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FormRendezVous.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Réserver un Rendez-vous");
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }

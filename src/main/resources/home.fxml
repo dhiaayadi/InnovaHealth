@@ -73,7 +73,8 @@
 
                         <Button fx:id="offresButton" text="Offres" styleClass="nav-button"  />
                         <Button text="suivi" styleClass="nav-button" />
-                        <Button text="Services" styleClass="nav-button" />
+                        <Button text="Services" styleClass="nav-button" onAction="#handleServices"/>
+
                         <Button text="Blog" styleClass="nav-button" />
                         <Button text="Contact" styleClass="nav-button" />
 

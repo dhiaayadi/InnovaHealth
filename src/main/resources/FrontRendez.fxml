@@ -1,54 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Pagination?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
 
-<StackPane fx:id="mainPane" xmlns="http://javafx.com/javafx/23.0.1"
-           xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="controller.homeFrontanController"
+<StackPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="controller.FrontRendezController"
+           stylesheets="@styles.css"
            prefWidth="1233" prefHeight="760">
 
-    <children>
+    <!-- Background Image -->
+    <ImageView fitWidth="1233" fitHeight="760">
+        <image>
+            <Image url="@bgfront.jpg" />
+        </image>
+    </ImageView>
 
-        <!-- ✅ Image de fond -->
-        <ImageView fx:id="background" fitWidth="1233" fitHeight="760" preserveRatio="false">
-            <image>
-                <Image url="@bgfront.jpg"/>
-            </image>
-        </ImageView>
+    <VBox spacing="0">
 
-        <!-- ✅ Interface principale -->
-        <VBox spacing="30" alignment="TOP_CENTER" style="-fx-padding: 0;">
+        <!-- Top Bar -->
+        <HBox prefHeight="30" styleClass="top-bar">
+            <children>
+                <Label text="✉️ Aide@novenaHealth.com" styleClass="top-bar-text"/>
+                <Label text="📍 Address Ta-134/A, New York, USA" styleClass="top-bar-text" HBox.hgrow="ALWAYS"/>
+                <Label text="📞 Call Now: 823-4565-13456" styleClass="top-bar-text"/>
+            </children>
+        </HBox>
 
-            <!-- ✅ Barre de navigation -->
-            <HBox spacing="20" style="-fx-background-color: #1d255c;" prefHeight="60.0" prefWidth="Infinity" alignment="CENTER_LEFT">
-                <children>
-                    <Label text="InnovaHealth" style="-fx-text-fill: white; -fx-font-size: 26px; -fx-font-weight: bold;" />
-                    <Pane HBox.hgrow="ALWAYS"/>
-                    <Button text="Home" styleClass="nav-btn"/>
-                    <Button text="Offres" styleClass="nav-btn"/>
-                    <Button text="Inscriptions" styleClass="nav-btn"/>
-                </children>
-            </HBox>
+        <!-- Header Navigation -->
+        <HBox prefHeight="80" styleClass="header">
+            <children>
+                <HBox alignment="CENTER_LEFT">
+                    <children>
+                        <Label text="🏥" styleClass="hospital-icon"/>
+                        <Label text="INNOVA HEALTH" styleClass="header-title"/>
+                    </children>
+                </HBox>
 
-            <!-- ✅ Titres -->
-            <VBox spacing="5" alignment="CENTER_LEFT" style="-fx-padding: 0 0 0 40;">
-                <Label text="NOS SERVICES POUR VOUS" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;" />
-                <Label text="Vous pouvez consulter" style="-fx-text-fill: #1d255c; -fx-font-size: 28px; -fx-font-weight: bold;" />
-                <Label text="Nos Offres" style="-fx-text-fill: #1d255c; -fx-font-size: 30px; -fx-font-weight: bold;" />
-            </VBox>
+                <HBox alignment="CENTER" spacing="10" HBox.hgrow="ALWAYS" styleClass="nav-bar-container">
+                    <children>
+                        <Button text="Home" styleClass="nav-button" onAction="#goHome"/>
+                        <Button text="RendezVous" styleClass="nav-button" onAction="#handleRendezVous"/>
+                        <Button text="Offres" styleClass="nav-button" onAction="#handleOffres"/>
+                        <Button text="Suivi" styleClass="nav-button" onAction="#handleSuivi"/>
+                        <Button text="Services" styleClass="nav-button"/>
+                        <Button text="Blog" styleClass="nav-button" onAction="#handleBlog"/>
+                        <Button text="Contact" styleClass="nav-button" onAction="#handleContact"/>
+                    </children>
+                </HBox>
+            </children>
+        </HBox>
 
-            <!-- ✅ Pagination / cartes -->
-            <Pagination fx:id="pag" maxPageIndicatorCount="5" style="-fx-padding: 10 0 0 0;" />
-
+        <!-- Main Content -->
+        <VBox spacing="20" alignment="TOP_CENTER" style="-fx-padding: 20;">
+            <children>
+                <Label text="NOS SERVICES POUR VOUS" style="-fx-text-fill: #7f8c8d; -fx-font-size: 14px;"/>
+                <Label text="Vous pouvez consulter" style="-fx-text-fill: #1d255c; -fx-font-size: 28px; -fx-font-weight: bold;"/>
+                <Label text="Nos Offres" style="-fx-text-fill: #1d255c; -fx-font-size: 30px; -fx-font-weight: bold;"/>
+                <Pagination fx:id="pag" maxPageIndicatorCount="5" style="-fx-padding: 10 0 0 0;"/>
+            </children>
         </VBox>
-
-    </children>
+    </VBox>
 </StackPane>

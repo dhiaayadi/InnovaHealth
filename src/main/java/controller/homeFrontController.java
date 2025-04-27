@@ -5,9 +5,11 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import java.io.IOException;
+
 
 public class homeFrontController {
 
@@ -18,6 +20,9 @@ public class homeFrontController {
     @FXML private VBox userMenu;
     @FXML private Button editProfileButton;
     @FXML private Button logoutButton;
+    @FXML
+    private StackPane mainPane;
+
 
     @FXML
     public void initialize() {
@@ -89,6 +94,34 @@ public class homeFrontController {
             stage.setScene(scene);
             stage.setTitle("Ajouter un Rendez-vous"); // ✅ titre facultatif
             stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    private void handleServices() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FrontRendez.fxml"));
+            Parent root = loader.load();
+
+            Stage currentStage = (Stage) offresButton.getScene().getWindow();
+            currentStage.setScene(new Scene(root));
+            currentStage.setTitle("Nos Services");
+            currentStage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
+    @FXML
+    private void goHome() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/home.fxml"));
+            Parent homePage = loader.load();
+            Stage stage = (Stage) userButton.getScene().getWindow();
+            stage.setScene(new Scene(homePage));
+            stage.setTitle("Accueil - Innova Health");
         } catch (IOException e) {
             e.printStackTrace();
         }

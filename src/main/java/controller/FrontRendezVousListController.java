@@ -43,6 +43,54 @@ public class FrontRendezVousListController {
         loadRendezVous();
     }
 
+    @FXML
+    private void goHome() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/home.fxml"));
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage) tableView.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void goToFormRendezVous() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FormRendezVous.fxml"));
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage) tableView.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleOffresButtonAction() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/ListOffres.fxml"));
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage) tableView.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleServices() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FrontRendez.fxml"));
+            Scene scene = new Scene(loader.load());
+            Stage stage = (Stage) tableView.getScene().getWindow();
+            stage.setScene(scene);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     private void loadRendezVous() {
         List<RendezVous> list = rendezVousService.readAll();
         ObservableList<RendezVous> observableList = FXCollections.observableArrayList(list);

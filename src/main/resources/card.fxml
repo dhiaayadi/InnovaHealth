@@ -9,17 +9,16 @@
 <VBox xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="controller.CardController"
       fx:id="cardRoot"
-      styleClass="card"
       alignment="CENTER"
-      prefWidth="300" prefHeight="420"
-      stylesheets="@style.css">
+      spacing="10"
+      style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 5);">
 
-    <ImageView fx:id="serviceImage" fitWidth="290" fitHeight="275" preserveRatio="false" styleClass="card-image"/>
-    <Label fx:id="serviceName" styleClass="card-title" wrapText="true" alignment="CENTER" />
-    <Label fx:id="servicePrice" styleClass="card-price" alignment="CENTER" />
+    <ImageView fx:id="serviceImage" fitWidth="280" fitHeight="200" preserveRatio="true" style="-fx-background-radius: 10;"/>
+    <Label fx:id="serviceName" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1d255c;" wrapText="true"/>
+    <Label fx:id="servicePrice" style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;" wrapText="true"/>
 
     <HBox spacing="10" alignment="CENTER">
-        <Button fx:id="detailsButton" text="Consulter" styleClass="card-button" onAction="#onDetailsClicked" />
-        <Button fx:id="bookButton" text="Réserver" styleClass="reserve-button" onAction="#onReserveClicked" />
+        <Button fx:id="detailsButton" text="Consulter" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 8;" onAction="#onDetailsClicked"/>
+        <Button fx:id="bookButton" text="Réserver" style="-fx-background-color: #2ecc71; -fx-text-fill: white; -fx-background-radius: 8;" onAction="#onReserveClicked"/>
     </HBox>
 </VBox>

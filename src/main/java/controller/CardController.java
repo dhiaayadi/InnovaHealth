@@ -77,14 +77,20 @@ public class CardController {
 
     @FXML
     private void onReserveClicked() {
-        if (currentService != null) {
-            javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.INFORMATION);
-            alert.setTitle("Réservation");
-            alert.setHeaderText(null);
-            alert.setContentText("Vous avez réservé le service: " + currentService.getNom());
-            alert.showAndWait();
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/FormRendezVous.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Réserver un Rendez-vous");
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (Exception e) {
+            e.printStackTrace();
         }
     }
+
 
     private void loadDefaultImage() {
         try {
