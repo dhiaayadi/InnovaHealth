@@ -7,19 +7,19 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.image.*?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0"
-            prefWidth="1315.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity"
+            prefHeight="810.0" prefWidth="1315.0" xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1">
     <stylesheets>
         <URL value="@style.css"/>
     </stylesheets>
 
-    <BorderPane layoutX="6.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0"
-                AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+    <BorderPane layoutX="6.0" prefHeight="200.0" prefWidth="200.0"
+                AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <left>
-            <VBox prefHeight="810.0" prefWidth="286.0" styleClass="right-bar" stylesheets="@style.css"
-                  BorderPane.alignment="CENTER">
+            <VBox prefHeight="810.0" prefWidth="286.0" styleClass="right-bar">
                 <children>
-                    <!-- Logo Innova Health -->
                     <VBox alignment="CENTER" spacing="5">
                         <ImageView fitHeight="300.0" fitWidth="300.0" preserveRatio="true">
                             <image>
@@ -39,45 +39,64 @@
                             </Label>
                         </HBox>
                     </VBox>
-                    <!-- Dashboard Section -->
+
                     <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10 0 20 30;">
                         <ImageView fitHeight="20.0" fitWidth="20.0" preserveRatio="true">
                             <image>
                                 <Image url="@dashboard-icon.png" />
                             </image>
                         </ImageView>
-                        <Label text="Sleek Dashboard" styleClass="dashboard-title" stylesheets="@style.css">
+                        <Label text="Sleek Dashboard" styleClass="dashboard-title">
                             <font>
                                 <Font name="System Bold" size="18.0"/>
                             </font>
                         </Label>
                     </HBox>
 
-                    <!-- Navigation Buttons -->
                     <VBox fx:id="navButtonsContainer" prefHeight="163.0" prefWidth="435.0" spacing="5">
                         <children>
-                            <Button fx:id="dashboardBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
-                                    stylesheets="@style.css" text="  Dashboard"/>
-                            <Button fx:id="homeBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
-                                    stylesheets="@style.css" text="  Home"/>
-                            <Button fx:id="offresBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
-                                    stylesheets="@style.css" text="  Offres"/>
-                            <Button fx:id="sponsorsBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
-                                    stylesheets="@style.css" text="  Sponsors"/>
-                            <Button fx:id="commandesBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
-                                    stylesheets="@style.css" text="  Commandes"/>
+                            <Button fx:id="dashboardBtn" mnemonicParsing="false" prefHeight="53.0"
+                                    prefWidth="460.0" styleClass="nav-btn" text="  Dashboard"/>
+                            <Button fx:id="homeBtn" mnemonicParsing="false" prefHeight="53.0"
+                                    prefWidth="460.0" styleClass="nav-btn" text="  Home"/>
+                            <Button fx:id="offresBtn" mnemonicParsing="false" prefHeight="53.0"
+                                    prefWidth="460.0" styleClass="nav-btn" text="  Offres"/>
+                            <Button fx:id="sponsorsBtn" mnemonicParsing="false" prefHeight="53.0"
+                                    prefWidth="460.0" styleClass="nav-btn" text="  Sponsors"/>
+                            <Button fx:id="commandesBtn" mnemonicParsing="false" prefHeight="53.0"
+                                    prefWidth="460.0" styleClass="nav-btn" text="  Commandes"/>
                         </children>
                     </VBox>
 
                     <Pane prefHeight="302.0" prefWidth="286.0"/>
-                    <Button mnemonicParsing="false" prefHeight="43.0" prefWidth="286.0" styleClass="nav-btn"
-                            stylesheets="@style.css" text="  Log Out"/>
+                    <Button mnemonicParsing="false" prefHeight="43.0" prefWidth="286.0"
+                            styleClass="nav-btn" text="  Log Out"/>
                 </children>
             </VBox>
         </left>
         <center>
-            <!-- Empty center area -->
-            <Pane />
+            <StackPane fx:id="commandesPane" prefHeight="810.0" prefWidth="1029.0">
+                <VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 20;">
+                    <Label text="Liste des Commandes" styleClass="title-label">
+                        <font>
+                            <Font name="System Bold" size="24.0"/>
+                        </font>
+                    </Label>
+
+                    <TableView fx:id="commandesTable" prefHeight="700.0" prefWidth="900.0">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colNom" text="Nom" prefWidth="100"/>
+                            <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="100"/>
+                            <TableColumn fx:id="colEmail" text="Email" prefWidth="150"/>
+                            <TableColumn fx:id="colMontant" text="Montant (TND)" prefWidth="80"/>
+                            <TableColumn fx:id="colDate" text="Date" prefWidth="150"/>
+                            <TableColumn fx:id="colAdresse" text="Adresse" prefWidth="200"/>
+                            <TableColumn fx:id="colActions" text="Actions" prefWidth="150"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </StackPane>
         </center>
     </BorderPane>
 </AnchorPane>

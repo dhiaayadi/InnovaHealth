@@ -16,157 +16,44 @@ public class commande {
     private final StringProperty adresseComplete = new SimpleStringProperty();
     private final StringProperty qrCodePath = new SimpleStringProperty();
 
-    // Default constructor
-    public commande() {
-    }
+    public commande() {}
 
-    // Parameterized constructor
-    public commande(int id, String nom, String prenom, double montantTotal, String adresseMail, String remarques,
-                    LocalDateTime createdAt, double latitude, double longitude, String adresseComplete, String qrCodePath) {
-        this.id.set(id);
-        this.nom.set(nom);
-        this.prenom.set(prenom);
-        this.montantTotal.set(montantTotal);
-        this.adresseMail.set(adresseMail);
-        this.remarques.set(remarques);
-        this.createdAt.set(createdAt);
-        this.latitude.set(latitude);
-        this.longitude.set(longitude);
-        this.adresseComplete.set(adresseComplete);
-        this.qrCodePath.set(qrCodePath);
-    }
+    // Getters standards
+    public int getId() { return id.get(); }
+    public String getNom() { return nom.get(); }
+    public String getPrenom() { return prenom.get(); }
+    public double getMontantTotal() { return montantTotal.get(); }
+    public String getAdresseMail() { return adresseMail.get(); }
+    public String getRemarques() { return remarques.get(); }
+    public LocalDateTime getCreatedAt() { return createdAt.get(); }
+    public double getLatitude() { return latitude.get(); }
+    public double getLongitude() { return longitude.get(); }
+    public String getAdresseComplete() { return adresseComplete.get(); }
+    public String getQrCodePath() { return qrCodePath.get(); }
 
-    // JavaFX property getters
-    public IntegerProperty idProperty() {
-        return id;
-    }
+    // Setters standards
+    public void setId(int id) { this.id.set(id); }
+    public void setNom(String nom) { this.nom.set(nom); }
+    public void setPrenom(String prenom) { this.prenom.set(prenom); }
+    public void setMontantTotal(double montantTotal) { this.montantTotal.set(montantTotal); }
+    public void setAdresseMail(String adresseMail) { this.adresseMail.set(adresseMail); }
+    public void setRemarques(String remarques) { this.remarques.set(remarques); }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt.set(createdAt); }
+    public void setLatitude(double latitude) { this.latitude.set(latitude); }
+    public void setLongitude(double longitude) { this.longitude.set(longitude); }
+    public void setAdresseComplete(String adresseComplete) { this.adresseComplete.set(adresseComplete); }
+    public void setQrCodePath(String qrCodePath) { this.qrCodePath.set(qrCodePath); }
 
-    public StringProperty nomProperty() {
-        return nom;
-    }
-
-    public StringProperty prenomProperty() {
-        return prenom;
-    }
-
-    public DoubleProperty montantTotalProperty() {
-        return montantTotal;
-    }
-
-    public StringProperty adresseMailProperty() {
-        return adresseMail;
-    }
-
-    public StringProperty remarquesProperty() {
-        return remarques;
-    }
-
-    public ObjectProperty<LocalDateTime> createdAtProperty() {
-        return createdAt;
-    }
-
-    public DoubleProperty latitudeProperty() {
-        return latitude;
-    }
-
-    public DoubleProperty longitudeProperty() {
-        return longitude;
-    }
-
-    public StringProperty adresseCompleteProperty() {
-        return adresseComplete;
-    }
-
-    public StringProperty qrCodePathProperty() {
-        return qrCodePath;
-    }
-
-    // Standard getters and setters
-    public int getId() {
-        return id.get();
-    }
-
-    public void setId(int id) {
-        this.id.set(id);
-    }
-
-    public String getNom() {
-        return nom.get();
-    }
-
-    public void setNom(String nom) {
-        this.nom.set(nom);
-    }
-
-    public String getPrenom() {
-        return prenom.get();
-    }
-
-    public void setPrenom(String prenom) {
-        this.prenom.set(prenom);
-    }
-
-    public double getMontantTotal() {
-        return montantTotal.get();
-    }
-
-    public void setMontantTotal(double montantTotal) {
-        this.montantTotal.set(montantTotal);
-    }
-
-    public String getAdresseMail() {
-        return adresseMail.get();
-    }
-
-    public void setAdresseMail(String adresseMail) {
-        this.adresseMail.set(adresseMail);
-    }
-
-    public String getRemarques() {
-        return remarques.get();
-    }
-
-    public void setRemarques(String remarques) {
-        this.remarques.set(remarques);
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt.get();
-    }
-
-    public void setCreatedAt(LocalDateTime createdAt) {
-        this.createdAt.set(createdAt);
-    }
-
-    public double getLatitude() {
-        return latitude.get();
-    }
-
-    public void setLatitude(double latitude) {
-        this.latitude.set(latitude);
-    }
-
-    public double getLongitude() {
-        return longitude.get();
-    }
-
-    public void setLongitude(double longitude) {
-        this.longitude.set(longitude);
-    }
-
-    public String getAdresseComplete() {
-        return adresseComplete.get();
-    }
-
-    public void setAdresseComplete(String adresseComplete) {
-        this.adresseComplete.set(adresseComplete);
-    }
-
-    public String getQrCodePath() {
-        return qrCodePath.get();
-    }
-
-    public void setQrCodePath(String qrCodePath) {
-        this.qrCodePath.set(qrCodePath);
-    }
+    // Property getters (nécessaires pour JavaFX)
+    public IntegerProperty idProperty() { return id; }
+    public StringProperty nomProperty() { return nom; }
+    public StringProperty prenomProperty() { return prenom; }
+    public DoubleProperty montantTotalProperty() { return montantTotal; }
+    public StringProperty adresseMailProperty() { return adresseMail; }
+    public StringProperty remarquesProperty() { return remarques; }
+    public ObjectProperty<LocalDateTime> createdAtProperty() { return createdAt; }
+    public DoubleProperty latitudeProperty() { return latitude; }
+    public DoubleProperty longitudeProperty() { return longitude; }
+    public StringProperty adresseCompleteProperty() { return adresseComplete; }
+    public StringProperty qrCodePathProperty() { return qrCodePath; }
 }

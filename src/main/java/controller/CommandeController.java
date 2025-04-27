@@ -13,23 +13,29 @@ import javafx.scene.web.WebEngine;
 import javafx.scene.web.WebView;
 
 import javax.mail.*;
-import javax.mail.internet.InternetAddress;
-import javax.mail.internet.MimeBodyPart;
-import javax.mail.internet.MimeMessage;
-import javax.mail.internet.MimeMultipart;
+import javax.mail.internet.*;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Properties;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.io.File;
-import java.sql.SQLException;
 
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.WriterException;
+import com.google.zxing.client.j2se.MatrixToImageWriter;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.qrcode.QRCodeWriter;
 import com.itextpdf.kernel.pdf.PdfDocument;
 import com.itextpdf.kernel.pdf.PdfWriter;
 import com.itextpdf.layout.Document;
 import com.itextpdf.layout.element.Paragraph;
 import com.itextpdf.layout.element.Text;
+
+import com.stripe.Stripe;
+import com.stripe.exception.StripeException;
+import com.stripe.model.checkout.Session;
+import com.stripe.param.checkout.SessionCreateParams;
 
 public class CommandeController {
 
@@ -50,8 +56,16 @@ public class CommandeController {
     private double selectedLongitude;
     private final ExecutorService emailExecutor = Executors.newSingleThreadExecutor();
 
+    // Configuration Stripe
+    private static final String STRIPE_SECRET_KEY = "sk_test_51RHsVv2LbBvauzcrqRO0GvCZZQn1u2QzMDfRCFtbzzjjrCJpeNDkVEEs0XcJ1I7afJDxaVu95QB11JfFJIFHd0dJ00RdJM2diE";
+    private static final String STRIPE_PUBLISHABLE_KEY = "pk_test_51RHsVv2LbBvauzcrgzzyT7scSMY3SPTpWs6aalb2GjMMprIdZL121UKNjR6k79jPrOQsQoRHHibcJVyDb0GH8laC00kRvrNVtK";
+    private static final String SUCCESS_URL = "http://yourdomain.com/success?session_id={CHECKOUT_SESSION_ID}";
+    private static final String CANCEL_URL = "http://yourdomain.com/cancel";
+
     public CommandeController() {
         this.commandeService = new commandeService();
+        // Initialiser Stripe avec la clé secrète
+        Stripe.apiKey = STRIPE_SECRET_KEY;
     }
 
     @FXML
@@ -200,12 +214,18 @@ public class CommandeController {
             newCommande.setCreatedAt(LocalDateTime.now());
             newCommande.setQrCodePath("");
 
+            // Créer une nouvelle commande
             commandeService.createCommande(newCommande);
-            sendConfirmationEmail(newCommande, email, nom, prenom);
 
-            showAlert(Alert.AlertType.INFORMATION, "Succès", "Commande enregistrée avec succès ! ID: " + newCommande.getId() + ". Un email de confirmation avec le PDF a été envoyé.");
+            // Créer une session de paiement Stripe
+            String paymentUrl = createStripePaymentSession(newCommande);
 
-            // Vider le panier et réinitialiser le compteur
+            // Envoyer l'email de confirmation avec le lien de paiement
+            sendConfirmationEmail(newCommande, email, nom, prenom, paymentUrl);
+
+            showAlert(Alert.AlertType.INFORMATION, "Succès", "Commande enregistrée avec succès ! ID: " + newCommande.getId() + ". Un email de confirmation avec le PDF et le QR code a été envoyé.");
+
+            // Vider le panier
             if (cartItems != null) {
                 cartItems.clear();
             }
@@ -216,7 +236,50 @@ public class CommandeController {
 
         } catch (Exception e) {
             showAlert(Alert.AlertType.ERROR, "Erreur", "Erreur lors de l'enregistrement de la commande : " + e.getMessage());
+            e.printStackTrace();
         }
+    }
+
+    private String createStripePaymentSession(commande commande) throws StripeException {
+        // Taux de conversion TND vers USD (à mettre à jour régulièrement)
+        double exchangeRate = 0.32; // 1 TND = 0.32 USD (exemple)
+
+        // Convertir le montant en USD puis en centimes
+        long amountInCents = (long) (commande.getMontantTotal() * exchangeRate * 100);
+
+        // Créer les line items (articles) pour la session Stripe
+        SessionCreateParams.Builder paramsBuilder = SessionCreateParams.builder()
+                .setMode(SessionCreateParams.Mode.PAYMENT)
+                .setSuccessUrl(SUCCESS_URL)
+                .setCancelUrl(CANCEL_URL)
+                .setCustomerEmail(commande.getAdresseMail());
+
+        // Ajouter chaque article du panier
+        for (Map.Entry<Offre, Integer> entry : cartItems.entrySet()) {
+            Offre offer = entry.getKey();
+            int quantity = entry.getValue();
+            double discountedPrice = calculateDiscountedPrice(offer) * exchangeRate;
+            long priceInCents = (long) (discountedPrice * 100);
+
+            paramsBuilder.addLineItem(
+                    SessionCreateParams.LineItem.builder()
+                            .setQuantity((long) quantity)
+                            .setPriceData(
+                                    SessionCreateParams.LineItem.PriceData.builder()
+                                            .setCurrency("usd")
+                                            .setUnitAmount(priceInCents)
+                                            .setProductData(
+                                                    SessionCreateParams.LineItem.PriceData.ProductData.builder()
+                                                            .setName(offer.getTitre())
+                                                            .build())
+                                            .build())
+                            .build());
+        }
+
+        // Créer la session de paiement
+        Session session = Session.create(paramsBuilder.build());
+
+        return session.getUrl();
     }
 
     private String generateOrderPDF(commande commande, String nom, String prenom) throws Exception {
@@ -245,7 +308,15 @@ public class CommandeController {
         return pdfPath;
     }
 
-    private void sendConfirmationEmail(commande commande, String recipientEmail, String nom, String prenom) {
+    private String generateQRCode(String paymentUrl, String commandeId) throws WriterException, java.io.IOException {
+        String qrCodePath = "qrcode_" + commandeId + ".png";
+        QRCodeWriter qrCodeWriter = new QRCodeWriter();
+        BitMatrix bitMatrix = qrCodeWriter.encode(paymentUrl, BarcodeFormat.QR_CODE, 200, 200);
+        MatrixToImageWriter.writeToPath(bitMatrix, "PNG", new File(qrCodePath).toPath());
+        return qrCodePath;
+    }
+
+    private void sendConfirmationEmail(commande commande, String recipientEmail, String nom, String prenom, String paymentUrl) {
         final String senderEmail = "dhiaayadi25@gmail.com";
         final String senderPassword = "dgbujhjrrwonadnc";
 
@@ -255,16 +326,18 @@ public class CommandeController {
         props.put("mail.smtp.host", "smtp.gmail.com");
         props.put("mail.smtp.port", "587");
 
-        Session session = Session.getInstance(props, new Authenticator() {
+        // Utilisation du nom complet pour la classe Session de JavaMail
+        javax.mail.Session session = javax.mail.Session.getInstance(props, new javax.mail.Authenticator() {
             @Override
-            protected PasswordAuthentication getPasswordAuthentication() {
-                return new PasswordAuthentication(senderEmail, senderPassword);
+            protected javax.mail.PasswordAuthentication getPasswordAuthentication() {
+                return new javax.mail.PasswordAuthentication(senderEmail, senderPassword);
             }
         });
 
         emailExecutor.submit(() -> {
             try {
                 String pdfPath = generateOrderPDF(commande, nom, prenom);
+                String qrCodePath = generateQRCode(paymentUrl, String.valueOf(commande.getId()));
 
                 Message message = new MimeMessage(session);
                 message.setFrom(new InternetAddress(senderEmail));
@@ -289,49 +362,46 @@ public class CommandeController {
                 }
 
                 emailContent.append("\nMontant total : ").append(String.format("%.2f TND", commande.getMontantTotal())).append("\n\n");
-                emailContent.append("Vous trouverez en pièce jointe un PDF avec les détails de votre commande.\n");
-                emailContent.append("Nous vous contacterons bientôt pour la livraison.\n");
-                emailContent.append("Cordialement,\nL'équipe Novena Health");
+                emailContent.append("Pour effectuer votre paiement, veuillez cliquer sur le lien suivant ou scanner le QR code ci-joint :\n");
+                emailContent.append(paymentUrl).append("\n\n");
+                emailContent.append("Vous trouverez en pièce jointe un PDF avec les détails de votre commande ainsi qu'un QR code pour le paiement.\n");
+                emailContent.append("Nous vous contacterons bientôt pour toute mise à jour concernant votre commande.\n\n");
 
                 MimeBodyPart textPart = new MimeBodyPart();
                 textPart.setText(emailContent.toString());
 
-                MimeBodyPart attachmentPart = new MimeBodyPart();
-                attachmentPart.attachFile(new File(pdfPath));
-                attachmentPart.setFileName("Commande_" + commande.getId() + ".pdf");
+                MimeBodyPart pdfPart = new MimeBodyPart();
+                pdfPart.attachFile(pdfPath);
+
+                MimeBodyPart qrCodePart = new MimeBodyPart();
+                qrCodePart.attachFile(qrCodePath);
 
                 Multipart multipart = new MimeMultipart();
                 multipart.addBodyPart(textPart);
-                multipart.addBodyPart(attachmentPart);
+                multipart.addBodyPart(pdfPart);
+                multipart.addBodyPart(qrCodePart);
 
                 message.setContent(multipart);
                 Transport.send(message);
-                System.out.println("Email with PDF sent successfully to " + recipientEmail);
 
+                System.out.println("Email envoyé avec succès à : " + recipientEmail);
+
+                // Supprimer les fichiers temporaires après envoi
                 new File(pdfPath).delete();
-
+                new File(qrCodePath).delete();
             } catch (Exception e) {
-                Platform.runLater(() -> {
-                    showAlert(Alert.AlertType.WARNING, "Avertissement", "Commande enregistrée, mais échec de l'envoi de l'email : " + e.getMessage());
-                });
+                e.printStackTrace();
             }
         });
     }
 
-    private void showAlert(Alert.AlertType type, String title, String content) {
+    private void showAlert(Alert.AlertType type, String title, String message) {
         Platform.runLater(() -> {
             Alert alert = new Alert(type);
             alert.setTitle(title);
             alert.setHeaderText(null);
-            alert.setContentText(content);
+            alert.setContentText(message);
             alert.showAndWait();
         });
-    }
-
-    public void shutdown() {
-        emailExecutor.shutdown();
-        if (commandeService != null) {
-            commandeService.close();
-        }
     }
 }
