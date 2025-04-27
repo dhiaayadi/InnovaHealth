@@ -6,6 +6,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.control.ListCell;
 import javafx.scene.control.ListView;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
@@ -16,6 +17,7 @@ import utils.MyDB;
 import entities.Notification;
 
 import java.io.IOException;
+import java.util.Date;
 import java.util.List;
 
 public class homeFrontController {
@@ -32,52 +34,83 @@ public class homeFrontController {
     @FXML private VBox notificationMenu;
     @FXML private ListView<Notification> notificationList;
 
-    private final NotificationService notificationService = new NotificationService(MyDB.getInstance()); // Corrected here
+    NotificationService notificationService = new NotificationService(); // Corrected here
     private boolean notificationsLoaded = false;
 
     @FXML
     public void initialize() {
         userMenu.setVisible(false);
         setupNotifications();
+        // Test: Add a manual notification to verify ListView rendering
+        notificationList.getItems().add(new Notification(0, "Manual Test Notification", new Date(), false));
     }
 
     private void setupNotifications() {
         notificationMenu.setLayoutX(950);
         notificationMenu.setLayoutY(80);
         updateNotificationBadge();
+        // Debug: Ensure ListView is visible
+        notificationList.setStyle("-fx-border-color: red;");
     }
 
     @FXML
     private void handleNotificationClick() {
         if (!notificationMenu.isVisible()) {
-            loadNotifications();
-            notificationMenu.setVisible(true);
-            markAllAsRead();
+            // Clear previous items to avoid duplicates
+            notificationList.getItems().clear();
 
-            // Ajout manuel d'une notification
-            Notification nouvelleNotification = new Notification();
-            nouvelleNotification.setContenu("Une nouvelle formation est ajoutée !");
-            notificationList.getItems().add(0, nouvelleNotification);  // Add new notification manually
-            notificationService.ajouter(nouvelleNotification);  // Save to DB
-            updateNotificationBadge();  // Update the badge
+            // Load notifications from the service
+            List<Notification> notif = notificationService.getLastNotifications();
+
+            // Debug: Check if notifications are retrieved
+            System.out.println("Retrieved notifications: " + notif.size());
+            for (Notification n : notif) {
+                String message = n.getMessage() != null ? n.getMessage() : "NULL_MESSAGE";
+                String date = n.getDate() != null ? n.getDate().toString() : "NULL_DATE";
+                System.out.println("Notification [ID=" + n.getId() + ", Message=" + message + ", Date=" + date + ", isRead=" + n.isIs_read() + "]");
+            }
+
+            // Add notifications to the ListView
+            if (!notif.isEmpty()) {
+                notificationList.getItems().addAll(notif);
+            } else {
+                System.out.println("No unread notifications for today.");
+                // Add placeholder
+                notificationList.getItems().add(new Notification(0, "No new notifications", new Date(), false));
+            }
+
+            // Set up cell factory to display notifications properly
+            notificationList.setCellFactory(param -> new ListCell<Notification>() {
+                @Override
+                protected void updateItem(Notification item, boolean empty) {
+                    super.updateItem(item, empty);
+                    if (empty || item == null) {
+                        setText(null);
+                    } else {
+                        String message = item.getMessage() != null && !item.getMessage().isEmpty() ? item.getMessage() : "Empty Notification";
+                        String date = item.getDate() != null ? item.getDate().toString() : "No Date";
+                        setText(message + " (" + date + ")");
+                    }
+                }
+            });
+
+            // Show the notification menu
+            notificationMenu.setVisible(true);
+
+            // Update the badge
+            updateNotificationBadge();
         } else {
             notificationMenu.setVisible(false);
         }
     }
 
-    private void loadNotifications() {
-        if (!notificationsLoaded) {
-            List<Notification> notifications = notificationService.getUnreadNotifications();
-            notificationList.getItems().setAll(notifications);
-            notificationsLoaded = true;
-        }
-    }
-
     @FXML
     private void markAllAsRead() {
-        notificationList.getItems().clear(); // Clear the list
-        notificationBadge.setVisible(false); // Hide the red badge
-        notificationService.markAllAsRead(); // Mark all as read in the DB
+        // Update database only and clear ListView
+        notificationList.getItems().clear();
+        notificationService.markAllAsRead();
+        // Hide the badge
+        notificationBadge.setVisible(false);
     }
 
     private void updateNotificationBadge() {

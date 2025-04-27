@@ -18,6 +18,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.*;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
@@ -39,11 +40,11 @@ public class addFormationController implements Initializable {
     private int idCateg = -1;
     private File selectedImageFile;
     private String imageName = null;
-    private NotificationService notificationService;
+
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-// Initialisation du NotificationService avec MyDB
-        notificationService = new NotificationService(MyDB.getInstance());
+
 // Charger les catégories dans le ComboBox
         Map<String, Integer> valuesMap = new HashMap<>();
         for (Categorie c : categs) {
@@ -122,11 +123,21 @@ public class addFormationController implements Initializable {
             ServiceFormation sf = new ServiceFormation();
             sf.ajouter(formation);
 // Création et ajout de la notification
-            Notification notification = new Notification();
-            notification.setContenu("Une nouvelle formation a été ajoutée.");
-            notification.setDate(java.time.LocalDateTime.now());
-            notification.setRead(false);
-            notificationService.ajouter(notification);
+            NotificationService notificationService= new NotificationService();
+            String message = "Une nouvelle formation a été ajoutée.";
+            Date date = null;
+            try {
+                LocalDateTime localDateTime = LocalDateTime.now();
+                if (localDateTime != null) {
+                    Instant instant = localDateTime.atZone(ZoneId.systemDefault()).toInstant();
+                    date = Date.from(instant);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            boolean read = false;
+            Notification notif = new Notification(message,date,read);
+            notificationService.ajouter(notif);
             return true;
         } catch (NumberFormatException e) {
             showAlert(Alert.AlertType.ERROR, "Erreur de saisie", "Veuillez entrer un prix valide.");

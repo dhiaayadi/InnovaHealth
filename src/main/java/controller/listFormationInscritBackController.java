@@ -2,12 +2,16 @@ package controller;
 
 import entities.Categorie;
 import entities.InscriptionFormation;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
 import services.ServiceCategorie;
 import services.ServiceInscriptionFormation;
 
@@ -50,5 +54,15 @@ public class listFormationInscritBackController implements Initializable {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+
+    @FXML
+    void open_Stat(ActionEvent event)throws IOException {
+        Parent fxml= FXMLLoader.load(getClass().getResource("/gui/Statistiques.fxml"));
+        Stage stage = new Stage();
+        stage.setTitle("Statistiques des Formations selon le nombre d'inscription");
+        stage.setScene(new Scene(fxml));
+        stage.showAndWait();
     }
 }
