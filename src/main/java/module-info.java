@@ -4,6 +4,9 @@ module tn.esprit.projetpi {
     requires java.sql;
     requires java.desktop;
     requires java.management;
+    requires itextpdf;
+    requires twilio;
+    requires stripe.java;
 
 
     opens controller to javafx.fxml;

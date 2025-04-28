@@ -49,7 +49,7 @@ public class statistiquesController implements Initializable {
         XYChart.Series series = new XYChart.Series();
         series.setName("Statistiques des formations selon les nombres d'inscriptions");
         for (Formation f : formationList) {
-            //series.getData().add(new XYChart.Data<>(f.getTitre(), src.getNbReservationByIdCov(c.getId())));
+            series.getData().add(new XYChart.Data<>(f.getTitre(), sif.getNbInscriptionByIdFormation(f.getId())));
         }
 
         // Créer le graphique et ajouter la série de données

@@ -111,4 +111,21 @@ public class ServiceInscriptionFormation implements CrudInscriptionFormation<Ins
         return voi;
     }
 
+
+    public int getNbInscriptionByIdFormation(int idFormation) throws SQLException {
+        int count = 0;
+        String sql = "SELECT COUNT(*) FROM inscription_formation WHERE formation_id = ?";
+        try {
+            PreparedStatement pst = conx.prepareStatement(sql);
+            pst.setInt(1, idFormation);
+            ResultSet rs = pst.executeQuery();
+            while (rs.next()) {
+                count=rs.getInt(1);;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return count;
+    }
+
 }
