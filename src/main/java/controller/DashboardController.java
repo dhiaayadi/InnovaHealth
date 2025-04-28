@@ -3,66 +3,52 @@ package controller;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.layout.VBox;
-import javafx.stage.Modality;
-import javafx.stage.Stage;
+import java.io.IOException;
 
 public class DashboardController {
-    @FXML private VBox navButtonsContainer;
-    @FXML private Button dashboardBtn;
-
-    private Stage primaryStage;
-
-    public void setPrimaryStage(Stage primaryStage) {
-        this.primaryStage = primaryStage;
-    }
 
     @FXML
-    private void afficherOffres() {
+    private VBox contentArea;
+    @FXML
+    private Button statistiquesButton;
+
+    // Action sur bouton Statistiques
+    @FXML
+    private void allerVersStatistiques() {
+        loadPage("/statistiques.fxml");
+    }
+
+    // Action sur bouton Services (optionnel si tu veux afficher Services sans casser la scène)
+    @FXML
+    private void afficherServices() {
+        loadPage("/serviceContent.fxml"); // ⚡ ici ce serait mieux d'avoir un petit fichier de contenu service
+    }
+
+    // Action sur bouton RendezVous (si tu l'ajoutes)
+    @FXML
+    private void afficherRendezVous() {
+        loadPage("/rendezvousContent.fxml"); // ⚡ idem pour rendezvous
+    }
+
+    // Méthode générique pour charger un contenu dans la zone centrale
+    private void loadPage(String path) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/offre.fxml"));
-            Parent root = loader.load();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(path));
+            Parent view = loader.load();
 
-            ServiceController controller = loader.getController();
-            controller.setPrimaryStage(primaryStage); // Utilisez le même primaryStage
+            contentArea.getChildren().clear();
+            contentArea.getChildren().add(view);
 
-            // Ne créez pas une nouvelle scène, réutilisez celle existante
-            primaryStage.getScene().setRoot(root);
-            primaryStage.setTitle("Gestion des Offres");
-
-        } catch (Exception e) {
+        } catch (IOException e) {
             e.printStackTrace();
-            showAlert("Erreur", "Impossible d'ouvrir la gestion des offres");
+            showAlert("Erreur", "Impossible de charger la page : " + path);
         }
     }
 
-    @FXML
-    private void gererSponsors() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/ajouter_sponsor.fxml"));
-            Parent root = loader.load();
-
-            ServiceController controller = loader.getController();
-
-            // Créez une nouvelle fenêtre modale pour les sponsors
-            Stage sponsorStage = new Stage();
-            controller.setStage(sponsorStage);
-
-            sponsorStage.setScene(new Scene(root));
-            sponsorStage.setTitle("Gestion des Sponsors");
-            sponsorStage.initModality(Modality.WINDOW_MODAL);
-            sponsorStage.initOwner(primaryStage);
-            sponsorStage.showAndWait();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            showAlert("Erreur", "Impossible d'ouvrir la gestion des sponsors");
-        }
-    }
-
+    // Méthode pour afficher une alerte simple
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
         alert.setTitle(title);

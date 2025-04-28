@@ -397,6 +397,8 @@ public class ServiceController {
         }
     }
 
+
+
     private void populateServiceData(Service service) {
         service.setNom(nomField.getText().trim());
         service.setContent(contentArea.getText().trim());
@@ -492,6 +494,18 @@ public class ServiceController {
         reinitialiserInterface();
     }
 
+    @FXML
+    private void handleStatistiques() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/statistiques.fxml"));
+            Parent root = loader.load();
+            dashboardBtn.getScene().setRoot(root);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+
     private void reinitialiserInterface() {
         nomField.clear();
         contentArea.clear();
@@ -565,3 +579,4 @@ public class ServiceController {
         this.stage = primaryStage;
     }
 }
+

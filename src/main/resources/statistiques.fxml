@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+
+<VBox xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.StatistiquesController"
+      alignment="CENTER" spacing="20" style="-fx-padding: 20;">
+
+    <Label text="Statistiques des Rendez-vous" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+
+    <PieChart fx:id="pieChart" prefHeight="200" prefWidth="600"/>
+
+    <BarChart fx:id="barChart" prefHeight="200" prefWidth="600">
+        <xAxis>
+            <CategoryAxis label="Mois" />
+        </xAxis>
+        <yAxis>
+            <NumberAxis label="Nombre" />
+        </yAxis>
+    </BarChart>
+
+    <LineChart fx:id="lineChart" prefHeight="200" prefWidth="600">
+        <xAxis>
+            <CategoryAxis label="Date" />
+        </xAxis>
+        <yAxis>
+            <NumberAxis label="Nombre" />
+        </yAxis>
+    </LineChart>
+
+</VBox>
