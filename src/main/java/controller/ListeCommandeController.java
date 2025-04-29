@@ -1,135 +1,236 @@
 package controller;
 
+import entite.commande;
+import entite.Offre;
+import javafx.animation.FadeTransition;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
-import javafx.scene.web.WebView;
-import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.stage.Stage;
+import javafx.util.Duration;
+import service.commandeService;
+
+import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
+import java.util.stream.Collectors;
 
 public class ListeCommandeController implements Initializable {
 
-    // Références aux éléments FXML
+    // Navigation panes
     @FXML private ScrollPane offresPane;
     @FXML private StackPane commandesPane;
 
-    // Boutons de navigation
+    // Navigation buttons
+    @FXML private VBox navButtonsContainer;
     @FXML private Button dashboardBtn;
     @FXML private Button homeBtn;
     @FXML private Button offresBtn;
     @FXML private Button sponsorsBtn;
     @FXML private Button commandesBtn;
 
-    // Champs du formulaire de commande
-    @FXML private TextField nomField;
-    @FXML private TextField prenomField;
-    @FXML private TextField emailField;
-    @FXML private TextField adresseField;
-    @FXML private TextArea remarquesArea;
-    @FXML private WebView mapView;
+    // TableView and columns
+    @FXML private TableView<commande> commandesTable;
+    @FXML private TableColumn<commande, Integer> colId;
+    @FXML private TableColumn<commande, String> colNom;
+    @FXML private TableColumn<commande, String> colPrenom;
+    @FXML private TableColumn<commande, String> colEmail;
+    @FXML private TableColumn<commande, Double> colMontant;
+    @FXML private TableColumn<commande, String> colDate;
+    @FXML private TableColumn<commande, String> colAdresse;
+    @FXML private TableColumn<commande, String> colOffres;
+    @FXML private TableColumn<commande, Void> colActions;
 
-    // Panier
-    @FXML private VBox cartItemsList;
-    @FXML private Label totalLabel;
-    @FXML private Button confirmButton;
+    private boolean navVisible = true;
+    private Stage primaryStage;
+    private commandeService cmdService = new commandeService();
+    private ObservableList<commande> commandesList = FXCollections.observableArrayList();
+
+    public void setPrimaryStage(Stage primaryStage) {
+        this.primaryStage = primaryStage;
+    }
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
-        // Initialiser la vue
         setupNavigation();
-        setupCommandesView();
+        setupCommandesTable();
+        loadCommandesData();
+        toggleNavigation();
     }
 
     private void setupNavigation() {
-        // Gestion des boutons de navigation
-        dashboardBtn.setOnAction(e -> showDashboard());
-        homeBtn.setOnAction(e -> showHome());
-        offresBtn.setOnAction(e -> showOffres());
-        sponsorsBtn.setOnAction(e -> showSponsors());
-        commandesBtn.setOnAction(e -> showCommandes());
+        if (dashboardBtn != null) dashboardBtn.setOnAction(this::showDashboard);
+        if (homeBtn != null) homeBtn.setOnAction(this::showHome);
+        if (offresBtn != null) offresBtn.setOnAction(this::showOffres);
+        if (sponsorsBtn != null) sponsorsBtn.setOnAction(this::showSponsors);
+        if (commandesBtn != null) commandesBtn.setOnAction(this::showCommandes);
     }
 
-    private void setupCommandesView() {
-        // Initialiser la vue des commandes
-        // Vous pouvez configurer la carte ici
-        // mapView.getEngine().load("https://www.openstreetmap.org/");
+    private void setupCommandesTable() {
+        // Configure les colonnes
+        colId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        colNom.setCellValueFactory(new PropertyValueFactory<>("nom"));
+        colPrenom.setCellValueFactory(new PropertyValueFactory<>("prenom"));
+        colEmail.setCellValueFactory(new PropertyValueFactory<>("adresseMail"));
+        colMontant.setCellValueFactory(new PropertyValueFactory<>("montantTotal"));
+        colDate.setCellValueFactory(cellData ->
+                new SimpleStringProperty(cellData.getValue().getCreatedAt().toString()));
+        colAdresse.setCellValueFactory(new PropertyValueFactory<>("adresseComplete"));
 
-        // Configurer le panier
-        // cartItemsList.getChildren().add(...);
+        // Nouvelle colonne pour les offres
+        colOffres.setCellValueFactory(cellData -> {
+            commande cmd = cellData.getValue();
+            String offres = cmd.getOffres().stream()
+                    .map(Offre::getTitre)
+                    .collect(Collectors.joining(", "));
+            return new SimpleStringProperty(offres.isEmpty() ? "Aucune" : offres);
+        });
 
-        // Mettre à jour le total
-        updateTotal();
+        // Configure la colonne d'actions avec uniquement le bouton Supprimer
+        colActions.setCellFactory(param -> new TableCell<>() {
+            private final Button deleteBtn = new Button("Supprimer");
+
+            {
+                deleteBtn.getStyleClass().add("delete-btn");
+                deleteBtn.setOnAction(event -> {
+                    commande cmd = getTableView().getItems().get(getIndex());
+                    deleteCommande(cmd);
+                });
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                if (empty) {
+                    setGraphic(null);
+                } else {
+                    setGraphic(deleteBtn);
+                }
+            }
+        });
     }
 
-    // Méthodes pour afficher les différentes vues
-    private void showDashboard() {
-        offresPane.setVisible(false);
-        commandesPane.setVisible(false);
-        // Ajouter d'autres panneaux si nécessaire
+    private void loadCommandesData() {
+        commandesList.clear();
+        commandesList.addAll(cmdService.getAllCommandes());
+        commandesTable.setItems(commandesList);
     }
 
-    private void showHome() {
-        offresPane.setVisible(false);
-        commandesPane.setVisible(false);
-        // Ajouter d'autres panneaux si nécessaire
+    private void deleteCommande(commande cmd) {
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setTitle("Confirmation de suppression");
+        alert.setHeaderText("Supprimer la commande #" + cmd.getId());
+        alert.setContentText("Êtes-vous sûr de vouloir supprimer cette commande ?");
+
+        alert.showAndWait().ifPresent(response -> {
+            if (response == ButtonType.OK) {
+                boolean success = cmdService.deleteCommande(cmd.getId());
+                if (success) {
+                    showAlert(Alert.AlertType.INFORMATION, "Succès", "Commande supprimée avec succès");
+                    loadCommandesData();
+                } else {
+                    showAlert(Alert.AlertType.ERROR, "Erreur", "Échec de la suppression de la commande");
+                }
+            }
+        });
     }
 
-    private void showOffres() {
-        offresPane.setVisible(true);
-        commandesPane.setVisible(false);
-    }
-
-    private void showSponsors() {
-        offresPane.setVisible(false);
-        commandesPane.setVisible(false);
-        // Ajouter le panneau des sponsors si nécessaire
-    }
-
-    private void showCommandes() {
-        offresPane.setVisible(false);
-        commandesPane.setVisible(true);
-    }
-
-    // Méthode pour gérer la confirmation de commande
     @FXML
-    private void handleConfirmOrder() {
-        // Valider les champs
-        if (validateForm()) {
-            // Traiter la commande
-            processOrder();
+    public void showSponsors(ActionEvent event) {
+        loadFXMLView(event, "/ajouter_sponsor.fxml", "sponsor", controller -> {
+            if (controller instanceof AjouterSponsorController) {
+                ((AjouterSponsorController) controller).setStage(primaryStage);
+            }
+        });
+    }
 
-            // Afficher une confirmation
-            showConfirmation();
+    @FXML
+    public void showOffres(ActionEvent event) {
+        loadFXMLView(event, "/offre_ajout.fxml", "offres", controller -> {
+            if (controller instanceof OffreController) {
+                ((OffreController) controller).setPrimaryStage(primaryStage);
+            }
+        });
+    }
+
+    private void loadFXMLView(ActionEvent event, String fxmlPath, String viewName, java.util.function.Consumer<Object> controllerSetup) {
+        try {
+            if (primaryStage == null && event.getSource() instanceof Node) {
+                primaryStage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            }
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
+            Parent root = loader.load();
+            Object controller = loader.getController();
+
+            if (controller != null) {
+                controllerSetup.accept(controller);
+            }
+
+            Scene scene = primaryStage.getScene();
+            if (scene == null) {
+                scene = new Scene(root);
+                primaryStage.setScene(scene);
+            } else {
+                scene.setRoot(root);
+            }
+
+            primaryStage.show();
+        } catch (IOException e) {
+            showAlert(Alert.AlertType.ERROR, "Erreur", "Erreur lors du chargement de la vue " + viewName);
+            e.printStackTrace();
         }
     }
 
-    private boolean validateForm() {
-        // Implémenter la validation des champs
-        return true;
+    private void showDashboard(ActionEvent event) {
+        if (offresPane != null && commandesPane != null) {
+            offresPane.setVisible(false);
+            commandesPane.setVisible(false);
+        }
     }
 
-    private void processOrder() {
-        // Implémenter le traitement de la commande
+    private void showHome(ActionEvent event) {
+        if (offresPane != null && commandesPane != null) {
+            offresPane.setVisible(false);
+            commandesPane.setVisible(false);
+        }
     }
 
-    private void showConfirmation() {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Commande confirmée");
-        alert.setHeaderText("Votre commande a été enregistrée avec succès");
-        alert.setContentText("Vous recevrez un email de confirmation sous peu.");
+    private void showCommandes(ActionEvent event) {
+        if (offresPane != null && commandesPane != null) {
+            offresPane.setVisible(false);
+            commandesPane.setVisible(true);
+        }
+    }
+
+    @FXML
+    private void toggleNavigation() {
+        navVisible = !navVisible;
+        if (navButtonsContainer != null) {
+            FadeTransition fade = new FadeTransition(Duration.millis(300), navButtonsContainer);
+            fade.setFromValue(navVisible ? 0 : 1);
+            fade.setToValue(navVisible ? 1 : 0);
+            navButtonsContainer.setDisable(!navVisible);
+            fade.play();
+        }
+    }
+
+    private void showAlert(Alert.AlertType type, String title, String message) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
         alert.showAndWait();
     }
-
-    private void updateTotal() {
-        // Calculer le total du panier
-        double total = 0.0; // Remplacer par le calcul réel
-
-        // Mettre à jour le label
-        totalLabel.setText(String.format("Total: %.2f TND", total));
-    }
-
-    // Méthodes supplémentaires pour gérer le panier, etc.
 }

@@ -3,12 +3,12 @@ package controller;
 import entite.Offre;
 import entite.Sponsor;
 import javafx.animation.FadeTransition;
-import javafx.application.Platform;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -24,19 +24,22 @@ import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import javafx.util.StringConverter;
 import service.OffreService;
 import service.SponsorService;
-import utils.ArduinoManager;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
-import java.util.Timer;
-import java.util.TimerTask;
 import java.util.regex.Pattern;
+import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 
 public class OffreController {
 
@@ -57,19 +60,20 @@ public class OffreController {
     @FXML private ComboBox<Sponsor> sponsorCombo;
     @FXML private Label errorSponsorLabel;
     @FXML private TableView<Offre> offreTable;
+    @FXML private TextField searchField;
     @FXML private Button ajouterBtn;
     @FXML private Button modifierBtn;
     @FXML private Button annulerBtn;
-    @FXML private Label formTitle;
     @FXML private Button parcourirBtn;
-
-    // Navigation elements
+    @FXML private Button analyseMLBtn;
+    @FXML private Label formTitle;
+    @FXML private Label predictionLabel;
     @FXML private VBox navButtonsContainer;
     @FXML private Button dashboardBtn;
     @FXML private Button homeBtn;
     @FXML private Button offresBtn;
     @FXML private Button sponsorsBtn;
-    @FXML private Button Commandes;
+    @FXML private Button commandesBtn;
 
     private final OffreService offreService = new OffreService();
     private final SponsorService sponsorService = new SponsorService();
@@ -77,6 +81,7 @@ public class OffreController {
     private Stage primaryStage;
     private boolean navVisible = true;
     private ObservableList<Offre> offresList;
+    private FilteredList<Offre> filteredOffres;
     private Offre offreEnCoursDeModification;
 
     // Validation flags
@@ -96,9 +101,6 @@ public class OffreController {
         this.primaryStage = primaryStage;
     }
 
-    private final ArduinoManager arduinoManager = new ArduinoManager();
-    private Timer expirationCheckTimer;
-
     @FXML
     public void initialize() {
         chargerSponsors();
@@ -110,63 +112,35 @@ public class OffreController {
         annulerBtn.setVisible(false);
 
         parcourirBtn.setOnAction(event -> parcourirImage());
+        if (analyseMLBtn != null) {
+            analyseMLBtn.setOnAction(event -> runMLAnalysis());
+        } else {
+            System.err.println("Warning: analyseMLBtn is null. Check FXML file for fx:id='analyseMLBtn'.");
+        }
 
-        // Setup real-time validation listeners
-        setupValidation();
-        initExpirationCheck();
+        setupsValidation();
+        setupSearch();
     }
 
-    private void initExpirationCheck() {
-        // Vérifier toutes les 30 minutes
-        expirationCheckTimer = new Timer();
-        expirationCheckTimer.scheduleAtFixedRate(new TimerTask() {
-            @Override
-            public void run() {
-                checkExpiredOffers();
-            }
-        }, 0, 30 * 60 * 1000); // 30 minutes
-
-        // Vérifier aussi au démarrage
-        checkExpiredOffers();
-    }
-
-    private void checkExpiredOffers() {
-        Platform.runLater(() -> {
-            LocalDateTime now = LocalDateTime.now();
-            boolean hasExpiredOffers = false;
-
-            for (Offre offre : offresList) {
-                try {
-                    LocalDateTime dateFin = LocalDateTime.parse(offre.getDateFin(), dateFormatter);
-                    if (dateFin.isBefore(now) && offre.isActive()) {
-                        hasExpiredOffers = true;
-                        offre.setActive(false);
-                        offreService.update(offre);
-
-                        // Afficher alerte dans l'application
-                        afficherAlerteExpiree(offre);
+    private void setupSearch() {
+        if (searchField != null) {
+            searchField.textProperty().addListener((obs, oldValue, newValue) -> {
+                filteredOffres.setPredicate(offre -> {
+                    if (newValue == null || newValue.trim().isEmpty()) {
+                        return true;
                     }
-                } catch (Exception e) {
-                    System.err.println("Erreur vérification offre " + offre.getId() + ": " + e.getMessage());
-                }
-            }
-
-            if (hasExpiredOffers && arduinoManager.isConnected()) {
-                arduinoManager.sendAlert();
-            }
-        });
+                    String lowerCaseFilter = newValue.trim().toLowerCase();
+                    return (offre.getTitre() != null && offre.getTitre().toLowerCase().contains(lowerCaseFilter)) ||
+                            (offre.getDescription() != null && offre.getDescription().toLowerCase().contains(lowerCaseFilter)) ||
+                            (offre.getSponsorNom() != null && offre.getSponsorNom().toLowerCase().contains(lowerCaseFilter));
+                });
+            });
+        } else {
+            System.err.println("Warning: searchField is null. Check FXML file for fx:id='searchField'.");
+        }
     }
 
-    private void afficherAlerteExpiree(Offre offre) {
-        Alert alert = new Alert(Alert.AlertType.WARNING);
-        alert.setTitle("Offre expirée");
-        alert.setHeaderText(null);
-        alert.setContentText("L'offre \"" + offre.getTitre() + "\" a expiré le " + offre.getDateFin());
-        alert.show();
-    }
-
-    private void setupValidation() {
-        // Titre validation
+    private void setupsValidation() {
         titreField.textProperty().addListener((obs, oldValue, newValue) -> {
             String titre = newValue == null ? "" : newValue.trim();
             if (titre.isEmpty()) {
@@ -185,7 +159,6 @@ public class OffreController {
             validateAllFields();
         });
 
-        // Description validation
         descriptionField.textProperty().addListener((obs, oldValue, newValue) -> {
             String description = newValue == null ? "" : newValue.trim();
             if (description.isEmpty()) {
@@ -204,7 +177,6 @@ public class OffreController {
             validateAllFields();
         });
 
-        // Date Début validation
         dateDebutField.valueProperty().addListener((obs, oldValue, newValue) -> {
             if (newValue == null) {
                 errorDateDebutLabel.setText("Date de début obligatoire");
@@ -213,18 +185,15 @@ public class OffreController {
                 errorDateDebutLabel.setText("");
                 dateDebutValid.set(true);
             }
-            // Re-validate Date Fin when Date Début changes
             validateDateFin();
             validateAllFields();
         });
 
-        // Date Fin validation
         dateFinField.valueProperty().addListener((obs, oldValue, newValue) -> {
             validateDateFin();
             validateAllFields();
         });
 
-        // Remise validation
         remiseField.textProperty().addListener((obs, oldValue, newValue) -> {
             String remiseText = newValue == null ? "" : newValue.trim();
             if (remiseText.isEmpty()) {
@@ -248,7 +217,6 @@ public class OffreController {
             validateAllFields();
         });
 
-        // Prix validation
         prixField.textProperty().addListener((obs, oldValue, newValue) -> {
             String prixText = newValue == null ? "" : newValue.trim();
             if (prixText.isEmpty()) {
@@ -272,7 +240,6 @@ public class OffreController {
             validateAllFields();
         });
 
-        // Image validation
         imageField.textProperty().addListener((obs, oldValue, newValue) -> {
             String imagePath = newValue == null ? "" : newValue.trim();
             if (imagePath.isEmpty()) {
@@ -297,7 +264,6 @@ public class OffreController {
             validateAllFields();
         });
 
-        // Sponsor validation
         sponsorCombo.valueProperty().addListener((obs, oldValue, newValue) -> {
             if (newValue == null) {
                 errorSponsorLabel.setText("Sponsor obligatoire");
@@ -309,7 +275,6 @@ public class OffreController {
             validateAllFields();
         });
 
-        // Disable buttons unless all fields are valid
         BooleanBinding allFieldsValid = titreValid.and(descriptionValid).and(dateDebutValid)
                 .and(dateFinValid).and(remiseValid).and(prixValid).and(imageValid).and(sponsorValid);
         ajouterBtn.disableProperty().bind(allFieldsValid.not());
@@ -332,9 +297,8 @@ public class OffreController {
     }
 
     private void validateAllFields() {
-        // Trigger validation for all fields to ensure button state is correct
         String titre = titreField.getText();
-        titreField.setText(titre); // Force listener trigger
+        titreField.setText(titre);
         String description = descriptionField.getText();
         descriptionField.setText(description);
         String remise = remiseField.getText();
@@ -343,7 +307,6 @@ public class OffreController {
         prixField.setText(prix);
         String image = imageField.getText();
         imageField.setText(image);
-        // Date and sponsor are already handled by valueProperty listeners
     }
 
     @FXML
@@ -362,7 +325,7 @@ public class OffreController {
 
     private void chargerSponsors() {
         sponsorCombo.setItems(FXCollections.observableArrayList(sponsorService.readAll()));
-        sponsorCombo.setConverter(new javafx.util.StringConverter<Sponsor>() {
+        sponsorCombo.setConverter(new StringConverter<Sponsor>() {
             @Override
             public String toString(Sponsor sponsor) {
                 return sponsor != null ? sponsor.getNom() : "";
@@ -370,8 +333,9 @@ public class OffreController {
 
             @Override
             public Sponsor fromString(String string) {
-                return sponsorCombo.getItems().stream().filter(sponsor ->
-                        sponsor.getNom().equals(string)).findFirst().orElse(null);
+                return sponsorCombo.getItems().stream()
+                        .filter(sponsor -> sponsor.getNom().equals(string))
+                        .findFirst().orElse(null);
             }
         });
     }
@@ -379,7 +343,8 @@ public class OffreController {
     private void chargerOffres() {
         try {
             offresList = FXCollections.observableArrayList(offreService.readAllWithSponsor());
-            offreTable.setItems(offresList);
+            filteredOffres = new FilteredList<>(offresList, p -> true);
+            offreTable.setItems(filteredOffres);
         } catch (Exception e) {
             afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de charger les offres: " + e.getMessage());
         }
@@ -443,7 +408,7 @@ public class OffreController {
 
         TableColumn<Offre, String> imageCol = new TableColumn<>("Image");
         imageCol.setCellValueFactory(new PropertyValueFactory<>("image"));
-        imageCol.setCellFactory(param -> new TableCell<Offre, String>() {
+        imageCol.setCellFactory(param -> new TableCell<>() {
             private final ImageView imageView = new ImageView();
             {
                 imageView.setFitHeight(50);
@@ -558,7 +523,6 @@ public class OffreController {
         modifierBtn.setVisible(true);
         annulerBtn.setVisible(true);
 
-        // Trigger validation for all fields
         validateAllFields();
     }
 
@@ -587,21 +551,17 @@ public class OffreController {
     @FXML
     private void enregistrerOffre() {
         try {
-            // All fields are valid if the button is enabled
-            Offre offre = offreEnCoursDeModification != null ?
-                    offreEnCoursDeModification : new Offre();
+            Offre offre = offreEnCoursDeModification != null ? offreEnCoursDeModification : new Offre();
 
             offre.setTitre(titreField.getText().trim());
             offre.setDescription(descriptionField.getText().trim());
 
-            // Ajouter l'heure par défaut à dateDebut (00:00:00)
             LocalDate dateDebut = dateDebutField.getValue();
-            LocalDateTime dateDebutWithTime = dateDebut.atStartOfDay(); // 00:00:00
+            LocalDateTime dateDebutWithTime = dateDebut.atStartOfDay();
             offre.setDateDebut(dateDebutWithTime.format(dateFormatter));
 
-            // Ajouter l'heure par défaut à dateFin (23:59:59)
             LocalDate dateFin = dateFinField.getValue();
-            LocalDateTime dateFinWithTime = dateFin.atTime(23, 59, 59); // 23:59:59
+            LocalDateTime dateFinWithTime = dateFin.atTime(23, 59, 59);
             offre.setDateFin(dateFinWithTime.format(dateFormatter));
 
             offre.setRemise(Integer.parseInt(remiseField.getText().trim()));
@@ -611,11 +571,19 @@ public class OffreController {
             offre.setActive(true);
 
             if (offreEnCoursDeModification == null) {
-                offreService.create(offre);
-                afficherAlerte(Alert.AlertType.INFORMATION, "Succès", "Offre ajoutée avec succès !");
+                boolean success = offreService.create(offre);
+                if (success) {
+                    afficherAlerte(Alert.AlertType.INFORMATION, "Succès", "Offre ajoutée avec succès !");
+                } else {
+                    afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Échec de l'ajout de l'offre.");
+                }
             } else {
-                offreService.update(offre);
-                afficherAlerte(Alert.AlertType.INFORMATION, "Succès", "Offre modifiée avec succès !");
+                boolean success = offreService.update(offre);
+                if (success) {
+                    afficherAlerte(Alert.AlertType.INFORMATION, "Succès", "Offre modifiée avec succès !");
+                } else {
+                    afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Échec de la modification de l'offre.");
+                }
             }
 
             reinitialiserInterface();
@@ -690,10 +658,6 @@ public class OffreController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/ajouter_sponsor.fxml"));
             Parent root = loader.load();
 
-            AjouterSponsorController controller = loader.getController();
-            controller.setOffreController(this);
-            controller.setStage(primaryStage);
-
             Scene scene = primaryStage.getScene();
             if (scene == null) {
                 scene = new Scene(root);
@@ -705,7 +669,6 @@ public class OffreController {
             primaryStage.show();
         } catch (Exception e) {
             afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible d'ouvrir la page des sponsors: " + e.getMessage());
-            e.printStackTrace();
         }
     }
 
@@ -740,34 +703,25 @@ public class OffreController {
     @FXML
     public void afficherCommandes(ActionEvent actionEvent) {
         try {
-            // Récupérer la fenêtre principale
-            Stage primaryStage;
-            if (actionEvent.getSource() instanceof Node) {
+            if (primaryStage == null && actionEvent.getSource() instanceof Node) {
                 Node node = (Node) actionEvent.getSource();
                 primaryStage = (Stage) node.getScene().getWindow();
-            } else {
-                // Si on ne peut pas récupérer la fenêtre depuis l'événement, en créer une nouvelle
-                primaryStage = new Stage();
             }
 
-            // Charger le fichier FXML
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/ListeCommande.fxml"));
             Parent root = loader.load();
 
-            // Configurer la scène
             Scene scene = new Scene(root);
             primaryStage.setScene(scene);
-
-            // Optionnel: configurer le contrôleur si nécessaire
-            ListeCommandeController controller = loader.getController();
-            // controller.initialize(); // Si vous avez besoin d'initialiser des données
-
-            // Afficher la fenêtre
             primaryStage.show();
         } catch (Exception e) {
-            e.printStackTrace(); // Pour le débogage
-            afficherAlerte(Alert.AlertType.ERROR, "Erreur",
-                    "Impossible de charger la page des commandes: " + e.getMessage());
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page des commandes: " + e.getMessage());
+        }
+    }
+
+    public void setSponsorComboValue(Sponsor sponsor) {
+        if (sponsor != null) {
+            sponsorCombo.getSelectionModel().select(sponsor);
         }
     }
 
@@ -790,37 +744,61 @@ public class OffreController {
 
             stage.show();
         } catch (Exception e) {
-            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de revenir à la page des offres : " + e.getMessage());
-            e.printStackTrace();
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de revenir à la page des offres: " + e.getMessage());
         }
     }
 
-    public void selectionnerSponsor(Sponsor sponsor) {
-        sponsorCombo.getSelectionModel().select(sponsor);
-    }
+    @FXML
+    private void runMLAnalysis() {
+        try {
+            File scriptFile = new File("atendu_offre/predict_offers.py");
+            if (!scriptFile.exists()) {
+                afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Script ML introuvable à l'emplacement: " + scriptFile.getAbsolutePath());
+                return;
+            }
 
-    public void connectToArduino(String portName) {
-        if (arduinoManager.connect(portName)) {
-            afficherAlerte(Alert.AlertType.INFORMATION, "Succès", "Connecté à Arduino sur " + portName);
-        } else {
-            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Échec de la connexion à Arduino");
+            ProcessBuilder pb = new ProcessBuilder("python", scriptFile.getAbsolutePath());
+            pb.redirectErrorStream(true);
+            Process process = pb.start();
+
+            BufferedReader reader = new BufferedReader(new java.io.InputStreamReader(process.getInputStream()));
+            StringBuilder output = new StringBuilder();
+            String line;
+            while ((line = reader.readLine()) != null) {
+                output.append(line).append("\n");
+            }
+
+            int exitCode = process.waitFor();
+            if (exitCode != 0) {
+                afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Erreur lors de l'exécution du script ML: " + output.toString());
+                return;
+            }
+
+            File jsonFile = new File("predictions.json");
+            if (!jsonFile.exists()) {
+                afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Fichier de prédictions non trouvé.");
+                return;
+            }
+
+            Gson gson = new Gson();
+            try (FileReader fileReader = new FileReader(jsonFile)) {
+                List<Prediction> predictions = gson.fromJson(fileReader, new TypeToken<List<Prediction>>(){}.getType());
+                StringBuilder predictionText = new StringBuilder("Prédictions des offres populaires :\n");
+                for (Prediction pred : predictions) {
+                    Offre offre = offreService.readById(pred.offre_predite);
+                    String offreTitre = offre != null ? offre.getTitre() : "Offre ID " + pred.offre_predite;
+                    predictionText.append("Projet: ").append(pred.projet)
+                            .append(" -> Offre prédite: ").append(offreTitre).append("\n");
+                }
+                predictionLabel.setText(predictionText.toString());
+            }
+        } catch (IOException | InterruptedException e) {
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Erreur lors de l'analyse ML: " + e.getMessage());
         }
     }
 
-    public void showArduinoConnectionDialog() {
-        List<String> ports = arduinoManager.getAvailablePorts();
-
-        if (ports.isEmpty()) {
-            afficherAlerte(Alert.AlertType.WARNING, "Avertissement", "Aucun port série détecté");
-            return;
-        }
-
-        ChoiceDialog<String> dialog = new ChoiceDialog<>(ports.get(0), ports);
-        dialog.setTitle("Connexion Arduino");
-        dialog.setHeaderText("Sélectionnez le port Arduino");
-        dialog.setContentText("Port:");
-
-        Optional<String> result = dialog.showAndWait();
-        result.ifPresent(port -> connectToArduino(port));
+    private static class Prediction {
+        String projet;
+        int offre_predite;
     }
 }

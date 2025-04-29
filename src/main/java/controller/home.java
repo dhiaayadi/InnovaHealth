@@ -13,7 +13,7 @@ public class home extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         // Charger l'interface principale
-        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/HomeFront.fxml")));
+        Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/offre.fxml")));
 
         primaryStage.setTitle("Gestion des offres");
         primaryStage.setScene(new Scene(root));

@@ -46,12 +46,12 @@ public class OffreService implements IService<Offre> {
                     throw new SQLException("Échec de la création de l'offre, aucun ID obtenu.");
                 }
             }
+            return true; // Retourne true si l'insertion réussit
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la création de l'offre: " + e.getMessage(), e);
         } finally {
             closeResources();
         }
-        return false;
     }
 
     @Override
@@ -76,12 +76,12 @@ public class OffreService implements IService<Offre> {
             if (affectedRows == 0) {
                 throw new SQLException("Aucune offre trouvée avec l'ID: " + offre.getId());
             }
+            return true; // Retourne true si la mise à jour réussit
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la mise à jour de l'offre: " + e.getMessage(), e);
         } finally {
             closeResources();
         }
-        return false;
     }
 
     @Override
@@ -116,7 +116,7 @@ public class OffreService implements IService<Offre> {
             if (rs.next()) {
                 return mapResultSetToOffre(rs);
             } else {
-                throw new RuntimeException("Aucune offre trouvée avec l'ID: " + id);
+                return null; // Retourne null si aucune offre n'est trouvée
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la lecture de l'offre: " + e.getMessage(), e);

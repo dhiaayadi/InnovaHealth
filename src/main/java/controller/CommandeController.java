@@ -14,6 +14,7 @@ import javafx.scene.web.WebView;
 
 import javax.mail.*;
 import javax.mail.internet.*;
+import java.net.URLDecoder;
 import java.time.LocalDateTime;
 import java.util.Map;
 import java.util.Properties;
@@ -86,9 +87,11 @@ public class CommandeController {
                 try {
                     selectedLatitude = Double.parseDouble(parts[0]);
                     selectedLongitude = Double.parseDouble(parts[1]);
-                    String address = parts[2];
+                    String encodedAddress = parts[2];
+                    // Decode the URL-encoded address
+                    String decodedAddress = URLDecoder.decode(encodedAddress, "UTF-8");
                     Platform.runLater(() -> {
-                        adresseField.setText(address);
+                        adresseField.setText(decodedAddress);
                     });
                 } catch (Exception e) {
                     Platform.runLater(() -> {
@@ -215,7 +218,7 @@ public class CommandeController {
             newCommande.setQrCodePath("");
 
             // Créer une nouvelle commande
-            commandeService.createCommande(newCommande);
+            commandeService.createCommande(newCommande, cartItems);
 
             // Créer une session de paiement Stripe
             String paymentUrl = createStripePaymentSession(newCommande);

@@ -1,7 +1,11 @@
 package entite;
 
 import javafx.beans.property.*;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class commande {
     private final IntegerProperty id = new SimpleIntegerProperty();
@@ -16,7 +20,18 @@ public class commande {
     private final StringProperty adresseComplete = new SimpleStringProperty();
     private final StringProperty qrCodePath = new SimpleStringProperty();
 
-    public commande() {}
+    // Constructeurs
+    public commande() {
+        this.createdAt.set(LocalDateTime.now());
+    }
+
+    public commande(String nom, String prenom, double montantTotal, String adresseMail) {
+        this();
+        this.nom.set(nom);
+        this.prenom.set(prenom);
+        this.montantTotal.set(montantTotal);
+        this.adresseMail.set(adresseMail);
+    }
 
     // Getters standards
     public int getId() { return id.get(); }
@@ -56,4 +71,20 @@ public class commande {
     public DoubleProperty longitudeProperty() { return longitude; }
     public StringProperty adresseCompleteProperty() { return adresseComplete; }
     public StringProperty qrCodePathProperty() { return qrCodePath; }
+    private final ListProperty<Offre> offres = new SimpleListProperty<>(FXCollections.observableArrayList());
+    @Override
+    public String toString() {
+        return "Commande #" + getId() + " - " + getNom() + " " + getPrenom();
+    }
+    public ObservableList<Offre> getOffres() {
+        return offres.get();
+    }
+
+    public ListProperty<Offre> offresProperty() {
+        return offres;
+    }
+
+    public void setOffres(List<Offre> offres) {
+        this.offres.setAll(offres);
+    }
 }

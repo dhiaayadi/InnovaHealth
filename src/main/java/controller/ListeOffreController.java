@@ -46,6 +46,7 @@ public class ListeOffreController {
     @FXML private VBox userMenu;
     @FXML private Button editProfileButton;
     @FXML private Button logoutButton;
+    @FXML private Button homeButton;
 
     private final OffreService offreService = new OffreService();
     private final RecommendationService recommendationService = new RecommendationService();
@@ -63,6 +64,23 @@ public class ListeOffreController {
         loadOffers();
         userMenu.setVisible(false);
         updateCartBadge();
+    }
+
+    @FXML
+    private void handleHomeButtonAction() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/HomeFront.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = (Stage) homeButton.getScene().getWindow();
+            Scene scene = new Scene(root, 1233, 760);
+            stage.setScene(scene);
+            stage.setTitle("Home");
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert("Erreur", "Impossible de charger la page d'accueil.");
+        }
     }
 
     private void setupAnimations() {
@@ -134,32 +152,32 @@ public class ListeOffreController {
         PauseTransition delay = new PauseTransition(Duration.seconds(0.5));
         delay.setOnFinished(event -> {
             try {
-                // Vérifier d'abord si le service est disponible
+                // Vérifier si le service est disponible
                 String healthStatus = recommendationService.checkHealth();
                 boolean useRecommendations = "Service healthy".equals(healthStatus);
 
                 List<Offre> allOffers = offreService.readAllWithSponsor();
+                List<Offre> offersToDisplay;
 
-                // Trier les offres par prix remisé (du moins cher au plus cher)
-                List<Offre> sortedOffers = allOffers.stream()
-                        .sorted(Comparator.comparingDouble(this::getDiscountedPriceValue))
-                        .collect(Collectors.toList());
+                if (useRecommendations) {
+                    // Obtenir les recommandations personnalisées
+                    List<Offre> recommendedOffers = recommendationService.getRecommendations(currentUserId, 9);
+                    recommendedOfferIds.clear();
+                    recommendedOfferIds.addAll(recommendedOffers.stream().map(Offre::getId).collect(Collectors.toSet()));
 
-                // Marquer les 9 premières offres (meilleurs prix) comme recommandées
-                List<Offre> recommendedOffers = sortedOffers.stream()
-                        .limit(9)
-                        .peek(offre -> recommendedOfferIds.add(offre.getId()))
-                        .collect(Collectors.toList());
-
-                // Les autres offres
-                List<Offre> otherOffers = sortedOffers.stream()
-                        .skip(9)
-                        .collect(Collectors.toList());
-
-                // Combiner les listes (recommandés d'abord)
-                List<Offre> offersToDisplay = new ArrayList<>();
-                offersToDisplay.addAll(recommendedOffers);
-                offersToDisplay.addAll(otherOffers);
+                    // Combiner les offres recommandées avec les autres, triées par prix
+                    offersToDisplay = new ArrayList<>(recommendedOffers);
+                    List<Offre> otherOffers = allOffers.stream()
+                            .filter(offre -> !recommendedOfferIds.contains(offre.getId()))
+                            .sorted(Comparator.comparingDouble(this::getDiscountedPriceValue))
+                            .collect(Collectors.toList());
+                    offersToDisplay.addAll(otherOffers);
+                } else {
+                    // Fallback : trier toutes les offres par prix remisé
+                    offersToDisplay = allOffers.stream()
+                            .sorted(Comparator.comparingDouble(this::getDiscountedPriceValue))
+                            .collect(Collectors.toList());
+                }
 
                 offersGrid.getChildren().clear();
 
@@ -170,7 +188,7 @@ public class ListeOffreController {
                 }
             } catch (Exception e) {
                 e.printStackTrace();
-                // Fallback aux offres normales
+                // Fallback : afficher toutes les offres sans recommandations
                 List<Offre> allOffers = offreService.readAllWithSponsor();
                 offersGrid.getChildren().clear();
                 recommendedOfferIds.clear();
@@ -246,7 +264,7 @@ public class ListeOffreController {
         card.setOpacity(0);
 
         if (recommendedOfferIds.contains(offer.getId())) {
-            Label recommendedLabel = new Label("MEILLEUR PRIX");
+            Label recommendedLabel = new Label("RECOMMANDÉ POUR VOUS");
             recommendedLabel.setStyle("-fx-background-color: #10b981; -fx-text-fill: white; "
                     + "-fx-font-weight: bold; -fx-padding: 2 5; -fx-background-radius: 3;");
             card.getChildren().add(recommendedLabel);
@@ -493,7 +511,6 @@ public class ListeOffreController {
                     stage.setScene(scene);
                     stage.initModality(Modality.APPLICATION_MODAL);
 
-                    // Lorsque la fenêtre de commande se ferme, vider le panier et mettre à jour le badge
                     stage.setOnHidden(event -> {
                         cartItems.clear();
                         cartItemCount = 0;
@@ -522,7 +539,6 @@ public class ListeOffreController {
         dialog.setDialogPane(dialogPane);
         dialog.showAndWait();
     }
-
 
     private void updateDialogContent(VBox itemsList, Label totalItemsLabel, Label totalPriceLabel) {
         itemsList.getChildren().clear();

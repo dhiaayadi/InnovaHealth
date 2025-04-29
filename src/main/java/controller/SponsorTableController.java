@@ -49,7 +49,7 @@ public class SponsorTableController implements Initializable {
         Sponsor sponsorSelectionne = sponsorTable.getSelectionModel().getSelectedItem();
         if (sponsorSelectionne != null) {
             if (offreController != null) {
-                offreController.selectionnerSponsor(sponsorSelectionne);
+                offreController.setSponsorComboValue(sponsorSelectionne);
             }
             stage.close();
         } else {

@@ -212,3 +212,38 @@
     -fx-text-fill: white;
     -fx-font-size: 12px;
 }
+/* Ajouter ces styles au fichier style.css existant */
+.table-column-offres {
+    -fx-alignment: CENTER-LEFT;
+    -fx-wrap-text: true;
+}
+/* Ajouter à votre fichier style.css existant */
+.form-btn {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.form-btn:hover {
+    -fx-background-color: #45a049;
+}
+
+.form-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #333;
+}
+
+.form-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+}
+
+.prediction-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #333;
+    -fx-wrap-text: true;
+    -fx-max-width: 600px;
+}

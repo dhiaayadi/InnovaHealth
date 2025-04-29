@@ -54,6 +54,7 @@ public class AjouterSponsorController {
     @FXML private TableColumn<Sponsor, Void> actionColumn;
 
     @FXML private Button enregistrerBtn;
+    @FXML private Button commandesBtn; // Added for Commandes button
 
     private Stage stage;
     private OffreController offreController;
@@ -425,6 +426,21 @@ public class AjouterSponsorController {
     @FXML
     private void naviguerVersOffres() {
         annulerEtRetour();
+    }
+
+    @FXML
+    private void naviguerVersCommandes() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/ListeCommande.fxml"));
+            Parent root = loader.load();
+            Scene scene = new Scene(root, 1315, 810); // Match the size of AjouterSponsor.fxml
+            Stage stage = (Stage) commandesBtn.getScene().getWindow();
+            stage.setScene(scene);
+            stage.setTitle("Liste des Commandes");
+            stage.show();
+        } catch (IOException e) {
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page des commandes: " + e.getMessage());
+        }
     }
 
     private void afficherAlerte(Alert.AlertType type, String titre, String message) {
