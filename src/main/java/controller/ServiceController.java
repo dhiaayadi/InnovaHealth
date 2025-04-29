@@ -18,7 +18,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import models.GrammarCheckResponse;
+import service.GrammarCheckService;
 import service.ServiceService;
+import com.google.gson.Gson;
 
 import java.io.File;
 import java.io.IOException;
@@ -52,22 +55,24 @@ public class ServiceController {
     @FXML private Button rendezVousBtn;
     @FXML private Button dashboardBtn;
     @FXML private Button homeBtn;
-    @FXML private Button enregistrerBtn; // Add this button in FXML with fx:id="enregistrerBtn"
-    @FXML private Button annulerBtn; // Add this button in FXML with fx:id="annulerBtn"
-    @FXML private Label formTitle; // Add this label in FXML with fx:id="formTitle"
+    @FXML private Button enregistrerBtn;
+    @FXML private Button annulerBtn;
+    @FXML private Label formTitle;
+    @FXML
+    private Button btnStatistiques;
+
 
     private final ServiceService serviceService = new ServiceService();
+    private final GrammarCheckService grammarCheckService = new GrammarCheckService();
     private Stage stage;
     private Service selectedService;
 
-    // Validation flags
     private final BooleanProperty nomValid = new SimpleBooleanProperty(false);
     private final BooleanProperty contentValid = new SimpleBooleanProperty(false);
     private final BooleanProperty categorieValid = new SimpleBooleanProperty(false);
     private final BooleanProperty prixValid = new SimpleBooleanProperty(false);
     private final BooleanProperty imageValid = new SimpleBooleanProperty(false);
 
-    // Regex for alphabetic characters (including accented characters and spaces)
     private final Pattern alphabeticPattern = Pattern.compile("^[\\p{L}\\s]*$");
 
     @FXML
@@ -92,11 +97,9 @@ public class ServiceController {
         setupActionColumn();
         initializeErrorLabels();
 
-        // Initialize form title
         if (formTitle != null) {
             formTitle.setText("AJOUTER UN SERVICE");
         }
-        // Initially hide modifier and cancel buttons
         if (enregistrerBtn != null) enregistrerBtn.setVisible(true);
         if (annulerBtn != null) annulerBtn.setVisible(false);
     }
@@ -110,180 +113,6 @@ public class ServiceController {
         clearErrorLabels();
     }
 
-    private void setupRealTimeValidation() {
-        // Nom validation
-        nomField.textProperty().addListener((obs, oldValue, newValue) -> {
-            String nom = newValue == null ? "" : newValue.trim();
-            if (nom.isEmpty()) {
-                if (nomErrorLabel != null) {
-                    nomErrorLabel.setText("Le nom est obligatoire");
-                    nomErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                }
-                nomValid.set(false);
-            } else if (nom.length() > 100) {
-                if (nomErrorLabel != null) {
-                    nomErrorLabel.setText("Maximum 100 caractères");
-                    nomErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                }
-                nomValid.set(false);
-            } else if (!alphabeticPattern.matcher(nom).matches()) {
-                if (nomErrorLabel != null) {
-                    nomErrorLabel.setText("Caractères alphabétiques uniquement");
-                    nomErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                }
-                nomValid.set(false);
-            } else {
-                if (nomErrorLabel != null) {
-                    nomErrorLabel.setText("");
-                    nomErrorLabel.setStyle("-fx-text-fill: red;");
-                }
-                nomValid.set(true);
-            }
-            validateAllFields();
-        });
-
-        // Content validation
-        contentArea.textProperty().addListener((obs, oldValue, newValue) -> {
-            String content = newValue == null ? "" : newValue.trim();
-            if (content.isEmpty()) {
-                if (contentErrorLabel != null) {
-                    contentErrorLabel.setText("Le contenu est obligatoire");
-                    contentErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                }
-                contentValid.set(false);
-            } else if (content.length() > 500) {
-                if (contentErrorLabel != null) {
-                    contentErrorLabel.setText("Maximum 500 caractères");
-                    contentErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                }
-                contentValid.set(false);
-            } else if (!alphabeticPattern.matcher(content).matches()) {
-                if (contentErrorLabel != null) {
-                    contentErrorLabel.setText("Caractères alphabétiques uniquement");
-                    contentErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                }
-                contentValid.set(false);
-            } else {
-                if (contentErrorLabel != null) {
-                    contentErrorLabel.setText("");
-                    contentErrorLabel.setStyle("-fx-text-fill: red;");
-                }
-                contentValid.set(true);
-            }
-            validateAllFields();
-        });
-
-        // Categorie validation
-        categorieCombo.valueProperty().addListener((obs, oldValue, newValue) -> {
-            if (newValue == null || newValue.isEmpty()) {
-                if (categorieErrorLabel != null) {
-                    categorieErrorLabel.setText("La catégorie est obligatoire");
-                    categorieErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                }
-                categorieValid.set(false);
-            } else {
-                if (categorieErrorLabel != null) {
-                    categorieErrorLabel.setText("");
-                    categorieErrorLabel.setStyle("-fx-text-fill: red;");
-                }
-                categorieValid.set(true);
-            }
-            validateAllFields();
-        });
-
-        // Prix validation
-        prixField.textProperty().addListener((obs, oldValue, newValue) -> {
-            String prixText = newValue == null ? "" : newValue.trim();
-            if (prixText.isEmpty()) {
-                if (prixErrorLabel != null) {
-                    prixErrorLabel.setText("Le prix est obligatoire");
-                    prixErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                }
-                prixValid.set(false);
-            } else {
-                try {
-                    int prix = Integer.parseInt(prixText);
-                    if (prix <= 0) {
-                        if (prixErrorLabel != null) {
-                            prixErrorLabel.setText("Le prix doit être positif");
-                            prixErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                        }
-                        prixValid.set(false);
-                    } else {
-                        if (prixErrorLabel != null) {
-                            prixErrorLabel.setText("");
-                            prixErrorLabel.setStyle("-fx-text-fill: red;");
-                        }
-                        prixValid.set(true);
-                    }
-                } catch (NumberFormatException e) {
-                    if (prixErrorLabel != null) {
-                        prixErrorLabel.setText("Nombre invalide");
-                        prixErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                    }
-                    prixValid.set(false);
-                }
-            }
-            validateAllFields();
-        });
-
-        // Image validation
-        imageField.textProperty().addListener((obs, oldValue, newValue) -> {
-            String imagePath = newValue == null ? "" : newValue.trim();
-            if (imagePath.isEmpty()) {
-                if (imageErrorLabel != null) {
-                    imageErrorLabel.setText("L'image est obligatoire");
-                    imageErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                }
-                imageValid.set(false);
-            } else {
-                File imageFile = new File(imagePath);
-                if (!imageFile.exists() || !imageFile.isFile()) {
-                    if (imageErrorLabel != null) {
-                        imageErrorLabel.setText("Chemin invalide");
-                        imageErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                    }
-                    imageValid.set(false);
-                } else {
-                    String lowerCasePath = imagePath.toLowerCase();
-                    if (!lowerCasePath.endsWith(".png") && !lowerCasePath.endsWith(".jpg") && !lowerCasePath.endsWith(".jpeg")) {
-                        if (imageErrorLabel != null) {
-                            imageErrorLabel.setText("Format PNG, JPG ou JPEG requis");
-                            imageErrorLabel.setStyle("-fx-text-fill: red; -fx-border-color: red; -fx-border-width: 1px;");
-                        }
-                        imageValid.set(false);
-                    } else {
-                        if (imageErrorLabel != null) {
-                            imageErrorLabel.setText("");
-                            imageErrorLabel.setStyle("-fx-text-fill: red;");
-                        }
-                        imageValid.set(true);
-                    }
-                }
-            }
-            validateAllFields();
-        });
-
-        // Disable Enregistrer button unless all fields are valid
-        BooleanBinding allFieldsValid = nomValid.and(contentValid).and(categorieValid).and(prixValid).and(imageValid);
-        if (enregistrerBtn != null) {
-            enregistrerBtn.disableProperty().bind(allFieldsValid.not());
-        }
-    }
-
-    private void validateAllFields() {
-        // Trigger validation for all fields to ensure button state is correct
-        String nom = nomField.getText();
-        nomField.setText(nom);
-        String content = contentArea.getText();
-        contentArea.setText(content);
-        String prix = prixField.getText();
-        prixField.setText(prix);
-        String image = imageField.getText();
-        imageField.setText(image);
-        // Categorie is handled by valueProperty listener
-    }
-
     private void setupButtonActions() {
         rendezVousBtn.setOnAction(this::handleRendezVousButton);
     }
@@ -291,7 +120,6 @@ public class ServiceController {
     private void setupImageColumn() {
         imageColumn.setCellFactory(column -> new TableCell<>() {
             private final ImageView imageView = new ImageView();
-
             @Override
             protected void updateItem(String imagePath, boolean empty) {
                 super.updateItem(imagePath, empty);
@@ -319,16 +147,8 @@ public class ServiceController {
             {
                 modifyButton.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white;");
                 deleteButton.setStyle("-fx-background-color: #f44336; -fx-text-fill: white;");
-
-                modifyButton.setOnAction(event -> {
-                    Service service = getTableView().getItems().get(getIndex());
-                    handleModify(service);
-                });
-
-                deleteButton.setOnAction(event -> {
-                    Service service = getTableView().getItems().get(getIndex());
-                    handleDelete(service);
-                });
+                modifyButton.setOnAction(event -> handleModify(getTableView().getItems().get(getIndex())));
+                deleteButton.setOnAction(event -> handleDelete(getTableView().getItems().get(getIndex())));
             }
 
             @Override
@@ -348,13 +168,11 @@ public class ServiceController {
         try {
             List<Service> services = serviceService.readAll();
             Set<String> categoriesUniques = new HashSet<>();
-
             for (Service service : services) {
                 if (service.getCategorie() != null && !service.getCategorie().isEmpty()) {
                     categoriesUniques.add(service.getCategorie());
                 }
             }
-
             categorieCombo.getItems().setAll(categoriesUniques);
         } catch (Exception e) {
             showError("Erreur lors du chargement des catégories");
@@ -375,8 +193,14 @@ public class ServiceController {
 
     @FXML
     private void handleSave(ActionEvent event) {
-        // Since the Enregistrer button is disabled unless all fields are valid, we can proceed directly
         try {
+            // Correction grammaticale du contenu
+            String originalContent = contentArea.getText().trim();
+            if (!originalContent.isEmpty()) {
+                String correctedContent = checkGrammarAndCorrect(originalContent);
+                contentArea.setText(correctedContent);
+            }
+
             Service service = selectedService == null ? new Service() : selectedService;
             populateServiceData(service);
 
@@ -396,8 +220,10 @@ public class ServiceController {
             e.printStackTrace();
         }
     }
-
-
+    @FXML
+    private void handleAnnuler(ActionEvent event) {
+        reinitialiserInterface(); // Réutilise ta méthode existante pour réinitialiser le formulaire
+    }
 
     private void populateServiceData(Service service) {
         service.setNom(nomField.getText().trim());
@@ -410,9 +236,39 @@ public class ServiceController {
         service.setImage(imageField.getText().trim());
     }
 
+    private String checkGrammarAndCorrect(String text) {
+        try {
+            String jsonResponse = grammarCheckService.checkGrammar(text);
+            Gson gson = new Gson();
+            GrammarCheckResponse response = gson.fromJson(jsonResponse, GrammarCheckResponse.class);
+
+            if (response != null && response.getErrors() != null) {
+                String corrected = response.getErrors().getCorrection();
+                String errorMsg = response.getErrors().getError();
+
+                if (errorMsg != null && !errorMsg.isEmpty()) {
+                    showGrammarSuggestions(errorMsg);
+                }
+                if (corrected != null && !corrected.isEmpty()) {
+                    return corrected;
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return text;
+    }
+
+    private void showGrammarSuggestions(String suggestions) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Suggestions de correction");
+        alert.setHeaderText("Correction grammaticale détectée");
+        alert.setContentText(suggestions);
+        alert.showAndWait();
+    }
+
     private void updateCategories(String newCategory) {
-        if (newCategory != null && !newCategory.isEmpty() &&
-                !categorieCombo.getItems().contains(newCategory)) {
+        if (newCategory != null && !newCategory.isEmpty() && !categorieCombo.getItems().contains(newCategory)) {
             categorieCombo.getItems().add(newCategory);
         }
     }
@@ -431,8 +287,6 @@ public class ServiceController {
         if (formTitle != null) formTitle.setText("MODIFIER LE SERVICE");
         if (enregistrerBtn != null) enregistrerBtn.setVisible(true);
         if (annulerBtn != null) annulerBtn.setVisible(true);
-
-        validateAllFields();
     }
 
     private void handleDelete(Service service) {
@@ -440,7 +294,6 @@ public class ServiceController {
         confirm.setTitle("Confirmation de suppression");
         confirm.setHeaderText("Supprimer le service");
         confirm.setContentText("Êtes-vous sûr de vouloir supprimer le service " + service.getNom() + " ?");
-
         if (confirm.showAndWait().get() == ButtonType.OK) {
             try {
                 serviceService.delete(service);
@@ -473,8 +326,7 @@ public class ServiceController {
             Parent root = loader.load();
 
             Stage currentStage = (Stage) rendezVousBtn.getScene().getWindow();
-            Scene scene = new Scene(root);
-            currentStage.setScene(scene);
+            currentStage.setScene(new Scene(root));
             currentStage.setTitle("Liste des Rendez-Vous");
             currentStage.show();
 
@@ -483,28 +335,6 @@ public class ServiceController {
             e.printStackTrace();
         }
     }
-
-    @FXML
-    private void handleServicesButton(ActionEvent event) {
-        // Déjà sur la vue des services
-    }
-
-    @FXML
-    private void handleAnnuler(ActionEvent event) {
-        reinitialiserInterface();
-    }
-
-    @FXML
-    private void handleStatistiques() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/statistiques.fxml"));
-            Parent root = loader.load();
-            dashboardBtn.getScene().setRoot(root);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
 
     private void reinitialiserInterface() {
         nomField.clear();
@@ -515,46 +345,20 @@ public class ServiceController {
         dureeSpinner.getValueFactory().setValue(60);
         prixField.clear();
         imageField.clear();
+        selectedService = null;
+        if (formTitle != null) formTitle.setText("AJOUTER UN SERVICE");
+        if (enregistrerBtn != null) enregistrerBtn.setVisible(true);
+        if (annulerBtn != null) annulerBtn.setVisible(false);
+        clearErrorLabels();
+    }
 
+    private void clearErrorLabels() {
         if (nomErrorLabel != null) nomErrorLabel.setText("");
         if (contentErrorLabel != null) contentErrorLabel.setText("");
         if (categorieErrorLabel != null) categorieErrorLabel.setText("");
         if (prixErrorLabel != null) prixErrorLabel.setText("");
         if (imageErrorLabel != null) imageErrorLabel.setText("");
         if (errorLabel != null) errorLabel.setText("");
-
-        selectedService = null;
-        if (formTitle != null) formTitle.setText("AJOUTER UN SERVICE");
-        if (enregistrerBtn != null) enregistrerBtn.setVisible(true);
-        if (annulerBtn != null) annulerBtn.setVisible(false);
-
-        validateAllFields();
-    }
-
-    private void clearErrorLabels() {
-        if (nomErrorLabel != null) {
-            nomErrorLabel.setText("");
-            nomErrorLabel.setStyle("-fx-text-fill: red;");
-        }
-        if (contentErrorLabel != null) {
-            contentErrorLabel.setText("");
-            contentErrorLabel.setStyle("-fx-text-fill: red;");
-        }
-        if (categorieErrorLabel != null) {
-            categorieErrorLabel.setText("");
-            categorieErrorLabel.setStyle("-fx-text-fill: red;");
-        }
-        if (prixErrorLabel != null) {
-            prixErrorLabel.setText("");
-            prixErrorLabel.setStyle("-fx-text-fill: red;");
-        }
-        if (imageErrorLabel != null) {
-            imageErrorLabel.setText("");
-            imageErrorLabel.setStyle("-fx-text-fill: red;");
-        }
-        if (errorLabel != null) {
-            errorLabel.setText("");
-        }
     }
 
     private void showError(String message) {
@@ -578,5 +382,111 @@ public class ServiceController {
     public void setPrimaryStage(Stage primaryStage) {
         this.stage = primaryStage;
     }
-}
 
+
+    @FXML
+    private void handleServicesButton(ActionEvent event) {
+        // Déjà sur la vue des services, rien à faire
+        System.out.println("Vue des services déjà active.");
+    }
+
+    private void setupRealTimeValidation() {
+        // Nom
+        nomField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == null || newVal.trim().isEmpty()) {
+                nomErrorLabel.setText("Le nom est obligatoire.");
+                nomValid.set(false);
+            } else if (newVal.trim().length() > 100) {
+                nomErrorLabel.setText("Maximum 100 caractères.");
+                nomValid.set(false);
+            } else if (!alphabeticPattern.matcher(newVal.trim()).matches()) {
+                nomErrorLabel.setText("Caractères alphabétiques uniquement.");
+                nomValid.set(false);
+            } else {
+                nomErrorLabel.setText("");
+                nomValid.set(true);
+            }
+        });
+
+        // Content
+        contentArea.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == null || newVal.trim().isEmpty()) {
+                contentErrorLabel.setText("Le contenu est obligatoire.");
+                contentValid.set(false);
+            } else if (newVal.trim().length() > 500) {
+                contentErrorLabel.setText("Maximum 500 caractères.");
+                contentValid.set(false);
+            } else if (!alphabeticPattern.matcher(newVal.trim()).matches()) {
+                contentErrorLabel.setText("Caractères alphabétiques uniquement.");
+                contentValid.set(false);
+            } else {
+                contentErrorLabel.setText("");
+                contentValid.set(true);
+            }
+        });
+
+        // Catégorie
+        categorieCombo.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == null || newVal.trim().isEmpty()) {
+                categorieErrorLabel.setText("La catégorie est obligatoire.");
+                categorieValid.set(false);
+            } else {
+                categorieErrorLabel.setText("");
+                categorieValid.set(true);
+            }
+        });
+
+        // Prix
+        prixField.textProperty().addListener((obs, oldVal, newVal) -> {
+            try {
+                int val = Integer.parseInt(newVal.trim());
+                if (val > 0) {
+                    prixErrorLabel.setText("");
+                    prixValid.set(true);
+                } else {
+                    prixErrorLabel.setText("Le prix doit être positif.");
+                    prixValid.set(false);
+                }
+            } catch (NumberFormatException e) {
+                prixErrorLabel.setText("Valeur numérique requise.");
+                prixValid.set(false);
+            }
+        });
+
+        // Image
+        imageField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == null || newVal.trim().isEmpty()) {
+                imageErrorLabel.setText("L'image est obligatoire.");
+                imageValid.set(false);
+            } else {
+                File f = new File(newVal.trim());
+                if (!f.exists()) {
+                    imageErrorLabel.setText("Image introuvable.");
+                    imageValid.set(false);
+                } else {
+                    imageErrorLabel.setText("");
+                    imageValid.set(true);
+                }
+            }
+        });
+
+        // Activer/Désactiver bouton enregistrer
+        BooleanBinding allValid = nomValid.and(contentValid).and(categorieValid).and(prixValid).and(imageValid);
+        enregistrerBtn.disableProperty().bind(allValid.not());
+    }
+    @FXML
+    private void handleStatistiques(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/statistiques.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) btnStatistiques.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Statistiques");
+            stage.show();
+        } catch (IOException e) {
+            showError("Erreur lors de l'ouverture de l'interface statistiques : " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+}
