@@ -8,25 +8,32 @@
       fx:controller="controller.StatistiquesController"
       alignment="CENTER" spacing="20" style="-fx-padding: 20;">
 
+    <!-- Titre principal -->
     <Label text="Statistiques des Rendez-vous" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
 
+    <!-- Titre PieChart -->
+    <Label fx:id="pieChartTitle" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
     <PieChart fx:id="pieChart" prefHeight="200" prefWidth="600"/>
 
+    <!-- Titre BarChart -->
+    <Label fx:id="barChartTitle" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
     <BarChart fx:id="barChart" prefHeight="200" prefWidth="600">
         <xAxis>
-            <CategoryAxis label="Mois" />
+            <CategoryAxis fx:id="barXAxis" label="Mois" />
         </xAxis>
         <yAxis>
-            <NumberAxis label="Nombre" />
+            <NumberAxis fx:id="barYAxis" label="Nombre" />
         </yAxis>
     </BarChart>
 
+    <!-- Titre LineChart -->
+    <Label fx:id="lineChartTitle" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
     <LineChart fx:id="lineChart" prefHeight="200" prefWidth="600">
         <xAxis>
-            <CategoryAxis label="Date" />
+            <CategoryAxis fx:id="lineXAxis" label="Date" />
         </xAxis>
         <yAxis>
-            <NumberAxis label="Nombre" />
+            <NumberAxis fx:id="lineYAxis" label="Nombre" />
         </yAxis>
     </LineChart>
 
