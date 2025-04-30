@@ -12,6 +12,8 @@
 .top-bar-text {
     -fx-text-fill: white;
     -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-transition: -fx-text-fill 0.3s;
 }
 
 /* Header Styles */
@@ -47,7 +49,7 @@
     -fx-border-radius: 20px;
     -fx-background-radius: 20px;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0), 0, 0, 0, 0);
-    -fx-transition: all 0.2s;
+    -fx-transition: -fx-background-color 0.3s, -fx-text-fill 0.3s, -fx-effect 0.3s;
 }
 
 .nav-button:hover {
@@ -93,30 +95,7 @@
     -fx-font-size: 16px;
 }
 
-.appointment-button {
-    -fx-background-color: #ef4444; /* Red */
-    -fx-text-fill: white;
-    -fx-font-weight: 600;
-    -fx-font-size: 14px;
-    -fx-padding: 12px 24px;
-    -fx-background-radius: 100px;
-    -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
-    -fx-transition: all 0.2s;
-}
-
-.appointment-button:hover {
-    -fx-background-color: #dc2626; /* Darker red */
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 3);
-}
-
-.button-arrow {
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-font-size: 16px;
-    -fx-padding: 0 0 0 5px;
-}
-/* Styles pour le bouton utilisateur et menu */
+/* User Button and Menu Styles */
 .user-button {
     -fx-background-color: transparent;
     -fx-border-radius: 50%;
@@ -124,6 +103,7 @@
     -fx-padding: 5px;
     -fx-cursor: hand;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0), 0, 0, 0, 0);
+    -fx-transition: -fx-background-color 0.3s;
 }
 
 .user-button:hover {
@@ -152,11 +132,86 @@
     -fx-cursor: hand;
     -fx-border-radius: 3px;
     -fx-background-radius: 3px;
+    -fx-transition: -fx-background-color 0.3s, -fx-text-fill 0.3s;
 }
 
 .user-menu-button:hover {
     -fx-background-color: #f3f4f6;
     -fx-text-fill: #1e3a8a;
+}
+
+/* Cart Button and Badge Styles */
+.cart-button {
+    -fx-background-color: linear-gradient(to right, #1e90ff, #4682b4); /* Gradient blue */
+    -fx-background-radius: 25px;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 5);
+    -fx-border-color: #ffffff;
+    -fx-border-width: 1px;
+    -fx-border-radius: 25px;
+    -fx-transition: -fx-background-color 0.3s, -fx-effect 0.3s;
+}
+
+.cart-button:hover {
+    -fx-background-color: linear-gradient(to right, #1c86ee, #4169e1); /* Darker gradient on hover */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 8);
+}
+
+.cart-icon {
+    -fx-font-size: 16px;
+    -fx-text-fill: white;
+}
+
+.cart-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.cart-badge {
+    -fx-background-color: #ef4444; /* Red */
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 20px;
+    -fx-min-height: 20px;
+    -fx-background-radius: 50%;
+    -fx-translate-x: -15px;
+    -fx-translate-y: -15px;
+}
+
+/* Checkout Button Styles */
+.checkout-button {
+    -fx-background-color: #28a745; /* Green */
+    -fx-background-radius: 25px;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 5);
+    -fx-border-color: #ffffff;
+    -fx-border-width: 1px;
+    -fx-border-radius: 25px;
+    -fx-transition: -fx-background-color 0.3s, -fx-effect 0.3s;
+}
+
+.checkout-button:hover {
+    -fx-background-color: #218838; /* Darker green on hover */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 8);
+}
+.appointment-button {
+    -fx-background-color: #ef4444; /* Red */
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+    -fx-padding: 12px 24px;
+    -fx-background-radius: 100px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+    -fx-transition: all 0.2s;
 }
 /* Styles pour les notifications */
 .notification-button {
