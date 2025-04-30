@@ -2,13 +2,14 @@ package service;
 
 import entite.Service;
 import util.DataSource;
+
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ServiceService implements IService<Service> {
 
-    private Connection cnx;
+    private final Connection cnx;
     private PreparedStatement pst;
     private Statement ste;
     private ResultSet rs;
@@ -19,7 +20,7 @@ public class ServiceService implements IService<Service> {
 
     @Override
     public void create(Service service) {
-        String requete = "INSERT INTO services (nom, content, created, updated, categorie, dispo_domicile, duree, prix, image) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        String requete = "INSERT INTO services (nom, content, created, updated, categorie, dispo_domicile, duree, prix, image, rating) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try {
             pst = cnx.prepareStatement(requete);
             pst.setString(1, service.getNom());
@@ -31,6 +32,7 @@ public class ServiceService implements IService<Service> {
             pst.setInt(7, service.getDuree());
             pst.setInt(8, service.getPrix());
             pst.setString(9, service.getImage());
+            pst.setFloat(10, service.getRating());
             pst.executeUpdate();
             System.out.println("✅ Service ajouté avec succès !");
         } catch (SQLException e) {
@@ -56,7 +58,8 @@ public class ServiceService implements IService<Service> {
                         rs.getBoolean("dispo_domicile"),
                         rs.getInt("duree"),
                         rs.getInt("prix"),
-                        rs.getString("image")
+                        rs.getString("image"),
+                        rs.getFloat("rating")
                 ));
             }
         } catch (SQLException e) {
@@ -83,7 +86,8 @@ public class ServiceService implements IService<Service> {
                         rs.getBoolean("dispo_domicile"),
                         rs.getInt("duree"),
                         rs.getInt("prix"),
-                        rs.getString("image")
+                        rs.getString("image"),
+                        rs.getFloat("rating")
                 );
             }
         } catch (SQLException e) {
@@ -94,7 +98,7 @@ public class ServiceService implements IService<Service> {
 
     @Override
     public void update(Service service) {
-        String requete = "UPDATE services SET nom=?, content=?, created=?, updated=?, categorie=?, dispo_domicile=?, duree=?, prix=?, image=? WHERE id=?";
+        String requete = "UPDATE services SET nom=?, content=?, created=?, updated=?, categorie=?, dispo_domicile=?, duree=?, prix=?, image=?, rating=? WHERE id=?";
         try {
             pst = cnx.prepareStatement(requete);
             pst.setString(1, service.getNom());
@@ -106,7 +110,8 @@ public class ServiceService implements IService<Service> {
             pst.setInt(7, service.getDuree());
             pst.setInt(8, service.getPrix());
             pst.setString(9, service.getImage());
-            pst.setInt(10, service.getId());
+            pst.setFloat(10, service.getRating());
+            pst.setInt(11, service.getId());
             pst.executeUpdate();
             System.out.println("✅ Service mis à jour !");
         } catch (SQLException e) {
@@ -127,9 +132,21 @@ public class ServiceService implements IService<Service> {
         }
     }
 
-    // Alias pour éviter les erreurs si on appelle findById()
+    // Alias pratique
     public Service findById(int id) {
         return readById(id);
     }
 
+    // ✅ Méthode attendue dans CardController.java
+    public void updateRating(int id, float newRating) {
+        try {
+            String sql = "UPDATE services SET rating = ? WHERE id = ?";
+            pst = cnx.prepareStatement(sql);
+            pst.setFloat(1, newRating);
+            pst.setInt(2, id);
+            pst.executeUpdate();
+        } catch (SQLException e) {
+            System.err.println("Erreur updateRating : " + e.getMessage());
+        }
+    }
 }

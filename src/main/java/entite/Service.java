@@ -12,13 +12,13 @@ public class Service {
     private boolean dispoDomicile;
     private int duree;
     private int prix;
-    private String image; // New field for image path
+    private String image;
+    private float rating; // champ ajouté
 
-    public Service() {
-    }
+    public Service() {}
 
     public Service(int id, String nom, String content, Date created, Date updated,
-                   String categorie, boolean dispoDomicile, int duree, int prix, String image) {
+                   String categorie, boolean dispoDomicile, int duree, int prix, String image, float rating) {
         this.id = id;
         this.nom = nom;
         this.content = content;
@@ -29,6 +29,7 @@ public class Service {
         this.duree = duree;
         this.prix = prix;
         this.image = image;
+        this.rating = rating;
     }
 
     public Service(String nom, String content, Date created, Date updated,
@@ -75,6 +76,9 @@ public class Service {
     public String getImage() { return image; }
     public void setImage(String image) { this.image = image; }
 
+    public float getRating() { return rating; }
+    public void setRating(float rating) { this.rating = rating; }
+
     @Override
     public String toString() {
         return "Service{" +
@@ -88,6 +92,7 @@ public class Service {
                 ", duree=" + duree +
                 ", prix=" + prix +
                 ", image='" + image + '\'' +
+                ", rating=" + rating +
                 '}';
     }
 }

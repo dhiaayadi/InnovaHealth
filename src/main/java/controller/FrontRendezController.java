@@ -28,14 +28,14 @@ public class FrontRendezController {
         services = serviceService.readAll();
 
         int pageCount = (int) Math.ceil((double) services.size() / ITEMS_PER_PAGE);
-        pag.setPageCount(pageCount > 0 ? pageCount : 1); // éviter 0 page
+        pag.setPageCount(Math.max(pageCount, 1));
         pag.setPageFactory(this::createPage);
     }
 
     private StackPane createPage(int pageIndex) {
         StackPane rootPane = new StackPane();
-        HBox hBox = new HBox(20); // 20px spacing entre les cards
-        hBox.setStyle("-fx-alignment: center;"); // centre le HBox au milieu
+        HBox hBox = new HBox(20); // 20px spacing
+        hBox.setStyle("-fx-alignment: center;");
 
         int start = pageIndex * ITEMS_PER_PAGE;
         int end = Math.min(start + ITEMS_PER_PAGE, services.size());
@@ -56,10 +56,34 @@ public class FrontRendezController {
         return rootPane;
     }
 
-    @FXML
-    private void goHome() {
+    // Navigation boutons (à connecter si besoin)
+    @FXML private void goHome() {
+        navigateTo("/home.fxml");
+    }
+
+    @FXML private void handleRendezVous() {
+        navigateTo("/FormRendezVous.fxml");
+    }
+
+    @FXML private void handleOffres() {
+        System.out.println("➡️ Redirection vers Offres");
+    }
+
+    @FXML private void handleSuivi() {
+        System.out.println("➡️ Redirection vers Suivi");
+    }
+
+    @FXML private void handleBlog() {
+        System.out.println("➡️ Redirection vers Blog");
+    }
+
+    @FXML private void handleContact() {
+        System.out.println("➡️ Redirection vers Contact");
+    }
+
+    private void navigateTo(String fxmlPath) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/home.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(fxmlPath));
             Parent root = loader.load();
             Stage stage = (Stage) pag.getScene().getWindow();
             stage.setScene(new Scene(root));
@@ -67,30 +91,5 @@ public class FrontRendezController {
         } catch (IOException e) {
             e.printStackTrace();
         }
-    }
-
-    @FXML
-    private void handleRendezVous() {
-        System.out.println("👉 Navigation vers RendezVous (à connecter si besoin)");
-    }
-
-    @FXML
-    private void handleOffres() {
-        System.out.println("👉 Navigation vers Offres (à connecter si besoin)");
-    }
-
-    @FXML
-    private void handleSuivi() {
-        System.out.println("👉 Navigation vers Suivi (à connecter si besoin)");
-    }
-
-    @FXML
-    private void handleBlog() {
-        System.out.println("👉 Navigation vers Blog (à connecter si besoin)");
-    }
-
-    @FXML
-    private void handleContact() {
-        System.out.println("👉 Navigation vers Contact (à connecter si besoin)");
     }
 }
