@@ -1,6 +1,5 @@
 tn\esprit\controllers\reclamation\client\ShowReclamationController.class
 tn\esprit\entities\RapportMedicale.class
-tn\esprit\controllers\homeFrontController.class
 tn\esprit\controllers\DossierMedicale\EditDossierMedicaleController.class
 tn\esprit\controllers\DossierMedicale\AddDossierMedicaleController.class
 tn\esprit\controllers\reclamation\client\IndexReclamationController.class

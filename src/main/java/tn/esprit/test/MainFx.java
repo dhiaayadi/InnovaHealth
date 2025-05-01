@@ -21,16 +21,16 @@ public class MainFx extends Application {
 //admin
      //   FXMLLoader loader = new FXMLLoader(getClass().getResource("/Reclamation/IndexReclamation.fxml"));
 //client
-//FXMLLoader loader = new FXMLLoader(getClass().getResource("/Reclamation/client/IndexReclamation.fxml"));
+FXMLLoader loader = new FXMLLoader(getClass().getResource("/Reclamation/client/IndexReclamation.fxml"));
 
 
 
 // admin
-         FXMLLoader loader = new FXMLLoader(getClass().getResource("/homeFront.fxml"));
+       //  FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));
 
         //client
-     //   FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));
-     //   FXMLLoader loader = new FXMLLoader(getClass().getResource("/test.fxml"));
+       // FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));
+      //  FXMLLoader loader = new FXMLLoader(getClass().getResource("/test.fxml"));
 
         try {
             Rectangle2D screenBounds = Screen.getPrimary().getBounds();
