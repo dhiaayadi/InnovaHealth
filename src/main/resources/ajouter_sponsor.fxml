@@ -58,16 +58,11 @@
                     <!-- Navigation Buttons -->
                     <VBox fx:id="navButtonsContainer" prefHeight="163.0" prefWidth="435.0" spacing="5">
                         <children>
-                            <Button fx:id="dashboardBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
-                                    stylesheets="@style.css" text="  Dashboard"/>
-                            <Button fx:id="homeBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
-                                    stylesheets="@style.css" text="  Home"/>
-                            <Button fx:id="offresBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
-                                    stylesheets="@style.css" text="  Offres" onAction="#naviguerVersOffres"/>
-                            <Button fx:id="sponsorsBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
-                                    stylesheets="@style.css" text="  Sponsors"/>
-                            <Button fx:id="commandesBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
-                                    stylesheets="@style.css" text="  Commandes" onAction="#naviguerVersCommandes"/>
+                            <!-- Bouton Gestion Offre -->
+                            <Button fx:id="gestionOffreBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    stylesheets="@style.css" text="  Gestion Offre" onAction="#toggleGestionOffreMenu"/>
+                            <!-- Conteneur pour le sous-menu (sera rempli dynamiquement) -->
+                            <VBox fx:id="gestionOffreSubMenu" spacing="5" visible="false" managed="false"/>
                         </children>
                     </VBox>
 
@@ -146,6 +141,11 @@
                     <HBox spacing="20" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
                         <Button text="Annuler" onAction="#fermerFenetre" styleClass="form-btn-cancel" stylesheets="@style.css"/>
                         <Button fx:id="enregistrerBtn" text="Enregistrer" onAction="#enregistrerSponsor" styleClass="form-btn-submit" stylesheets="@style.css"/>
+                    </HBox>
+                    <!-- Champ de recherche -->
+                    <HBox alignment="CENTER" spacing="10" style="-fx-padding: 0 0 20 0;">
+                        <TextField fx:id="searchField" promptText="Rechercher un sponsor..." styleClass="search-field" stylesheets="@style.css" prefWidth="400.0"/>
+                        <Button text="Rechercher" onAction="#rechercherSponsors" styleClass="form-btn" stylesheets="@style.css"/>
                     </HBox>
 
                     <!-- Tableau des sponsors existants -->

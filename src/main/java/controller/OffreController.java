@@ -69,17 +69,21 @@ public class OffreController {
     @FXML private Label formTitle;
     @FXML private Label predictionLabel;
     @FXML private VBox navButtonsContainer;
-    @FXML private Button dashboardBtn;
-    @FXML private Button homeBtn;
-    @FXML private Button offresBtn;
-    @FXML private Button sponsorsBtn;
-    @FXML private Button commandesBtn;
+    @FXML private Button gestionOffreBtn; // Nouveau bouton
+    @FXML private VBox gestionOffreSubMenu; // Conteneur pour le sous-menu
+    private Button dashboardBtn; // Bouton déplacé dans le sous-menu
+    private Button homeBtn;
+    private Button offresBtn;
+    private Button sponsorsBtn;
+    private Button commandesBtn;
+    private Button statistiquesBtn;
 
     private final OffreService offreService = new OffreService();
     private final SponsorService sponsorService = new SponsorService();
     private final DateTimeFormatter dateFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
     private Stage primaryStage;
     private boolean navVisible = true;
+    private boolean gestionOffreMenuVisible = false; // État du sous-menu
     private ObservableList<Offre> offresList;
     private FilteredList<Offre> filteredOffres;
     private Offre offreEnCoursDeModification;
@@ -120,6 +124,63 @@ public class OffreController {
 
         setupsValidation();
         setupSearch();
+        initializeGestionOffreSubMenu(); // Initialiser le sous-menu
+    }
+
+    // Nouvelle méthode pour initialiser le sous-menu
+    private void initializeGestionOffreSubMenu() {
+        // Créer les boutons du sous-menu
+        dashboardBtn = new Button("  Dashboard");
+        dashboardBtn.setPrefHeight(53.0);
+        dashboardBtn.setPrefWidth(460.0);
+        dashboardBtn.getStyleClass().add("nav-btn");
+        dashboardBtn.setOnAction(this::afficherDashboard);
+
+        homeBtn = new Button("  Home");
+        homeBtn.setPrefHeight(53.0);
+        homeBtn.setPrefWidth(460.0);
+        homeBtn.getStyleClass().add("nav-btn");
+
+        offresBtn = new Button("  Offres");
+        offresBtn.setPrefHeight(53.0);
+        offresBtn.setPrefWidth(460.0);
+        offresBtn.getStyleClass().add("nav-btn");
+        offresBtn.setOnAction(this::afficherOffres);
+
+        sponsorsBtn = new Button("  Sponsors");
+        sponsorsBtn.setPrefHeight(53.0);
+        sponsorsBtn.setPrefWidth(460.0);
+        sponsorsBtn.getStyleClass().add("nav-btn");
+        sponsorsBtn.setOnAction(this::afficherSponsors);
+
+        commandesBtn = new Button("  Commandes");
+        commandesBtn.setPrefHeight(53.0);
+        commandesBtn.setPrefWidth(460.0);
+        commandesBtn.getStyleClass().add("nav-btn");
+        commandesBtn.setOnAction(this::afficherCommandes);
+
+        statistiquesBtn = new Button("  Statistiques");
+        statistiquesBtn.setPrefHeight(53.0);
+        statistiquesBtn.setPrefWidth(460.0);
+        statistiquesBtn.getStyleClass().add("nav-btn");
+        statistiquesBtn.setOnAction(this::afficherStatistiques);
+
+        // Ajouter les boutons au sous-menu
+        gestionOffreSubMenu.getChildren().addAll(dashboardBtn, homeBtn, offresBtn, sponsorsBtn, commandesBtn, statistiquesBtn);
+    }
+
+    // Nouvelle méthode pour afficher/masquer le sous-menu
+    @FXML
+    private void toggleGestionOffreMenu() {
+        gestionOffreMenuVisible = !gestionOffreMenuVisible;
+        gestionOffreSubMenu.setVisible(gestionOffreMenuVisible);
+        gestionOffreSubMenu.setManaged(gestionOffreMenuVisible);
+
+        // Animation de fondu
+        FadeTransition fade = new FadeTransition(Duration.millis(300), gestionOffreSubMenu);
+        fade.setFromValue(gestionOffreMenuVisible ? 0 : 1);
+        fade.setToValue(gestionOffreMenuVisible ? 1 : 0);
+        fade.play();
     }
 
     private void setupSearch() {
@@ -535,16 +596,45 @@ public class OffreController {
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
+                if (offreService.isOffreReferenced(offre.getId())) {
+                    Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+                    confirm.setTitle("Dépendances détectées");
+                    confirm.setHeaderText(null);
+                    confirm.setContentText("L'offre est associée à des commandes. Voulez-vous la désactiver à la place ?");
+                    Optional<ButtonType> resultDesactiver = confirm.showAndWait();
+                    if (resultDesactiver.isPresent() && resultDesactiver.get() == ButtonType.OK) {
+                        desactiverOffre(offre);
+                    }
+                    return;
+                }
+
                 boolean success = offreService.delete(offre);
                 if (success) {
+                    offresList.remove(offre);
                     afficherAlerte(Alert.AlertType.INFORMATION, "Succès", "Offre supprimée avec succès");
-                    chargerOffres();
                 } else {
-                    afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Échec de la suppression");
+                    afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Échec de la suppression de l'offre.");
                 }
             } catch (Exception e) {
-                afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Erreur lors de la suppression: " + e.getMessage());
+                System.err.println("Erreur lors de la suppression de l'offre : " + e.getMessage());
+                afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Erreur inattendue lors de la suppression : " + e.getMessage());
+                chargerOffres();
             }
+        }
+    }
+
+    private void desactiverOffre(Offre offre) {
+        try {
+            boolean success = offreService.deactivate(offre);
+            if (success) {
+                offresList.remove(offre);
+                afficherAlerte(Alert.AlertType.INFORMATION, "Succès", "Offre désactivée avec succès");
+            } else {
+                afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Échec de la désactivation de l'offre.");
+            }
+        } catch (Exception e) {
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Erreur lors de la désactivation : " + e.getMessage());
+            chargerOffres();
         }
     }
 
@@ -716,6 +806,31 @@ public class OffreController {
             primaryStage.show();
         } catch (Exception e) {
             afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page des commandes: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    public void afficherStatistiques(ActionEvent actionEvent) {
+        try {
+            if (primaryStage == null && actionEvent.getSource() instanceof Node) {
+                Node node = (Node) actionEvent.getSource();
+                primaryStage = (Stage) node.getScene().getWindow();
+            }
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/statistique.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = primaryStage.getScene();
+            if (scene == null) {
+                scene = new Scene(root);
+                primaryStage.setScene(scene);
+            } else {
+                scene.setRoot(root);
+            }
+
+            primaryStage.show();
+        } catch (Exception e) {
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page des statistiques: " + e.getMessage());
         }
     }
 

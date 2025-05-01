@@ -7,6 +7,7 @@
 /* Barre latérale */
 .right-bar {
     -fx-background-color: linear-gradient(to bottom, #2c3e50, #3498db);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
 }
 
 .nav-btn {
@@ -17,16 +18,19 @@
     -fx-padding: 0 0 0 30px;
     -fx-border-radius: 0;
     -fx-background-radius: 0;
+    -fx-cursor: hand;
 }
 
 .nav-btn:hover {
     -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: #ecf0f1;
 }
 
 /* Titres */
 .form-title {
     -fx-text-fill: #2c3e50;
     -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 1);
 }
 
 .form-label {
@@ -47,6 +51,7 @@
 
 .form-textfield:focused {
     -fx-border-color: #3498db;
+    -fx-effect: dropshadow(three-pass-box, rgba(52,152,219,0.3), 5, 0, 0, 0);
 }
 
 /* Boutons */
@@ -57,6 +62,8 @@
     -fx-background-radius: 4px;
     -fx-padding: 8px 16px;
     -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 1);
 }
 
 .form-btn:hover {
@@ -95,44 +102,39 @@
     -fx-padding: 8px;
 }
 
-/* Label fichier */
-.file-label {
-    -fx-text-fill: #7f8c8d;
-    -fx-font-style: italic;
-    -fx-font-size: 13px;
-    -fx-padding: 8px 0;
-}
-
 /* Dashboard title */
 .dashboard-title {
     -fx-text-fill: white;
     -fx-padding: 10 0 10 0;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
 }
 
-/* Style pour les boutons de modification */
+/* Style pour les boutons de modification/suppression */
 .button-modifier {
-    -fx-background-color: #4CAF50;
+    -fx-background-color: #3498db;
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-padding: 5 10 5 10;
     -fx-background-radius: 4;
+    -fx-cursor: hand;
 }
 
 .button-modifier:hover {
-    -fx-background-color: #388E3C;
+    -fx-background-color: #2980b9;
 }
 
-/* Style pour les boutons de suppression */
 .button-supprimer {
-    -fx-background-color: #ff4444;
+    -fx-background-color: #e74c3c;
     -fx-text-fill: white;
     -fx-font-weight: bold;
     -fx-padding: 5 10 5 10;
     -fx-background-radius: 4;
+    -fx-cursor: hand;
 }
 
 .button-supprimer:hover {
-    -fx-background-color: #cc0000;
+    -fx-background-color: #c0392b;
 }
 
 /* Style pour le tableau */
@@ -141,6 +143,36 @@
     -fx-background-color: white;
     -fx-border-color: #ddd;
     -fx-border-radius: 5px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.form-table .column-header {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-border-color: #2980b9;
+}
+
+.form-table .column-header-background {
+    -fx-background-color: transparent;
+}
+
+.form-table .table-row-cell {
+    -fx-border-color: #ecf0f1;
+    -fx-table-cell-border-color: #ecf0f1;
+}
+
+.form-table .table-row-cell:odd {
+    -fx-background-color: #f9f9f9;
+}
+
+.form-table .table-row-cell:even {
+    -fx-background-color: white;
+}
+
+.form-table .table-row-cell:selected {
+    -fx-background-color: #d6eaf8;
+    -fx-text-fill: #2c3e50;
 }
 
 /* Style pour les labels d'erreur */
@@ -149,101 +181,51 @@
     -fx-font-size: 12px;
     -fx-font-weight: normal;
 }
-/* Offers Page Specific Styles */
-.offers-scroll {
-    -fx-background-color: transparent;
-    -fx-padding: 0;
-    -fx-fit-to-width: true;
-}
 
-.offers-grid {
-    -fx-hgap: 20px;
-    -fx-vgap: 20px;
-    -fx-padding: 10px;
-}
-
-.offer-card {
-    -fx-background-color: white;
-    -fx-background-radius: 10px;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
-    -fx-padding: 20px;
-    -fx-spacing: 10px;
-    -fx-pref-width: 350px;
-}
-
-.offer-title {
-    -fx-text-fill: #1e3a8a;
-    -fx-font-size: 18px;
-    -fx-font-weight: bold;
-}
-
-.offer-price {
-    -fx-text-fill: #ef4444;
-    -fx-font-size: 24px;
-    -fx-font-weight: bold;
-}
-
-.offer-description {
-    -fx-text-fill: #4b5563;
+/* Style pour la recherche */
+.search-field {
+    -fx-pref-height: 35px;
     -fx-font-size: 14px;
-    -fx-wrap-text: true;
-}
-
-.offer-button {
-    -fx-background-color: #1e3a8a;
-    -fx-text-fill: white;
-    -fx-font-weight: 600;
-    -fx-padding: 8px 16px;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #3498db;
+    -fx-border-radius: 5px;
     -fx-background-radius: 5px;
-    -fx-cursor: hand;
+    -fx-padding: 0 10 0 10;
 }
 
-.offer-button:hover {
-    -fx-background-color: #1d4ed8;
+.search-field:focused {
+    -fx-border-color: #2980b9;
+    -fx-effect: dropshadow(three-pass-box, rgba(52,152,219,0.5), 5, 0, 0, 0);
 }
 
-/* Footer Styles */
-.footer {
-    -fx-background-color: #1e3a8a;
-    -fx-alignment: center;
-}
-
-.footer-text {
-    -fx-text-fill: white;
-    -fx-font-size: 12px;
-}
-/* Ajouter ces styles au fichier style.css existant */
-.table-column-offres {
-    -fx-alignment: CENTER-LEFT;
-    -fx-wrap-text: true;
-}
-/* Ajouter à votre fichier style.css existant */
-.form-btn {
-    -fx-background-color: #4CAF50;
-    -fx-text-fill: white;
-    -fx-font-size: 14px;
-    -fx-padding: 8 16;
-    -fx-cursor: hand;
-}
-
-.form-btn:hover {
-    -fx-background-color: #45a049;
-}
-
-.form-label {
-    -fx-font-size: 14px;
-    -fx-text-fill: #333;
-}
-
-.form-title {
-    -fx-font-size: 24px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #333;
-}
-
+/* Style pour les prédictions */
 .prediction-label {
     -fx-font-size: 14px;
-    -fx-text-fill: #333;
+    -fx-text-fill: #2c3e50;
     -fx-wrap-text: true;
     -fx-max-width: 600px;
+    -fx-padding: 10px;
+    -fx-background-color: #e8f4fc;
+    -fx-background-radius: 5px;
+    -fx-border-color: #3498db;
+    -fx-border-radius: 5px;
+}
+
+/* Style pour l'image dans le tableau */
+.table-image {
+    -fx-fit-height: 50px;
+    -fx-fit-width: 50px;
+    -fx-preserve-ratio: true;
+}
+
+/* Style pour le bouton d'analyse ML */
+.ml-btn {
+    -fx-background-color: #9b59b6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-min-width: 200px;
+}
+
+.ml-btn:hover {
+    -fx-background-color: #8e44ad;
 }

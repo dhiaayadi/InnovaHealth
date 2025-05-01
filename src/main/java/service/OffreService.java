@@ -46,7 +46,7 @@ public class OffreService implements IService<Offre> {
                     throw new SQLException("Échec de la création de l'offre, aucun ID obtenu.");
                 }
             }
-            return true; // Retourne true si l'insertion réussit
+            return true;
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la création de l'offre: " + e.getMessage(), e);
         } finally {
@@ -76,7 +76,7 @@ public class OffreService implements IService<Offre> {
             if (affectedRows == 0) {
                 throw new SQLException("Aucune offre trouvée avec l'ID: " + offre.getId());
             }
-            return true; // Retourne true si la mise à jour réussit
+            return true;
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la mise à jour de l'offre: " + e.getMessage(), e);
         } finally {
@@ -116,7 +116,7 @@ public class OffreService implements IService<Offre> {
             if (rs.next()) {
                 return mapResultSetToOffre(rs);
             } else {
-                return null; // Retourne null si aucune offre n'est trouvée
+                return null;
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la lecture de l'offre: " + e.getMessage(), e);
@@ -136,9 +136,49 @@ public class OffreService implements IService<Offre> {
             return affectedRows > 0;
         } catch (SQLException e) {
             if (e.getSQLState().equals("23000")) { // Violation de contrainte d'intégrité
-                throw new RuntimeException("Impossible de supprimer l'offre car elle est référencée ailleurs", e);
+                return false; // Retourne false pour indiquer que la suppression a échoué
             }
             throw new RuntimeException("Erreur lors de la suppression de l'offre: " + e.getMessage(), e);
+        } finally {
+            closeResources();
+        }
+    }
+
+    // Nouvelle méthode pour vérifier si l'offre est référencée
+    public boolean isOffreReferenced(int offreId) {
+        String query = "SELECT COUNT(*) FROM commande WHERE offre_id = ?";
+        try {
+            pst = cnx.prepareStatement(query);
+            pst.setInt(1, offreId);
+            rs = pst.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0; // Retourne true si des dépendances existent
+            }
+            return false;
+        } catch (SQLException e) {
+            System.err.println("Erreur lors de la vérification des dépendances : " + e.getMessage());
+            return true; // En cas d'erreur, on assume qu'il y a des dépendances pour éviter une suppression risquée
+        } finally {
+            closeResources();
+        }
+    }
+
+    // Nouvelle méthode pour désactiver une offre
+    public boolean deactivate(Offre offre) {
+        String query = "UPDATE offre SET active = ? WHERE id = ?";
+        try {
+            pst = cnx.prepareStatement(query);
+            pst.setBoolean(1, false);
+            pst.setInt(2, offre.getId());
+
+            int affectedRows = pst.executeUpdate();
+            if (affectedRows > 0) {
+                offre.setActive(false); // Mettre à jour l'objet localement
+                return true;
+            }
+            return false;
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur lors de la désactivation de l'offre: " + e.getMessage(), e);
         } finally {
             closeResources();
         }

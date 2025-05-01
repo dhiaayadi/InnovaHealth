@@ -1,10 +1,6 @@
 package service;
 
 import entite.Offre;
-import org.apache.mahout.cf.taste.impl.model.file.FileDataModel;
-import org.apache.mahout.cf.taste.impl.recommender.svd.SVDRecommender;
-import org.apache.mahout.cf.taste.model.DataModel;
-import org.apache.mahout.cf.taste.recommender.RecommendedItem;
 
 import java.io.*;
 import java.util.*;
@@ -12,36 +8,36 @@ import java.util.stream.Collectors;
 
 public class RecommendationService {
     private static final String INTERACTION_FILE = "user_interactions.csv";
-    private static final String MODEL_FILE = "recommendation_model.dat";
-    private SVDRecommender recommender;
+    private static final String RECOMMENDATIONS_FILE = "recommendations.dat";
+    private Map<Integer, List<Integer>> recommendations;
     private final OffreService offreService = new OffreService();
+    private boolean isInitialized = false;
 
     public RecommendationService() {
-        loadModel();
+        loadRecommendations();
     }
 
-    private void loadModel() {
+    private void loadRecommendations() {
         try {
-            File modelFile = new File(MODEL_FILE);
+            File modelFile = new File(RECOMMENDATIONS_FILE);
             if (modelFile.exists()) {
-                try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(MODEL_FILE))) {
-                    recommender = (SVDRecommender) in.readObject();
+                try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(RECOMMENDATIONS_FILE))) {
+                    recommendations = (Map<Integer, List<Integer>>) in.readObject();
+                    isInitialized = true;
                 }
             } else {
-                // Fallback : initialiser un modèle vide avec les données disponibles
-                File dataFile = new File(INTERACTION_FILE);
-                if (dataFile.exists()) {
-                    DataModel model = new FileDataModel(dataFile);
-                    recommender = new SVDRecommender(model, new org.apache.mahout.cf.taste.impl.recommender.svd.ALSWRFactorizer(model, 10, 0.05, 10));
-                }
+                System.out.println("Fichier de recommandations non trouvé : " + RECOMMENDATIONS_FILE);
+                recommendations = new HashMap<>();
             }
-        } catch (Exception e) {
+        } catch (IOException | ClassNotFoundException e) {
+            System.err.println("Erreur lors du chargement des recommandations : " + e.getMessage());
             e.printStackTrace();
+            recommendations = new HashMap<>();
         }
     }
 
     public String checkHealth() {
-        return "Service healthy";
+        return isInitialized ? "Service healthy" : "Service not initialized";
     }
 
     public void logInteraction(int userId, int offerId, String actionType) {
@@ -49,49 +45,41 @@ public class RecommendationService {
             // Attribuer une note de 1 pour l'action "add_to_cart"
             writer.write(userId + "," + offerId + ",1," + System.currentTimeMillis() + "\n");
         } catch (IOException e) {
+            System.err.println("Erreur lors de l'enregistrement de l'interaction.");
             e.printStackTrace();
         }
     }
 
     public List<Offre> getRecommendations(int userId, int limit) {
         List<Offre> allOffers = offreService.readAllWithSponsor();
-        if (recommender == null || allOffers == null || allOffers.isEmpty()) {
-            // Fallback : trier par prix remisé si le modèle n'est pas disponible
+        if (allOffers == null || allOffers.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        List<Integer> recommendedOfferIds = recommendations.getOrDefault(userId, Collections.emptyList());
+        if (recommendedOfferIds.isEmpty()) {
+            // Fallback: trier par prix remisé si aucune recommandation
             return allOffers.stream()
                     .sorted(Comparator.comparingDouble(this::getDiscountedPrice))
                     .limit(limit)
                     .collect(Collectors.toList());
         }
 
-        try {
-            List<RecommendedItem> recommendedItems = recommender.recommend(userId, limit);
-            List<Integer> recommendedOfferIds = recommendedItems.stream()
-                    .map(item -> (int) item.getItemID())
-                    .collect(Collectors.toList());
+        // Retourner les offres recommandées, triées par ordre de recommandation
+        List<Offre> recommendedOffers = allOffers.stream()
+                .filter(offre -> recommendedOfferIds.contains(offre.getId()))
+                .sorted(Comparator.comparingInt(offre -> recommendedOfferIds.indexOf(offre.getId())))
+                .collect(Collectors.toList());
 
-            // Retourner les offres recommandées, triées par score, suivies des autres offres triées par prix
-            List<Offre> recommendedOffers = allOffers.stream()
-                    .filter(offre -> recommendedOfferIds.contains(offre.getId()))
-                    .sorted(Comparator.comparingInt(offre -> recommendedOfferIds.indexOf(offre.getId())))
-                    .collect(Collectors.toList());
+        // Ajouter d'autres offres si moins de 'limit' recommandations
+        List<Offre> otherOffers = allOffers.stream()
+                .filter(offre -> !recommendedOfferIds.contains(offre.getId()))
+                .sorted(Comparator.comparingDouble(this::getDiscountedPrice))
+                .limit(limit - recommendedOffers.size())
+                .collect(Collectors.toList());
 
-            // Ajouter d'autres offres si moins de 'limit' recommandations
-            List<Offre> otherOffers = allOffers.stream()
-                    .filter(offre -> !recommendedOfferIds.contains(offre.getId()))
-                    .sorted(Comparator.comparingDouble(this::getDiscountedPrice))
-                    .limit(limit - recommendedOffers.size())
-                    .collect(Collectors.toList());
-
-            recommendedOffers.addAll(otherOffers);
-            return recommendedOffers;
-        } catch (Exception e) {
-            e.printStackTrace();
-            // Fallback en cas d'erreur
-            return allOffers.stream()
-                    .sorted(Comparator.comparingDouble(this::getDiscountedPrice))
-                    .limit(limit)
-                    .collect(Collectors.toList());
-        }
+        recommendedOffers.addAll(otherOffers);
+        return recommendedOffers;
     }
 
     private double getDiscountedPrice(Offre offre) {

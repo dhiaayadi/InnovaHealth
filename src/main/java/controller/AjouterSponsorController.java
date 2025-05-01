@@ -1,11 +1,14 @@
 package controller;
 
 import entite.Sponsor;
+import javafx.animation.FadeTransition;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -17,8 +20,10 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import service.SponsorService;
 
 import java.io.File;
@@ -44,6 +49,7 @@ public class AjouterSponsorController {
     @FXML private Label logoLabel;
     @FXML private Label errorLogoLabel;
     @FXML private ImageView logoImageView;
+    @FXML private TextField searchField;
 
     @FXML private TableView<Sponsor> sponsorTable;
     @FXML private TableColumn<Sponsor, Integer> idColumn;
@@ -54,37 +60,51 @@ public class AjouterSponsorController {
     @FXML private TableColumn<Sponsor, Void> actionColumn;
 
     @FXML private Button enregistrerBtn;
-    @FXML private Button commandesBtn; // Added for Commandes button
+    @FXML private VBox navButtonsContainer;
+    @FXML private Button gestionOffreBtn;
+    @FXML private VBox gestionOffreSubMenu;
+    private Button dashboardBtn;
+    private Button homeBtn;
+    private Button offresBtn;
+    private Button sponsorsBtn;
+    private Button commandesSubBtn;
+    private Button statistiquesBtn;
 
     private Stage stage;
     private OffreController offreController;
     private final SponsorService sponsorService = new SponsorService();
     private ObservableList<Sponsor> sponsorsData = FXCollections.observableArrayList();
+    private FilteredList<Sponsor> filteredSponsors;
     private Sponsor sponsorEnCoursDeModification = null;
+    private boolean gestionOffreMenuVisible = false;
 
-    // Dossier où les logos seront stockés
     private static final String LOGO_DIRECTORY = "src/main/resources/logos/";
 
-    // Validation flags
     private final BooleanProperty nomValid = new SimpleBooleanProperty(false);
     private final BooleanProperty siteWebValid = new SimpleBooleanProperty(false);
     private final BooleanProperty contactValid = new SimpleBooleanProperty(false);
     private final BooleanProperty logoValid = new SimpleBooleanProperty(false);
 
-    // Regex patterns
     private final Pattern alphabeticPattern = Pattern.compile("^[\\p{L}\\s]*$");
     private final Pattern urlPattern = Pattern.compile("^(https?://)?([\\w-]+\\.)+[\\w-]+(/[\\w-./?%&=]*)?$");
     private final Pattern emailPattern = Pattern.compile("^[\\w-\\.]+@([\\w-]+\\.)+[\\w-]{2,4}$");
 
     @FXML
     private void initialize() {
-        // Configure table columns
+        configurerTableSponsors();
+        chargerSponsors();
+        setupRechercheDynamique();
+        creerDossierLogos();
+        setupValidation();
+        initializeGestionOffreSubMenu();
+    }
+
+    private void configurerTableSponsors() {
         idColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         nomColumn.setCellValueFactory(new PropertyValueFactory<>("nom"));
         siteWebColumn.setCellValueFactory(new PropertyValueFactory<>("siteweb"));
         contactColumn.setCellValueFactory(new PropertyValueFactory<>("contact"));
 
-        // Custom cell factory for logo column to display images
         logoColumn.setCellFactory(param -> new TableCell<>() {
             private final ImageView imageView = new ImageView();
 
@@ -118,20 +138,79 @@ public class AjouterSponsorController {
         logoColumn.setCellValueFactory(new PropertyValueFactory<>("logo"));
 
         configurerColonneActions();
-        chargerSponsors();
+    }
 
-        // Create logo directory if it doesn't exist
+    private void setupRechercheDynamique() {
+        filteredSponsors = new FilteredList<>(sponsorsData, p -> true);
+
+        searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+            filteredSponsors.setPredicate(sponsor -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+
+                String lowerCaseFilter = newValue.toLowerCase();
+
+                if (sponsor.getNom().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                } else if (sponsor.getSiteweb().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                } else if (sponsor.getContact().toLowerCase().contains(lowerCaseFilter)) {
+                    return true;
+                }
+                return false;
+            });
+        });
+
+        SortedList<Sponsor> sortedSponsors = new SortedList<>(filteredSponsors);
+        sortedSponsors.comparatorProperty().bind(sponsorTable.comparatorProperty());
+        sponsorTable.setItems(sortedSponsors);
+    }
+
+    @FXML
+    private void rechercherSponsors() {
+        String recherche = searchField.getText();
+        if (recherche != null && !recherche.isEmpty()) {
+            afficherAlerte(Alert.AlertType.INFORMATION, "Résultats de recherche",
+                    filteredSponsors.size() + " sponsors trouvés pour : " + recherche);
+        }
+    }
+
+    private void configurerColonneActions() {
+        actionColumn.setCellFactory(param -> new TableCell<>() {
+            private final Button modifierBtn = new Button("Modifier");
+            private final Button supprimerBtn = new Button("Supprimer");
+            private final HBox pane = new HBox(5, modifierBtn, supprimerBtn);
+
+            {
+                modifierBtn.getStyleClass().add("button-modifier");
+                supprimerBtn.getStyleClass().add("button-supprimer");
+
+                modifierBtn.setOnAction(event -> modifierSponsor(getTableView().getItems().get(getIndex())));
+                supprimerBtn.setOnAction(event -> supprimerSponsor(getTableView().getItems().get(getIndex())));
+            }
+
+            @Override
+            protected void updateItem(Void item, boolean empty) {
+                super.updateItem(item, empty);
+                setGraphic(empty ? null : pane);
+            }
+        });
+    }
+
+    private void chargerSponsors() {
+        sponsorsData.clear();
+        sponsorsData.addAll(sponsorService.readAll());
+    }
+
+    private void creerDossierLogos() {
         File logoDir = new File(LOGO_DIRECTORY);
         if (!logoDir.exists()) {
             logoDir.mkdirs();
         }
-
-        // Setup real-time validation
-        setupValidation();
     }
 
     private void setupValidation() {
-        // Nom validation
         nomField.textProperty().addListener((obs, oldValue, newValue) -> {
             String nom = newValue == null ? "" : newValue.trim();
             if (nom.isEmpty()) {
@@ -154,7 +233,6 @@ public class AjouterSponsorController {
             validateAllFields();
         });
 
-        // Site Web validation
         siteWebField.textProperty().addListener((obs, oldValue, newValue) -> {
             String siteWeb = newValue == null ? "" : newValue.trim();
             if (siteWeb.isEmpty()) {
@@ -177,7 +255,6 @@ public class AjouterSponsorController {
             validateAllFields();
         });
 
-        // Contact validation
         contactField.textProperty().addListener((obs, oldValue, newValue) -> {
             String contact = newValue == null ? "" : newValue.trim();
             if (contact.isEmpty()) {
@@ -200,7 +277,6 @@ public class AjouterSponsorController {
             validateAllFields();
         });
 
-        // Logo validation
         logoField.textProperty().addListener((obs, oldValue, newValue) -> {
             String logoPath = newValue == null ? "" : newValue.trim();
             if (logoPath.isEmpty()) {
@@ -237,13 +313,11 @@ public class AjouterSponsorController {
             validateAllFields();
         });
 
-        // Disable Enregistrer button unless all fields are valid
         BooleanBinding allFieldsValid = nomValid.and(siteWebValid).and(contactValid).and(logoValid);
         enregistrerBtn.disableProperty().bind(allFieldsValid.not());
     }
 
     private void validateAllFields() {
-        // Trigger validation for all fields to ensure button state is correct
         String nom = nomField.getText();
         nomField.setText(nom);
         String siteWeb = siteWebField.getText();
@@ -254,32 +328,53 @@ public class AjouterSponsorController {
         logoField.setText(logo);
     }
 
-    private void configurerColonneActions() {
-        actionColumn.setCellFactory(param -> new TableCell<>() {
-            private final Button modifierBtn = new Button("Modifier");
-            private final Button supprimerBtn = new Button("Supprimer");
-            private final HBox pane = new HBox(5, modifierBtn, supprimerBtn);
+    private void initializeGestionOffreSubMenu() {
+        dashboardBtn = new Button("  Dashboard");
+        dashboardBtn.setPrefHeight(53.0);
+        dashboardBtn.setPrefWidth(460.0);
+        dashboardBtn.getStyleClass().add("nav-btn");
 
-            {
-                modifierBtn.getStyleClass().add("button-modifier");
-                supprimerBtn.getStyleClass().add("button-supprimer");
+        homeBtn = new Button("  Home");
+        homeBtn.setPrefHeight(53.0);
+        homeBtn.setPrefWidth(460.0);
+        homeBtn.getStyleClass().add("nav-btn");
 
-                modifierBtn.setOnAction(event -> modifierSponsor(getTableView().getItems().get(getIndex())));
-                supprimerBtn.setOnAction(event -> supprimerSponsor(getTableView().getItems().get(getIndex())));
-            }
+        offresBtn = new Button("  Offres");
+        offresBtn.setPrefHeight(53.0);
+        offresBtn.setPrefWidth(460.0);
+        offresBtn.getStyleClass().add("nav-btn");
+        offresBtn.setOnAction(this::naviguerVersOffres);
 
-            @Override
-            protected void updateItem(Void item, boolean empty) {
-                super.updateItem(item, empty);
-                setGraphic(empty ? null : pane);
-            }
-        });
+        sponsorsBtn = new Button("  Sponsors");
+        sponsorsBtn.setPrefHeight(53.0);
+        sponsorsBtn.setPrefWidth(460.0);
+        sponsorsBtn.getStyleClass().add("nav-btn");
+
+        commandesSubBtn = new Button("  Commandes");
+        commandesSubBtn.setPrefHeight(53.0);
+        commandesSubBtn.setPrefWidth(460.0);
+        commandesSubBtn.getStyleClass().add("nav-btn");
+        commandesSubBtn.setOnAction(this::naviguerVersCommandes);
+
+        statistiquesBtn = new Button("  Statistiques");
+        statistiquesBtn.setPrefHeight(53.0);
+        statistiquesBtn.setPrefWidth(460.0);
+        statistiquesBtn.getStyleClass().add("nav-btn");
+        statistiquesBtn.setOnAction(this::afficherStatistiques);
+
+        gestionOffreSubMenu.getChildren().addAll(dashboardBtn, homeBtn, offresBtn, sponsorsBtn, commandesSubBtn, statistiquesBtn);
     }
 
-    private void chargerSponsors() {
-        sponsorsData.clear();
-        sponsorsData.addAll(sponsorService.readAll());
-        sponsorTable.setItems(sponsorsData);
+    @FXML
+    private void toggleGestionOffreMenu() {
+        gestionOffreMenuVisible = !gestionOffreMenuVisible;
+        gestionOffreSubMenu.setVisible(gestionOffreMenuVisible);
+        gestionOffreSubMenu.setManaged(gestionOffreMenuVisible);
+
+        FadeTransition fade = new FadeTransition(Duration.millis(300), gestionOffreSubMenu);
+        fade.setFromValue(gestionOffreMenuVisible ? 0 : 1);
+        fade.setToValue(gestionOffreMenuVisible ? 1 : 0);
+        fade.play();
     }
 
     private void modifierSponsor(Sponsor sponsor) {
@@ -288,7 +383,7 @@ public class AjouterSponsorController {
         siteWebField.setText(sponsor.getSiteweb());
         contactField.setText(sponsor.getContact());
         logoField.setText(sponsor.getLogo());
-        // Update ImageView for modification
+
         String logoPath = sponsor.getLogo();
         if (logoPath != null && !logoPath.trim().isEmpty()) {
             File logoFile = new File(logoPath);
@@ -372,7 +467,6 @@ public class AjouterSponsorController {
                 Path destinationPath = Paths.get(LOGO_DIRECTORY, fileName);
                 Files.copy(selectedFile.toPath(), destinationPath);
                 logoField.setText(destinationPath.toString());
-                // Update ImageView
                 logoImageView.setImage(new Image(destinationPath.toUri().toString()));
             } catch (IOException e) {
                 afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de copier le fichier : " + e.getMessage());
@@ -398,7 +492,6 @@ public class AjouterSponsorController {
         logoLabel.setStyle("-fx-text-fill: #2c3e50;");
 
         logoImageView.setImage(null);
-
         validateAllFields();
     }
 
@@ -417,29 +510,49 @@ public class AjouterSponsorController {
     }
 
     @FXML
-    private void annulerEtRetour() {
-        if (offreController != null) {
-            offreController.afficherOffres(new ActionEvent());
+    private void naviguerVersOffres(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/offre_ajout.fxml"));
+            Parent root = loader.load();
+            Scene scene = new Scene(root, 1315, 810);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(scene);
+            stage.setTitle("Gestion des Offres");
+            stage.show();
+        } catch (IOException e) {
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page des offres: " + e.getMessage());
         }
     }
 
     @FXML
-    private void naviguerVersOffres() {
-        annulerEtRetour();
-    }
-
-    @FXML
-    private void naviguerVersCommandes() {
+    private void naviguerVersCommandes(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/ListeCommande.fxml"));
             Parent root = loader.load();
-            Scene scene = new Scene(root, 1315, 810); // Match the size of AjouterSponsor.fxml
-            Stage stage = (Stage) commandesBtn.getScene().getWindow();
+            Scene scene = new Scene(root, 1315, 810);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.setScene(scene);
             stage.setTitle("Liste des Commandes");
             stage.show();
         } catch (IOException e) {
             afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page des commandes: " + e.getMessage());
+        }
+    }
+
+    @FXML
+    private void afficherStatistiques(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/statistique.fxml"));
+            Parent root = loader.load();
+            StatistiqueController controller = loader.getController();
+            controller.setPrimaryStage(stage);
+            Scene scene = new Scene(root, 1315, 810);
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setScene(scene);
+            stage.setTitle("Statistiques");
+            stage.show();
+        } catch (IOException e) {
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page des statistiques: " + e.getMessage());
         }
     }
 

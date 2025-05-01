@@ -152,7 +152,6 @@ public class ListeOffreController {
         PauseTransition delay = new PauseTransition(Duration.seconds(0.5));
         delay.setOnFinished(event -> {
             try {
-                // Vérifier si le service est disponible
                 String healthStatus = recommendationService.checkHealth();
                 boolean useRecommendations = "Service healthy".equals(healthStatus);
 
@@ -160,12 +159,10 @@ public class ListeOffreController {
                 List<Offre> offersToDisplay;
 
                 if (useRecommendations) {
-                    // Obtenir les recommandations personnalisées
                     List<Offre> recommendedOffers = recommendationService.getRecommendations(currentUserId, 9);
                     recommendedOfferIds.clear();
                     recommendedOfferIds.addAll(recommendedOffers.stream().map(Offre::getId).collect(Collectors.toSet()));
 
-                    // Combiner les offres recommandées avec les autres, triées par prix
                     offersToDisplay = new ArrayList<>(recommendedOffers);
                     List<Offre> otherOffers = allOffers.stream()
                             .filter(offre -> !recommendedOfferIds.contains(offre.getId()))
@@ -173,7 +170,6 @@ public class ListeOffreController {
                             .collect(Collectors.toList());
                     offersToDisplay.addAll(otherOffers);
                 } else {
-                    // Fallback : trier toutes les offres par prix remisé
                     offersToDisplay = allOffers.stream()
                             .sorted(Comparator.comparingDouble(this::getDiscountedPriceValue))
                             .collect(Collectors.toList());
@@ -188,7 +184,6 @@ public class ListeOffreController {
                 }
             } catch (Exception e) {
                 e.printStackTrace();
-                // Fallback : afficher toutes les offres sans recommandations
                 List<Offre> allOffers = offreService.readAllWithSponsor();
                 offersGrid.getChildren().clear();
                 recommendedOfferIds.clear();

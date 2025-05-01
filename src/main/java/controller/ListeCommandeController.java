@@ -32,13 +32,16 @@ public class ListeCommandeController implements Initializable {
     @FXML private ScrollPane offresPane;
     @FXML private StackPane commandesPane;
 
-    // Navigation buttons
+    // Navigation buttons and submenu
     @FXML private VBox navButtonsContainer;
-    @FXML private Button dashboardBtn;
-    @FXML private Button homeBtn;
-    @FXML private Button offresBtn;
-    @FXML private Button sponsorsBtn;
-    @FXML private Button commandesBtn;
+    @FXML private Button gestionOffreBtn; // Nouveau bouton
+    @FXML private VBox gestionOffreSubMenu; // Conteneur pour le sous-menu
+    private Button dashboardBtn; // Bouton déplacé dans le sous-menu
+    private Button homeBtn;
+    private Button offresBtn;
+    private Button sponsorsBtn;
+    private Button commandesBtn;
+    private Button statistiquesBtn;
 
     // TableView and columns
     @FXML private TableView<commande> commandesTable;
@@ -53,6 +56,7 @@ public class ListeCommandeController implements Initializable {
     @FXML private TableColumn<commande, Void> colActions;
 
     private boolean navVisible = true;
+    private boolean gestionOffreMenuVisible = false; // État du sous-menu
     private Stage primaryStage;
     private commandeService cmdService = new commandeService();
     private ObservableList<commande> commandesList = FXCollections.observableArrayList();
@@ -66,15 +70,69 @@ public class ListeCommandeController implements Initializable {
         setupNavigation();
         setupCommandesTable();
         loadCommandesData();
+        initializeGestionOffreSubMenu(); // Initialiser le sous-menu
         toggleNavigation();
     }
 
     private void setupNavigation() {
-        if (dashboardBtn != null) dashboardBtn.setOnAction(this::showDashboard);
-        if (homeBtn != null) homeBtn.setOnAction(this::showHome);
-        if (offresBtn != null) offresBtn.setOnAction(this::showOffres);
-        if (sponsorsBtn != null) sponsorsBtn.setOnAction(this::showSponsors);
-        if (commandesBtn != null) commandesBtn.setOnAction(this::showCommandes);
+        // Les actions des boutons sont maintenant configurées dans initializeGestionOffreSubMenu
+    }
+
+    // Nouvelle méthode pour initialiser le sous-menu
+    private void initializeGestionOffreSubMenu() {
+        // Créer les boutons du sous-menu
+        dashboardBtn = new Button("  Dashboard");
+        dashboardBtn.setPrefHeight(53.0);
+        dashboardBtn.setPrefWidth(460.0);
+        dashboardBtn.getStyleClass().add("nav-btn");
+        dashboardBtn.setOnAction(this::showDashboard);
+
+        homeBtn = new Button("  Home");
+        homeBtn.setPrefHeight(53.0);
+        homeBtn.setPrefWidth(460.0);
+        homeBtn.getStyleClass().add("nav-btn");
+        homeBtn.setOnAction(this::showHome);
+
+        offresBtn = new Button("  Offres");
+        offresBtn.setPrefHeight(53.0);
+        offresBtn.setPrefWidth(460.0);
+        offresBtn.getStyleClass().add("nav-btn");
+        offresBtn.setOnAction(this::showOffres);
+
+        sponsorsBtn = new Button("  Sponsors");
+        sponsorsBtn.setPrefHeight(53.0);
+        sponsorsBtn.setPrefWidth(460.0);
+        sponsorsBtn.getStyleClass().add("nav-btn");
+        sponsorsBtn.setOnAction(this::showSponsors);
+
+        commandesBtn = new Button("  Commandes");
+        commandesBtn.setPrefHeight(53.0);
+        commandesBtn.setPrefWidth(460.0);
+        commandesBtn.getStyleClass().add("nav-btn");
+        commandesBtn.setOnAction(this::showCommandes);
+
+        statistiquesBtn = new Button("  Statistiques");
+        statistiquesBtn.setPrefHeight(53.0);
+        statistiquesBtn.setPrefWidth(460.0);
+        statistiquesBtn.getStyleClass().add("nav-btn");
+        statistiquesBtn.setOnAction(this::afficherStatistiques);
+
+        // Ajouter les boutons au sous-menu
+        gestionOffreSubMenu.getChildren().addAll(dashboardBtn, homeBtn, offresBtn, sponsorsBtn, commandesBtn, statistiquesBtn);
+    }
+
+    // Nouvelle méthode pour afficher/masquer le sous-menu
+    @FXML
+    private void toggleGestionOffreMenu() {
+        gestionOffreMenuVisible = !gestionOffreMenuVisible;
+        gestionOffreSubMenu.setVisible(gestionOffreMenuVisible);
+        gestionOffreSubMenu.setManaged(gestionOffreMenuVisible);
+
+        // Animation de fondu
+        FadeTransition fade = new FadeTransition(Duration.millis(300), gestionOffreSubMenu);
+        fade.setFromValue(gestionOffreMenuVisible ? 0 : 1);
+        fade.setToValue(gestionOffreMenuVisible ? 1 : 0);
+        fade.play();
     }
 
     private void setupCommandesTable() {
@@ -164,6 +222,15 @@ public class ListeCommandeController implements Initializable {
         });
     }
 
+    @FXML
+    public void afficherStatistiques(ActionEvent event) {
+        loadFXMLView(event, "/statistique.fxml", "statistiques", controller -> {
+            if (controller instanceof StatistiqueController) {
+                ((StatistiqueController) controller).setPrimaryStage(primaryStage);
+            }
+        });
+    }
+
     private void loadFXMLView(ActionEvent event, String fxmlPath, String viewName, java.util.function.Consumer<Object> controllerSetup) {
         try {
             if (primaryStage == null && event.getSource() instanceof Node) {
@@ -180,12 +247,13 @@ public class ListeCommandeController implements Initializable {
 
             Scene scene = primaryStage.getScene();
             if (scene == null) {
-                scene = new Scene(root);
+                scene = new Scene(root, 1315, 810);
                 primaryStage.setScene(scene);
             } else {
                 scene.setRoot(root);
             }
 
+            primaryStage.setTitle("Innova Health - " + viewName);
             primaryStage.show();
         } catch (IOException e) {
             showAlert(Alert.AlertType.ERROR, "Erreur", "Erreur lors du chargement de la vue " + viewName);

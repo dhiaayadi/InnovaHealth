@@ -54,16 +54,11 @@
 
                     <VBox fx:id="navButtonsContainer" prefHeight="163.0" prefWidth="435.0" spacing="5">
                         <children>
-                            <Button fx:id="dashboardBtn" mnemonicParsing="false" prefHeight="53.0"
-                                    prefWidth="460.0" styleClass="nav-btn" text="  Dashboard" />
-                            <Button fx:id="homeBtn" mnemonicParsing="false" prefHeight="53.0"
-                                    prefWidth="460.0" styleClass="nav-btn" text="  Home" />
-                            <Button fx:id="offresBtn" mnemonicParsing="false" prefHeight="53.0"
-                                    prefWidth="460.0" styleClass="nav-btn" text="  Offres" />
-                            <Button fx:id="sponsorsBtn" mnemonicParsing="false" prefHeight="53.0"
-                                    prefWidth="460.0" styleClass="nav-btn" text="  Sponsors" onAction="#showSponsors"/>
-                            <Button fx:id="commandesBtn" mnemonicParsing="false" prefHeight="53.0"
-                                    prefWidth="460.0" styleClass="nav-btn" text="  Commandes" />
+                            <!-- Bouton Gestion Offre -->
+                            <Button fx:id="gestionOffreBtn" mnemonicParsing="false" prefHeight="53.0"
+                                    prefWidth="460.0" styleClass="nav-btn" text="  Gestion Offre" onAction="#toggleGestionOffreMenu"/>
+                            <!-- Conteneur pour le sous-menu (sera rempli dynamiquement) -->
+                            <VBox fx:id="gestionOffreSubMenu" spacing="5" visible="false" managed="false"/>
                         </children>
                     </VBox>
 
