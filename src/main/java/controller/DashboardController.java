@@ -33,6 +33,8 @@ public class DashboardController {
         loadPage("/rendezvousContent.fxml"); // ⚡ idem pour rendezvous
     }
 
+
+
     // Méthode générique pour charger un contenu dans la zone centrale
     private void loadPage(String path) {
         try {
@@ -48,6 +50,8 @@ public class DashboardController {
         }
     }
 
+
+
     // Méthode pour afficher une alerte simple
     private void showAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -56,4 +60,6 @@ public class DashboardController {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+
 }

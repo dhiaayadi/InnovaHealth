@@ -91,7 +91,7 @@
                 <VBox spacing="5">
                     <children>
                         <Label text="Vous pouvez consulter" styleClass="main-title"/>
-                        <Label text="Nos Offres" styleClass="main-title"/>
+                        <Label text="Nos Services" styleClass="main-title"/>
                     </children>
                 </VBox>
 

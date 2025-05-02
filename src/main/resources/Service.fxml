@@ -42,7 +42,7 @@
                     </VBox>
 
                     <!-- Dashboard Section -->
-                    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10 0 20 30;">
+                    <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 10 0 20 30;" onMouseClicked="#toggleNavigation">
                         <ImageView fitHeight="20.0" fitWidth="20.0" preserveRatio="true">
                             <image>
                                 <Image url="@dashboard-icon.png" />

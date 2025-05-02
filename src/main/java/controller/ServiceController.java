@@ -1,6 +1,7 @@
 package controller;
 
 import entite.Service;
+import javafx.animation.FadeTransition;
 import javafx.beans.binding.BooleanBinding;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.SimpleBooleanProperty;
@@ -16,8 +17,10 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import models.GrammarCheckResponse;
 import service.GrammarCheckService;
 import service.ServiceService;
@@ -60,6 +63,10 @@ public class ServiceController {
     @FXML private Label formTitle;
     @FXML
     private Button btnStatistiques;
+    @FXML private VBox navButtonsContainer;
+    private boolean navVisible = true;
+
+
 
 
     private final ServiceService serviceService = new ServiceService();
@@ -78,6 +85,7 @@ public class ServiceController {
     @FXML
     public void initialize() {
         try {
+            toggleNavigation();
             setupUIComponents();
             chargerCategories();
             chargerServices();
@@ -488,5 +496,22 @@ public class ServiceController {
             e.printStackTrace();
         }
     }
+
+
+
+
+    //fonction dans le controller
+    @FXML
+    private void toggleNavigation() {
+        navVisible = !navVisible;
+
+        FadeTransition fade = new FadeTransition(Duration.millis(300), navButtonsContainer);
+        fade.setFromValue(navVisible ? 0 : 1);
+        fade.setToValue(navVisible ? 1 : 0);
+
+        navButtonsContainer.setDisable(!navVisible);
+        fade.play();
+    }
+
 
 }
