@@ -1,7 +1,8 @@
 /* Styles de base */
 .root {
-    -fx-font-family: 'Arial';
-    -fx-base: #f0f0f0;
+    -fx-font-family: 'Roboto', 'Arial', sans-serif;
+    -fx-base: #F5F7FA;
+    -fx-background-color: #FFFFFF;
 }
 
 /* Barre latérale */
@@ -28,30 +29,39 @@
 
 /* Titres */
 .form-title {
-    -fx-text-fill: #2c3e50;
+    -fx-text-fill: #2E6DA4;
     -fx-font-weight: bold;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 2, 0, 0, 1);
+    -fx-font-size: 24px;
 }
 
+.dashboard-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 15px 0;
+}
+
+/* Labels */
 .form-label {
-    -fx-text-fill: #2c3e50;
+    -fx-text-fill: #2E6DA4;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
 }
 
 /* Champs de formulaire */
 .form-textfield {
-    -fx-background-color: white;
-    -fx-border-color: #bdc3c7;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-    -fx-padding: 8px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px;
     -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 5, 0, 0, 2);
 }
 
 .form-textfield:focused {
-    -fx-border-color: #3498db;
-    -fx-effect: dropshadow(three-pass-box, rgba(52,152,219,0.3), 5, 0, 0, 0);
+    -fx-border-color: #4A90E2;
+    -fx-border-width: 2px;
 }
 
 /* Boutons */
