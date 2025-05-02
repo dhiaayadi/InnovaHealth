@@ -22,14 +22,15 @@ public class MainFx extends Application {
      //   FXMLLoader loader = new FXMLLoader(getClass().getResource("/Reclamation/IndexReclamation.fxml"));
 //client
 FXMLLoader loader = new FXMLLoader(getClass().getResource("/Reclamation/client/IndexReclamation.fxml"));
-
+//front
+       // FXMLLoader loader = new FXMLLoader(getClass().getResource("/homeFront.fxml"));
 
 
 // admin
-       //  FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));
+       //FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));
 
         //client
-       // FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));
+       //FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/IndexDossierMedicale.fxml"));
       //  FXMLLoader loader = new FXMLLoader(getClass().getResource("/test.fxml"));
 
         try {

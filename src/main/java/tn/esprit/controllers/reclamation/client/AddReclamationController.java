@@ -145,7 +145,7 @@ public class AddReclamationController {
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Sélectionner une image");
         fileChooser.getExtensionFilters().addAll(
-                new FileChooser.ExtensionFilter("Images", ".png", ".jpg", ".jpeg", ".gif")
+                new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg", "*.gif")
         );
 
         selectedImageFile = fileChooser.showOpenDialog(null);

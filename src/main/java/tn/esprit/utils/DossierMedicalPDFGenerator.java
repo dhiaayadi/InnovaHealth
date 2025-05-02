@@ -34,6 +34,7 @@ public class DossierMedicalPDFGenerator {
         title.setSpacingAfter(20);
         document.add(title);
 
+
         // Informations patient
         addPatientInfo(document, dossier);
 
