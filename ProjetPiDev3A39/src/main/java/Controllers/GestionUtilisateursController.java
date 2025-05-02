@@ -1,14 +1,17 @@
 package Controllers;
 
 import entite.Utilisateur;
+import javafx.animation.FadeTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import service.UtilisateurService;
 import util.SessionManager;
 
@@ -26,11 +29,15 @@ public class GestionUtilisateursController {
     @FXML private TextField numeroTelephoneField;
     @FXML private Button dashboardBtn;
     @FXML private Button utilisateursBtn;
+    @FXML private VBox navButtonsContainer;
+    private boolean navVisible = true;
+
 
     private UtilisateurService utilisateurService = new UtilisateurService();
 
     @FXML
     private void initialize() {
+        toggleNavigation();
         rootPane.setPrefWidth(Screen.getPrimary().getBounds().getWidth());
         rootPane.setPrefHeight(Screen.getPrimary().getBounds().getHeight());
 
@@ -153,6 +160,17 @@ public class GestionUtilisateursController {
 
     private boolean isPhoneValid(String phone) {
         return phone.matches("^\\d{8}$");
+    }
+    @FXML
+    private void toggleNavigation() {
+        navVisible = !navVisible;
+
+        FadeTransition fade = new FadeTransition(Duration.millis(300), navButtonsContainer);
+        fade.setFromValue(navVisible ? 0 : 1);
+        fade.setToValue(navVisible ? 1 : 0);
+
+        navButtonsContainer.setDisable(!navVisible);
+        fade.play();
     }
 
     private void showAlert(String titre, String message) {

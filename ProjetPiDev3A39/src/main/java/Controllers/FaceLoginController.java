@@ -413,6 +413,7 @@ public class FaceLoginController {
                 for (float[] storedEmbedding : storedEmbeddings) {
                     if (compareEmbeddings(capturedEmbedding, storedEmbedding)) {
                         System.out.println("Visage reconnu pour l'utilisateur : " + utilisateur.getEmail());
+                        SessionManager.setCurrentUser(utilisateur);
                         return utilisateur;
                     }
                 }

@@ -1,6 +1,7 @@
 package Controllers;
 
 import entite.Utilisateur;
+import javafx.animation.FadeTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
@@ -9,8 +10,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import service.UtilisateurService;
 import util.SessionManager;
 
@@ -25,8 +28,9 @@ public class UpdateController implements Initializable {
     @FXML private TextField txtPrenom;
     @FXML private TextField txtAge;
     @FXML private TextField txtNumeroTelephone;
-    @FXML private Button updateButton; // Assurez-vous que c'est le bon bouton utilisé dans le FXML
-    @FXML private Button modifierButton; // Vérifiez si ce bouton est utilisé ou non
+    @FXML private Button updateButton;
+    @FXML private Button modifierButton;
+    @FXML private ImageView logoImage;
 
     private final UtilisateurService utilisateurService = new UtilisateurService();
     private Utilisateur utilisateur;
@@ -35,13 +39,29 @@ public class UpdateController implements Initializable {
     public void initialize(URL location, ResourceBundle resources) {
         rootPane.setPrefWidth(javafx.stage.Screen.getPrimary().getBounds().getWidth());
         rootPane.setPrefHeight(javafx.stage.Screen.getPrimary().getBounds().getHeight());
+
+        // Animation de fade-in pour le logo
+        FadeTransition fadeTransition = new FadeTransition(Duration.millis(4000), logoImage);
+        fadeTransition.setFromValue(0.0);
+        fadeTransition.setToValue(1.0);
+        fadeTransition.setCycleCount(1);
+        fadeTransition.setAutoReverse(false);
+        fadeTransition.play();
+
         // Initialiser l'utilisateur avec les données de la session
         utilisateur = SessionManager.getCurrentUser();
         if (utilisateur != null) {
+            // Debug: Print the values to verify what's being retrieved
+            System.out.println("Utilisateur chargé : " + utilisateur.getEmail());
+            System.out.println("Nom : " + utilisateur.getNom());
+            System.out.println("Prénom : " + utilisateur.getPrenom());
+            System.out.println("Âge : " + utilisateur.getAge());
+            System.out.println("Numéro de téléphone : " + utilisateur.getNumeroTelephone());
+
             // Pré-remplir les champs avec les données de l'utilisateur
             txtNom.setText(utilisateur.getNom() != null ? utilisateur.getNom() : "");
             txtPrenom.setText(utilisateur.getPrenom() != null ? utilisateur.getPrenom() : "");
-            txtAge.setText(String.valueOf(utilisateur.getAge() > 0 ? utilisateur.getAge() : ""));
+            txtAge.setText(String.valueOf(utilisateur.getAge())); // Simplified logic
             txtNumeroTelephone.setText(utilisateur.getNumeroTelephone() != null ? utilisateur.getNumeroTelephone() : "");
         } else {
             showAlert("Erreur", "Aucun utilisateur connecté. Veuillez vous reconnecter.");
@@ -135,14 +155,19 @@ public class UpdateController implements Initializable {
         }
     }
 
-    // Méthode pour initialiser l'utilisateur à modifier (peut être utilisée si l'utilisateur est passé d'une autre page)
     public void setUtilisateur(Utilisateur utilisateur) {
         this.utilisateur = utilisateur;
         if (utilisateur != null) {
             // Pré-remplir le formulaire avec les données de l'utilisateur
+            System.out.println("Utilisateur passé via setUtilisateur : " + utilisateur.getEmail());
+            System.out.println("Nom : " + utilisateur.getNom());
+            System.out.println("Prénom : " + utilisateur.getPrenom());
+            System.out.println("Âge : " + utilisateur.getAge());
+            System.out.println("Numéro de téléphone : " + utilisateur.getNumeroTelephone());
+
             txtNom.setText(utilisateur.getNom() != null ? utilisateur.getNom() : "");
             txtPrenom.setText(utilisateur.getPrenom() != null ? utilisateur.getPrenom() : "");
-            txtAge.setText(String.valueOf(utilisateur.getAge() > 0 ? utilisateur.getAge() : ""));
+            txtAge.setText(String.valueOf(utilisateur.getAge())); // Simplified logic
             txtNumeroTelephone.setText(utilisateur.getNumeroTelephone() != null ? utilisateur.getNumeroTelephone() : "");
         }
     }

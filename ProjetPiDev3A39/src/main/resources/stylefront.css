@@ -151,3 +151,13 @@ ImageView {
     -fx-border-radius: 5;
     -fx-background-color: #F5F7FA;
 }
+/* Style for social media logos */
+.image-view:hover {
+    -fx-cursor: hand; /* Show a hand cursor on hover */
+    -fx-opacity: 0.8; /* Slightly fade on hover */
+}
+
+/* Optional: Add a border or background to the logos */
+.image-view {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}

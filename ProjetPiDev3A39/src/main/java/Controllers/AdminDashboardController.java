@@ -1,6 +1,7 @@
 package Controllers;
 
 import entite.Utilisateur;
+import javafx.animation.FadeTransition;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -8,10 +9,13 @@ import javafx.scene.Scene;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import service.UtilisateurService;
 import util.SessionManager;
 
@@ -36,7 +40,9 @@ public class AdminDashboardController {
     @FXML private PieChart userDistributionChart;
     @FXML private LineChart<String, Number> monthlyRegistrationsChart;
     @FXML private PieChart blockedUsersChart; // Nouveau PieChart pour les utilisateurs bloqués
-    @FXML private PieChart faceRecognitionUsageChart; // Nouveau PieChart pour l'utilisation de la reconnaissance faciale
+    @FXML private PieChart faceRecognitionUsageChart;// Nouveau PieChart pour l'utilisation de la reconnaissance faciale
+    @FXML private VBox navButtonsContainer;
+    private boolean navVisible = true;
 
     private final UtilisateurService utilisateurService = new UtilisateurService();
 
@@ -45,6 +51,7 @@ public class AdminDashboardController {
 
     @FXML
     public void initialize() {
+        toggleNavigation();
         rootPane.setPrefWidth(javafx.stage.Screen.getPrimary().getBounds().getWidth());
         rootPane.setPrefHeight(javafx.stage.Screen.getPrimary().getBounds().getHeight());
         if (SessionManager.getCurrentUser() != null) {
@@ -266,8 +273,16 @@ public class AdminDashboardController {
 
     @FXML
     private void toggleNavigation() {
-        // Logique pour afficher/masquer la barre de navigation (si nécessaire)
+        navVisible = !navVisible;
+
+        FadeTransition fade = new FadeTransition(Duration.millis(300), navButtonsContainer);
+        fade.setFromValue(navVisible ? 0 : 1);
+        fade.setToValue(navVisible ? 1 : 0);
+
+        navButtonsContainer.setDisable(!navVisible);
+        fade.play();
     }
+
 
     @FXML
     public void handleLogout() {
@@ -298,5 +313,12 @@ public class AdminDashboardController {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+    private void showAlert(String titre, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(titre);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

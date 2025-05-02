@@ -7,6 +7,9 @@ public class PasswordUtil {
 
     // Hacher un mot de passe avec $2y
     public static String hashPassword(String password) {
+        if (password == null) {
+            return null; // Allow null passwords for OAuth users
+        }
         return encoder.encode(password);
     }
 

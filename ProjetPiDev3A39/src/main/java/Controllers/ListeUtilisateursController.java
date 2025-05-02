@@ -1,6 +1,7 @@
 package Controllers;
 
 import entite.Utilisateur;
+import javafx.animation.FadeTransition;
 import javafx.collections.FXCollections;
 import javafx.collections.ListChangeListener;
 import javafx.collections.ObservableList;
@@ -13,8 +14,10 @@ import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import service.UtilisateurService;
 import util.DataSource;
 import util.SessionManager;
@@ -39,6 +42,8 @@ public class ListeUtilisateursController {
     @FXML private Button dashboardBtn;
     @FXML private Button utilisateursBtn;
     @FXML private TextField searchField;
+    @FXML private VBox navButtonsContainer;
+    private boolean navVisible = true;
 
     private UtilisateurService utilisateurService = new UtilisateurService();
     private ObservableList<Utilisateur> utilisateurList = FXCollections.observableArrayList();
@@ -47,6 +52,7 @@ public class ListeUtilisateursController {
 
     @FXML
     private void initialize() {
+        toggleNavigation();
         rootPane.setPrefWidth(Screen.getPrimary().getBounds().getWidth());
         rootPane.setPrefHeight(Screen.getPrimary().getBounds().getHeight());
 
@@ -65,12 +71,14 @@ public class ListeUtilisateursController {
         actionColumn.setCellFactory(param -> new TableCell<>() {
             private final Button modifierButton = new Button("Modifier");
             private final Button supprimerButton = new Button("Supprimer");
-            private final HBox hbox = new HBox(modifierButton, supprimerButton);
+            private final Button toggleBlockButton = new Button(); // Will be either "Bloquer" or "Débloquer"
+            private final HBox hbox = new HBox(modifierButton, supprimerButton, toggleBlockButton);
 
             {
-                hbox.setSpacing(10);
-                modifierButton.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white;");
-                supprimerButton.setStyle("-fx-background-color: #F44336; -fx-text-fill: white;");
+                hbox.setSpacing(5);
+                modifierButton.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-size: 12px; -fx-padding: 2 8 2 8;");
+                supprimerButton.setStyle("-fx-background-color: #F44336; -fx-text-fill: white; -fx-font-size: 12px; -fx-padding: 2 8 2 8;");
+                toggleBlockButton.setStyle("-fx-font-size: 12px; -fx-padding: 2 8 2 8;");
 
                 modifierButton.setOnAction(event -> {
                     Utilisateur utilisateur = getTableView().getItems().get(getIndex());
@@ -99,6 +107,33 @@ public class ListeUtilisateursController {
                         showAlert("Erreur", "Échec de la suppression de l'utilisateur.");
                     }
                 });
+
+                toggleBlockButton.setOnAction(event -> {
+                    Utilisateur utilisateur = getTableView().getItems().get(getIndex());
+                    boolean isCurrentlyBlocked = utilisateur.isBlocked();
+                    if (isCurrentlyBlocked) {
+                        // Débloquer l'utilisateur
+                        boolean success = utilisateurService.debloquerUtilisateur(utilisateur.getId());
+                        if (success) {
+                            utilisateur.setBlocked(false);
+                            showAlert("Succès", "Utilisateur débloqué avec succès !");
+                            updateButtonState(utilisateur);
+                        } else {
+                            showAlert("Erreur", "Échec du déblocage de l'utilisateur.");
+                        }
+                    } else {
+                        // Bloquer l'utilisateur
+                        boolean success = utilisateurService.bloquerUtilisateur(utilisateur.getId());
+                        if (success) {
+                            utilisateur.setBlocked(true);
+                            showAlert("Succès", "Utilisateur bloqué avec succès !");
+                            updateButtonState(utilisateur);
+                        } else {
+                            showAlert("Erreur", "Échec du blocage de l'utilisateur.");
+                        }
+                    }
+                    utilisateurTable.refresh();
+                });
             }
 
             @Override
@@ -107,7 +142,19 @@ public class ListeUtilisateursController {
                 if (empty) {
                     setGraphic(null);
                 } else {
+                    Utilisateur utilisateur = getTableView().getItems().get(getIndex());
+                    updateButtonState(utilisateur);
                     setGraphic(hbox);
+                }
+            }
+
+            private void updateButtonState(Utilisateur utilisateur) {
+                if (utilisateur.isBlocked()) {
+                    toggleBlockButton.setText("Débloquer");
+                    toggleBlockButton.setStyle("-fx-background-color: #2196F3; -fx-text-fill: white;"); // Blue for unblock
+                } else {
+                    toggleBlockButton.setText("Bloquer");
+                    toggleBlockButton.setStyle("-fx-background-color: #FF9800; -fx-text-fill: white;"); // Orange for block
                 }
             }
         });
@@ -197,6 +244,17 @@ public class ListeUtilisateursController {
             utilisateurTable.refresh();
         }
     }
+    @FXML
+    private void toggleNavigation() {
+        navVisible = !navVisible;
+
+        FadeTransition fade = new FadeTransition(Duration.millis(300), navButtonsContainer);
+        fade.setFromValue(navVisible ? 0 : 1);
+        fade.setToValue(navVisible ? 1 : 0);
+
+        navButtonsContainer.setDisable(!navVisible);
+        fade.play();
+    }
 
     @FXML
     private void returnToDashboard() {
@@ -260,7 +318,8 @@ public class ListeUtilisateursController {
                         rs.getString("type"),
                         rs.getString("numeroTelephone"),
                         rs.getString("email"),
-                        rs.getString("password")
+                        rs.getString("password"),
+                        rs.getBoolean("is_blocked")
                 );
                 utilisateurList.add(utilisateur);
             }

@@ -1,23 +1,33 @@
 package Controllers;
 
+
+import com.github.scribejava.core.model.OAuth2AccessToken;
 import entite.PasswordHasher;
 import entite.PasswordUtil;
 import entite.Utilisateur;
 import javafx.animation.FadeTransition;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import org.json.JSONObject;
 import service.EmailService;
 import service.UtilisateurService;
 import util.SessionManager;
+import entite.OAuthService;
 
+import java.awt.*;
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
 import java.time.LocalDateTime;
 import java.util.ResourceBundle;
@@ -34,9 +44,10 @@ public class SignupController implements Initializable {
     @FXML private PasswordField pwdMotDePasse;
     @FXML private Button btnSignup;
     @FXML private ImageView logoImage;
+    private Stage currentStage; // Store the current stage
 
 
-
+    private final OAuthService oAuthService = new OAuthService();
     private final UtilisateurService utilisateurService = new UtilisateurService();
     @Override
     public void initialize(URL location, ResourceBundle resources) {
@@ -48,6 +59,10 @@ public class SignupController implements Initializable {
         fadeTransition.setCycleCount(1);
         fadeTransition.setAutoReverse(false);
         fadeTransition.play();
+    }
+    // Method to set the regiaret current stage when the controller is initialized
+    public void setStage(Stage stage) {
+        this.currentStage = stage;
     }
 
 
@@ -98,7 +113,7 @@ public class SignupController implements Initializable {
 
     @FXML
     private void handleSignup() {
-        Utilisateur utilisateur = new Utilisateur(0, null,null,0,null,null,null,null); // Ajustez selon votre constructeur
+        Utilisateur utilisateur = new Utilisateur(0, null,null,0,null,null,null,null,false); // Ajustez selon votre constructeur
         String nom = txtNom.getText().trim();
         String prenom = txtPrenom.getText().trim();
         String ageStr = txtAge.getText().trim();
@@ -172,6 +187,94 @@ public class SignupController implements Initializable {
             showAlert("Erreur", "Échec de l'inscription. Veuillez réessayer.");
         }
     }
+    @FXML
+    private void handleGoogleLogin() {
+        String authorizationUrl = oAuthService.getGoogleAuthorizationUrl();
+        try {
+            Desktop.getDesktop().browse(new URI(authorizationUrl));
+        } catch (IOException | URISyntaxException e) {
+            e.printStackTrace();
+            showAlert("Erreur", "Impossible d'ouvrir la page de connexion Google.");
+        }
+    }
+    @FXML
+    private void handleFacebookLogin() {
+        String authorizationUrl = oAuthService.getFacebookAuthorizationUrl();
+        try {
+            Desktop.getDesktop().browse(new URI(authorizationUrl));
+        } catch (IOException | URISyntaxException e) {
+            e.printStackTrace();
+            showAlert("Erreur", "Impossible d'ouvrir la page de connexion Facebook.");
+        }
+    }
+
+    // Méthode pour gérer le callback (à appeler depuis une servlet ou un autre contrôleur)
+    public void handleOAuthCallback(String provider, String code) throws Exception {
+        OAuth2AccessToken accessToken;
+        JSONObject userInfo;
+
+        if ("google".equalsIgnoreCase(provider)) {
+            accessToken = oAuthService.getGoogleAccessToken(code);
+            userInfo = oAuthService.getGoogleUserInfo(accessToken);
+        } else if ("facebook".equalsIgnoreCase(provider)) {
+            accessToken = oAuthService.getFacebookAccessToken(code);
+            userInfo = oAuthService.getFacebookUserInfo(accessToken);
+        } else {
+            throw new IllegalArgumentException("Provider non supporté : " + provider);
+        }
+
+        // Extraire les informations de l'utilisateur
+        String email = userInfo.getString("email");
+        String nom = userInfo.has("family_name") ? userInfo.getString("family_name") : userInfo.getString("name").split(" ")[1];
+        String prenom = userInfo.has("given_name") ? userInfo.getString("given_name") : userInfo.getString("name").split(" ")[0];
+        String type = "patient"; // Default type for OAuth users
+        Integer age = null; // Not provided by Google/Facebook
+        String numeroTelephone = null; // Not provided by Google/Facebook
+        String motDePasse = null; // No password for OAuth users
+        boolean verified = true; // Assume OAuth users are verified
+        String verificationCode = null; // No verification needed for OAuth users
+        // Create the Utilisateur object
+        Utilisateur utilisateur = new Utilisateur(0, nom, prenom, age != null ? age : 0, type, numeroTelephone, email, motDePasse, false);
+        utilisateur.setVerified(verified);
+        utilisateur.setVerificationCode(verificationCode);
+        utilisateur.setCreatedAt(LocalDateTime.now());
+
+        // Check if the user already exists in the database
+        if (utilisateurService.emailExiste(email)) {
+            // User already exists, fetch and update the session
+            Utilisateur existingUser = utilisateurService.getUtilisateurByEmail(email);
+            SessionManager.setCurrentUser(existingUser);
+        } else {
+            // Save the new user to the database
+            boolean registered = utilisateurService.signup(utilisateur);
+            if (registered) {
+                Utilisateur savedUser = utilisateurService.getUtilisateurByEmail(email);
+                if (savedUser != null) {
+                    SessionManager.setCurrentUser(savedUser);
+                }
+            } else {
+                throw new IllegalStateException("Échec de l'enregistrement de l'utilisateur dans la base de données.");
+            }
+        }
+
+        // Rediriger vers le tableau de bord
+        Platform.runLater(() -> {
+            showAlert("Succès", "Vous êtes bien connecté à l'application avec " + provider + " !");
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/HomeFront.fxml"));
+                Parent root = loader.load();
+                if (currentStage == null) {
+                    currentStage = new Stage(); // Create a new stage if none exists
+                    currentStage.setTitle("Innova");
+                }
+                currentStage.setScene(new Scene(root));
+                currentStage.show();
+            } catch (IOException e) {
+                e.printStackTrace();
+                showAlert("Erreur", "Impossible de charger le tableau de bord.");
+            }
+        });
+    }
 
     @FXML
     private void goToVerify() {
@@ -189,6 +292,7 @@ public class SignupController implements Initializable {
             showAlert("Erreur", "Impossible de charger la page de vérification.");
         }
     }
+
 
     private void showAlert(String titre, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);

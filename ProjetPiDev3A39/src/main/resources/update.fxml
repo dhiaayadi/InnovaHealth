@@ -7,31 +7,30 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.image.Image?>
 
-<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0"
+<AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0"
             prefWidth="800.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="Controllers.UpdateController">
     <stylesheets>
         <URL value="@stylefront.css"/>
     </stylesheets>
 
-    <VBox alignment="CENTER" spacing="20" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-        <!-- Logo -->
-        <HBox styleClass="logo-container">
-            <ImageView styleClass="logo-image" fitHeight="80.0" preserveRatio="true">
+    <!-- VBox principal pour centrer le conteneur -->
+    <VBox alignment="CENTER" spacing="30" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <!-- Conteneur du formulaire avec le logo à l'intérieur -->
+        <VBox alignment="CENTER" spacing="20" styleClass="form-container">
+            <!-- Logo à l'intérieur du formulaire -->
+            <ImageView fx:id="logoImage" fitHeight="400.0" fitWidth="400.0" preserveRatio="true">
                 <image>
                     <Image url="@innova.png" />
                 </image>
             </ImageView>
-        </HBox>
 
-        <!-- Conteneur du formulaire -->
-        <VBox alignment="CENTER" spacing="20" styleClass="form-container">
             <Label text="Modifier le profil" styleClass="form-title"/>
 
             <GridPane hgap="20" vgap="15" alignment="CENTER">
                 <columnConstraints>
-                    <ColumnConstraints halignment="RIGHT" minWidth="150" prefWidth="150"/>
-                    <ColumnConstraints minWidth="300" prefWidth="300"/>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" prefWidth="120"/>
+                    <ColumnConstraints minWidth="250" prefWidth="250"/>
                 </columnConstraints>
 
                 <Label text="Nom" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
@@ -49,7 +48,7 @@
 
             <HBox spacing="20" alignment="CENTER">
                 <Button fx:id="updateButton" text="Modifier" onAction="#handleUpdate" styleClass="form-btn-submit"/>
-                <Button text="Annuler" onAction="#handleCancel" styleClass="form-btn-cancel"/>
+                <Button fx:id="cancelButton" text="Annuler" onAction="#handleCancel" styleClass="form-btn-cancel"/>
             </HBox>
         </VBox>
     </VBox>

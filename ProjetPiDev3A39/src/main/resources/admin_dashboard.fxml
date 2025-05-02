@@ -65,7 +65,7 @@
                         </children>
                     </VBox>
 
-                    <Pane prefHeight="302.0" prefWidth="286.0"/>
+                    <Pane prefHeight="202.0" prefWidth="286.0"/>
                     <Button mnemonicParsing="false" prefHeight="43.0" prefWidth="286.0" styleClass="nav-btn"
                             stylesheets="@style.css" text="Se déconnecter" onAction="#handleLogout"/>
                 </children>

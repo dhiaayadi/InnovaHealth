@@ -36,7 +36,7 @@ public class UtilisateurService implements IUtilisateurService {
             return false;
         }
 
-        Utilisateur utilisateur = new Utilisateur(0, nom, prenom, age, type, numeroTelephone, email, hashedPassword);
+        Utilisateur utilisateur = new Utilisateur(0, nom, prenom, age, type, numeroTelephone, email, hashedPassword,is_blocked);
         List<String> roles = utilisateur.getRoles();
 
         String query = "INSERT INTO utilisateur (email, password, nom, prenom, age, type, numeroTelephone, created_at, roles, is_verified, is_blocked, is_active, is_approved) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
@@ -70,6 +70,32 @@ public class UtilisateurService implements IUtilisateurService {
             return false;
         } catch (JsonProcessingException e) {
             System.err.println("Erreur lors de la conversion des rôles en JSON : " + e.getMessage());
+            e.printStackTrace();
+            return false;
+        }
+    }
+    public boolean bloquerUtilisateur(int userId) {
+        String query = "UPDATE utilisateur SET is_blocked = ? WHERE id = ?";
+        try (Connection conn = DataSource.getInstance().getCnx();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+            stmt.setBoolean(1, true);
+            stmt.setInt(2, userId);
+            int rowsAffected = stmt.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+    public boolean debloquerUtilisateur(int userId) {
+        String query = "UPDATE utilisateur SET is_blocked = ? WHERE id = ?";
+        try (Connection conn = DataSource.getInstance().getCnx();
+             PreparedStatement stmt = conn.prepareStatement(query)) {
+            stmt.setBoolean(1, false);
+            stmt.setInt(2, userId);
+            int rowsAffected = stmt.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
@@ -384,6 +410,9 @@ public class UtilisateurService implements IUtilisateurService {
                 utilisateur.setId(resultSet.getInt("id"));
                 utilisateur.setPrenom(resultSet.getString("prenom"));
                 utilisateur.setNom(resultSet.getString("nom"));
+                utilisateur.setAge(resultSet.getInt("age"));
+                utilisateur.setNumeroTelephone(resultSet.getString("numerotelephone"));
+                utilisateur.setType(resultSet.getString("type"));
                 utilisateur.setEmail(resultSet.getString("email"));
                 utilisateur.setMotDePasse(resultSet.getString("password"));
                 utilisateur.setHasFaceData(resultSet.getBoolean("has_face_data"));

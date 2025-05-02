@@ -44,7 +44,7 @@ public class Utilisateur {
         this.hasFaceData = false;// Par défaut : false
     }
 
-    public Utilisateur(int id,String nom, String prenom, int age, String type, String numeroTelephone, String email, String motDePasse) {
+    public Utilisateur(int id,String nom, String prenom, int age, String type, String numeroTelephone, String email, String motDePasse,boolean is_blocked) {
         this.id = new SimpleIntegerProperty(id);
         this.nom = new SimpleStringProperty(nom);
         this.prenom = new SimpleStringProperty(prenom);
