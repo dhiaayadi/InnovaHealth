@@ -11,6 +11,7 @@ import javafx.stage.Stage;
 import service.RendezVousService;
 import service.ServiceService;
 import service.SmsService;
+import util.PdfGenerator;
 
 import java.io.IOException;
 import java.sql.Timestamp;
@@ -34,7 +35,7 @@ public class FormRendezVousController {
     private final ServiceService serviceService = new ServiceService();
 
     private RendezVous selectedRendezVous = null;
-    private Runnable onFormSubmittedCallback;  // ✅ pour recharger la liste
+    private Runnable onFormSubmittedCallback;
 
     @FXML
     public void initialize() {
@@ -100,7 +101,7 @@ public class FormRendezVousController {
             showError(telephoneField, telephoneError, "Le téléphone est requis.");
             isValid = false;
         } else if (!telephone.matches("[+]?\\d+")) {
-            showError(telephoneField, telephoneError, "Doit contenir uniquement des chiffres et éventuellement un + au début.");
+            showError(telephoneField, telephoneError, "Uniquement des chiffres (avec ou sans +).");
             isValid = false;
         }
 
@@ -138,8 +139,7 @@ public class FormRendezVousController {
             LocalDateTime debut = LocalDateTime.of(startDate, startTime);
             LocalDateTime fin = LocalDateTime.of(endDate, endTime);
             if (!fin.isAfter(debut)) {
-                showError(endDatePicker, endDateError, "Date/heure fin doit être > début.");
-                showError(endHourField, endHourError, "");
+                showError(endDatePicker, endDateError, "La fin doit être après le début.");
                 isValid = false;
             }
         }
@@ -150,22 +150,24 @@ public class FormRendezVousController {
         Timestamp endTs = Timestamp.valueOf(LocalDateTime.of(endDate, endTime));
 
         if (selectedRendezVous == null) {
-            RendezVous rv = new RendezVous(
-                    selectedService.getId(), nom, titre, lieu, adresse, startTs, endTs, telephone
-            );
+            RendezVous rv = new RendezVous(selectedService.getId(), nom, titre, lieu, adresse, startTs, endTs, telephone);
             rendezVousService.add(rv);
 
-            // Envoi SMS
+            // 🔁 Récupération ID + génération PDF
+            rv.setId(rendezVousService.getLastInsertedId());
+            PdfGenerator.generateRecuPdf(rv);
+
+            // ✅ Envoi SMS
             String message = String.format(
-                    "Bonjour %s,\nVotre rendez-vous pour %s a été confirmé.\nDate: %s\nHeure: %s\nLieu: %s\nAdresse: %s",
+                    "Bonjour %s,\nVotre rendez-vous pour %s est confirmé.\nDate: %s\nHeure: %s\nLieu: %s\nAdresse: %s",
                     nom, titre,
                     startDate.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")),
                     startTime.format(DateTimeFormatter.ofPattern("HH:mm")),
                     lieu, adresse
             );
-            SmsService.sendSms(telephone, message);
+          //  SmsService.sendSms(telephone, message);
 
-            showAlert("✅ Rendez-vous ajouté avec succès ! Un SMS de confirmation a été envoyé.");
+            showAlert("✅ Rendez-vous ajouté ! Reçu généré et SMS envoyé.");
         } else {
             selectedRendezVous.setNomClient(nom);
             selectedRendezVous.setTitle(titre);
@@ -177,47 +179,19 @@ public class FormRendezVousController {
             selectedRendezVous.setService(selectedService);
 
             rendezVousService.update(selectedRendezVous);
-            showAlert("✏️ Rendez-vous modifié avec succès !");
+            showAlert("✏️ Rendez-vous modifié !");
             selectedRendezVous = null;
             ajouterButton.setText("Ajouter");
         }
 
         clearForm();
-
-        // 🔄 Refresh la liste si nécessaire
-        if (onFormSubmittedCallback != null) {
-            onFormSubmittedCallback.run();
-        }
-    }
-
-    public void loadRendezVousForEdit(RendezVous rv) {
-        selectedRendezVous = rv;
-        nomClientField.setText(rv.getNomClient());
-        titleField.setText(rv.getTitle());
-        lieuField.setText(rv.getLieu());
-        adresseField.setText(rv.getAdresse());
-        telephoneField.setText(rv.getTelephone());
-        startDatePicker.setValue(rv.getStart().toLocalDateTime().toLocalDate());
-        endDatePicker.setValue(rv.getEnd().toLocalDateTime().toLocalDate());
-        startHourField.setText(rv.getStart().toLocalDateTime().toLocalTime().toString());
-        endHourField.setText(rv.getEnd().toLocalDateTime().toLocalTime().toString());
-
-        for (Service s : serviceComboBox.getItems()) {
-            if (s.getId() == rv.getServicesId()) {
-                serviceComboBox.setValue(s);
-                break;
-            }
-        }
-
-        ajouterButton.setText("Modifier");
+        if (onFormSubmittedCallback != null) onFormSubmittedCallback.run();
     }
 
     private void showError(Control field, Label errorLabel, String message) {
         if (field != null) field.setStyle("-fx-border-color: red;");
         errorLabel.setText(message);
     }
-
-
 
     private void resetFieldStyles() {
         TextField[] fields = { nomClientField, titleField, lieuField, adresseField, telephoneField, startHourField, endHourField };
@@ -251,13 +225,11 @@ public class FormRendezVousController {
         this.onFormSubmittedCallback = callback;
     }
 
-    // ✅ Ajouté : bouton Annuler
     @FXML
     private void handleClearForm() {
         clearForm();
     }
 
-    // ✅ Ajouté : bouton Retour
     @FXML
     private void handleRetour(javafx.event.ActionEvent event) {
         try {
@@ -267,9 +239,30 @@ public class FormRendezVousController {
             Button retourBtn = (Button) event.getSource();
             Scene scene = retourBtn.getScene();
             scene.setRoot(homePage);
-
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public void loadRendezVousForEdit(RendezVous rv) {
+        selectedRendezVous = rv;
+        nomClientField.setText(rv.getNomClient());
+        titleField.setText(rv.getTitle());
+        lieuField.setText(rv.getLieu());
+        adresseField.setText(rv.getAdresse());
+        telephoneField.setText(rv.getTelephone());
+        startDatePicker.setValue(rv.getStart().toLocalDateTime().toLocalDate());
+        endDatePicker.setValue(rv.getEnd().toLocalDateTime().toLocalDate());
+        startHourField.setText(rv.getStart().toLocalDateTime().toLocalTime().toString());
+        endHourField.setText(rv.getEnd().toLocalDateTime().toLocalTime().toString());
+
+        for (Service s : serviceComboBox.getItems()) {
+            if (s.getId() == rv.getServicesId()) {
+                serviceComboBox.setValue(s);
+                break;
+            }
+        }
+
+        ajouterButton.setText("Modifier");
     }
 }

@@ -88,4 +88,45 @@ public class RendezVousService {
         }
     }
 
+    public int getLastInsertedId() {
+        int id = 0;
+        try {
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery("SELECT MAX(id) AS max_id FROM rendez_vous");
+            if (rs.next()) {
+                id = rs.getInt("max_id");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return id;
+    }
+
+    public RendezVous getById(int id) {
+        RendezVous rv = null;
+        String query = "SELECT * FROM rendez_vous WHERE id = ?";
+        try (PreparedStatement pst = conn.prepareStatement(query)) {
+            pst.setInt(1, id);
+            ResultSet rs = pst.executeQuery();
+
+            if (rs.next()) {
+                rv = new RendezVous(
+                        rs.getInt("id"),
+                        rs.getInt("services_id"),
+                        rs.getString("nom_client"),
+                        rs.getString("title"),
+                        rs.getString("lieu"),
+                        rs.getString("adresse"),
+                        rs.getTimestamp("start"),
+                        rs.getTimestamp("end"),
+                        rs.getString("telephone")
+                );
+            }
+        } catch (SQLException e) {
+            System.err.println("Erreur getById: " + e.getMessage());
+        }
+        return rv;
+    }
+
+
 }
