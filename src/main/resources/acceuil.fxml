@@ -8,7 +8,7 @@
 <?import javafx.scene.image.Image?>
 <AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0"
             prefWidth="800.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="Controllers.AcceuilController">
+            fx:controller="controller.AcceuilController">
     <stylesheets>
         <URL value="@stylefront.css"/>
     </stylesheets>

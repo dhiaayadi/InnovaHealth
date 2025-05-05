@@ -9,7 +9,7 @@
 <?import javafx.scene.control.ProgressIndicator?>
 
 <VBox alignment="CENTER" spacing="20" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controllers.FaceLoginController" stylesheets="@stylesFacial.css">
+      fx:controller="controller.FaceLoginController" stylesheets="@stylesFacial.css">
     <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>

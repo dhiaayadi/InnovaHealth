@@ -1,4 +1,4 @@
-package Controllers;
+package controller;
 
 import org.opencv.core.*;
 import org.opencv.dnn.Dnn;
@@ -13,12 +13,12 @@ import java.util.List;
 public class PrecomputeEmbeddings {
 
     private static Net mobileFaceNet;
-    private static final String MODEL_PATH = "C:/Users/bilel/Downloads/ProjetPiDev3A39/ProjetPiDev3A39/models/MobileFaceNet.onnx";
-    private static final String FACES_DIR = "C:/Users/bilel/Downloads/ProjetPiDev3A39/ProjetPiDev3A39/faces";
+    private static final String MODEL_PATH = "C:/Users/Dhia/Downloads/InnovaHealth-integra_u-o/InnovaHealth-integra_u-o/models/MobileFaceNet.onnx";
+    private static final String FACES_DIR = "C:/Users/Dhia/Downloads/InnovaHealth-integra_u-o/InnovaHealth-integra_u-o/faces";
 
     static {
         try {
-            System.load("C:\\Users\\bilel\\Downloads\\opencv\\build\\java\\x64\\opencv_java490.dll");
+            System.load("C:\\Users\\Dhia\\Downloads\\opencv\\build\\java\\x64\\opencv_java490.dll");
         } catch (UnsatisfiedLinkError e) {
             System.err.println("Erreur lors du chargement de la bibliothèque native OpenCV : " + e.getMessage());
             throw e;

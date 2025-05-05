@@ -1,4 +1,4 @@
-package Controllers;
+package controller;
 
 import javafx.animation.FadeTransition;
 import javafx.fxml.FXML;

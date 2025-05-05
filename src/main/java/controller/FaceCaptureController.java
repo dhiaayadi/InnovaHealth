@@ -1,4 +1,4 @@
-package Controllers;
+package controller;
 
 import entite.Utilisateur;
 import javafx.application.Platform;
@@ -46,11 +46,11 @@ public class FaceCaptureController {
     private String email;
     private final UtilisateurService utilisateurService = new UtilisateurService();
     private static final int TOTAL_IMAGES = 5;
-    private static final String MODEL_PATH = "C:/Users/bilel/Downloads/ProjetPiDev3A39/ProjetPiDev3A39/models/mobilefacenet.onnx";
+    private static final String MODEL_PATH = "C:/Users/Dhia/Downloads/InnovaHealth-integra_u-o/InnovaHealth-integra_u-o/models/MobileFaceNet.onnx";
 
     static {
         try {
-            System.load("C:\\Users\\bilel\\Downloads\\opencv\\build\\java\\x64\\opencv_java490.dll");
+            System.load("C:\\Users\\Dhia\\Downloads\\opencv\\build\\java\\x64\\opencv_java490.dll");
         } catch (UnsatisfiedLinkError e) {
             System.err.println("Erreur lors du chargement de la bibliothèque native OpenCV : " + e.getMessage());
             throw e;
@@ -150,18 +150,32 @@ public class FaceCaptureController {
         if (!cameraActive) {
             int cameraIndex = 0;
             boolean cameraOpened = false;
-            for (int i = 0; i < 3; i++) {
-                if (capture.open(i, Videoio.CAP_DSHOW)) {
-                    cameraIndex = i;
-                    cameraOpened = true;
-                    break;
+            int[] backends = {Videoio.CAP_MSMF, Videoio.CAP_DSHOW, Videoio.CAP_ANY};
+
+            for (int backend : backends) {
+                for (int i = 0; i < 3; i++) {
+                    System.out.println("Trying backend: " + backend + ", index: " + i);
+                    try {
+                        if (capture.open(i, backend)) {
+                            cameraIndex = i;
+                            cameraOpened = true;
+                            System.out.println("Camera opened at index: " + i + ", backend: " + backend);
+                            break;
+                        }
+                    } catch (Exception e) {
+                        System.err.println("Failed to open camera at index " + i + ", backend " + backend + ": " + e.getMessage());
+                        e.printStackTrace();
+                    }
                 }
+                if (cameraOpened) break;
             }
+
             if (!cameraOpened) {
-                System.err.println("Erreur : Impossible d'ouvrir une caméra avec CAP_DSHOW.");
-                showAlert("Erreur", "Impossible d'ouvrir une caméra. Vérifiez que la caméra est connectée.");
+                System.err.println("Erreur : Impossible d'ouvrir une caméra.");
+                showAlert("Erreur", "Impossible d'ouvrir une caméra. Vérifiez que la caméra est connectée et que les pilotes sont à jour.");
                 return;
             }
+
             cameraActive = true;
             startCameraButton.setText("Arrêter la caméra");
             captureFaceButton.setDisable(false);
@@ -188,6 +202,11 @@ public class FaceCaptureController {
         } else {
             stopCamera();
         }
+    }
+    private Image mat2Image(Mat frame) {
+        MatOfByte buffer = new MatOfByte();
+        Imgcodecs.imencode(".png", frame, buffer);
+        return new Image(new ByteArrayInputStream(buffer.toArray()));
     }
 
     private void stopCamera() {

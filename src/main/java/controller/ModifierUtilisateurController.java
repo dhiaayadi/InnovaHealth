@@ -1,4 +1,4 @@
-package Controllers;
+package controller;
 
 import entite.Utilisateur;
 import javafx.fxml.FXML;

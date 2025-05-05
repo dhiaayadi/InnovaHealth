@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.HBox?>
 
 <VBox alignment="CENTER" spacing="20" xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="Controllers.FaceCaptureController" stylesheets="@stylesFacial.css">
+      fx:controller="controller.FaceCaptureController" stylesheets="@stylesFacial.css">
     <padding>
         <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>

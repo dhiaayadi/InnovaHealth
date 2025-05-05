@@ -4,7 +4,7 @@ import org.eclipse.jetty.server.Server;
 import org.eclipse.jetty.server.ServerConnector;
 import org.eclipse.jetty.servlet.ServletContextHandler;
 import org.eclipse.jetty.servlet.ServletHandler;
-import Controllers.SignupController;
+import controller.SignupController;
 import org.eclipse.jetty.servlet.ServletHolder;
 import org.eclipse.jetty.util.ssl.SslContextFactory;
 public class JettyServer {
@@ -52,4 +52,3 @@ public class JettyServer {
         return sslContextFactory;
     }
 }
-

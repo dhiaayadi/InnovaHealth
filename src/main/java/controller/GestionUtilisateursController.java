@@ -1,4 +1,4 @@
-package Controllers;
+package controller;
 
 import entite.Utilisateur;
 import javafx.animation.FadeTransition;
@@ -125,7 +125,7 @@ public class GestionUtilisateursController {
     @FXML
     private void returnToDashboard() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/admin_dashboard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/main_dashboard.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) dashboardBtn.getScene().getWindow();
             stage.setScene(new Scene(root));

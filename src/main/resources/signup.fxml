@@ -9,10 +9,10 @@
 <?import javafx.collections.FXCollections?>
 <?import java.lang.String?>
 
-<?import Controllers.SignupController?>
+<?import controller.SignupController?>
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0"
             prefWidth="800.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="Controllers.SignupController">
+            fx:controller="controller.SignupController">
     <stylesheets>
         <URL value="@stylefront.css"/>
     </stylesheets>

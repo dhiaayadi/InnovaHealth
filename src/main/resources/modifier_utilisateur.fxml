@@ -11,7 +11,7 @@
 <?import java.lang.String?>
 <AnchorPane fx:id="rootPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0"
             prefWidth="1315.0" xmlns="http://javafx.com/javafx/20.0.2" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="Controllers.ModifierUtilisateurController">
+            fx:controller="controller.ModifierUtilisateurController">
     <stylesheets>
         <URL value="@style.css"/>
     </stylesheets>

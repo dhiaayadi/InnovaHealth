@@ -1,4 +1,4 @@
-package Controllers;
+package controller;
 
 import entite.Utilisateur;
 import javafx.application.Platform;
@@ -45,12 +45,12 @@ public class FaceLoginController {
     private Thread cameraThread;
     private final UtilisateurService utilisateurService = new UtilisateurService();
     private Net mobileFaceNet;
-    private static final String MODEL_PATH = "C:/Users/bilel/Downloads/ProjetPiDev3A39/ProjetPiDev3A39/models/Mobilefacenet.onnx";
+    private static final String MODEL_PATH = "C:/Users/Dhia/Downloads/InnovaHealth-integra_u-o/InnovaHealth-integra_u-o/models/MobileFaceNet.onnx";
     private static final double THRESHOLD = 0.7;
 
     static {
         try {
-            System.load("C:\\Users\\bilel\\Downloads\\opencv\\build\\java\\x64\\opencv_java490.dll");
+            System.load("C:\\Users\\Dhia\\Downloads\\opencv\\build\\java\\x64\\opencv_java490.dll");
         } catch (UnsatisfiedLinkError e) {
             System.err.println("Erreur lors du chargement de la bibliothèque native OpenCV : " + e.getMessage());
             throw e;
@@ -132,20 +132,32 @@ public class FaceLoginController {
         if (!cameraActive) {
             int cameraIndex = 0;
             boolean cameraOpened = false;
-            for (int i = 0; i < 3; i++) {
-                System.out.println("Tentative d'ouverture de la caméra à l'index : " + i + " avec backend CAP_DSHOW");
-                if (capture.open(i, Videoio.CAP_DSHOW)) {
-                    cameraIndex = i;
-                    cameraOpened = true;
-                    break;
+            int[] backends = {Videoio.CAP_MSMF, Videoio.CAP_DSHOW, Videoio.CAP_ANY};
+
+            for (int backend : backends) {
+                String backendName = getBackendName(backend);
+                for (int i = 0; i < 5; i++) {
+                    System.out.println("Tentative d'ouverture de la caméra à l'index : " + i + " avec backend " + backendName);
+                    try {
+                        if (capture.open(i, backend)) {
+                            cameraIndex = i;
+                            cameraOpened = true;
+                            System.out.println("Caméra ouverte avec succès à l'index : " + i + " avec backend " + backendName);
+                            break;
+                        }
+                    } catch (Exception e) {
+                        System.err.println("Échec de l'ouverture de la caméra à l'index " + i + ", backend " + backendName + " : " + e.getMessage());
+                        e.printStackTrace();
+                    }
                 }
+                if (cameraOpened) break;
             }
+
             if (!cameraOpened) {
-                System.err.println("Erreur : Impossible d'ouvrir une caméra avec CAP_DSHOW.");
-                showAlert("Erreur", "Impossible d'ouvrir une caméra. Vérifiez que la caméra est connectée et disponible.");
+                System.err.println("Erreur : Impossible d'ouvrir une caméra avec les backends testés.");
+                showAlert("Erreur", "Impossible d'ouvrir une caméra. Vérifiez que la caméra est connectée, que les pilotes sont à jour et que les permissions sont accordées.");
                 return;
             }
-            System.out.println("Caméra ouverte avec succès à l'index : " + cameraIndex + " avec backend CAP_DSHOW");
 
             cameraActive = true;
             startCameraButton.setText("Arrêter la caméra");
@@ -185,6 +197,20 @@ public class FaceLoginController {
             cameraThread.start();
         } else {
             stopCamera();
+        }
+    }
+
+    // Helper method to get backend name for logging
+    private String getBackendName(int backend) {
+        switch (backend) {
+            case Videoio.CAP_MSMF:
+                return "CAP_MSMF";
+            case Videoio.CAP_DSHOW:
+                return "CAP_DSHOW";
+            case Videoio.CAP_ANY:
+                return "CAP_ANY";
+            default:
+                return "UNKNOWN";
         }
     }
 

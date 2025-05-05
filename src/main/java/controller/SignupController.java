@@ -1,4 +1,4 @@
-package Controllers;
+package controller;
 
 
 import com.github.scribejava.core.model.OAuth2AccessToken;
