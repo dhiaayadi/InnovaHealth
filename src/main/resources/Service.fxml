@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.image.*?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0"
+            prefWidth="1315.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.ServiceController">
+    <stylesheets>
+        <URL value="@style.css"/>
+    </stylesheets>
+
+    <BorderPane layoutX="6.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0"
+                AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+
+        <!-- Left navigation panel -->
+        <left>
+            <VBox fx:id="navButtonsContainer" spacing="10" styleClass="sidebar" prefWidth="200">
+                <padding>
+                    <Insets top="20" right="10" bottom="20" left="10"/>
+                </padding>
+                
+                <Button fx:id="homeBtn" text="Accueil" styleClass="nav-button" prefWidth="180" />
+                <Button fx:id="dashboardBtn" text="Dashboard" styleClass="nav-button" prefWidth="180" onAction="#handleDashboard" />
+                <Button fx:id="servicesBtn" text="Services" styleClass="nav-button" prefWidth="180" onAction="#handleServicesButton" />
+                <Button fx:id="rendezVousBtn" text="Rendez-Vous" styleClass="nav-button" prefWidth="180" onAction="#handleRendezVousButton" />
+                <Button fx:id="reclamationsBtn" text="Réclamations" styleClass="nav-button" prefWidth="180" onAction="#handleReclamations" />
+                <Button fx:id="dossierMedicalBtn" text="Dossier Médical" styleClass="nav-button" prefWidth="180" onAction="#handleDossierMedical" />
+                <Button fx:id="btnStatistiques" text="Statistiques" styleClass="nav-button" prefWidth="180" onAction="#handleStatistiques" />
+                
+                <Pane VBox.vgrow="ALWAYS" />
+                
+                <Button text="Toggle Navigation" onAction="#toggleNavigation" styleClass="nav-button" prefWidth="180" />
+            </VBox>
+        </left>
+
+        <center>
+            <ScrollPane fitToWidth="true" BorderPane.alignment="CENTER">
+                <VBox alignment="TOP_CENTER" spacing="20" style="-fx-padding: 20 40 40 40;">
+                    <Pane prefHeight="50"/>
+
+                    <!-- Form Title -->
+                    <Label fx:id="formTitle" styleClass="form-title">
+                        <font>
+                            <Font name="System Bold" size="24.0"/>
+                        </font>
+                    </Label>
+
+                    <!-- Formulaire -->
+                    <GridPane hgap="20" vgap="15" alignment="CENTER">
+                        <columnConstraints>
+                            <ColumnConstraints halignment="RIGHT" minWidth="150" prefWidth="150"/>
+                            <ColumnConstraints minWidth="300" prefWidth="300"/>
+                            <ColumnConstraints minWidth="200" prefWidth="200"/>
+                        </columnConstraints>
+
+                        <Label text="Nom du Service" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="nomField" promptText="Nom du service" styleClass="form-textfield" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                        <Label fx:id="nomErrorLabel" styleClass="error-label" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+
+                        <Label text="Contenu" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <TextArea fx:id="contentArea" promptText="Contenu du service" styleClass="form-textfield" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                        <Label fx:id="contentErrorLabel" styleClass="error-label" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+
+                        <Label text="Date de création" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <DatePicker fx:id="createdPicker" styleClass="form-datepicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                        <Label text="Catégorie" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                        <ComboBox fx:id="categorieCombo" styleClass="form-combo" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                        <Label fx:id="categorieErrorLabel" styleClass="error-label" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+
+                        <Label text="Disponible à domicile" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                        <CheckBox fx:id="dispoDomicileCheck" styleClass="form-checkbox" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                        <Label text="Durée (minutes)" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                        <Spinner fx:id="dureeSpinner" styleClass="form-spinner" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                        <Label text="Prix" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                        <TextField fx:id="prixField" promptText="Prix du service" styleClass="form-textfield" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                        <Label fx:id="prixErrorLabel" styleClass="error-label" GridPane.columnIndex="2" GridPane.rowIndex="6"/>
+
+                        <Label text="Image" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                        <HBox spacing="10" GridPane.columnIndex="1" GridPane.rowIndex="7">
+                            <TextField fx:id="imageField" promptText="Chemin de l'image" styleClass="form-textfield" editable="false"/>
+                            <Button text="Parcourir" onAction="#handleChooseImage" styleClass="form-btn-submit"/>
+                        </HBox>
+                        <Label fx:id="imageErrorLabel" styleClass="error-label" GridPane.columnIndex="2" GridPane.rowIndex="7"/>
+                    </GridPane>
+
+                    <HBox spacing="20" alignment="CENTER" style="-fx-padding: 20 0 0 0;">
+                        <Button fx:id="annulerBtn" text="Annuler" onAction="#handleAnnuler" styleClass="form-btn-cancel"/>
+                        <Button fx:id="enregistrerBtn" text="Enregistrer" onAction="#handleSave" styleClass="form-btn-submit"/>
+                    </HBox>
+
+                    <Label fx:id="errorLabel" styleClass="error-label"/>
+
+                    <Label text="LISTE DES SERVICES" styleClass="form-title">
+                        <font>
+                            <Font name="System Bold" size="20.0"/>
+                        </font>
+                    </Label>
+
+                    <TableView fx:id="serviceTable" styleClass="form-table" prefHeight="300">
+                        <columns>
+                            <TableColumn text="Nom" styleClass="table-column">
+                                <cellValueFactory>
+                                    <PropertyValueFactory property="nom" />
+                                </cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Contenu" styleClass="table-column">
+                                <cellValueFactory>
+                                    <PropertyValueFactory property="content" />
+                                </cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Catégorie" styleClass="table-column">
+                                <cellValueFactory>
+                                    <PropertyValueFactory property="categorie" />
+                                </cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Date création" styleClass="table-column">
+                                <cellValueFactory>
+                                    <PropertyValueFactory property="created" />
+                                </cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Durée" styleClass="table-column">
+                                <cellValueFactory>
+                                    <PropertyValueFactory property="duree" />
+                                </cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="Prix" styleClass="table-column">
+                                <cellValueFactory>
+                                    <PropertyValueFactory property="prix" />
+                                </cellValueFactory>
+                            </TableColumn>
+                            <TableColumn text="À domicile" styleClass="table-column">
+                                <cellValueFactory>
+                                    <PropertyValueFactory property="dispoDomicile" />
+                                </cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="imageColumn" text="Image" styleClass="table-column" prefWidth="100">
+                                <cellValueFactory>
+                                    <PropertyValueFactory property="image" />
+                                </cellValueFactory>
+                            </TableColumn>
+                            <TableColumn fx:id="actionColumn" text="Actions" styleClass="table-column" prefWidth="200"/>
+                        </columns>
+                    </TableView>
+
+                </VBox>
+            </ScrollPane>
+        </center>
+    </BorderPane>
+</AnchorPane>

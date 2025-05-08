@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import java.net.URL?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DashboardController">
+
+    <stylesheets>
+        <URL value="@style.css"/>
+    </stylesheets>
+
+    <BorderPane layoutX="6.0"
+                AnchorPane.bottomAnchor="0.0"
+                AnchorPane.leftAnchor="0.0"
+                AnchorPane.rightAnchor="0.0"
+                AnchorPane.topAnchor="0.0">
+
+        <!-- Zone de gauche : Menu / Navbar -->
+        <left>
+            <VBox prefWidth="286.0" styleClass="right-bar" BorderPane.alignment="CENTER">
+                <children>
+
+                    <!-- Logo -->
+                    <HBox alignment="CENTER" prefHeight="162.0" prefWidth="286.0">
+                        <children>
+                            <Label text="Innova" textFill="WHITE">
+                                <font>
+                                    <Font name="System Bold" size="30.0"/>
+                                </font>
+                            </Label>
+                            <Label text="Health" textFill="WHITE">
+                                <font>
+                                    <Font name="Cambria" size="30.0"/>
+                                </font>
+                            </Label>
+                        </children>
+                    </HBox>
+
+                    <Pane prefHeight="50.0"/>
+
+                    <!-- Boutons de navigation -->
+                    <VBox spacing="10" alignment="CENTER">
+                        <Button mnemonicParsing="false" prefHeight="53.0" prefWidth="220.0" styleClass="nav-btn" text="Dashboard"/>
+                        <Button mnemonicParsing="false" prefHeight="53.0" prefWidth="220.0" styleClass="nav-btn" text="Services" />
+                        <Button mnemonicParsing="false" prefHeight="53.0" prefWidth="220.0" styleClass="nav-btn" text="RendezVous" />
+                        <Button fx:id="statistiquesButton" mnemonicParsing="false" prefHeight="53.0" prefWidth="220.0" styleClass="nav-btn" text="Statistiques" onAction="#allerVersStatistiques"/>
+                    </VBox>
+
+                    <Pane prefHeight="200.0"/>
+
+                    <!-- Bouton Logout -->
+                    <Button mnemonicParsing="false" prefHeight="43.0" prefWidth="220.0" styleClass="nav-btn" text="Log Out"/>
+
+                </children>
+            </VBox>
+        </left>
+
+        <!-- Zone centrale : contenu dynamique -->
+        <center>
+            <VBox fx:id="contentArea" alignment="CENTER" spacing="20" style="-fx-padding: 50;">
+                <!-- Contenu affiché par défaut -->
+                <Label text="Bienvenue dans Innova Health" styleClass="label-ajout">
+                    <font>
+                        <Font name="System Bold" size="28.0"/>
+                    </font>
+                </Label>
+            </VBox>
+        </center>
+
+    </BorderPane>
+</AnchorPane>

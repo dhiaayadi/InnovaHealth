@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="controller.LoginController"
+      prefWidth="600" prefHeight="400">
+
+    <!-- Left Blue Panel -->
+    <Pane prefWidth="600" style="-fx-background-color: #3498db;" />
+
+    <!-- Right Login Form -->
+    <VBox spacing="10" alignment="CENTER" HBox.hgrow="ALWAYS" style="-fx-background-color: #FFFFFF;">
+        <padding>
+            <Insets top="30" right="30" bottom="30" left="30"/>
+        </padding>
+
+        <Label text="Login" style="-fx-font-size: 24px; -fx-text-fill: #333;"/>
+
+        <TextField fx:id="usernameField" promptText="Username" maxWidth="200"/>
+        <PasswordField fx:id="passwordField" promptText="Password" maxWidth="200"/>
+
+        <Button text="Login" onAction="#handleLogin" maxWidth="200" style="-fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;"/>
+
+        <Label fx:id="messageLabel" style="-fx-text-fill: red;"/>
+    </VBox>
+</HBox>

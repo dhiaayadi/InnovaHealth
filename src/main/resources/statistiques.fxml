@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.HBox?>
+
+<VBox xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="controller.statistiquesController"
+      alignment="CENTER" spacing="20" style="-fx-padding: 20;">
+
+    <!-- Titre principal -->
+    <Label text="Statistiques des Rendez-vous" style="-fx-font-size: 24px; -fx-font-weight: bold;" />
+
+    <!-- Titre PieChart -->
+    <Label fx:id="pieChartTitle" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+    <PieChart fx:id="pieChart" prefHeight="200" prefWidth="600"/>
+
+    <!-- Titre BarChart -->
+    <Label fx:id="barChartTitle" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+    <BarChart fx:id="barChart" prefHeight="200" prefWidth="600">
+        <xAxis>
+            <CategoryAxis fx:id="barXAxis" label="Mois" />
+        </xAxis>
+        <yAxis>
+            <NumberAxis fx:id="barYAxis" label="Nombre" />
+        </yAxis>
+    </BarChart>
+
+    <!-- Titre LineChart -->
+    <Label fx:id="lineChartTitle" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
+    <LineChart fx:id="lineChart" prefHeight="200" prefWidth="600">
+        <xAxis>
+            <CategoryAxis fx:id="lineXAxis" label="Date" />
+        </xAxis>
+        <yAxis>
+            <NumberAxis fx:id="lineYAxis" label="Nombre" />
+        </yAxis>
+    </LineChart>
+
+    <!-- Button to return to dashboard -->
+    <HBox alignment="CENTER" spacing="20">
+        <padding>
+            <Insets top="20" />
+        </padding>
+        <Button fx:id="returnBtn" text="Retour au Tableau de Bord" onAction="#handleReturnToDashboard" 
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-font-size: 14px;" />
+    </HBox>
+
+</VBox>
