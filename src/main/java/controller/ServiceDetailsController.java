@@ -46,6 +46,7 @@ public class ServiceDetailsController {
 
     private Service service;
 
+
     public void setService(Service service) {
         this.service = service;
 

@@ -54,24 +54,35 @@ public class ServiceController {
     @FXML private TableView<Service> serviceTable;
     @FXML private TableColumn<Service, String> imageColumn;
     @FXML private TableColumn<Service, Void> actionColumn;
-    @FXML private Button servicesBtn;
-    @FXML private Button rendezVousBtn;
+    @FXML private TextField searchField;
+
     @FXML private Button dashboardBtn;
-    @FXML private Button homeBtn;
+    @FXML private Button utilisateursBtn;
+    @FXML private Button gestionOffreBtn;
+    @FXML private Button gestionRendezVousBtn;
+    @FXML private Button gestionFormationBtn;
+    @FXML private Button gestionReclamationBtn;
+    @FXML private Button statistiquesBtn;
+    @FXML private Button logoutBtn;
+    @FXML private Button servicesBtn;
+
+    @FXML private VBox navButtonsContainer;
+    @FXML private VBox dashboardSubMenu;
+    @FXML private VBox utilisateursSubMenu;
+    @FXML private VBox gestionOffreSubMenu;
+    @FXML private VBox gestionRendezVousSubMenu;
+    @FXML private VBox gestionFormationSubMenu;
+    @FXML private VBox gestionReclamationSubMenu;
+    @FXML private VBox statistiquesSubMenu;
+    @FXML private VBox servicesSubMenu;
+
     @FXML private Button enregistrerBtn;
     @FXML private Button annulerBtn;
     @FXML private Label formTitle;
-    @FXML private Button btnStatistiques;
-    @FXML private Button reclamationsBtn;
-    @FXML private Button dossierMedicalBtn;
-    @FXML private VBox navButtonsContainer;
-    private boolean navVisible = true;
-
-
-
 
     private final ServiceService serviceService = new ServiceService();
     private final GrammarCheckService grammarCheckService = new GrammarCheckService();
+    private ObservableList<Service> serviceList;
     private Stage stage;
     private Service selectedService;
 
@@ -82,6 +93,15 @@ public class ServiceController {
     private final BooleanProperty imageValid = new SimpleBooleanProperty(false);
 
     private final Pattern alphabeticPattern = Pattern.compile("^[\\p{L}\\s]*$");
+    private boolean navVisible = true;
+    private boolean dashboardMenuVisible = false;
+    private boolean utilisateursMenuVisible = false;
+    private boolean gestionOffreMenuVisible = false;
+    private boolean gestionRendezVousMenuVisible = false;
+    private boolean gestionFormationMenuVisible = false;
+    private boolean gestionReclamationMenuVisible = false;
+    private boolean statistiquesMenuVisible = false;
+    private boolean servicesMenuVisible = false;
 
     @FXML
     public void initialize() {
@@ -91,10 +111,137 @@ public class ServiceController {
             chargerServices();
             setupButtonActions();
             setupRealTimeValidation();
+            setupSearchField();
+            initializeSubMenus();
+            navVisible = true;
+            navButtonsContainer.setOpacity(1.0);
+            navButtonsContainer.setDisable(false);
         } catch (Exception e) {
             showError("Erreur d'initialisation: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    private void initializeSubMenus() {
+        initializeDashboardSubMenu();
+        initializeUtilisateursSubMenu();
+        initializeGestionOffreSubMenu();
+        initializeGestionRendezVousSubMenu();
+        initializeGestionFormationSubMenu();
+        initializeGestionReclamationSubMenu();
+        initializeStatistiquesSubMenu();
+        initializeServicesSubMenu();
+    }
+
+    private void initializeDashboardSubMenu() {
+        Button adminDashboardBtn = new Button("  Admin Dashboard");
+        adminDashboardBtn.setPrefHeight(53.0);
+        adminDashboardBtn.setPrefWidth(460.0);
+        adminDashboardBtn.getStyleClass().add("nav-btn");
+        adminDashboardBtn.setOnAction(this::afficherAdminDashboard);
+        dashboardSubMenu.getChildren().add(adminDashboardBtn);
+    }
+
+    private void initializeUtilisateursSubMenu() {
+        Button gestionUtilisateursBtn = new Button("  Gestion Utilisateurs");
+        gestionUtilisateursBtn.setPrefHeight(53.0);
+        gestionUtilisateursBtn.setPrefWidth(460.0);
+        gestionUtilisateursBtn.getStyleClass().add("nav-btn");
+        gestionUtilisateursBtn.setOnAction(this::openGestionUtilisateurs);
+        utilisateursSubMenu.getChildren().add(gestionUtilisateursBtn);
+    }
+
+    private void initializeGestionOffreSubMenu() {
+        Button offresBtn = new Button("  Offres");
+        offresBtn.setPrefHeight(53.0);
+        offresBtn.setPrefWidth(460.0);
+        offresBtn.getStyleClass().add("nav-btn");
+        offresBtn.setOnAction(this::showOffres);
+
+        Button sponsorsBtn = new Button("  Sponsors");
+        sponsorsBtn.setPrefHeight(53.0);
+        sponsorsBtn.setPrefWidth(460.0);
+        sponsorsBtn.getStyleClass().add("nav-btn");
+        sponsorsBtn.setOnAction(this::showSponsors);
+
+        Button commandesBtn = new Button("  Commandes");
+        commandesBtn.setPrefHeight(53.0);
+        commandesBtn.setPrefWidth(460.0);
+        commandesBtn.getStyleClass().add("nav-btn");
+        commandesBtn.setOnAction(this::showCommandes);
+
+        gestionOffreSubMenu.getChildren().addAll(offresBtn, sponsorsBtn, commandesBtn);
+    }
+
+    private void initializeGestionRendezVousSubMenu() {
+        Button serviceBtn = new Button("  Service");
+        serviceBtn.setPrefHeight(53.0);
+        serviceBtn.setPrefWidth(460.0);
+        serviceBtn.getStyleClass().add("nav-btn");
+        serviceBtn.setOnAction(this::handleServicesButton);
+
+        Button rendezVousBtn = new Button("  RendezVous");
+        rendezVousBtn.setPrefHeight(53.0);
+        rendezVousBtn.setPrefWidth(460.0);
+        rendezVousBtn.getStyleClass().add("nav-btn");
+        rendezVousBtn.setOnAction(this::showRendezVousList);
+
+        Button statistiqueBtn = new Button("  Statistique");
+        statistiqueBtn.setPrefHeight(53.0);
+        statistiqueBtn.setPrefWidth(460.0);
+        statistiqueBtn.getStyleClass().add("nav-btn");
+        statistiqueBtn.setOnAction(this::handleStatistiques);
+
+        gestionRendezVousSubMenu.getChildren().addAll(serviceBtn, rendezVousBtn, statistiqueBtn);
+    }
+
+    private void initializeGestionFormationSubMenu() {
+        Button formationBtn = new Button("  Formation");
+        formationBtn.setPrefHeight(53.0);
+        formationBtn.setPrefWidth(460.0);
+        formationBtn.getStyleClass().add("nav-btn");
+        formationBtn.setOnAction(this::showFormation);
+
+        Button categorieBtn = new Button("  Categorie");
+        categorieBtn.setPrefHeight(53.0);
+        categorieBtn.setPrefWidth(460.0);
+        categorieBtn.getStyleClass().add("nav-btn");
+        categorieBtn.setOnAction(this::showCategorie);
+
+        Button inscriptionBtn = new Button("  Inscription");
+        inscriptionBtn.setPrefHeight(53.0);
+        inscriptionBtn.setPrefWidth(460.0);
+        inscriptionBtn.getStyleClass().add("nav-btn");
+        inscriptionBtn.setOnAction(this::showInscription);
+
+        gestionFormationSubMenu.getChildren().addAll(formationBtn, categorieBtn, inscriptionBtn);
+    }
+
+    private void initializeGestionReclamationSubMenu() {
+        Button reclamationBtn = new Button("  Reclamation");
+        reclamationBtn.setPrefHeight(53.0);
+        reclamationBtn.setPrefWidth(460.0);
+        reclamationBtn.getStyleClass().add("nav-btn");
+        reclamationBtn.setOnAction(this::handleReclamations);
+        gestionReclamationSubMenu.getChildren().add(reclamationBtn);
+    }
+
+    private void initializeStatistiquesSubMenu() {
+        Button afficherStatistiquesBtn = new Button("  Afficher Statistiques");
+        afficherStatistiquesBtn.setPrefHeight(53.0);
+        afficherStatistiquesBtn.setPrefWidth(460.0);
+        afficherStatistiquesBtn.getStyleClass().add("nav-btn");
+        afficherStatistiquesBtn.setOnAction(this::handleStatistiques);
+        statistiquesSubMenu.getChildren().add(afficherStatistiquesBtn);
+    }
+
+    private void initializeServicesSubMenu() {
+        Button servicesBtn = new Button("  Services");
+        servicesBtn.setPrefHeight(53.0);
+        servicesBtn.setPrefWidth(460.0);
+        servicesBtn.getStyleClass().add("nav-btn");
+        servicesBtn.setOnAction(this::handleServicesButton);
+        servicesSubMenu.getChildren().add(servicesBtn);
     }
 
     private void setupUIComponents() {
@@ -103,21 +250,21 @@ public class ServiceController {
             if (dureeSpinner != null) {
                 dureeSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(15, 240, 60, 15));
             }
-            
+
             // Initialize combo box
             if (categorieCombo != null) {
                 categorieCombo.setEditable(true);
             }
-            
+
             // Initialize date picker
             if (createdPicker != null) {
                 createdPicker.setValue(LocalDate.now());
             }
-            
+
             // Setup columns
             setupImageColumn();
             setupActionColumn();
-            
+
             // Initialize error labels
             initializeErrorLabels();
 
@@ -143,12 +290,15 @@ public class ServiceController {
     }
 
     private void setupButtonActions() {
-        if (rendezVousBtn != null) rendezVousBtn.setOnAction(this::handleRendezVousButton);
-        if (dashboardBtn != null) dashboardBtn.setOnAction(this::handleDashboard);
-        if (servicesBtn != null) servicesBtn.setOnAction(this::handleServicesButton);
-        if (reclamationsBtn != null) reclamationsBtn.setOnAction(this::handleReclamations);
-        if (dossierMedicalBtn != null) dossierMedicalBtn.setOnAction(this::handleDossierMedical);
-        if (btnStatistiques != null) btnStatistiques.setOnAction(this::handleStatistiques);
+        if (dashboardBtn != null) dashboardBtn.setOnAction(this::toggleDashboardMenu);
+        if (utilisateursBtn != null) utilisateursBtn.setOnAction(this::toggleUtilisateursMenu);
+        if (gestionOffreBtn != null) gestionOffreBtn.setOnAction(this::toggleGestionOffreMenu);
+        if (gestionRendezVousBtn != null) gestionRendezVousBtn.setOnAction(this::toggleGestionRendezVousMenu);
+        if (gestionFormationBtn != null) gestionFormationBtn.setOnAction(this::toggleGestionFormationMenu);
+        if (gestionReclamationBtn != null) gestionReclamationBtn.setOnAction(this::toggleGestionReclamationMenu);
+        if (statistiquesBtn != null) statistiquesBtn.setOnAction(this::toggleStatistiquesMenu);
+        if (logoutBtn != null) logoutBtn.setOnAction(this::handleLogout);
+        if (servicesBtn != null) servicesBtn.setOnAction(this::toggleServicesMenu);
     }
 
     private void setupImageColumn() {
@@ -201,6 +351,123 @@ public class ServiceController {
         }
     }
 
+    private void setupSearchField() {
+        if (searchField != null) {
+            searchField.textProperty().addListener((observable, oldValue, newValue) -> {
+                filterServices(newValue);
+            });
+        }
+    }
+
+    private void filterServices(String searchText) {
+        if (searchText == null || searchText.trim().isEmpty()) {
+            serviceTable.setItems(serviceList);
+        } else {
+            ObservableList<Service> filteredList = FXCollections.observableArrayList();
+            String lowerCaseFilter = searchText.toLowerCase();
+
+            for (Service service : serviceList) {
+                if ((service.getNom() != null && service.getNom().toLowerCase().contains(lowerCaseFilter)) ||
+                        (service.getContent() != null && service.getContent().toLowerCase().contains(lowerCaseFilter)) ||
+                        (service.getCategorie() != null && service.getCategorie().toLowerCase().contains(lowerCaseFilter))) {
+                    filteredList.add(service);
+                }
+            }
+            serviceTable.setItems(filteredList);
+        }
+    }
+
+    private void setupRealTimeValidation() {
+        // Nom
+        nomField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == null || newVal.trim().isEmpty()) {
+                nomErrorLabel.setText("Le nom est obligatoire.");
+                nomValid.set(false);
+            } else if (newVal.trim().length() > 100) {
+                nomErrorLabel.setText("Maximum 100 caractères.");
+                nomValid.set(false);
+            } else if (!alphabeticPattern.matcher(newVal.trim()).matches()) {
+                nomErrorLabel.setText("Caractères alphabétiques uniquement.");
+                nomValid.set(false);
+            } else {
+                nomErrorLabel.setText("");
+                nomValid.set(true);
+            }
+        });
+
+        // Content
+        contentArea.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == null || newVal.trim().isEmpty()) {
+                contentErrorLabel.setText("Le contenu est obligatoire.");
+                contentValid.set(false);
+            } else if (newVal.trim().length() > 500) {
+                contentErrorLabel.setText("Maximum 500 caractères.");
+                contentValid.set(false);
+            } else {
+                contentErrorLabel.setText("");
+                contentValid.set(true);
+            }
+        });
+
+        // Catégorie
+        categorieCombo.valueProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == null || newVal.trim().isEmpty()) {
+                categorieErrorLabel.setText("La catégorie est obligatoire.");
+                categorieValid.set(false);
+            } else {
+                categorieErrorLabel.setText("");
+                categorieValid.set(true);
+            }
+        });
+
+        // Prix
+        prixField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == null || newVal.trim().isEmpty()) {
+                prixErrorLabel.setText("Le prix est obligatoire.");
+                prixValid.set(false);
+                return;
+            }
+
+            try {
+                int val = Integer.parseInt(newVal.trim());
+                if (val > 0) {
+                    prixErrorLabel.setText("");
+                    prixValid.set(true);
+                } else {
+                    prixErrorLabel.setText("Le prix doit être positif.");
+                    prixValid.set(false);
+                }
+            } catch (NumberFormatException e) {
+                prixErrorLabel.setText("Valeur numérique requise.");
+                prixValid.set(false);
+            }
+        });
+
+        // Image - make optional
+        imageField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == null || newVal.trim().isEmpty()) {
+                // Image is optional, still valid
+                imageErrorLabel.setText("");
+                imageValid.set(true);
+            } else {
+                File f = new File(newVal.trim());
+                if (!f.exists()) {
+                    imageErrorLabel.setText("Image introuvable.");
+                    imageValid.set(false);
+                } else {
+                    imageErrorLabel.setText("");
+                    imageValid.set(true);
+                }
+            }
+        });
+
+        // Activer/Désactiver bouton enregistrer
+        BooleanBinding allValid = nomValid.and(contentValid).and(categorieValid).and(prixValid).and(imageValid);
+        if (enregistrerBtn != null) {
+            enregistrerBtn.disableProperty().bind(allValid.not());
+        }
+    }
+
     private void chargerCategories() {
         try {
             List<Service> services = serviceService.readAll();
@@ -208,14 +475,14 @@ public class ServiceController {
                 showError("Erreur: Aucun service récupéré de la base de données");
                 return;
             }
-            
+
             Set<String> categoriesUniques = new HashSet<>();
             for (Service service : services) {
                 if (service.getCategorie() != null && !service.getCategorie().isEmpty()) {
                     categoriesUniques.add(service.getCategorie());
                 }
             }
-            
+
             if (categorieCombo != null) {
                 categorieCombo.getItems().clear();
                 categorieCombo.getItems().addAll(categoriesUniques);
@@ -233,8 +500,8 @@ public class ServiceController {
                 showError("Erreur: Aucun service récupéré de la base de données");
                 return;
             }
-            
-            ObservableList<Service> serviceList = FXCollections.observableArrayList(services);
+
+            serviceList = FXCollections.observableArrayList(services);
             if (serviceTable != null) {
                 serviceTable.setItems(serviceList);
                 serviceTable.refresh();
@@ -252,7 +519,7 @@ public class ServiceController {
                 showError("Veuillez corriger les erreurs dans le formulaire");
                 return;
             }
-            
+
             // Correction grammaticale du contenu
             String originalContent = contentArea.getText().trim();
             if (!originalContent.isEmpty()) {
@@ -290,28 +557,28 @@ public class ServiceController {
             e.printStackTrace();
         }
     }
-    
+
     private boolean validateForm() {
         boolean isValid = true;
-        
+
         // Validate nom
         if (nomField.getText().trim().isEmpty()) {
             nomErrorLabel.setText("Le nom est obligatoire.");
             isValid = false;
         }
-        
+
         // Validate content
         if (contentArea.getText().trim().isEmpty()) {
             contentErrorLabel.setText("Le contenu est obligatoire.");
             isValid = false;
         }
-        
+
         // Validate categorie
         if (categorieCombo.getValue() == null || categorieCombo.getValue().trim().isEmpty()) {
             categorieErrorLabel.setText("La catégorie est obligatoire.");
             isValid = false;
         }
-        
+
         // Validate prix
         try {
             int prix = Integer.parseInt(prixField.getText().trim());
@@ -323,7 +590,7 @@ public class ServiceController {
             prixErrorLabel.setText("Valeur numérique requise.");
             isValid = false;
         }
-        
+
         // Make image field optional - just validate it exists if provided
         if (!imageField.getText().trim().isEmpty()) {
             File f = new File(imageField.getText().trim());
@@ -332,13 +599,13 @@ public class ServiceController {
                 isValid = false;
             }
         }
-        
+
         return isValid;
     }
-    
+
     @FXML
     private void handleAnnuler(ActionEvent event) {
-        reinitialiserInterface(); // Réutilise ta méthode existante pour réinitialiser le formulaire
+        reinitialiserInterface();
     }
 
     private void populateServiceData(Service service) {
@@ -348,13 +615,13 @@ public class ServiceController {
         service.setCategorie(categorieCombo.getValue());
         service.setDispoDomicile(dispoDomicileCheck.isSelected());
         service.setDuree(dureeSpinner.getValue());
-        
+
         try {
             service.setPrix(Integer.parseInt(prixField.getText().trim()));
         } catch (NumberFormatException e) {
             service.setPrix(0);
         }
-        
+
         service.setImage(imageField.getText().trim());
         service.setUpdated(new Date(System.currentTimeMillis()));
     }
@@ -365,7 +632,7 @@ public class ServiceController {
             if (jsonResponse == null || jsonResponse.isEmpty()) {
                 return text;
             }
-            
+
             Gson gson = new Gson();
             GrammarCheckResponse response = gson.fromJson(jsonResponse, GrammarCheckResponse.class);
 
@@ -445,13 +712,12 @@ public class ServiceController {
             fileChooser.getExtensionFilters().addAll(
                     new FileChooser.ExtensionFilter("Images", "*.png", "*.jpg", "*.jpeg")
             );
-            
+
             Stage currentStage = (Stage) ((Button) event.getSource()).getScene().getWindow();
             File selectedFile = fileChooser.showOpenDialog(currentStage);
-            
+
             if (selectedFile != null) {
                 imageField.setText(selectedFile.getAbsolutePath());
-                // Vérifier que l'image existe et mettre à jour la validation
                 File f = new File(imageField.getText().trim());
                 if (f.exists()) {
                     imageErrorLabel.setText("");
@@ -463,23 +729,6 @@ public class ServiceController {
             }
         } catch (Exception e) {
             showError("Erreur lors de la sélection d'image: " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-
-    @FXML
-    private void handleRendezVousButton(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/RendezVousList.fxml"));
-            Parent root = loader.load();
-
-            Stage currentStage = (Stage) rendezVousBtn.getScene().getWindow();
-            currentStage.setScene(new Scene(root));
-            currentStage.setTitle("Liste des Rendez-Vous");
-            currentStage.show();
-
-        } catch (IOException e) {
-            showError("Impossible d'ouvrir l'interface des rendez-vous: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -513,8 +762,7 @@ public class ServiceController {
         if (errorLabel != null) {
             errorLabel.setStyle("-fx-text-fill: red;");
             errorLabel.setText(message);
-            
-            // Also show an alert for critical errors
+
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Erreur");
             alert.setHeaderText(null);
@@ -538,164 +786,231 @@ public class ServiceController {
         this.stage = primaryStage;
     }
 
-
-    @FXML
-    private void handleServicesButton(ActionEvent event) {
-        // Déjà sur la vue des services, rien à faire
-        System.out.println("Vue des services déjà active.");
-    }
-
-    private void setupRealTimeValidation() {
-        // Nom
-        nomField.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal == null || newVal.trim().isEmpty()) {
-                nomErrorLabel.setText("Le nom est obligatoire.");
-                nomValid.set(false);
-            } else if (newVal.trim().length() > 100) {
-                nomErrorLabel.setText("Maximum 100 caractères.");
-                nomValid.set(false);
-            } else if (!alphabeticPattern.matcher(newVal.trim()).matches()) {
-                nomErrorLabel.setText("Caractères alphabétiques uniquement.");
-                nomValid.set(false);
-            } else {
-                nomErrorLabel.setText("");
-                nomValid.set(true);
-            }
-        });
-
-        // Content
-        contentArea.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal == null || newVal.trim().isEmpty()) {
-                contentErrorLabel.setText("Le contenu est obligatoire.");
-                contentValid.set(false);
-            } else if (newVal.trim().length() > 500) {
-                contentErrorLabel.setText("Maximum 500 caractères.");
-                contentValid.set(false);
-            } else {
-                contentErrorLabel.setText("");
-                contentValid.set(true);
-            }
-        });
-
-        // Catégorie
-        categorieCombo.valueProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal == null || newVal.trim().isEmpty()) {
-                categorieErrorLabel.setText("La catégorie est obligatoire.");
-                categorieValid.set(false);
-            } else {
-                categorieErrorLabel.setText("");
-                categorieValid.set(true);
-            }
-        });
-
-        // Prix
-        prixField.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal == null || newVal.trim().isEmpty()) {
-                prixErrorLabel.setText("Le prix est obligatoire.");
-                prixValid.set(false);
-                return;
-            }
-            
-            try {
-                int val = Integer.parseInt(newVal.trim());
-                if (val > 0) {
-                    prixErrorLabel.setText("");
-                    prixValid.set(true);
-                } else {
-                    prixErrorLabel.setText("Le prix doit être positif.");
-                    prixValid.set(false);
-                }
-            } catch (NumberFormatException e) {
-                prixErrorLabel.setText("Valeur numérique requise.");
-                prixValid.set(false);
-            }
-        });
-
-        // Image - make optional
-        imageField.textProperty().addListener((obs, oldVal, newVal) -> {
-            if (newVal == null || newVal.trim().isEmpty()) {
-                // Image is optional, still valid
-                imageErrorLabel.setText("");
-                imageValid.set(true);
-            } else {
-                File f = new File(newVal.trim());
-                if (!f.exists()) {
-                    imageErrorLabel.setText("Image introuvable.");
-                    imageValid.set(false);
-                } else {
-                    imageErrorLabel.setText("");
-                    imageValid.set(true);
-                }
-            }
-        });
-
-        // Activer/Désactiver bouton enregistrer
-        BooleanBinding allValid = nomValid.and(contentValid).and(categorieValid).and(prixValid).and(imageValid);
-        if (enregistrerBtn != null) {
-            enregistrerBtn.disableProperty().bind(allValid.not());
-        }
-    }
-    
-    @FXML
-    private void handleStatistiques(ActionEvent event) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/statistiques.fxml"));
-            Parent root = loader.load();
-            Stage stage = (Stage) ((Button) event.getSource()).getScene().getWindow();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Statistiques");
-            stage.show();
-        } catch (IOException e) {
-            showError("Erreur lors de l'ouverture de l'interface statistiques : " + e.getMessage());
-            e.printStackTrace();
-        }
-    }
-
-
-
-
-    //fonction dans le controller
     @FXML
     private void toggleNavigation() {
         navVisible = !navVisible;
-
         if (navButtonsContainer != null) {
             FadeTransition fade = new FadeTransition(Duration.millis(300), navButtonsContainer);
             fade.setFromValue(navVisible ? 0 : 1);
             fade.setToValue(navVisible ? 1 : 0);
-
             navButtonsContainer.setDisable(!navVisible);
             fade.play();
         }
     }
 
-    /**
-     * Navigation handler for Dashboard button
-     */
     @FXML
-    private void handleDashboard(ActionEvent event) {
+    private void toggleDashboardMenu(ActionEvent event) {
+        dashboardMenuVisible = !dashboardMenuVisible;
+        dashboardSubMenu.setVisible(dashboardMenuVisible);
+        dashboardSubMenu.setManaged(dashboardMenuVisible);
+        closeOtherMenus("dashboard");
+        FadeTransition fade = new FadeTransition(Duration.millis(300), dashboardSubMenu);
+        fade.setFromValue(dashboardMenuVisible ? 0 : 1);
+        fade.setToValue(dashboardMenuVisible ? 1 : 0);
+        fade.play();
+    }
+
+    @FXML
+    private void afficherAdminDashboard(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/main_dashboard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/admin_dashboard.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) dashboardBtn.getScene().getWindow();
             stage.setScene(new Scene(root));
-            stage.setTitle("Dashboard");
+            stage.setTitle("Admin Dashboard");
             stage.show();
         } catch (IOException e) {
-            showError("Erreur lors de l'ouverture du dashboard: " + e.getMessage());
+            showError("Erreur lors de l'ouverture de l'admin dashboard: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
-    /**
-     * Navigation handler for Reclamations button
-     */
     @FXML
-    public void handleReclamations(ActionEvent event) {
+    private void toggleUtilisateursMenu(ActionEvent event) {
+        utilisateursMenuVisible = !utilisateursMenuVisible;
+        utilisateursSubMenu.setVisible(utilisateursMenuVisible);
+        utilisateursSubMenu.setManaged(utilisateursMenuVisible);
+        closeOtherMenus("utilisateurs");
+        FadeTransition fade = new FadeTransition(Duration.millis(300), utilisateursSubMenu);
+        fade.setFromValue(utilisateursMenuVisible ? 0 : 1);
+        fade.setToValue(utilisateursMenuVisible ? 1 : 0);
+        fade.play();
+    }
+
+    @FXML
+    private void openGestionUtilisateurs(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gestion_utilisateurs.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) utilisateursBtn.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Gestion des Utilisateurs");
+            stage.show();
+        } catch (IOException e) {
+            showError("Erreur lors de l'ouverture de la gestion des utilisateurs: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void toggleGestionOffreMenu(ActionEvent event) {
+        gestionOffreMenuVisible = !gestionOffreMenuVisible;
+        gestionOffreSubMenu.setVisible(gestionOffreMenuVisible);
+        gestionOffreSubMenu.setManaged(gestionOffreMenuVisible);
+        closeOtherMenus("gestionOffre");
+        FadeTransition fade = new FadeTransition(Duration.millis(300), gestionOffreSubMenu);
+        fade.setFromValue(gestionOffreMenuVisible ? 0 : 1);
+        fade.setToValue(gestionOffreMenuVisible ? 1 : 0);
+        fade.play();
+    }
+
+    @FXML
+    private void showOffres(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/offre_ajout.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) gestionOffreBtn.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Gestion des Offres");
+            stage.show();
+        } catch (IOException e) {
+            showError("Erreur lors de l'ouverture des offres: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void showSponsors(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/ajouter_sponsor.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) gestionOffreBtn.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Gestion des Sponsors");
+            stage.show();
+        } catch (IOException e) {
+            showError("Erreur lors de l'ouverture des sponsors: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void showCommandes(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/ListeCommande.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) gestionOffreBtn.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Gestion des Commandes");
+            stage.show();
+        } catch (IOException e) {
+            showError("Erreur lors de l'ouverture des commandes: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void toggleGestionRendezVousMenu(ActionEvent event) {
+        gestionRendezVousMenuVisible = !gestionRendezVousMenuVisible;
+        gestionRendezVousSubMenu.setVisible(gestionRendezVousMenuVisible);
+        gestionRendezVousSubMenu.setManaged(gestionRendezVousMenuVisible);
+        closeOtherMenus("gestionRendezVous");
+        FadeTransition fade = new FadeTransition(Duration.millis(300), gestionRendezVousSubMenu);
+        fade.setFromValue(gestionRendezVousMenuVisible ? 0 : 1);
+        fade.setToValue(gestionRendezVousMenuVisible ? 1 : 0);
+        fade.play();
+    }
+
+    @FXML
+    private void showRendezVousList(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/RendezVousList.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) gestionRendezVousBtn.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Liste des Rendez-Vous");
+            stage.show();
+        } catch (IOException e) {
+            showError("Erreur lors de l'ouverture de la liste des rendez-vous: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void toggleGestionFormationMenu(ActionEvent event) {
+        gestionFormationMenuVisible = !gestionFormationMenuVisible;
+        gestionFormationSubMenu.setVisible(gestionFormationMenuVisible);
+        gestionFormationSubMenu.setManaged(gestionFormationMenuVisible);
+        closeOtherMenus("gestionFormation");
+        FadeTransition fade = new FadeTransition(Duration.millis(300), gestionFormationSubMenu);
+        fade.setFromValue(gestionFormationMenuVisible ? 0 : 1);
+        fade.setToValue(gestionFormationMenuVisible ? 1 : 0);
+        fade.play();
+    }
+
+    @FXML
+    private void showFormation(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/gestionFormation.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) gestionFormationBtn.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Gestion des Formations");
+            stage.show();
+        } catch (IOException e) {
+            showError("Erreur lors de l'ouverture des formations: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void showCategorie(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/gestionCategorie.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) gestionFormationBtn.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Gestion des Catégories");
+            stage.show();
+        } catch (IOException e) {
+            showError("Erreur lors de l'ouverture des catégories: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void showInscription(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/listFormationInscritBack.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) gestionFormationBtn.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Gestion des Inscriptions");
+            stage.show();
+        } catch (IOException e) {
+            showError("Erreur lors de l'ouverture des inscriptions: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void toggleGestionReclamationMenu(ActionEvent event) {
+        gestionReclamationMenuVisible = !gestionReclamationMenuVisible;
+        gestionReclamationSubMenu.setVisible(gestionReclamationMenuVisible);
+        gestionReclamationSubMenu.setManaged(gestionReclamationMenuVisible);
+        closeOtherMenus("gestionReclamation");
+        FadeTransition fade = new FadeTransition(Duration.millis(300), gestionReclamationSubMenu);
+        fade.setFromValue(gestionReclamationMenuVisible ? 0 : 1);
+        fade.setToValue(gestionReclamationMenuVisible ? 1 : 0);
+        fade.play();
+    }
+
+    @FXML
+    private void handleReclamations(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Reclamation/IndexReclamation.fxml"));
             Parent root = loader.load();
-            Stage stage = (Stage) ((Button) event.getSource()).getScene().getWindow();
+            Stage stage = (Stage) gestionReclamationBtn.getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.setTitle("Gestion des Réclamations");
             stage.show();
@@ -704,23 +1019,106 @@ public class ServiceController {
             e.printStackTrace();
         }
     }
-    
-    /**
-     * Navigation handler for Dossier Medical button
-     */
+
     @FXML
-    public void handleDossierMedical(ActionEvent event) {
+    private void toggleStatistiquesMenu(ActionEvent event) {
+        statistiquesMenuVisible = !statistiquesMenuVisible;
+        statistiquesSubMenu.setVisible(statistiquesMenuVisible);
+        statistiquesSubMenu.setManaged(statistiquesMenuVisible);
+        closeOtherMenus("statistiques");
+        FadeTransition fade = new FadeTransition(Duration.millis(300), statistiquesSubMenu);
+        fade.setFromValue(statistiquesMenuVisible ? 0 : 1);
+        fade.setToValue(statistiquesMenuVisible ? 1 : 0);
+        fade.play();
+    }
+
+    @FXML
+    private void handleStatistiques(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/DossierMedicale/indexDossierMedicale.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/statistiques.fxml"));
             Parent root = loader.load();
-            Stage stage = (Stage) ((Button) event.getSource()).getScene().getWindow();
+            Stage stage = (Stage) statistiquesBtn.getScene().getWindow();
             stage.setScene(new Scene(root));
-            stage.setTitle("Gestion des Dossiers Médicaux");
+            stage.setTitle("Statistiques");
             stage.show();
         } catch (IOException e) {
-            showError("Erreur lors de l'ouverture des dossiers médicaux: " + e.getMessage());
+            showError("Erreur lors de l'ouverture des statistiques: " + e.getMessage());
             e.printStackTrace();
         }
     }
 
+    @FXML
+    private void toggleServicesMenu(ActionEvent event) {
+        servicesMenuVisible = !servicesMenuVisible;
+        servicesSubMenu.setVisible(servicesMenuVisible);
+        servicesSubMenu.setManaged(servicesMenuVisible);
+        closeOtherMenus("services");
+        FadeTransition fade = new FadeTransition(Duration.millis(300), servicesSubMenu);
+        fade.setFromValue(servicesMenuVisible ? 0 : 1);
+        fade.setToValue(servicesMenuVisible ? 1 : 0);
+        fade.play();
+    }
+
+    @FXML
+    private void handleServicesButton(ActionEvent event) {
+        System.out.println("Vue des services déjà active.");
+    }
+
+    @FXML
+    private void handleLogout(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/login.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) logoutBtn.getScene().getWindow();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Login");
+            stage.show();
+        } catch (IOException e) {
+            showError("Erreur lors de la déconnexion: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    private void closeOtherMenus(String currentMenu) {
+        if (!currentMenu.equals("dashboard")) {
+            dashboardMenuVisible = false;
+            dashboardSubMenu.setVisible(false);
+            dashboardSubMenu.setManaged(false);
+        }
+        if (!currentMenu.equals("utilisateurs")) {
+            utilisateursMenuVisible = false;
+            utilisateursSubMenu.setVisible(false);
+            utilisateursSubMenu.setManaged(false);
+        }
+        if (!currentMenu.equals("gestionOffre")) {
+            gestionOffreMenuVisible = false;
+            gestionOffreSubMenu.setVisible(false);
+            gestionOffreSubMenu.setManaged(false);
+        }
+        if (!currentMenu.equals("gestionRendezVous")) {
+            gestionRendezVousMenuVisible = false;
+            gestionRendezVousSubMenu.setVisible(false);
+            gestionRendezVousSubMenu.setManaged(false);
+        }
+        if (!currentMenu.equals("gestionFormation")) {
+            gestionFormationMenuVisible = false;
+            gestionFormationSubMenu.setVisible(false);
+            gestionFormationSubMenu.setManaged(false);
+        }
+        if (!currentMenu.equals("gestionReclamation")) {
+            gestionReclamationMenuVisible = false;
+            gestionReclamationSubMenu.setVisible(false);
+            gestionReclamationSubMenu.setManaged(false);
+        }
+        if (!currentMenu.equals("statistiques")) {
+            statistiquesMenuVisible = false;
+            statistiquesSubMenu.setVisible(false);
+            statistiquesSubMenu.setManaged(false);
+        }
+        if (!currentMenu.equals("services")) {
+            servicesMenuVisible = false;
+            servicesSubMenu.setVisible(false);
+            servicesSubMenu.setManaged(false);
+        }
+    }
 }
