@@ -153,7 +153,7 @@ public class FrontRendezController {
 
     // Navigation boutons (à connecter si besoin)
     @FXML private void goHome() {
-        navigateTo("/gui/homepage.fxml");
+        navigateTo("/HomeFront.fxml");
     }
 
     @FXML private void handleRendezVous() {

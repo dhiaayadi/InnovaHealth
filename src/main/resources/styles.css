@@ -103,7 +103,7 @@
 }
 
 .description {
-    -fx-text-fill: -text-color; /* Gray */
+    -fx-text+-xt-color; /* Gray */
     -fx-font-size: 16px;
     -fx-line-spacing: 2px;
 }
@@ -169,6 +169,11 @@
     -fx-border-width: 1px;
     -fx-border-radius: 25px;
     -fx-transition: -fx-background-color 0.3s, -fx-effect 0.3s;
+}
+
+.cart-button:hover {
+    -fx-background-color: linear-gradient(to right, #1c86ee, #4169e1); /* Darker gradient on hover */
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 15, 0, 0, 8);
 }
 
 .cart-icon {

@@ -13,17 +13,17 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Line?>
 
-<StackPane prefHeight="760" prefWidth="1233" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.homeFrontController">
+<StackPane prefHeight="760" prefWidth="1233" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.HomeFrontMedecinController">
 
     <!-- Background Image Layer -->
-    <ImageView fitHeight="760" fitWidth="1233">
+    <ImageView fx:id="backgroundImage" fitHeight="760" fitWidth="1233">
         <image>
-            <Image url="@img/homepage.jpg" />
+            <Image url="@bgfront.png" />
         </image>
     </ImageView>
 
     <!-- Main Layout Container -->
-    <AnchorPane prefHeight="760" prefWidth="1233">
+    <AnchorPane fx:id="rootPane" prefHeight="760" prefWidth="1233">
         <!-- Top Contact Bar -->
         <HBox layoutY="0" prefHeight="30" prefWidth="1233" styleClass="top-bar">
             <children>
@@ -66,20 +66,19 @@
                     </padding>
                     <children>
                         <Button styleClass="nav-button" text="Home" />
-                        <Button styleClass="nav-button" text="Rendez_Vous" />
+                        <Button fx:id="ButtonRDV" styleClass="nav-button" text="Rendez_Vous" onAction="#handleRDVButtonAction" />
                         <Button fx:id="formationButton" onAction="#handleFormationButtonAction" styleClass="nav-button" text="Formations" />
                         <Button styleClass="nav-button" text="suivi" />
-                        <Button styleClass="nav-button" text="Services" />
-                        <Button styleClass="nav-button" text="Blog" />
-                        <Button styleClass="nav-button" text="Contact" />
+                        <Button fx:id="ButtonDoss" styleClass="nav-button" text="Dossier Medical" onAction="#handleDossButtonAction" />
+
 
                         <!-- Notification Button -->
                         <StackPane>
                             <Button fx:id="notifyBtn" onAction="#handleNotificationClick" styleClass="notification-button">
                                 <graphic>
                                     <ImageView fitHeight="32" fitWidth="32">
-                                    <image>
-                                            <Image url="@img/notification.png" />
+                                        <image>
+                                            <Image url="@notification.png" />
                                         </image>
                                     </ImageView>
                                 </graphic>
@@ -87,20 +86,27 @@
                             <Label fx:id="notificationBadge" styleClass="notification-badge" text="0" visible="false" />
                         </StackPane>
 
-                        <!-- Bouton Utilisateur avec menu -->
-                        <VBox alignment="CENTER_RIGHT" spacing="5">
-                            <Button fx:id="userButton" onAction="#handleUserButtonAction" styleClass="user-button">
-                                <graphic>
-                                    <Label styleClass="user-icon" text="👤" />
-                                </graphic>
-                            </Button>
-                            <VBox fx:id="userMenu" styleClass="user-menu" visible="false">
-                                <Button fx:id="editProfileButton" onAction="#handleEditProfileAction" styleClass="user-menu-button" text="Modifier profil" />
-                                <Button fx:id="logoutButton" onAction="#handleLogoutAction" styleClass="user-menu-button" text="Se déconnecter" />
-                            </VBox>
-                        </VBox>
+
+
                     </children>
-                </HBox>
+                </HBox><!-- Bouton pour basculer le thème -->
+                <Button fx:id="themeToggleButton" styleClass="theme-toggle-button" onAction="#toggleTheme">
+                    <graphic>
+                        <Label fx:id="themeIcon" text="🌙" styleClass="theme-icon" />
+                    </graphic>
+                </Button>
+
+                <!-- Bouton Utilisateur avec menu -->
+                <VBox alignment="CENTER_RIGHT" spacing="5"/>
+                <Button fx:id="userButton" styleClass="user-button" onAction="#handleUserButtonAction">
+                    <graphic>
+                        <Label text="👤" styleClass="user-icon" />
+                    </graphic>
+                </Button>
+                <VBox fx:id="userMenu" styleClass="user-menu" visible="false">
+                    <Button fx:id="editProfileButton" text="Modifier profil" styleClass="user-menu-button" onAction="#goToUpdate" />
+                    <Button fx:id="logoutButton" text="Se déconnecter" styleClass="user-menu-button" onAction="#handleLogout" />
+                </VBox>
             </children>
         </HBox>
 

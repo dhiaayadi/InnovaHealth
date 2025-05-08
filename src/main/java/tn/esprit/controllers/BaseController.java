@@ -35,7 +35,7 @@ public class BaseController {
     @FXML
     public void handleHomeAction(ActionEvent event) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("/gui/homepage.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("/HomeFront.fxml"));
             Scene scene = new Scene(root);
             Stage stage = (Stage) homeButton.getScene().getWindow();
             stage.setScene(scene);

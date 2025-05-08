@@ -33,6 +33,11 @@ public class homeFrontController {
     @FXML private VBox userMenu;
     @FXML private Button editProfileButton;
     @FXML private Button logoutButton;
+    @FXML private Button ButtonRec;
+    @FXML private Button ButtonRdv;
+    @FXML private Button SuiviDossier;
+    @FXML private Button ButtonService;
+
     @FXML
     private ImageView backgroundImage;
     @FXML
@@ -60,12 +65,23 @@ public class homeFrontController {
     private void handleOffresButtonAction() {
         loadView("/ListOffres.fxml");
     }
-
     @FXML
-    private void handleRendezVousButtonAction() {
-        System.out.println("Rendez_Vous cliqué");
-        // loadView("/RendezVous.fxml");
+    private void handleRdvButtonAction()  {
+        loadView("/FormRendezVous.fxml");
     }
+    @FXML
+    private void handleSuiviButtonAction(){
+        loadView("/DossierMedicale/AddDossierMedicale.fxml");
+    }
+    @FXML
+    private void handleRecButtonAction(){
+        loadView("/Reclamation/client/IndexReclamation.fxml");
+    }
+    @FXML
+    private void handleServiceButtonAction(){
+        loadView("/FrontRendez.fxml");
+    }
+
     @FXML
     private void toggleTheme() {
         isDarkTheme = !isDarkTheme;

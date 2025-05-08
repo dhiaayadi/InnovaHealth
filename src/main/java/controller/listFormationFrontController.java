@@ -418,7 +418,7 @@ public class listFormationFrontController {
     @FXML
     public void handleHomeAction(ActionEvent event) {
         try {
-            Parent root = FXMLLoader.load(getClass().getResource("/gui/homepage.fxml"));
+            Parent root = FXMLLoader.load(getClass().getResource("/homepage.fxml"));
             Scene scene = new Scene(root);
             Stage stage = (Stage) scrollPane.getScene().getWindow();
             stage.setScene(scene);

@@ -283,7 +283,7 @@ public class IndexReclamationController {
     @FXML
     public void goToHome() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/homepage.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/HomeFront.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) addBtn.getScene().getWindow();
             Scene scene = new Scene(root);
@@ -295,7 +295,7 @@ public class IndexReclamationController {
             
             // Try alternate path as fallback
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/home.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/HomeFront.fxml"));
                 Parent root = loader.load();
                 Stage stage = (Stage) addBtn.getScene().getWindow();
                 Scene scene = new Scene(root);

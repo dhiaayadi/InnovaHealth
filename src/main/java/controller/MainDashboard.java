@@ -13,6 +13,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.layout.AnchorPane;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import tn.esprit.controllers.reclamation.ReclamationIndexController;
 import util.SessionManager;
 
 import java.io.IOException;
@@ -27,10 +28,29 @@ public class MainDashboard {
     @FXML private VBox utilisateursSubMenu;
     @FXML private Button gestionOffreBtn;
     @FXML private VBox gestionOffreSubMenu;
+    @FXML private Button gestionRendezVousBtn;
+    @FXML private VBox gestionRendezVousSubMenu;
+    @FXML private Button gestionFormationBtn;
+    @FXML private VBox gestionFormationSubMenu;
+    @FXML private Button gestionReclamationBtn;
+    @FXML private VBox gestionReclamationSubMenu;
 
     private Button offresBtn;
     private Button sponsorsBtn;
     private Button commandesBtn;
+
+
+    private Button RendezVousBtn;
+    private Button ServiceBtn;
+    private Button StatistiqueBtn;
+
+    private Button FormationBtn;
+    private Button CategorieBtn;
+    private Button InscriptionBtn;
+
+    private Button ReclamationBtn;
+
+
     @FXML private Button statistiquesBtn;
     @FXML private VBox statistiquesSubMenu;
     @FXML private Button logoutBtn;
@@ -41,6 +61,9 @@ public class MainDashboard {
     private boolean utilisateursMenuVisible = false;
     private boolean gestionOffreMenuVisible = false;
     private boolean statistiquesMenuVisible = false;
+    private boolean GestionRendezVousMenuVisible = false;
+    private boolean gestionFormationMenuVisible = false;
+    private boolean gestionReclamationMenuVisible = false;
     private Stage primaryStage;
 
     public void setPrimaryStage(Stage primaryStage) {
@@ -50,10 +73,15 @@ public class MainDashboard {
     @FXML
     public void initialize() {
         initializeGestionOffreSubMenu();
+        initializeGestionRendezVousSubMenu();
+        initializeGestionFormationSubMenu();
+        initializeGestionReclamationSubMenu();
+
         afficherAdminDashboard();
         navVisible = true;
         navButtonsContainer.setOpacity(1.0);
         navButtonsContainer.setDisable(false);
+
     }
 
     private void initializeGestionOffreSubMenu() {
@@ -78,6 +106,73 @@ public class MainDashboard {
         commandesBtn.setOnAction(this::afficherCommandes);
 
         gestionOffreSubMenu.getChildren().addAll(offresBtn, sponsorsBtn, commandesBtn);
+    }
+    private void initializeGestionRendezVousSubMenu() {
+
+
+        ServiceBtn = new Button("  Service");
+        ServiceBtn.setPrefHeight(53.0);
+        ServiceBtn.setPrefWidth(460.0);
+        ServiceBtn.getStyleClass().add("nav-btn");
+        ServiceBtn.setOnAction(this::afficherService);
+
+        RendezVousBtn = new Button("RendezVous");
+        RendezVousBtn.setPrefHeight(53.0);
+        RendezVousBtn.setPrefWidth(460.0);
+        RendezVousBtn.getStyleClass().add("nav-btn");
+        RendezVousBtn.setOnAction(this::afficherRendezVous);
+
+        StatistiqueBtn = new Button("Statistique");
+        StatistiqueBtn.setPrefHeight(53.0);
+        StatistiqueBtn.setPrefWidth(460.0);
+        StatistiqueBtn.getStyleClass().add("nav-btn");
+        StatistiqueBtn.setOnAction(this::afficherStatistique);
+
+
+
+        gestionRendezVousSubMenu.getChildren().addAll(ServiceBtn, RendezVousBtn,StatistiqueBtn);
+    }
+
+    private void initializeGestionFormationSubMenu() {
+
+
+        FormationBtn = new Button("  Formation");
+        FormationBtn.setPrefHeight(53.0);
+        FormationBtn.setPrefWidth(460.0);
+        FormationBtn.getStyleClass().add("nav-btn");
+        FormationBtn.setOnAction(this::afficherFormation);
+
+        CategorieBtn = new Button("Categorie");
+        CategorieBtn.setPrefHeight(53.0);
+        CategorieBtn.setPrefWidth(460.0);
+        CategorieBtn.getStyleClass().add("nav-btn");
+        CategorieBtn.setOnAction(this::afficherCategorie);
+
+        InscriptionBtn = new Button("Inscription");
+        InscriptionBtn.setPrefHeight(53.0);
+        InscriptionBtn.setPrefWidth(460.0);
+        InscriptionBtn.getStyleClass().add("nav-btn");
+        InscriptionBtn.setOnAction(this::afficherInscription);
+
+
+
+        gestionFormationSubMenu.getChildren().addAll(FormationBtn, CategorieBtn,InscriptionBtn);
+    }
+    private void initializeGestionReclamationSubMenu() {
+
+
+        ReclamationBtn = new Button("Reclamation");
+        ReclamationBtn.setPrefHeight(53.0);
+        ReclamationBtn.setPrefWidth(460.0);
+        ReclamationBtn.setOnAction(this::afficherReclamation);
+
+
+
+
+
+
+
+        gestionFormationSubMenu.getChildren().addAll(ReclamationBtn);
     }
 
     @FXML
@@ -115,6 +210,30 @@ public class MainDashboard {
         closeOtherMenus("gestionOffre");
         applyFade(gestionOffreSubMenu, gestionOffreMenuVisible);
     }
+    @FXML
+    private void toggleGestionFormationMenu() {
+        gestionFormationMenuVisible = !gestionFormationMenuVisible;
+        gestionFormationSubMenu.setVisible(gestionFormationMenuVisible);
+        gestionFormationSubMenu.setManaged(gestionFormationMenuVisible);
+        closeOtherMenus("gestionFormation");
+        applyFade(gestionFormationSubMenu, gestionFormationMenuVisible);
+    }
+    @FXML
+    private void toggleGestionRendezVousMenu() {
+        GestionRendezVousMenuVisible = !GestionRendezVousMenuVisible;
+        gestionRendezVousSubMenu.setVisible(GestionRendezVousMenuVisible);
+        gestionRendezVousSubMenu.setManaged(GestionRendezVousMenuVisible);
+        closeOtherMenus("gestionRendezVous");
+        applyFade(gestionRendezVousSubMenu, GestionRendezVousMenuVisible);
+    }
+    @FXML
+    private void toggleGestionReclamationMenu() {
+        gestionReclamationMenuVisible = !gestionReclamationMenuVisible;
+        gestionReclamationSubMenu.setVisible(gestionReclamationMenuVisible);
+        gestionReclamationSubMenu.setManaged(gestionReclamationMenuVisible);
+        closeOtherMenus("gestionReclamation");
+        applyFade(gestionReclamationSubMenu, gestionReclamationMenuVisible);
+    }
 
     @FXML
     private void toggleStatistiquesMenu() {
@@ -140,6 +259,21 @@ public class MainDashboard {
             gestionOffreMenuVisible = false;
             gestionOffreSubMenu.setVisible(false);
             gestionOffreSubMenu.setManaged(false);
+        }
+        if (!currentMenu.equals("gestionRendezVous")) {
+            GestionRendezVousMenuVisible = false;
+            gestionRendezVousSubMenu.setVisible(false);
+            gestionRendezVousSubMenu.setManaged(false);
+        }
+        if (!currentMenu.equals("gestionFormation")) {
+            gestionFormationMenuVisible = false;
+            gestionFormationSubMenu.setVisible(false);
+            gestionFormationSubMenu.setManaged(false);
+        }
+        if (!currentMenu.equals("gestionReclamation")) {
+            gestionReclamationMenuVisible = false;
+            gestionReclamationSubMenu.setVisible(false);
+            gestionReclamationSubMenu.setManaged(false);
         }
         if (!currentMenu.equals("statistiques")) {
             statistiquesMenuVisible = false;
@@ -228,6 +362,7 @@ public class MainDashboard {
         }
     }
 
+
     @FXML
     public void afficherSponsors(ActionEvent event) {
         try {
@@ -271,6 +406,229 @@ public class MainDashboard {
             primaryStage.show();
         } catch (Exception e) {
             showAlert(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page des commandes: " + e.getMessage());
+        }
+    }
+    @FXML
+    public void afficherFormation(ActionEvent actionEvent) {
+        try {
+            URL fxmlUrl = getClass().getResource("/gui/gestionFormation.fxml");
+            if (fxmlUrl == null) {
+                throw new IOException("Fichier FXML introuvable");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent root = loader.load();
+
+            if (primaryStage == null) {
+                primaryStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            }
+
+            gestionFormationController controller = loader.getController();
+            controller.setPrimaryStage(primaryStage);
+
+            Scene scene = primaryStage.getScene();
+            if (scene == null) {
+                scene = new Scene(root);
+                primaryStage.setScene(scene);
+            } else {
+                scene.setRoot(root);
+            }
+
+            primaryStage.setTitle("Gestion des Offres");
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Erreur",
+                    "Erreur lors du chargement: " + e.getMessage());
+        }
+    }
+    @FXML
+    public void afficherCategorie(ActionEvent actionEvent) {
+        try {
+            URL fxmlUrl = getClass().getResource("/gui/gestionCategorie.fxml");
+            if (fxmlUrl == null) {
+                throw new IOException("Fichier FXML introuvable");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent root = loader.load();
+
+            if (primaryStage == null) {
+                primaryStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            }
+
+            gestionCategorieController controller = loader.getController();
+            controller.setPrimaryStage(primaryStage);
+
+            Scene scene = primaryStage.getScene();
+            if (scene == null) {
+                scene = new Scene(root);
+                primaryStage.setScene(scene);
+            } else {
+                scene.setRoot(root);
+            }
+
+            primaryStage.setTitle("Gestion des Categorie");
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Erreur",
+                    "Erreur lors du chargement: " + e.getMessage());
+        }
+    }
+    @FXML
+    public void afficherInscription(ActionEvent actionEvent) {
+        try {
+            URL fxmlUrl = getClass().getResource("/gui/listFormationInscritBack.fxml");
+            if (fxmlUrl == null) {
+                throw new IOException("Fichier FXML introuvable");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent root = loader.load();
+
+            if (primaryStage == null) {
+                primaryStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            }
+
+            listFormationInscritBackController controller = loader.getController();
+            controller.setPrimaryStage(primaryStage);
+
+            Scene scene = primaryStage.getScene();
+            if (scene == null) {
+                scene = new Scene(root);
+                primaryStage.setScene(scene);
+            } else {
+                scene.setRoot(root);
+            }
+
+            primaryStage.setTitle("Gestion des Inscription");
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Erreur",
+                    "Erreur lors du chargement: " + e.getMessage());
+        }
+    }
+    @FXML
+    public void afficherRendezVous(ActionEvent actionEvent) {
+        try {
+            URL fxmlUrl = getClass().getResource("/RendezVousList.fxml");
+            if (fxmlUrl == null) {
+                throw new IOException("Fichier FXML introuvable");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent root = loader.load();
+
+            if (primaryStage == null) {
+                primaryStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            }
+
+            RendezVousListController controller = loader.getController();
+            controller.setPrimaryStage(primaryStage);
+
+            Scene scene = primaryStage.getScene();
+            if (scene == null) {
+                scene = new Scene(root);
+                primaryStage.setScene(scene);
+            } else {
+                scene.setRoot(root);
+            }
+
+            primaryStage.setTitle("Gestion des RendezVous");
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Erreur",
+                    "Erreur lors du chargement: " + e.getMessage());
+        }
+    }
+    @FXML
+    public void afficherService(ActionEvent actionEvent) {
+        try {
+            URL fxmlUrl = getClass().getResource("/Service.fxml");
+            if (fxmlUrl == null) {
+                throw new IOException("Fichier FXML introuvable");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent root = loader.load();
+
+            if (primaryStage == null) {
+                primaryStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            }
+
+            ServiceController controller = loader.getController();
+            controller.setPrimaryStage(primaryStage);
+
+            Scene scene = primaryStage.getScene();
+            if (scene == null) {
+                scene = new Scene(root);
+                primaryStage.setScene(scene);
+            } else {
+                scene.setRoot(root);
+            }
+
+            primaryStage.setTitle("Gestion des Service");
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Erreur",
+                    "Erreur lors du chargement: " + e.getMessage());
+        }
+    }
+    @FXML
+    public void afficherStatistique(ActionEvent actionEvent) {
+        try {
+            if (primaryStage == null && actionEvent.getSource() instanceof Node) {
+                Node node = (Node) actionEvent.getSource();
+                primaryStage = (Stage) node.getScene().getWindow();
+            }
+
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/statistiques.fxml"));
+            Parent root = loader.load();
+
+            Scene scene = primaryStage.getScene();
+            if (scene == null) {
+                scene = new Scene(root);
+                primaryStage.setScene(scene);
+            } else {
+                scene.setRoot(root);
+            }
+
+            primaryStage.setTitle("Statistiques");
+            primaryStage.show();
+        } catch (Exception e) {
+            showAlert(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page des stats: " + e.getMessage());
+        }
+    }
+    @FXML
+    public void afficherReclamation(ActionEvent actionEvent) {
+        try {
+            URL fxmlUrl = getClass().getResource("/Reclamation/IndexReclamation.fxml");
+            if (fxmlUrl == null) {
+                throw new IOException("Fichier FXML introuvable");
+            }
+
+            FXMLLoader loader = new FXMLLoader(fxmlUrl);
+            Parent root = loader.load();
+
+            if (primaryStage == null) {
+                primaryStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+            }
+
+            ReclamationIndexController controller = loader.getController();
+            controller.setPrimaryStage(primaryStage);
+
+            Scene scene = primaryStage.getScene();
+            if (scene == null) {
+                scene = new Scene(root);
+                primaryStage.setScene(scene);
+            } else {
+                scene.setRoot(root);
+            }
+
+            primaryStage.setTitle("Gestion de reclamation");
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert(Alert.AlertType.ERROR, "Erreur",
+                    "Erreur lors du chargement: " + e.getMessage());
         }
     }
 

@@ -8,6 +8,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
@@ -33,18 +34,13 @@ public class gestionFormationController implements Initializable {
 
     @FXML
     void goToPages(ActionEvent event) throws IOException {
-        if(event.getSource() == btnAddFormation) {
-            Parent fxml = FXMLLoader.load(getClass().getResource("/gui/addFormation.fxml"));
-            gestionFormationPane.getChildren().removeAll();
-            gestionFormationPane.getChildren().setAll(fxml);
-        } else if(event.getSource() == btnListFormation) {
-            Parent fxml = FXMLLoader.load(getClass().getResource("/gui/listFormation.fxml"));
-            gestionFormationPane.getChildren().removeAll();
-            gestionFormationPane.getChildren().setAll(fxml);
-        }
+
     }
 
     public void setUser(User currentUser) {
         this.currentUser = currentUser;
+    }
+
+    public void setPrimaryStage(Stage primaryStage) {
     }
 }

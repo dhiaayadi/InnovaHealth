@@ -45,7 +45,7 @@ public class FrontRendezVousListController {
 
     @FXML
     private void goHome() {
-        navigateTo("/gui/homepage.fxml");
+        navigateTo("/homepage.fxml");
     }
 
     @FXML

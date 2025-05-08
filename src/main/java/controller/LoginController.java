@@ -134,7 +134,7 @@ public class LoginController implements Initializable {
                     Stage stage = (Stage) txtEmail.getScene().getWindow();
                     stage.setScene(new Scene(root));
                     stage.setTitle("Administration");
-                } else {
+                } else if (userType.equals("patient")) {
                     // Vérifier si le compte est vérifié
                     if (!utilisateur.isVerified()) {
                         showAlert("Erreur", "Votre compte n'est pas encore vérifié. Veuillez vérifier votre email pour activer votre compte.");
@@ -144,6 +144,21 @@ public class LoginController implements Initializable {
                     SessionManager.setCurrentUser(utilisateur);
                     // Rediriger vers une page utilisateur standard pour les non-admins
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/HomeFront.fxml"));
+                    Parent root = loader.load();
+                    Stage stage = (Stage) txtEmail.getScene().getWindow();
+                    stage.setScene(new Scene(root));
+                    stage.setTitle("Bienvenue");
+                }
+                else {
+                    // Vérifier si le compte est vérifié
+                    if (!utilisateur.isVerified()) {
+                        showAlert("Erreur", "Votre compte n'est pas encore vérifié. Veuillez vérifier votre email pour activer votre compte.");
+                        goToVerify();
+                        return;
+                    }
+                    SessionManager.setCurrentUser(utilisateur);
+                    // Rediriger vers une page utilisateur standard pour les non-admins
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/homepage.fxml"));
                     Parent root = loader.load();
                     Stage stage = (Stage) txtEmail.getScene().getWindow();
                     stage.setScene(new Scene(root));

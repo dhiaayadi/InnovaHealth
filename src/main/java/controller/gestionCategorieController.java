@@ -7,6 +7,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.net.URL;
@@ -41,5 +42,8 @@ public class gestionCategorieController implements Initializable {
             gestionCategoriePane.getChildren().removeAll();
             gestionCategoriePane.getChildren().setAll(fxml);
         }
+    }
+
+    public void setPrimaryStage(Stage primaryStage) {
     }
 }

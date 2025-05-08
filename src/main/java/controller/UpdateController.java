@@ -143,12 +143,21 @@ public class UpdateController implements Initializable {
     @FXML
     private void handleCancel() {
         try {
+            if (utilisateur.getType().equals("patient")){
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/HomeFront.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) updateButton.getScene().getWindow();
             stage.setScene(new Scene(root));
             stage.setTitle("Accueil");
-            stage.show();
+            stage.show();}
+            else{
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/homepage.fxml"));
+                Parent root = loader.load();
+                Stage stage = (Stage) updateButton.getScene().getWindow();
+                stage.setScene(new Scene(root));
+                stage.setTitle("Accueil");
+                stage.show();
+            }
         } catch (IOException e) {
             e.printStackTrace();
             showAlert("Erreur", "Impossible de retourner à la page d'accueil.");

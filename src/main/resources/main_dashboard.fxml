@@ -76,6 +76,17 @@
                                     stylesheets="@style.css" text="  Gestion Offre" onAction="#toggleGestionOffreMenu"/>
                             <VBox fx:id="gestionOffreSubMenu" spacing="5" visible="false" managed="false"/>
 
+                            <Button fx:id="gestionRendezVousBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    stylesheets="@style.css" text="  Gestion RendezVous" onAction="#toggleGestionRendezVousMenu"/>
+                            <VBox fx:id="gestionRendezVousSubMenu" spacing="5" visible="false" managed="false"/>
+
+                            <Button fx:id="gestionFormationBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    stylesheets="@style.css" text="  Gestion Formation" onAction="#toggleGestionFormationMenu"/>
+                            <VBox fx:id="gestionFormationSubMenu" spacing="5" visible="false" managed="false"/>
+
+                            <Button fx:id="gestionReclamationBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    stylesheets="@style.css" text="  Gestion Reclamation" onAction="#afficherReclamation"/>
+                            <VBox fx:id="gestionReclamationSubMenu" spacing="5" visible="false" managed="false"/>
                             <!-- Statistiques Button with Sub-Menu -->
                             <Button fx:id="statistiquesBtn" mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
                                     stylesheets="@style.css" text="  Statistiques" onAction="#toggleStatistiquesMenu"/>

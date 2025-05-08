@@ -164,7 +164,7 @@ public class AddReclamationController {
     @FXML
     public void goToHome() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/homepage.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/HomeFront.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) cancelBtn.getScene().getWindow();
             Scene scene = new Scene(root);
@@ -176,7 +176,7 @@ public class AddReclamationController {
             
             // Try alternate path as fallback
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/home.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/HomeFront.fxml"));
                 Parent root = loader.load();
                 Stage stage = (Stage) cancelBtn.getScene().getWindow();
                 Scene scene = new Scene(root);

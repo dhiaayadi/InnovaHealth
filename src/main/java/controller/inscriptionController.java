@@ -152,7 +152,7 @@ public class inscriptionController implements Initializable {
                 showAlert(Alert.AlertType.CONFIRMATION, "Ajouté avec succès", "Votre Inscription a été ajoutée avec succès.");
                 //clearFieldInscription();
                 processPayment();
-                send_sms();
+                //send_sms();
             }
         }
 

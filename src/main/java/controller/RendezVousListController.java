@@ -141,7 +141,7 @@ public class RendezVousListController {
     @FXML
     public void handleDashboard(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/hello-view.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/main_dashboard.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Button) event.getSource()).getScene().getWindow();
             stage.setScene(new Scene(root));
@@ -193,5 +193,8 @@ public class RendezVousListController {
             alert.showAndWait();
             e.printStackTrace();
         }
+    }
+
+    public void setPrimaryStage(Stage primaryStage) {
     }
 }

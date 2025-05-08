@@ -264,6 +264,9 @@ public class ReclamationIndexController implements Initializable {
         alert.showAndWait();
     }
 
+    public void setPrimaryStage(Stage primaryStage) {
+    }
+
     // Helper class to create a visual circle
     private class Circle extends Region {
         private final double radius;

@@ -18,6 +18,7 @@ import services.ServiceInscriptionFormation;
 import java.io.IOException;
 import java.net.URL;
 import java.util.List;
+import java.util.Objects;
 import java.util.ResourceBundle;
 import java.util.logging.Level;
 import java.util.logging.Logger;
@@ -59,10 +60,13 @@ public class listFormationInscritBackController implements Initializable {
 
     @FXML
     void open_Stat(ActionEvent event)throws IOException {
-        Parent fxml= FXMLLoader.load(getClass().getResource("/gui/Statistiques.fxml"));
+        Parent fxml= FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/statistiqueEla.fxml")));
         Stage stage = new Stage();
         stage.setTitle("Statistiques des Formations selon le nombre d'inscription");
         stage.setScene(new Scene(fxml));
         stage.showAndWait();
+    }
+
+    public void setPrimaryStage(Stage primaryStage) {
     }
 }

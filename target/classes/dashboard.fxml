@@ -3,32 +3,25 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
-<?import javafx.scene.text.Font?>
 <?import java.net.URL?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane xmlns="http://javafx.com/javafx/23.0.1"
-            xmlns:fx="http://javafx.com/fxml/1"
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0"
+            prefWidth="1315.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="controller.DashboardController">
-
     <stylesheets>
         <URL value="@style.css"/>
     </stylesheets>
 
-    <BorderPane layoutX="6.0"
-                AnchorPane.bottomAnchor="0.0"
-                AnchorPane.leftAnchor="0.0"
-                AnchorPane.rightAnchor="0.0"
-                AnchorPane.topAnchor="0.0">
-
-        <!-- Zone de gauche : Menu / Navbar -->
+    <BorderPane layoutX="6.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0"
+                AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
         <left>
-            <VBox prefWidth="286.0" styleClass="right-bar" BorderPane.alignment="CENTER">
+            <VBox prefHeight="810.0" prefWidth="286.0" styleClass="right-bar" stylesheets="@style.css"
+                  BorderPane.alignment="CENTER">
                 <children>
-
-                    <!-- Logo -->
-                    <HBox alignment="CENTER" prefHeight="162.0" prefWidth="286.0">
+                    <HBox alignment="CENTER" prefHeight="162.0" prefWidth="435.0">
                         <children>
-                            <Label text="Innova" textFill="WHITE">
+                            <Label prefHeight="50.0" prefWidth="93.0" text="Innova" textFill="WHITE">
                                 <font>
                                     <Font name="System Bold" size="30.0"/>
                                 </font>
@@ -40,37 +33,51 @@
                             </Label>
                         </children>
                     </HBox>
-
-                    <Pane prefHeight="50.0"/>
-
-                    <!-- Boutons de navigation -->
-                    <VBox spacing="10" alignment="CENTER">
-                        <Button mnemonicParsing="false" prefHeight="53.0" prefWidth="220.0" styleClass="nav-btn" text="Dashboard"/>
-                        <Button mnemonicParsing="false" prefHeight="53.0" prefWidth="220.0" styleClass="nav-btn" text="Services" />
-                        <Button mnemonicParsing="false" prefHeight="53.0" prefWidth="220.0" styleClass="nav-btn" text="RendezVous" />
-                        <Button fx:id="statistiquesButton" mnemonicParsing="false" prefHeight="53.0" prefWidth="220.0" styleClass="nav-btn" text="Statistiques" onAction="#allerVersStatistiques"/>
+                    <Pane prefHeight="118.0" prefWidth="335.0"/>
+                    <VBox prefHeight="163.0" prefWidth="435.0">
+                        <children>
+                            <Button mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    stylesheets="@style.css" text="  Dashboard"/>
+                            <Button mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    stylesheets="@style.css" text="  Offres" onAction="#afficherOffres"/>
+                            <Button mnemonicParsing="false" prefHeight="53.0" prefWidth="460.0" styleClass="nav-btn"
+                                    stylesheets="@style.css" text="  Sponsors" onAction="#gererSponsors"/>
+                        </children>
                     </VBox>
-
-                    <Pane prefHeight="200.0"/>
-
-                    <!-- Bouton Logout -->
-                    <Button mnemonicParsing="false" prefHeight="43.0" prefWidth="220.0" styleClass="nav-btn" text="Log Out"/>
-
+                    <Pane prefHeight="302.0" prefWidth="286.0"/>
+                    <Button mnemonicParsing="false" prefHeight="43.0" prefWidth="286.0" styleClass="nav-btn"
+                            stylesheets="@style.css" text="  Log Out"/>
                 </children>
             </VBox>
         </left>
-
-        <!-- Zone centrale : contenu dynamique -->
         <center>
-            <VBox fx:id="contentArea" alignment="CENTER" spacing="20" style="-fx-padding: 50;">
-                <!-- Contenu affiché par défaut -->
-                <Label text="Bienvenue dans Innova Health" styleClass="label-ajout">
+            <VBox alignment="CENTER" spacing="20" style="-fx-padding: 50;">
+                <Label text="Tableau de Bord" styleClass="label-ajout" stylesheets="@style.css">
                     <font>
-                        <Font name="System Bold" size="28.0"/>
+                        <Font name="System Bold" size="30.0"/>
                     </font>
                 </Label>
+
+                <HBox spacing="50" alignment="CENTER">
+                    <VBox spacing="10" alignment="CENTER" styleClass="dashboard-card" stylesheets="@style.css">
+                        <Label text="Gestion des Offres" styleClass="label-ajout" stylesheets="@style.css">
+                            <font>
+                                <Font name="System Bold" size="18.0"/>
+                            </font>
+                        </Label>
+                        <Button text="Accéder" onAction="#afficherOffres" styleClass="btn" stylesheets="@style.css"/>
+                    </VBox>
+
+                    <VBox spacing="10" alignment="CENTER" styleClass="dashboard-card" stylesheets="@style.css">
+                        <Label text="Gestion des Sponsors" styleClass="label-ajout" stylesheets="@style.css">
+                            <font>
+                                <Font name="System Bold" size="18.0"/>
+                            </font>
+                        </Label>
+                        <Button text="Accéder" onAction="#gererSponsors" styleClass="btn" stylesheets="@style.css"/>
+                    </VBox>
+                </HBox>
             </VBox>
         </center>
-
     </BorderPane>
 </AnchorPane>
