@@ -13,19 +13,19 @@
 
 <StackPane xmlns="http://javafx.com/javafx/17"
            xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="controller.homeFrontController"
+           fx:controller="tn.esprit.controllers.homeFrontController"
            stylesheets="@styles.css"
            prefWidth="1233" prefHeight="760">
 
     <!-- Background Image Layer -->
-    <ImageView fx:id="backgroundImage" fitHeight="760" fitWidth="1233">
+    <ImageView fitHeight="760" fitWidth="1233">
         <image>
-            <Image url="@bgfront.png" />
+            <Image url="@images/doctor.jpeg" />
         </image>
     </ImageView>
 
     <!-- Main Layout Container -->
-    <AnchorPane fx:id="rootPane" prefWidth="1233" prefHeight="760">
+    <AnchorPane prefWidth="1233" prefHeight="760">
         <!-- Top Contact Bar -->
         <HBox layoutY="0" prefHeight="30" prefWidth="1233" styleClass="top-bar">
             <children>
@@ -74,12 +74,6 @@
                         <Button text="Doctors" styleClass="nav-button" />
                         <Button text="Blog" styleClass="nav-button" />
                         <Button text="Contact" styleClass="nav-button" />
-                        <!-- Bouton pour basculer le thème -->
-                        <Button fx:id="themeToggleButton" styleClass="theme-toggle-button" onAction="#toggleTheme">
-                            <graphic>
-                                <Label fx:id="themeIcon" text="🌙" styleClass="theme-icon" />
-                            </graphic>
-                        </Button>
 
                         <!-- Bouton Utilisateur avec menu -->
                         <VBox alignment="CENTER_RIGHT" spacing="5">
@@ -89,8 +83,8 @@
                                 </graphic>
                             </Button>
                             <VBox fx:id="userMenu" styleClass="user-menu" visible="false">
-                                <Button fx:id="editProfileButton" text="Modifier profil" styleClass="user-menu-button" onAction="#goToUpdate" />
-                                <Button fx:id="logoutButton" text="Se déconnecter" styleClass="user-menu-button" onAction="#handleLogout" />
+                                <Button fx:id="editProfileButton" text="Modifier profil" styleClass="user-menu-button" onAction="#handleEditProfileAction" />
+                                <Button fx:id="logoutButton" text="Se déconnecter" styleClass="user-menu-button" onAction="#handleLogoutAction" />
                             </VBox>
                         </VBox>
                     </children>
