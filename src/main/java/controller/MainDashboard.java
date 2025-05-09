@@ -397,7 +397,7 @@ public class MainDashboard {
     @FXML
     public void afficherFormation(ActionEvent actionEvent) {
         try {
-            URL fxmlUrl = getClass().getResource("/gui/gestionFormation.fxml");
+            URL fxmlUrl = getClass().getResource("/gui/formationManagement.fxml");
             if (fxmlUrl == null) {
                 throw new IOException("Fichier FXML introuvable");
             }
@@ -409,7 +409,7 @@ public class MainDashboard {
                 primaryStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
             }
 
-            gestionFormationController controller = loader.getController();
+            FormationManagementController controller = loader.getController();
             controller.setPrimaryStage(primaryStage);
 
             Scene scene = primaryStage.getScene();
@@ -431,7 +431,7 @@ public class MainDashboard {
     @FXML
     public void afficherCategorie(ActionEvent actionEvent) {
         try {
-            URL fxmlUrl = getClass().getResource("/gui/gestionCategorie.fxml");
+            URL fxmlUrl = getClass().getResource("/gui/categorieManagement.fxml");
             if (fxmlUrl == null) {
                 throw new IOException("Fichier FXML introuvable");
             }
@@ -443,7 +443,7 @@ public class MainDashboard {
                 primaryStage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
             }
 
-            gestionCategorieController controller = loader.getController();
+            CategorieManagementController controller = loader.getController();
             controller.setPrimaryStage(primaryStage);
 
             Scene scene = primaryStage.getScene();

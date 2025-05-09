@@ -1,149 +1,145 @@
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\A.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\component\StarRating.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\AcceuilController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\addCategorieController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\addFormationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\AdminDashboardController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\AdminLoginController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\AdminMenuController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\AdminMenuTemplateController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\AjouterSponsorController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\CardController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\CommandeController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\CommonHeaderController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\DashboardController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\DossierMedicale\EditDossierMedicaleController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\DossierMedicale\IndexDossierMedicaleController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\DossierMedicale\ShowDossierMedicaleController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FaceCaptureController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FaceLoginController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\ForgotPasswordController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FormRendezVousController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FrontModifierRendezVousController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FrontRendezController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FrontRendezVousCombinedController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FrontRendezVousListController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\gestionCategorieController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\gestionFormationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\GestionUtilisateursController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\HelloController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\home.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\homeFrontanController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\homeFrontController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\HomeFrontMedecinController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\inscriptionController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\itemCategorieController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\itemFormationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\itemInscritBackController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\itemInscritFrontController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\listCategorieController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\ListeCommandeController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\ListeOffreController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\ListeUtilisateursController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\listFormationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\listFormationFrontCardController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\listFormationFrontController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\listFormationInscritBackController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\listFormationInscritFrontController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\LoginController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\MainDashboard.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\ModifierUtilisateurController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\OffreController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\PrecomputeEmbeddings.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\RendezVousListController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\ResetPasswordController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\ServiceController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\ServiceDetailsController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\SignupController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\SponsorTableController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\StatistiqueController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\statistiques1Controller.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\statistiquesController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\updateCategorieController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\UpdateController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\updateFormationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\updateInscritFrontController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\VerifyController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entite\commande.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entite\JettyServer.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entite\OAuthCallbackServlet.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entite\OAuthService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entite\Offre.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entite\PasswordHasher.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entite\PasswordUtil.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entite\Personne.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entite\Sponsor.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entite\TestOpenCV.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entite\Utilisateur.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\Categorie.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\CrudCategorie.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\CrudFormation.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\CrudInscriptionFormation.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\Formation.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\InscriptionFormation.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\Notification.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\Rating.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\Reclamation.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\RendezVous.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\Reponse.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\Service.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\entities\User.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\Launcher.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\MainApp.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\models\GrammarCheckResponse.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\service\commandeService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\service\EmailService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\service\IService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\service\IUtilisateurService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\service\OffreService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\service\PersonneService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\service\RecommendationModelTrainer.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\service\RecommendationService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\service\SponsorService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\service\UtilisateurService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\GrammarCheckService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\IService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\NotificationService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\RatingService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\ReclamationService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\RendezVousService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\ReponseService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\ServiceCategorie.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\ServiceFormation.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\ServiceInscriptionFormation.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\ServiceService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\services\SmsService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\Test\Application.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\Test\Main.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\Test\mainFX.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\Test\TestSms.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\TestConnection.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\BaseController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\DossierMedicale\AddDossierMedicaleController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\DossierMedicale\ShowDossierMedicaleController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\homeFrontController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\reclamation\AddReclamationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\reclamation\AddReponseController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\reclamation\client\AddReclamationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\reclamation\client\EditReclamationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\reclamation\client\IndexReclamationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\reclamation\client\ModernIndexReclamationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\reclamation\client\ShowReclamationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\reclamation\EditReclamationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\reclamation\IndexReclamationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\reclamation\ReclamationIndexController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\reclamation\ShowReclamationController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\controllers\TestController.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\entities\DossierMedicale.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\entities\RapportMedicale.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\services\DossierMedicaleService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\services\RapportMedicaleService.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\utils\EmailSender.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\tn\esprit\utils\MyDataBase.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\util\DataSource.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\util\PdfGenerator.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\util\SessionManager.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\utils\ArduinoManager.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\utils\DossierMedicalPDFGenerator.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\utils\MyDB.java
-C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\utils\NavigationUtil.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/A.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/Launcher.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/MainApp.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/Test/Application.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/Test/Main.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/Test/TestSms.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/Test/mainFX.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/TestConnection.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/component/StarRating.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/AcceuilController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/AdminDashboardController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/AdminLoginController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/AdminMenuController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/AdminMenuTemplateController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/AjouterSponsorController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/CardController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/CategorieManagementController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/CommandeController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/CommonHeaderController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/DashboardController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/DossierMedicale/EditDossierMedicaleController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/DossierMedicale/IndexDossierMedicaleController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/DossierMedicale/ShowDossierMedicaleController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/FaceCaptureController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/FaceLoginController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/ForgotPasswordController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/FormRendezVousController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/FormationManagementController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/FrontModifierRendezVousController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/FrontRendezController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/FrontRendezVousCombinedController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/FrontRendezVousListController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/GestionUtilisateursController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/HelloController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/HomeFrontMedecinController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/ListeCommandeController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/ListeOffreController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/ListeUtilisateursController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/LoginController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/MainDashboard.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/ModifierUtilisateurController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/OffreController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/PrecomputeEmbeddings.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/RendezVousListController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/ResetPasswordController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/ServiceController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/ServiceDetailsController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/SignupController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/SponsorTableController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/StatistiqueController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/UpdateController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/VerifyController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/home.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/homeFrontController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/homeFrontanController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/inscriptionController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/itemCategorieController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/itemFormationController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/itemInscritBackController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/itemInscritFrontController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/listFormationFrontCardController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/listFormationFrontController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/listFormationInscritBackController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/listFormationInscritFrontController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/statistiques1Controller.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/statistiquesController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/updateCategorieController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/updateFormationController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/controller/updateInscritFrontController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entite/JettyServer.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entite/OAuthCallbackServlet.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entite/OAuthService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entite/Offre.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entite/PasswordHasher.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entite/PasswordUtil.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entite/Personne.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entite/Sponsor.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entite/TestOpenCV.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entite/Utilisateur.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entite/commande.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/Categorie.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/CrudCategorie.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/CrudFormation.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/CrudInscriptionFormation.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/Formation.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/InscriptionFormation.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/Notification.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/Rating.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/Reclamation.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/RendezVous.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/Reponse.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/Service.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/entities/User.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/models/GrammarCheckResponse.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/service/EmailService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/service/IService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/service/IUtilisateurService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/service/OffreService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/service/PersonneService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/service/RecommendationModelTrainer.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/service/RecommendationService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/service/SponsorService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/service/UtilisateurService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/service/commandeService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/GrammarCheckService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/IService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/NotificationService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/RatingService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/ReclamationService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/RendezVousService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/ReponseService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/ServiceCategorie.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/ServiceFormation.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/ServiceInscriptionFormation.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/ServiceService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/services/SmsService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/BaseController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/DossierMedicale/AddDossierMedicaleController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/DossierMedicale/ShowDossierMedicaleController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/TestController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/homeFrontController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/reclamation/AddReclamationController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/reclamation/AddReponseController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/reclamation/EditReclamationController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/reclamation/IndexReclamationController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/reclamation/ReclamationIndexController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/reclamation/ShowReclamationController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/reclamation/client/AddReclamationController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/reclamation/client/EditReclamationController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/reclamation/client/IndexReclamationController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/reclamation/client/ModernIndexReclamationController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/controllers/reclamation/client/ShowReclamationController.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/entities/DossierMedicale.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/entities/RapportMedicale.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/services/DossierMedicaleService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/services/RapportMedicaleService.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/utils/EmailSender.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/tn/esprit/utils/MyDataBase.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/util/DataSource.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/util/PdfGenerator.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/util/SessionManager.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/utils/ArduinoManager.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/utils/DossierMedicalPDFGenerator.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/utils/MyDB.java
+/Users/elatebourbi/Desktop/InnovaHealth-integration_fin/src/main/java/utils/NavigationUtil.java

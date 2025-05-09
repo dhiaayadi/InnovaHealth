@@ -41,6 +41,11 @@ public class itemCategorieController implements Initializable {
     @FXML
     private Label labelNom;
 
+    public CategorieManagementController categorieManagementController;
+
+    public void setCategorieManagementController(CategorieManagementController controller) {
+        this.categorieManagementController = controller;
+    }
 
     private static int id;
 
@@ -60,11 +65,14 @@ public class itemCategorieController implements Initializable {
 
     @FXML
     void open_UpdateCategorie(ActionEvent event) throws IOException {
-        Parent fxml= FXMLLoader.load(getClass().getResource("/gui/updateCategorie.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/updateCategorie.fxml"));
+        Parent root = loader.load();
+        updateCategorieController updateController = loader.getController();
+        updateController.setCategorieManagementController(categorieManagementController);
         Stage stage = new Stage();
-        stage.setTitle("Update Categorie");
-        stage.setScene(new Scene(fxml));
-        stage.showAndWait();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Update Formation");
+        stage.show();
     }
 
     @FXML
@@ -82,6 +90,7 @@ public class itemCategorieController implements Initializable {
 
             // Supprimer la categorie de la base de données
             sc.supprimer(id);
+            categorieManagementController.loadCategoriesList();
         }
 
     }
