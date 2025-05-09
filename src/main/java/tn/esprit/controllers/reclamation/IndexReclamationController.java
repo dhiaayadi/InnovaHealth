@@ -33,11 +33,11 @@ public class IndexReclamationController {
     @FXML private TextField searchField;
     @FXML private Pagination pagination;
     @FXML private Button addBtn;
-    
+
     private ReclamationService reclamationService;
     private List<Reclamation> reclamations;
     private List<Reclamation> filteredReclamations;
-    
+
     private static final int ITEMS_PER_PAGE = 6;
     private static final int CARDS_PER_ROW = 3;
 
@@ -45,59 +45,59 @@ public class IndexReclamationController {
     public void initialize() {
         // Initialize services
         reclamationService = new ReclamationService();
-        
+
         // Load reclamations
         loadReclamations();
-        
+
         // Setup search functionality
         searchField.textProperty().addListener((observable, oldValue, newValue) -> handleSearch());
     }
-    
+
     private void loadReclamations() {
         try {
             // Get all reclamations from service
             reclamations = reclamationService.getAll();
             filteredReclamations = reclamations;
-            
+
             // Configure pagination
             int pageCount = (reclamations.size() + ITEMS_PER_PAGE - 1) / ITEMS_PER_PAGE;
             pagination.setPageCount(Math.max(1, pageCount));
             pagination.setCurrentPageIndex(0);
             pagination.setPageFactory(this::createPage);
-            
+
         } catch (Exception e) {
             e.printStackTrace();
             showAlert(AlertType.ERROR, "Erreur", "Impossible de charger les réclamations: " + e.getMessage());
         }
     }
-    
+
     private VBox createPage(int pageIndex) {
         reclamationGridContainer.getChildren().clear();
-        
+
         int startIndex = pageIndex * ITEMS_PER_PAGE;
         int endIndex = Math.min(startIndex + ITEMS_PER_PAGE, filteredReclamations.size());
-        
+
         int rowIndex = 0;
         int colIndex = 0;
-        
+
         for (int i = startIndex; i < endIndex; i++) {
             Reclamation reclamation = filteredReclamations.get(i);
             VBox reclamationCard = createReclamationCard(reclamation);
-            
+
             reclamationGridContainer.add(reclamationCard, colIndex, rowIndex);
-            
+
             colIndex++;
             if (colIndex >= CARDS_PER_ROW) {
                 colIndex = 0;
                 rowIndex++;
             }
         }
-        
+
         VBox pageContent = new VBox(10);
         pageContent.getChildren().add(reclamationGridContainer);
         return pageContent;
     }
-    
+
     private VBox createReclamationCard(Reclamation reclamation) {
         VBox card = new VBox(10);
         card.getStyleClass().add("reclamation-card");
@@ -107,24 +107,24 @@ public class IndexReclamationController {
                       "-fx-padding: 15px; -fx-spacing: 10px;");
         card.setPrefWidth(300);
         card.setPadding(new Insets(15));
-        
+
         // Title with type badge
         HBox titleContainer = new HBox(10);
         titleContainer.setAlignment(Pos.CENTER_LEFT);
-        
+
         VBox titleBox = new VBox(5);
         Label titleLabel = new Label(reclamation.getName());
         titleLabel.setStyle("-fx-font-weight: bold; -fx-font-size: 16px;");
-        
+
         Label typeLabel = new Label(reclamation.getType());
         typeLabel.setStyle("-fx-background-color: #4a6baf; -fx-text-fill: white; " +
                            "-fx-padding: 2px 8px; -fx-background-radius: 4px;");
-        
+
         titleBox.getChildren().addAll(titleLabel, typeLabel);
         HBox.setHgrow(titleBox, Priority.ALWAYS);
-        
+
         titleContainer.getChildren().add(titleBox);
-        
+
         // Add image if available
         if (reclamation.getImage() != null && !reclamation.getImage().isEmpty()) {
             try {
@@ -141,19 +141,19 @@ public class IndexReclamationController {
                 System.err.println("Error loading image: " + e.getMessage());
             }
         }
-        
+
         // Date and status
         Label dateLabel = new Label("Soumis le: " + reclamation.getDateSoumission().toString());
         dateLabel.setStyle("-fx-text-fill: #666;");
-        
-        String statusText = (reclamation.getDateResolution() != null) ? 
-                           "Résolu le " + reclamation.getDateResolution().toString() : 
+
+        String statusText = (reclamation.getDateResolution() != null) ?
+                           "Résolu le " + reclamation.getDateResolution().toString() :
                            "En attente";
         String statusColor = (reclamation.getDateResolution() != null) ? "#4CAF50" : "#FFA500";
-        
+
         Label statusLabel = new Label(statusText);
         statusLabel.setStyle("-fx-text-fill: " + statusColor + "; -fx-font-weight: bold;");
-        
+
         // Comment preview
         String commentPreview = reclamation.getCommentaire();
         if (commentPreview.length() > 100) {
@@ -162,43 +162,43 @@ public class IndexReclamationController {
         Label commentLabel = new Label(commentPreview);
         commentLabel.setStyle("-fx-text-fill: #333; -fx-wrap-text: true;");
         commentLabel.setWrapText(true);
-        
+
         // Action buttons
         HBox actionButtons = new HBox(10);
         actionButtons.setAlignment(Pos.CENTER_RIGHT);
-        
+
         Button viewBtn = new Button("Voir");
         viewBtn.setStyle("-fx-background-color: #4a6baf; -fx-text-fill: white;");
         viewBtn.setOnAction(e -> goToShow(reclamation.getId()));
-        
+
         Button editBtn = new Button("Modifier");
         editBtn.setStyle("-fx-background-color: #4CAF50; -fx-text-fill: white;");
         editBtn.setOnAction(e -> goToEdit(reclamation.getId()));
-        
+
         actionButtons.getChildren().addAll(viewBtn, editBtn);
-        
+
         // Add all components to card
         card.getChildren().addAll(
-            titleContainer, 
+            titleContainer,
             dateLabel,
             statusLabel,
             commentLabel,
             actionButtons
         );
-        
+
         return card;
     }
 
     @FXML
     public void handleSearch() {
         String query = searchField.getText().trim().toLowerCase();
-        
+
         if (query.isEmpty()) {
             filteredReclamations = reclamations;
         } else {
             filteredReclamations = reclamationService.searchByNameOrType(query);
         }
-        
+
         // Update pagination and current page
         int pageCount = (filteredReclamations.size() + ITEMS_PER_PAGE - 1) / ITEMS_PER_PAGE;
         pagination.setPageCount(Math.max(1, pageCount));
@@ -225,10 +225,10 @@ public class IndexReclamationController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Reclamation/EditReclamation.fxml"));
             Parent root = loader.load();
-            
+
             EditReclamationController controller = loader.getController();
             controller.loadReclamation(reclamationId);
-            
+
             Stage stage = (Stage) addBtn.getScene().getWindow();
             Scene scene = new Scene(root);
             stage.setScene(scene);
@@ -244,10 +244,10 @@ public class IndexReclamationController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Reclamation/ShowReclamation.fxml"));
             Parent root = loader.load();
-            
+
             ShowReclamationController controller = loader.getController();
             controller.loadReclamation(reclamationId);
-            
+
             Stage stage = (Stage) addBtn.getScene().getWindow();
             Scene scene = new Scene(root);
             stage.setScene(scene);
@@ -292,7 +292,7 @@ public class IndexReclamationController {
         } catch (IOException e) {
             e.printStackTrace();
             System.err.println("Error loading homepage.fxml: " + e.getMessage());
-            
+
             // Try alternate path as fallback
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/HomeFront.fxml"));
@@ -307,7 +307,7 @@ public class IndexReclamationController {
             }
         }
     }
-    
+
     private void showAlert(AlertType alertType, String title, String content) {
         Alert alert = new Alert(alertType);
         alert.setTitle(title);
@@ -315,4 +315,4 @@ public class IndexReclamationController {
         alert.setContentText(content);
         alert.showAndWait();
     }
-} 
+}

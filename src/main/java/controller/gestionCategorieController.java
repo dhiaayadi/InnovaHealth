@@ -45,5 +45,6 @@ public class gestionCategorieController implements Initializable {
     }
 
     public void setPrimaryStage(Stage primaryStage) {
+
     }
 }

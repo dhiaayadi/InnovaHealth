@@ -308,3 +308,12 @@
 .axis .tick-label {
     -fx-rotate: 45;
 }
+.reclamation-card {
+    -fx-background-color: white;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 3);
+    -fx-padding: 15;
+    -fx-spacing: 10;
+    -fx-pref-width: 350;
+    -fx-pref-height: 200;
+}
