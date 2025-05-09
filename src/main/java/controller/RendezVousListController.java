@@ -194,7 +194,7 @@ public class RendezVousListController {
     @FXML
     private void afficherAdminDashboard() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/admin_dashboard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/main_dashboard.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) dashboardBtn.getScene().getWindow();
             stage.setScene(new Scene(root));

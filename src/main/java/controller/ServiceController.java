@@ -813,14 +813,14 @@ public class ServiceController {
     @FXML
     private void afficherAdminDashboard(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/admin_dashboard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/main_dashboard.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) dashboardBtn.getScene().getWindow();
             stage.setScene(new Scene(root));
-            stage.setTitle("Admin Dashboard");
+            stage.setTitle("main Dashboard");
             stage.show();
         } catch (IOException e) {
-            showError("Erreur lors de l'ouverture de l'admin dashboard: " + e.getMessage());
+            showError("Erreur lors de l'ouverture de main dashboard: " + e.getMessage());
             e.printStackTrace();
         }
     }

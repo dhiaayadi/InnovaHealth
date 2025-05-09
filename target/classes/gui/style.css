@@ -1,196 +1,321 @@
 /* Styles de base */
 .root {
-    -fx-font-family: 'Arial';
-    -fx-base: #f0f0f0;
+    -fx-font-family: 'Roboto', 'Arial', sans-serif;
+    -fx-base: #F5F7FA;
+    -fx-background-color: #FFFFFF;
 }
 
 /* Barre latérale */
 .right-bar {
-    -fx-background-color: linear-gradient(to bottom, #1a237e, #3949ab);
+    -fx-background-color: linear-gradient(to bottom, #4A90E2, #2E6DA4);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 10, 0, 0, 0);
 }
 
 /* Boutons de navigation */
 .nav-btn {
     -fx-background-color: transparent;
-    -fx-text-fill: white;
+    -fx-text-fill: #FFFFFF;
     -fx-font-size: 16px;
     -fx-alignment: CENTER_LEFT;
     -fx-padding: 0 0 0 30px;
     -fx-border-radius: 0;
     -fx-background-radius: 0;
+    -fx-cursor: hand;
 }
 
 .nav-btn:hover {
-    -fx-background-color: #3a3a3a;
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-text-fill: #ecf0f1;
 }
 
 /* Titres */
 .form-title {
-    -fx-text-fill: #2c3e50;
+    -fx-text-fill: #2E6DA4;
     -fx-font-weight: bold;
+    -fx-font-size: 24px;
 }
 
-/* Labels de formulaire */
+.dashboard-title {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 15px 0;
+}
+
+/* Labels */
 .form-label {
-    -fx-text-fill: #2c3e50;
+    -fx-text-fill: #2E6DA4;
     -fx-font-size: 14px;
     -fx-font-weight: bold;
 }
 
-/* Champs de texte */
+/* Champs de formulaire */
 .form-textfield {
-    -fx-background-color: white;
-    -fx-border-color: #bdc3c7;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-    -fx-padding: 8px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px;
     -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.05), 5, 0, 0, 2);
 }
 
 .form-textfield:focused {
-    -fx-border-color: #3498db;
+    -fx-border-color: #4A90E2;
+    -fx-border-width: 2px;
 }
 
 /* Boutons */
 .form-btn {
-    -fx-background-color: #3498db;
-    -fx-text-fill: white;
+    -fx-background-color: #4A90E2;
+    -fx-text-fill: #FFFFFF;
     -fx-font-weight: bold;
-    -fx-background-radius: 4px;
-    -fx-padding: 8px 16px;
+    -fx-background-radius: 6px;
+    -fx-padding: 10px 20px;
     -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+    -fx-cursor: hand;
 }
 
 .form-btn:hover {
-    -fx-background-color: #2980b9;
+    -fx-background-color: #357ABD;
 }
 
 .form-btn-submit {
-    -fx-background-color: #2ecc71;
+    -fx-background-color: #2ECC71;
     -fx-min-width: 150px;
 }
 
 .form-btn-submit:hover {
-    -fx-background-color: #27ae60;
+    -fx-background-color: #27AE60;
 }
 
 .form-btn-cancel {
-    -fx-background-color: #e74c3c;
+    -fx-background-color: #E74C3C;
     -fx-min-width: 150px;
 }
 
 .form-btn-cancel:hover {
-    -fx-background-color: #c0392b;
+    -fx-background-color: #C0392B;
 }
 
 /* ComboBox */
 .form-combo {
-    -fx-background-color: white;
-    -fx-border-color: #bdc3c7;
-    -fx-border-radius: 4px;
-    -fx-background-radius: 4px;
-    -fx-padding: 4px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-padding: 6px;
     -fx-font-size: 14px;
 }
 
 .form-combo .list-cell {
-    -fx-padding: 8px;
+    -fx-padding: 10px;
+    -fx-text-fill: #2E6DA4;
 }
 
-/* Label pour les fichiers */
+/* Label fichier */
 .file-label {
-    -fx-text-fill: #7f8c8d;
+    -fx-text-fill: #7F8C8D;
     -fx-font-style: italic;
     -fx-font-size: 13px;
     -fx-padding: 8px 0;
 }
 
-/* Titre tableau de bord */
-.dashboard-title {
-    -fx-text-fill: white;
-    -fx-padding: 10 0 10 0;
+/* TableView */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
 }
 
-/* Style pour le bouton Supprimer */
-.delete-btn {
-    -fx-background-color: #ff4d4d;
+.table-view .column-header {
+    -fx-background-color: #4A90E2;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER;
+    -fx-padding: 10px;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: #2E6DA4;
+    -fx-font-size: 13px;
+    -fx-alignment: CENTER;
+    -fx-padding: 10px;
+    -fx-border-color: #E5E7EB;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #F0F5FF;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #D6EAF8;
+    -fx-text-fill: #2E6DA4;
+}
+
+.table-view .column-header-background,
+.table-view .filler {
+    -fx-background-color: #4A90E2;
+}
+
+/* Boutons modifier/supprimer */
+.button-modifier {
+    -fx-background-color: #3498db;
     -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-padding: 5 10;
-    -fx-border-radius: 4;
+    -fx-padding: 5 10 5 10;
     -fx-background-radius: 4;
-}
-
-.delete-btn:hover {
-    -fx-background-color: #ff1a1a;
     -fx-cursor: hand;
 }
 
-.delete-btn:pressed {
-    -fx-background-color: #cc0000;
+.button-modifier:hover {
+    -fx-background-color: #2980b9;
 }
 
-
-/* Style pour le bouton Modifier */
-.update-btn {
-    -fx-background-color: #2d7806;
+.button-supprimer {
+    -fx-background-color: #e74c3c;
     -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-padding: 5 10;
-    -fx-border-radius: 4;
+    -fx-padding: 5 10 5 10;
     -fx-background-radius: 4;
-}
-
-.update-btn:hover {
-    -fx-background-color: #065319;
     -fx-cursor: hand;
 }
 
-.update-btn:pressed {
-    -fx-background-color: #03650f;
+.button-supprimer:hover {
+    -fx-background-color: #c0392b;
 }
 
-/* Styles pour les cards du dashboard */
-.stat-card {
+/* Recherche */
+.search-field {
+    -fx-pref-height: 35px;
+    -fx-font-size: 14px;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #3498db;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 0 10 0 10;
+}
+
+.search-field:focused {
+    -fx-border-color: #2980b9;
+    -fx-effect: dropshadow(three-pass-box, rgba(52,152,219,0.5), 5, 0, 0, 0);
+}
+
+/* Label erreur */
+.error-label {
+    -fx-text-fill: #e74c3c;
+    -fx-font-size: 12px;
+    -fx-font-weight: normal;
+}
+
+/* Prédiction */
+.prediction-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #2c3e50;
+    -fx-wrap-text: true;
+    -fx-max-width: 600px;
+    -fx-padding: 10px;
+    -fx-background-color: #e8f4fc;
+    -fx-background-radius: 5px;
+    -fx-border-color: #3498db;
+    -fx-border-radius: 5px;
+}
+
+/* Image dans tableau */
+.table-image {
+    -fx-fit-height: 50px;
+    -fx-fit-width: 50px;
+    -fx-preserve-ratio: true;
+}
+
+/* Bouton d'analyse ML */
+.ml-btn {
+    -fx-background-color: #9b59b6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-min-width: 200px;
+}
+
+.ml-btn:hover {
+    -fx-background-color: #8e44ad;
+}
+
+/* PieChart */
+.pie-patients {
+    -fx-pie-color: #4A90E2;
+}
+
+.pie-medecins {
+    -fx-pie-color: #2ECC71;
+}
+
+.pie-admins {
+    -fx-pie-color: #E74C3C;
+}
+
+.chart {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+}
+
+.chart-legend {
+    -fx-background-color: #F5F7FA;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-padding: 10px;
+}
+
+.chart-pie-label {
+    -fx-font-size: 12px;
+    -fx-fill: #2E6DA4;
+    -fx-font-weight: bold;
+}
+
+/* LineChart */
+.chart-series-line {
+    -fx-stroke: #4A90E2;
+    -fx-stroke-width: 2px;
+}
+
+.default-color0.chart-line-symbol {
+    -fx-background-color: #4A90E2, #FFFFFF;
+    -fx-background-radius: 5px;
+    -fx-background-insets: 0, 2;
+    -fx-shape: "M5,0 L10,10 L0,10 Z";
+}
+
+.axis-label {
+    -fx-text-fill: #2E6DA4;
+    -fx-font-size: 14px;
+}
+
+.axis {
+    -fx-tick-label-fill: #2E6DA4;
+    -fx-tick-label-font-size: 12px;
+}
+
+.axis .tick-label {
+    -fx-rotate: 45;
+}
+
+/* Reclamation card */
+.reclamation-card {
     -fx-background-color: white;
     -fx-background-radius: 8px;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 3);
     -fx-padding: 15;
     -fx-spacing: 10;
-    -fx-alignment: center-left;
-}
-
-.card-title {
-    -fx-font-size: 16px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #7f8c8d;
-}
-
-.card-value {
-    -fx-font-size: 24px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #2c3e50;
-}
-
-.content-area {
-    -fx-background-color: #f9f9f9;
-    -fx-background-radius: 8px;
-    -fx-border-radius: 8px;
-    -fx-border-color: #e0e0e0;
-    -fx-border-width: 1px;
-}
-
-/* Cards for promoting features */
-.free-delivery-card, .shopping-online-card {
-    -fx-background-radius: 8px;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 3);
-    -fx-padding: 10;
-}
-
-.free-delivery-card {
-    -fx-background-color: #e8f5fe;
-}
-
-.shopping-online-card {
-    -fx-background-color: #edf7ed;
+    -fx-pref-width: 350;
+    -fx-pref-height: 200;
 }

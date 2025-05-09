@@ -446,7 +446,7 @@ public class statistiquesController {
     @FXML
     public void afficherAdminDashboard() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/admin_dashboard.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/main_dashboard.fxml"));
             Parent root = loader.load();
             if (primaryStage == null) {
                 primaryStage = (Stage) dashboardBtn.getScene().getWindow();

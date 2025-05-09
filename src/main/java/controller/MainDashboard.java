@@ -39,7 +39,6 @@ public class MainDashboard {
     private Button sponsorsBtn;
     private Button commandesBtn;
 
-
     private Button RendezVousBtn;
     private Button ServiceBtn;
     private Button StatistiqueBtn;
@@ -49,7 +48,6 @@ public class MainDashboard {
     private Button InscriptionBtn;
 
     private Button ReclamationBtn;
-
 
     @FXML private Button statistiquesBtn;
     @FXML private VBox statistiquesSubMenu;
@@ -81,12 +79,9 @@ public class MainDashboard {
         navVisible = true;
         navButtonsContainer.setOpacity(1.0);
         navButtonsContainer.setDisable(false);
-
     }
 
     private void initializeGestionOffreSubMenu() {
-
-
         offresBtn = new Button("  Offres");
         offresBtn.setPrefHeight(53.0);
         offresBtn.setPrefWidth(460.0);
@@ -107,9 +102,8 @@ public class MainDashboard {
 
         gestionOffreSubMenu.getChildren().addAll(offresBtn, sponsorsBtn, commandesBtn);
     }
+
     private void initializeGestionRendezVousSubMenu() {
-
-
         ServiceBtn = new Button("  Service");
         ServiceBtn.setPrefHeight(53.0);
         ServiceBtn.setPrefWidth(460.0);
@@ -128,14 +122,10 @@ public class MainDashboard {
         StatistiqueBtn.getStyleClass().add("nav-btn");
         StatistiqueBtn.setOnAction(this::afficherStatistique);
 
-
-
-        gestionRendezVousSubMenu.getChildren().addAll(ServiceBtn, RendezVousBtn,StatistiqueBtn);
+        gestionRendezVousSubMenu.getChildren().addAll(ServiceBtn, RendezVousBtn, StatistiqueBtn);
     }
 
     private void initializeGestionFormationSubMenu() {
-
-
         FormationBtn = new Button("  Formation");
         FormationBtn.setPrefHeight(53.0);
         FormationBtn.setPrefWidth(460.0);
@@ -154,25 +144,17 @@ public class MainDashboard {
         InscriptionBtn.getStyleClass().add("nav-btn");
         InscriptionBtn.setOnAction(this::afficherInscription);
 
-
-
-        gestionFormationSubMenu.getChildren().addAll(FormationBtn, CategorieBtn,InscriptionBtn);
+        gestionFormationSubMenu.getChildren().addAll(FormationBtn, CategorieBtn, InscriptionBtn);
     }
+
     private void initializeGestionReclamationSubMenu() {
-
-
         ReclamationBtn = new Button("Reclamation");
         ReclamationBtn.setPrefHeight(53.0);
         ReclamationBtn.setPrefWidth(460.0);
+        ReclamationBtn.getStyleClass().add("nav-btn");
         ReclamationBtn.setOnAction(this::afficherReclamation);
 
-
-
-
-
-
-
-        gestionFormationSubMenu.getChildren().addAll(ReclamationBtn);
+        gestionReclamationSubMenu.getChildren().addAll(ReclamationBtn);
     }
 
     @FXML
@@ -184,6 +166,7 @@ public class MainDashboard {
         navButtonsContainer.setDisable(!navVisible);
         fade.play();
     }
+
     @FXML
     private void toggleDashboardMenu() {
         dashboardMenuVisible = !dashboardMenuVisible;
@@ -210,6 +193,7 @@ public class MainDashboard {
         closeOtherMenus("gestionOffre");
         applyFade(gestionOffreSubMenu, gestionOffreMenuVisible);
     }
+
     @FXML
     private void toggleGestionFormationMenu() {
         gestionFormationMenuVisible = !gestionFormationMenuVisible;
@@ -218,6 +202,7 @@ public class MainDashboard {
         closeOtherMenus("gestionFormation");
         applyFade(gestionFormationSubMenu, gestionFormationMenuVisible);
     }
+
     @FXML
     private void toggleGestionRendezVousMenu() {
         GestionRendezVousMenuVisible = !GestionRendezVousMenuVisible;
@@ -226,6 +211,7 @@ public class MainDashboard {
         closeOtherMenus("gestionRendezVous");
         applyFade(gestionRendezVousSubMenu, GestionRendezVousMenuVisible);
     }
+
     @FXML
     private void toggleGestionReclamationMenu() {
         gestionReclamationMenuVisible = !gestionReclamationMenuVisible;
@@ -362,7 +348,6 @@ public class MainDashboard {
         }
     }
 
-
     @FXML
     public void afficherSponsors(ActionEvent event) {
         try {
@@ -408,6 +393,7 @@ public class MainDashboard {
             showAlert(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page des commandes: " + e.getMessage());
         }
     }
+
     @FXML
     public void afficherFormation(ActionEvent actionEvent) {
         try {
@@ -441,6 +427,7 @@ public class MainDashboard {
                     "Erreur lors du chargement: " + e.getMessage());
         }
     }
+
     @FXML
     public void afficherCategorie(ActionEvent actionEvent) {
         try {
@@ -474,6 +461,7 @@ public class MainDashboard {
                     "Erreur lors du chargement: " + e.getMessage());
         }
     }
+
     @FXML
     public void afficherInscription(ActionEvent actionEvent) {
         try {
@@ -507,6 +495,7 @@ public class MainDashboard {
                     "Erreur lors du chargement: " + e.getMessage());
         }
     }
+
     @FXML
     public void afficherRendezVous(ActionEvent actionEvent) {
         try {
@@ -540,6 +529,7 @@ public class MainDashboard {
                     "Erreur lors du chargement: " + e.getMessage());
         }
     }
+
     @FXML
     public void afficherService(ActionEvent actionEvent) {
         try {
@@ -573,6 +563,7 @@ public class MainDashboard {
                     "Erreur lors du chargement: " + e.getMessage());
         }
     }
+
     @FXML
     public void afficherStatistique(ActionEvent actionEvent) {
         try {
@@ -598,6 +589,7 @@ public class MainDashboard {
             showAlert(Alert.AlertType.ERROR, "Erreur", "Impossible de charger la page des stats: " + e.getMessage());
         }
     }
+
     @FXML
     public void afficherReclamation(ActionEvent actionEvent) {
         try {
