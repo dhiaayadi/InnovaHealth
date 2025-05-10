@@ -1,4 +1,4 @@
-package tn.esprit.controllers;
+package controller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;

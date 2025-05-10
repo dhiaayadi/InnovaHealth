@@ -58,6 +58,7 @@ util\SessionManager.class
 tn\esprit\controllers\DossierMedicale\EditDossierMedicaleController.class
 utils\ArduinoManager.class
 tn\esprit\entities\Reclamation.class
+controller\inscriptionController$1.class
 controller\HelloController.class
 models\GrammarCheckResponse.class
 controller\itemFormationController.class
@@ -71,6 +72,7 @@ controller\AjouterSponsorController.class
 controller\CommandeController$1.class
 services\ReponseService.class
 tn\esprit\A.class
+controller\FormationManagementController$1.class
 controller\PrecomputeEmbeddings.class
 services\RendezVousService.class
 utils\MyDB.class
@@ -90,6 +92,7 @@ controller\FrontRendezVousCombinedController$1.class
 controller\StatistiqueController$RevenueStat.class
 tn\esprit\controllers\reclamation\client\EditReclamationController.class
 controller\UpdateController.class
+controller\CategorieManagementController$1.class
 entite\OAuthService.class
 tn\esprit\controllers\reclamation\client\ShowReclamationController.class
 controller\SponsorTableController.class
@@ -132,12 +135,12 @@ tn\esprit\controllers\reclamation\ReclamationIndexController.class
 entite\PasswordHasher.class
 controller\RendezVousListController$1.class
 controller\AdminMenuTemplateController.class
+controller\CategorieManagementController.class
 controller\FormRendezVousController$1.class
 tn\esprit\controllers\DossierMedicale\AddDossierMedicaleController.class
 tn\esprit\controllers\reclamation\client\IndexReclamationController.class
 services\ServiceCategorie.class
 entities\Categorie.class
-tn\esprit\controllers\CommonHeaderController.class
 controller\ServiceDetailsController.class
 service\IService.class
 controller\itemInscritFrontController.class
@@ -162,6 +165,7 @@ controller\ForgotPasswordController.class
 entities\RendezVous.class
 controller\OffreController$4.class
 services\ServiceInscriptionFormation.class
+controller\CommonHeaderController.class
 controller\AdminDashboardController.class
 controller\HomeFrontMedecinController.class
 controller\home.class
@@ -170,6 +174,7 @@ controller\ServiceController$1.class
 tn\esprit\controllers\reclamation\client\ModernIndexReclamationController.class
 util\DataSource.class
 tn\esprit\entities\DossierMedicale.class
+controller\FormationManagementController.class
 controller\AjouterSponsorController$1.class
 service\commandeService.class
 tn\esprit\controllers\reclamation\ReclamationIndexController$Circle.class

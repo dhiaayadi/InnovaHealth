@@ -9,129 +9,57 @@ import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import services.ServiceInscriptionFormation;
 
+import javax.mail.*;
+import javax.mail.internet.*;
+import java.io.File;
 import java.io.IOException;
 import java.net.URL;
-import java.util.Optional;
 import java.util.Properties;
 import java.util.ResourceBundle;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
-import com.twilio.Twilio;
-import com.twilio.type.PhoneNumber;
-import com.twilio.rest.api.v2010.account.Message;
-
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.WriterException;
+import com.google.zxing.client.j2se.MatrixToImageWriter;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.qrcode.QRCodeWriter;
+import com.itextpdf.kernel.pdf.PdfDocument;
+import com.itextpdf.kernel.pdf.PdfWriter;
+import com.itextpdf.layout.Document;
+import com.itextpdf.layout.element.Paragraph;
+import com.itextpdf.layout.element.Text;
 
 import com.stripe.Stripe;
 import com.stripe.exception.StripeException;
-import com.stripe.model.PaymentIntent;
-import com.stripe.param.PaymentIntentCreateParams;
-
+import com.stripe.model.checkout.Session;
+import com.stripe.param.checkout.SessionCreateParams;
 
 public class inscriptionController implements Initializable {
 
-    @FXML
-    private Button btnAddInscription;
-
-    @FXML
-    private Button btnClearInscription;
-
-    @FXML
-    private AnchorPane inscriptionPane;
-
-    @FXML
-    private TextField txtEmail;
-
-    @FXML
-    private TextField txtNomm;
-
-    @FXML
-    private TextField txtPrenom;
-
-    @FXML
-    private TextField amountField;
-
-    @FXML
-    private TextField cardNumberField;
-
-    @FXML
-    private TextField expiryField;
-
-    @FXML
-    private TextField cvcField;
-
-    @FXML
-    private Label statusLabel;
-
-    @FXML
-    private TextField txtTelephone;
+    @FXML private Button btnAddInscription;
+    @FXML private Button btnClearInscription;
+    @FXML private AnchorPane inscriptionPane;
+    @FXML private TextField txtEmail;
+    @FXML private TextField txtNomm;
+    @FXML private TextField txtPrenom;
+    @FXML private Label statusLabel;
+    @FXML private TextField txtTelephone;
 
     private int idFor;
+    private final ExecutorService emailExecutor = Executors.newSingleThreadExecutor();
 
-
-    private String secretKey;
+    // Configuration Stripe
+    private static final String STRIPE_SECRET_KEY = "sk_test_51RHsVv2LbBvauzcrqRO0GvCZZQn1u2QzMDfRCFtbzzjjrCJpeNDkVEEs0XcJ1I7afJDxaVu95QB11JfFJIFHd0dJ00RdJM2diE";
+    private static final String STRIPE_PUBLISHABLE_KEY = "pk_test_51RHsVv2LbBvauzcrgzzyT7scSMY3SPTpWs6aalb2GjMMprIdZL121UKNjR6k79jPrOQsQoRHHibcJVyDb0GH8laC00kRvrNVtK";
+    private static final String SUCCESS_URL = "http://yourdomain.com/success?session_id={CHECKOUT_SESSION_ID}";
+    private static final String CANCEL_URL = "http://yourdomain.com/cancel";
+    private static final double FORMATION_PRICE = 99.99; // Prix de la formation en USD
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        // Load Stripe Secret Key
-        Properties props = new Properties();
-        try {
-            props.load(getClass().getResourceAsStream("/config.properties"));
-            secretKey = props.getProperty("stripe.secret.key");
-            Stripe.apiKey = secretKey;
-        } catch (IOException e) {
-            statusLabel.setText("Error loading Stripe key.");
-            e.printStackTrace();
-        }
+        Stripe.apiKey = STRIPE_SECRET_KEY;
     }
-
-
-    private void processPayment() {
-        statusLabel.setText("Processing...");
-        new Thread(() -> {
-            try {
-                // Validate input
-                double amount;
-                try {
-                    amount = Double.parseDouble(amountField.getText()) * 100; // Convert to cents
-                } catch (NumberFormatException e) {
-                    Platform.runLater(() -> statusLabel.setText("Invalid amount."));
-                    return;
-                }
-                String email = txtEmail.getText();
-                String cardNumber = cardNumberField.getText().replaceAll("\\s", "");
-                String[] expiry = expiryField.getText().split("/");
-                String cvc = cvcField.getText();
-
-                if (email.isEmpty() || cardNumber.isEmpty() || expiry.length != 2 || cvc.isEmpty()) {
-                    Platform.runLater(() -> statusLabel.setText("Please fill all fields."));
-                    return;
-                }
-
-                // Create Payment Intent
-                PaymentIntentCreateParams params = PaymentIntentCreateParams.builder()
-                        .setAmount((long) amount)
-                        .setCurrency("usd")
-                        .setReceiptEmail(email)
-                        .setAutomaticPaymentMethods(
-                                PaymentIntentCreateParams.AutomaticPaymentMethods.builder()
-                                        .setEnabled(true)
-                                        .build()
-                        )
-                        .build();
-
-                PaymentIntent paymentIntent = PaymentIntent.create(params);
-
-                // Note: Client-side card processing requires Stripe.js or a backend.
-                // For simplicity, this example assumes the payment intent is created.
-                // In production, use Stripe.js for card tokenization.
-
-                Platform.runLater(() -> statusLabel.setText("Payment successful! Intent ID: " + paymentIntent.getId()));
-            } catch (StripeException e) {
-                Platform.runLater(() -> statusLabel.setText("Payment failed: " + e.getMessage()));
-            }
-        }).start();
-    }
-
-
 
     @FXML
     public void AjoutInscriptions(ActionEvent event) {
@@ -148,11 +76,23 @@ public class inscriptionController implements Initializable {
             } else if (!isValidPhone(telephone)) {
                 showAlert(Alert.AlertType.ERROR, "Téléphone invalide", "Le numéro de téléphone doit contenir exactement 8 chiffres.");
             } else {
-                addinscription();
-                showAlert(Alert.AlertType.CONFIRMATION, "Ajouté avec succès", "Votre Inscription a été ajoutée avec succès.");
-                //clearFieldInscription();
-                processPayment();
-                //send_sms();
+                try {
+                    // Créer la session Stripe
+                    String paymentUrl = createStripePaymentSession(email, nom + " " + prenom);
+
+                    // Ajouter l'inscription en base
+                    addinscription();
+
+                    // Envoyer l'email avec le lien de paiement
+                    sendConfirmationEmail(nom, prenom, email, paymentUrl);
+
+                    showAlert(Alert.AlertType.CONFIRMATION, "Ajouté avec succès",
+                            "Votre Inscription a été ajoutée. Un email avec le lien de paiement a été envoyé.");
+                    clearFieldInscription();
+                } catch (Exception e) {
+                    showAlert(Alert.AlertType.ERROR, "Erreur", "Une erreur est survenue: " + e.getMessage());
+                    e.printStackTrace();
+                }
             }
         }
 
@@ -161,6 +101,131 @@ public class inscriptionController implements Initializable {
         }
     }
 
+    private String createStripePaymentSession(String customerEmail, String customerName) throws StripeException {
+        SessionCreateParams params = SessionCreateParams.builder()
+                .addPaymentMethodType(SessionCreateParams.PaymentMethodType.CARD)
+                .setMode(SessionCreateParams.Mode.PAYMENT)
+                .setSuccessUrl(SUCCESS_URL)
+                .setCancelUrl(CANCEL_URL)
+                .setCustomerEmail(customerEmail)
+                .addLineItem(
+                        SessionCreateParams.LineItem.builder()
+                                .setQuantity(1L)
+                                .setPriceData(
+                                        SessionCreateParams.LineItem.PriceData.builder()
+                                                .setCurrency("usd")
+                                                .setUnitAmount((long)(FORMATION_PRICE * 100)) // en cents
+                                                .setProductData(
+                                                        SessionCreateParams.LineItem.PriceData.ProductData.builder()
+                                                                .setName("Formation Novena Health")
+                                                                .build())
+                                                .build())
+                                .build())
+                .build();
+
+        Session session = Session.create(params);
+        return session.getUrl();
+    }
+
+    private void sendConfirmationEmail(String nom, String prenom, String recipientEmail, String paymentUrl) {
+        final String senderEmail = "dhiaayadi25@gmail.com";
+        final String senderPassword = "dgbujhjrrwonadnc";
+
+        Properties props = new Properties();
+        props.put("mail.smtp.auth", "true");
+        props.put("mail.smtp.starttls.enable", "true");
+        props.put("mail.smtp.host", "smtp.gmail.com");
+        props.put("mail.smtp.port", "587");
+
+        javax.mail.Session session = javax.mail.Session.getInstance(props, new javax.mail.Authenticator() {
+            @Override
+            protected javax.mail.PasswordAuthentication getPasswordAuthentication() {
+                return new javax.mail.PasswordAuthentication(senderEmail, senderPassword);
+            }
+        });
+
+        emailExecutor.submit(() -> {
+            try {
+                // Générer le QR code avec le lien Stripe
+                String qrCodePath = generateQRCode(paymentUrl, "stripe_payment_" + recipientEmail);
+
+                // Générer le PDF de confirmation
+                String pdfPath = generateConfirmationPDF(nom, prenom, recipientEmail, paymentUrl);
+
+                Message message = new MimeMessage(session);
+                message.setFrom(new InternetAddress(senderEmail));
+                message.setRecipients(Message.RecipientType.TO, InternetAddress.parse(recipientEmail));
+                message.setSubject("Confirmation d'inscription et paiement - Novena Health");
+
+                // Créer le contenu du message
+                MimeBodyPart textPart = new MimeBodyPart();
+                String emailContent = "Cher(e) " + prenom + " " + nom + ",\n\n" +
+                        "Nous vous confirmons votre inscription à notre formation.\n\n" +
+                        "Pour finaliser votre inscription, veuillez effectuer le paiement de " + FORMATION_PRICE + " USD " +
+                        "en cliquant sur le lien suivant ou en scannant le QR code ci-joint :\n" +
+                        paymentUrl + "\n\n" +
+                        "Cordialement,\n" +
+                        "L'équipe Novena Health";
+                textPart.setText(emailContent);
+
+                // Ajouter le QR code en pièce jointe
+                MimeBodyPart qrCodePart = new MimeBodyPart();
+                qrCodePart.attachFile(qrCodePath);
+
+                // Ajouter le PDF en pièce jointe
+                MimeBodyPart pdfPart = new MimeBodyPart();
+                pdfPart.attachFile(pdfPath);
+
+                // Créer le multipart
+                Multipart multipart = new MimeMultipart();
+                multipart.addBodyPart(textPart);
+                multipart.addBodyPart(qrCodePart);
+                multipart.addBodyPart(pdfPart);
+
+                message.setContent(multipart);
+                Transport.send(message);
+
+                System.out.println("Email envoyé avec succès à : " + recipientEmail);
+
+                // Supprimer les fichiers temporaires
+                new File(qrCodePath).delete();
+                new File(pdfPath).delete();
+            } catch (Exception e) {
+                Platform.runLater(() -> statusLabel.setText("Erreur lors de l'envoi de l'email"));
+                e.printStackTrace();
+            }
+        });
+    }
+
+    private String generateQRCode(String text, String filename) throws WriterException, IOException {
+        String qrCodePath = filename + ".png";
+        QRCodeWriter qrCodeWriter = new QRCodeWriter();
+        BitMatrix bitMatrix = qrCodeWriter.encode(text, BarcodeFormat.QR_CODE, 200, 200);
+        MatrixToImageWriter.writeToPath(bitMatrix, "PNG", new File(qrCodePath).toPath());
+        return qrCodePath;
+    }
+
+    private String generateConfirmationPDF(String nom, String prenom, String email, String paymentUrl) throws IOException {
+        String pdfPath = "confirmation_" + email + ".pdf";
+        PdfWriter writer = new PdfWriter(pdfPath);
+        PdfDocument pdf = new PdfDocument(writer);
+        Document document = new Document(pdf);
+
+        document.add(new Paragraph(new Text("Confirmation d'Inscription - Novena Health").setBold().setFontSize(16)));
+        document.add(new Paragraph("Nom: " + nom));
+        document.add(new Paragraph("Prénom: " + prenom));
+        document.add(new Paragraph("Email: " + email));
+        document.add(new Paragraph("Formation ID: " + idFor));
+        document.add(new Paragraph("\nPrix de la formation: " + FORMATION_PRICE + " USD"));
+        document.add(new Paragraph("Lien de paiement: " + paymentUrl));
+        document.add(new Paragraph("\nMerci pour votre inscription à notre formation."));
+        document.add(new Paragraph("Veuillez effectuer le paiement pour finaliser votre inscription."));
+
+        document.close();
+        return pdfPath;
+    }
+
+    // Les autres méthodes restent identiques (clearFieldInscription, addinscription, isValidEmail, isValidPhone, showAlert, setIdFor, filterWords)
     @FXML
     void clearFieldInscription() {
         txtNomm.clear();
@@ -181,13 +246,11 @@ public class inscriptionController implements Initializable {
     }
 
     private boolean isValidEmail(String email) {
-        // Expression régulière pour valider le format email
         String emailRegex = "^[A-Za-z0-9+_.-]+@[A-Za-z0-9.-]+$";
         return email.matches(emailRegex);
     }
 
     private boolean isValidPhone(String phone) {
-        // Doit contenir exactement 8 chiffres
         return phone.matches("\\d{8}");
     }
 
@@ -201,28 +264,7 @@ public class inscriptionController implements Initializable {
 
     public void setIdFor(int idFor) {
         this.idFor = idFor;
-        System.out.println("Received idFor: " + idFor); // Pour le débogage
-    }
-
-
-
-
-    void send_sms(){
-        String ACCOUNT_SID = "AC8c0e94058b21ef14118c0abe9f08ebfe";
-        String AUTH_TOKEN = "4b0783c17bd66d583a7b860df025a824";
-
-        Twilio.init(ACCOUNT_SID, AUTH_TOKEN);
-
-        String recepientNumber = "+21628296838";
-        String message = "Bonjour Mr, \n"
-                +"Nous sommes ravis de vous informer qu'une inscription a été effectuée.\n"
-                +"Veuillez contactez l'administration pour plus de details. \n"
-                +"Cordialement, \n";
-
-        Message twilioMessage = Message.creator(
-                new PhoneNumber(recepientNumber),
-                new PhoneNumber("+14582243253"),message).create();
-        System.out.println("SMS envoyé : "+twilioMessage.getSid());
+        System.out.println("Received idFor: " + idFor);
     }
 
     public static String filterWords(String text) {

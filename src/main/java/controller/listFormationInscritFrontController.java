@@ -26,7 +26,6 @@ public class listFormationInscritFrontController implements Initializable {
     @FXML
     private VBox vBox;
 
-
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
         try {
@@ -50,5 +49,4 @@ public class listFormationInscritFrontController implements Initializable {
             e.printStackTrace();
         }
     }
-
 }

@@ -9,6 +9,7 @@ C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\sr
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\AdminMenuTemplateController.java
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\AjouterSponsorController.java
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\CardController.java
+C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\CategorieManagementController.java
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\CommandeController.java
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\CommonHeaderController.java
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\DashboardController.java
@@ -18,6 +19,7 @@ C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\sr
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FaceCaptureController.java
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FaceLoginController.java
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\ForgotPasswordController.java
+C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FormationManagementController.java
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FormRendezVousController.java
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FrontModifierRendezVousController.java
 C:\Users\Dhia\Downloads\InnovaHealth-integra_u-o (1)\InnovaHealth-integra_u-o\src\main\java\controller\FrontRendezController.java

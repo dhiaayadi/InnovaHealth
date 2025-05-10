@@ -65,38 +65,39 @@
     -fx-border-width: 2px;
 }
 
-/* Boutons */
-.form-btn {
-    -fx-background-color: #4A90E2;
+/* Boutons du formulaire */
+.form-btn-submit {
+    -fx-background-color: #2ECC71; /* Green for submit */
     -fx-text-fill: #FFFFFF;
     -fx-font-weight: bold;
     -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
     -fx-padding: 10px 20px;
     -fx-font-size: 14px;
+    -fx-min-width: 150px;
     -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
     -fx-cursor: hand;
 }
 
-.form-btn:hover {
-    -fx-background-color: #357ABD;
-}
-
-.form-btn-submit {
-    -fx-background-color: #2ECC71;
-    -fx-min-width: 150px;
-}
-
 .form-btn-submit:hover {
-    -fx-background-color: #27AE60;
+    -fx-background-color: #27AE60; /* Darker green */
 }
 
 .form-btn-cancel {
-    -fx-background-color: #E74C3C;
+    -fx-background-color: #E74C3C; /* Red for cancel */
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+    -fx-padding: 10px 20px;
+    -fx-font-size: 14px;
     -fx-min-width: 150px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 5, 0, 0, 2);
+    -fx-cursor: hand;
 }
 
 .form-btn-cancel:hover {
-    -fx-background-color: #C0392B;
+    -fx-background-color: #C0392B; /* Darker red */
 }
 
 /* ComboBox */
@@ -164,33 +165,6 @@
 .table-view .column-header-background,
 .table-view .filler {
     -fx-background-color: #4A90E2;
-}
-
-/* Boutons modifier/supprimer */
-.button-modifier {
-    -fx-background-color: #3498db;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-padding: 5 10 5 10;
-    -fx-background-radius: 4;
-    -fx-cursor: hand;
-}
-
-.button-modifier:hover {
-    -fx-background-color: #2980b9;
-}
-
-.button-supprimer {
-    -fx-background-color: #e74c3c;
-    -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-padding: 5 10 5 10;
-    -fx-background-radius: 4;
-    -fx-cursor: hand;
-}
-
-.button-supprimer:hover {
-    -fx-background-color: #c0392b;
 }
 
 /* Recherche */
@@ -318,4 +292,95 @@
     -fx-spacing: 10;
     -fx-pref-width: 350;
     -fx-pref-height: 200;
+}
+
+/* List row styling */
+.list-row {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 5 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 5, 0, 0, 2);
+}
+
+.list-row:hover {
+    -fx-background-color: #F0F5FF;
+}
+
+/* Labels in the list */
+.label-item {
+    -fx-text-fill: #2E6DA4;
+    -fx-font-family: "Cambria";
+    -fx-font-size: 18px;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Column headers */
+.column-header {
+    -fx-text-fill: #FFFFFF;
+    -fx-background-color: #4A90E2;
+    -fx-font-family: "Cambria Bold";
+    -fx-font-size: 16px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 8 10;
+    -fx-background-radius: 4px;
+}
+
+/* ScrollPane */
+.scroll-pane {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D1D5DB;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+}
+
+/* Modifier (Update) button in the list */
+.update-btn {
+    -fx-background-color: #F1C40F; /* Yellow for edit */
+    -fx-background-radius: 8px; /* Rounded corners */
+    -fx-border-radius: 8px;
+    -fx-padding: 6; /* Centers 19x19px icon */
+    -fx-cursor: hand;
+    -fx-min-width: 44px; /* Matches FXML */
+    -fx-max-width: 44px;
+    -fx-min-height: 32px;
+    -fx-max-height: 32px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 5, 0, 0, 2);
+    -fx-transition: all 0.2s ease-in-out; /* Smooth hover */
+}
+
+.update-btn:hover {
+    -fx-background-color: #D4AC0D; /* Darker yellow */
+    -fx-scale-x: 1.05; /* Slight zoom */
+    -fx-scale-y: 1.05;
+}
+
+/* Supprimer (Delete) button in the list */
+.delete-btn {
+    -fx-background-color: #E74C3C; /* Red for delete */
+    -fx-background-radius: 8px; /* Rounded corners */
+    -fx-border-radius: 8px;
+    -fx-padding: 6; /* Centers 19x19px icon */
+    -fx-cursor: hand;
+    -fx-min-width: 44px; /* Matches FXML */
+    -fx-max-width: 44px;
+    -fx-min-height: 32px;
+    -fx-max-height: 32px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 5, 0, 0, 2);
+    -fx-transition: all 0.2s ease-in-out; /* Smooth hover */
+}
+
+.delete-btn:hover {
+    -fx-background-color: #C0392B; /* Darker red */
+    -fx-scale-x: 1.05; /* Slight zoom */
+    -fx-scale-y: 1.05;
+}
+.button {
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 1);
+    -fx-transition: all 0.3s;
+}
+
+.button:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 2);
 }

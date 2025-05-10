@@ -337,7 +337,7 @@ public class RendezVousListController {
     @FXML
     private void showFormation() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/gestionFormation.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/FormationManagement.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) gestionFormationBtn.getScene().getWindow();
             stage.setScene(new Scene(root));
@@ -352,7 +352,7 @@ public class RendezVousListController {
     @FXML
     private void showCategorie() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/gestionCategorie.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/categorieManagement.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) gestionFormationBtn.getScene().getWindow();
             stage.setScene(new Scene(root));

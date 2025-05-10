@@ -35,6 +35,12 @@ public class updateCategorieController implements Initializable {
     @FXML
     private AnchorPane updateCategoriePane;
 
+    public CategorieManagementController categorieManagementController;
+
+    public void setCategorieManagementController(CategorieManagementController controller) {
+        this.categorieManagementController = controller;
+    }
+
 
     Categorie categ;
     @Override
@@ -76,6 +82,7 @@ public class updateCategorieController implements Initializable {
                 alert.setHeaderText(null);
                 alert.setContentText("Votre Categorie a été modifiée avec succès.");
                 Optional<ButtonType> option = alert.showAndWait();
+                categorieManagementController.loadCategoriesList();
             }
         }
         if(event.getSource() == btnClearCategorie){

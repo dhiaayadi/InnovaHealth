@@ -622,7 +622,7 @@ public class statistiquesController {
     @FXML
     public void afficherFormation(javafx.event.ActionEvent actionEvent) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/gestionFormation.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/formationManagement.fxml"));
             Parent root = loader.load();
             if (primaryStage == null) {
                 primaryStage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();
@@ -644,7 +644,7 @@ public class statistiquesController {
     @FXML
     public void afficherCategorie(javafx.event.ActionEvent actionEvent) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/gestionCategorie.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/categorieManagement.fxml"));
             Parent root = loader.load();
             if (primaryStage == null) {
                 primaryStage = (Stage) ((javafx.scene.Node) actionEvent.getSource()).getScene().getWindow();

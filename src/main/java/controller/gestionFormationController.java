@@ -169,7 +169,7 @@ public class gestionFormationController implements Initializable {
                 fxmlPath = "/gui/listFormation.fxml";
                 title = "Liste des Formations";
             } else if (event.getSource() == formationBtn) {
-                fxmlPath = "/gui/gestionFormation.fxml";
+                fxmlPath = "/gui/formationMangement.fxml";
                 title = "Gestion des Formations";
             } else {
                 return; // No valid button source
@@ -445,7 +445,7 @@ public class gestionFormationController implements Initializable {
     @FXML
     public void afficherFormation() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/gestionFormation.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/formationManagement.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) gestionFormationBtn.getScene().getWindow();
             stage.setScene(new Scene(root));
@@ -459,7 +459,7 @@ public class gestionFormationController implements Initializable {
     @FXML
     public void afficherCategorie() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/gestionCategorie.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/categorieManagement.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) gestionFormationBtn.getScene().getWindow();
             stage.setScene(new Scene(root));

@@ -951,7 +951,7 @@ public class ServiceController {
     @FXML
     private void showFormation(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/gestionFormation.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/FormationManagement.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) gestionFormationBtn.getScene().getWindow();
             stage.setScene(new Scene(root));
@@ -966,7 +966,7 @@ public class ServiceController {
     @FXML
     private void showCategorie(ActionEvent event) {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/gestionCategorie.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/gui/categorieManagement.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) gestionFormationBtn.getScene().getWindow();
             stage.setScene(new Scene(root));

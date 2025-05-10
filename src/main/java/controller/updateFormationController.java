@@ -67,6 +67,7 @@ public class updateFormationController implements Initializable {
 
     @FXML
     private AnchorPane updateFormationPane;
+    private FormationManagementController formationManagementController;
 
 
     ServiceCategorie sc = new ServiceCategorie();
@@ -76,7 +77,9 @@ public class updateFormationController implements Initializable {
 
     private File selectedImageFile;
     private String imageName = null ;
-
+    public void setFormationManagementController(FormationManagementController controller) {
+        this.formationManagementController = controller;
+    }
     @FXML
     void ajouterImage(ActionEvent event) throws IOException {
         FileChooser fileChooser = new FileChooser();
@@ -191,6 +194,7 @@ public class updateFormationController implements Initializable {
                 alert.setHeaderText(null);
                 alert.setContentText("Votre Formation a été modifiée avec succès.");
                 Optional<ButtonType> option = alert.showAndWait();
+                formationManagementController.loadFormationsList();
             }
         }
         if(event.getSource() == btnClearFormation){
