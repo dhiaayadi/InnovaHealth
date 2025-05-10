@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<?import java.net.URL?>
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0"
+            prefWidth="1315.0" styleClass="root" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.FormationManagementController">
+    <stylesheets>
+        <URL value="@style.css"/>
+    </stylesheets>
+    <children>
+        <!-- Main ScrollPane that makes the entire content scrollable -->
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                    AnchorPane.bottomAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+            <content>
+                <VBox spacing="20" style="-fx-padding: 20;">
+                    <!-- Form Section (fixed at top) -->
+                    <VBox style="-fx-background-color: #f8f9fa; -fx-border-color: #e0e0e0; -fx-border-width: 1px; -fx-border-radius: 5px; -fx-padding: 20px;">
+                        <Label text="Ajouter une Formation" styleClass="header-label">
+                            <font>
+                                <Font name="System Bold" size="24.0" />
+                            </font>
+                        </Label>
+
+                        <GridPane hgap="15.0" vgap="15.0">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="NEVER" minWidth="150.0" />
+                                <ColumnConstraints hgrow="SOMETIMES" minWidth="300.0" />
+                            </columnConstraints>
+
+                            <!-- Form fields remain the same -->
+                            <Label text="Catégorie :" styleClass="form-label" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="txtCateg" styleClass="form-combo" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Titre :" styleClass="form-label" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtTitre" styleClass="form-textfield" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Description :" styleClass="form-label" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextArea fx:id="txtDescription" styleClass="form-textarea" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Date Début :" styleClass="form-label" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <DatePicker fx:id="txtDateDebut" styleClass="form-datepicker" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="Date Fin :" styleClass="form-label" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <DatePicker fx:id="txtDateFin" styleClass="form-datepicker" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="Lieu :" styleClass="form-label" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtLieu" styleClass="form-textfield" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                            <Label text="Prix :" styleClass="form-label" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtPrix" styleClass="form-textfield" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                            <Label text="Image :" styleClass="form-label" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                            <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.rowIndex="7" GridPane.columnIndex="1">
+                                <Button fx:id="btnUpload" mnemonicParsing="false" onAction="#ajouterImage" styleClass="form-button" text="Upload" />
+                                <ImageView fx:id="imageInput" fitHeight="100.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true" />
+                            </HBox>
+                        </GridPane>
+
+                        <HBox alignment="CENTER" spacing="20.0" style="-fx-padding: 20 0 0 0;">
+                            <Button fx:id="btnClearFormation" mnemonicParsing="false" onAction="#clearFieldFormation" styleClass="form-button" text="Annuler" />
+                            <Button fx:id="btnAddFormation" mnemonicParsing="false" onAction="#AjoutFormation" styleClass="form-button-primary" text="Ajouter" />
+                        </HBox>
+                    </VBox>
+
+                    <!-- List Section (scrollable) -->
+                    <VBox style="-fx-background-color: #ffffff; -fx-border-color: #e0e0e0; -fx-border-width: 1px; -fx-border-radius: 5px; -fx-padding: 20px;">
+                        <HBox alignment="CENTER" spacing="10.0">
+                            <Label text="| Liste Des Formations" styleClass="header-label" textFill="#898989">
+                                <font>
+                                    <Font name="Cambria Bold" size="26.0" />
+                                </font>
+                            </Label>
+                            <Region HBox.hgrow="ALWAYS" />
+                            <Button fx:id="btnExportPDF" mnemonicParsing="false" onMouseClicked="#genererPDF" styleClass="form-button" text="Export PDF" />
+                        </HBox>
+
+                        <!-- Column Headers -->
+                        <HBox style="-fx-padding: 15 0 10 0; -fx-border-color: #e0e0e0; -fx-border-width: 0 0 1 0;">
+                            <Label text="Catégorie" style="-fx-font-weight: bold; -fx-min-width: 150;" />
+                            <Label text="Titre" style="-fx-font-weight: bold; -fx-min-width: 200;" />
+                            <Label text="Date Début" style="-fx-font-weight: bold; -fx-min-width: 120;" />
+                            <Label text="Date Fin" style="-fx-font-weight: bold; -fx-min-width: 120;" />
+                            <Label text="Lieu" style="-fx-font-weight: bold; -fx-min-width: 150;" />
+                            <Label text="Prix" style="-fx-font-weight: bold; -fx-min-width: 80;" />
+                            <Label text="Image" style="-fx-font-weight: bold; -fx-min-width: 100;" />
+                        </HBox>
+
+                        <!-- List Content -->
+                        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;"
+                                    hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" minHeight="200">
+                            <content>
+                                <VBox fx:id="vBox" spacing="5.0" />
+                            </content>
+                        </ScrollPane>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>
