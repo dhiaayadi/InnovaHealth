@@ -1,0 +1,370 @@
+{% extends 'admin1.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Main Container Styling */
+        .content-page {
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Container Styling */
+        .card-container {
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+        }
+
+        /* Card Styling */
+        .card-service {
+            border: 1px solid #dee2e6;
+            border-radius: 12px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            min-height: 480px;
+            display: flex;
+            flex-direction: column;
+            transition: box-shadow 0.2s ease, transform 0.2s ease;
+            margin-bottom: 20px;
+        }
+
+        .card-service:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .card-service .card-body {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styling */
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .service-icon {
+            font-size: 24px;
+            color: #4169E1;
+            margin-right: 12px;
+        }
+
+        .service-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #2c3e50;
+            text-decoration: none;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            max-width: 100%;
+        }
+
+        .service-title:hover {
+            color: #1e3a8a;
+        }
+
+        /* Image Styling */
+        .service-image {
+            width: 180px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 15px auto;
+            display: block;
+        }
+
+        /* Description Styling */
+        .service-description {
+            font-size: 15px;
+            color: #34495e;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            flex-grow: 1;
+        }
+
+        .service-description strong {
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .service-description .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .service-description .detail-icon {
+            font-size: 16px;
+            color: #4169E1;
+            margin-right: 10px;
+            width: 20px;
+        }
+
+        /* Actions Styling */
+        .service-actions {
+            border-top: 1px solid #ececec;
+            padding-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .service-actions .btn {
+            font-size: 14px;
+            padding: 8px 15px;
+        }
+
+        /* Usage Percentage Styling */
+        .usage-percentage {
+            font-size: 14px;
+            color: #34495e;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .progress {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #e9ecef;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            background-color: #4169E1;
+        }
+
+        .badge-domicile {
+            font-size: 13px;
+            padding: 5px 10px;
+            font-weight: 500;
+        }
+
+        /* Pagination Styling */
+        .pagination {
+            --bs-pagination-padding-x: 0.75rem;
+            --bs-pagination-padding-y: 0.375rem;
+            --bs-pagination-font-size: 1rem;
+            --bs-pagination-color: #4169E1;
+            --bs-pagination-bg: #fff;
+            --bs-pagination-border-width: 1px;
+            --bs-pagination-border-color: #dee2e6;
+            --bs-pagination-border-radius: 0.375rem;
+            --bs-pagination-hover-color: #1e3a8a;
+            --bs-pagination-hover-bg: #e9ecef;
+            --bs-pagination-hover-border-color: #dee2e6;
+            --bs-pagination-active-color: #fff;
+            --bs-pagination-active-bg: #4169E1;
+            --bs-pagination-active-border-color: #4169E1;
+            --bs-pagination-disabled-color: #adb5bd;
+            --bs-pagination-disabled-bg: #fff;
+            --bs-pagination-disabled-border-color: #dee2e6;
+        }
+
+        /* Title and Button Styling */
+        .page-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .add-service-btn {
+            padding: 8px 20px;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 1200px) {
+            .card-service {
+                min-height: 460px;
+            }
+
+            .service-image {
+                width: 160px;
+                height: 110px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .card-service {
+                min-height: 440px;
+            }
+
+            .service-title {
+                font-size: 20px;
+            }
+
+            .service-description {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .content-page {
+                max-width: 100%;
+                padding: 15px;
+            }
+            
+            .card-service {
+                min-height: 400px;
+            }
+            
+            .row-cols-md-2 {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="content-page">
+    <div class="content">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12">
+                    <div class="card border-0">
+                        <div class="card-body card-container">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h3 class="page-title mb-0">Gestion des Services</h3>
+                                <a href="{{ path('add_services') }}" class="btn btn-primary add-service-btn">
+                                    <i class="fas fa-plus me-1"></i> Ajouter un Service
+                                </a>
+                            </div>
+
+                            <!-- Services List -->
+                            <div class="row row-cols-1 row-cols-md-2 g-4">
+                                {% for serviceWithUsage in servicesWithUsage %}
+                                    <div class="col">
+                                        <div class="card card-service h-100">
+                                            <div class="card-body d-flex flex-column justify-content-between">
+                                                <!-- Service Header -->
+                                                <div class="service-header">
+                                                    <i class="fas fa-hospital service-icon"></i>
+                                                    <a href="{{ path('serviceet', {'id': serviceWithUsage.service.id}) }}" class="service-title">
+                                                        {{ serviceWithUsage.service.nom }}
+                                                    </a>
+                                                </div>
+
+                                                <!-- Service Image -->
+                                                {% if serviceWithUsage.service.image %}
+                                                    <img src="{{ asset('uploads/services/' ~ serviceWithUsage.service.image) }}" alt="{{ serviceWithUsage.service.nom }}" class="service-image">
+                                                {% else %}
+                                                    <p class="text-muted text-center mb-3">Aucune image</p>
+                                                {% endif %}
+
+                                                <!-- Service Description -->
+                                                <div class="service-description">
+                                                    <div class="detail-item">
+                                                        <i class="fas fa-info-circle detail-icon"></i>
+                                                        <span><strong>Contenu :</strong> {{ serviceWithUsage.service.content|length > 60 ? serviceWithUsage.service.content|slice(0, 60) ~ '...' : serviceWithUsage.service.content }}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <i class="fas fa-coins detail-icon"></i>
+                                                        <span><strong>Prix :</strong> {{ serviceWithUsage.service.prix }} TND</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <i class="fas fa-clock detail-icon"></i>
+                                                        <span><strong>Durée :</strong> {{ serviceWithUsage.service.duree }} minutes</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <i class="fas fa-home detail-icon"></i>
+                                                        <span><strong>Domicile :</strong>
+                                                            <span class="badge badge-{{ serviceWithUsage.service.dispoDomicile ? 'success' : 'secondary' }} badge-domicile">
+                                                                {{ serviceWithUsage.service.dispoDomicile ? 'Oui' : 'Non' }}
+                                                            </span>
+                                                        </span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <i class="fas fa-calendar-alt detail-icon"></i>
+                                                        <span><strong>Création :</strong> {{ serviceWithUsage.service.created|date('d/m/Y') }}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <i class="fas fa-calendar-check detail-icon"></i>
+                                                        <span><strong>Mise à jour :</strong> {{ serviceWithUsage.service.updated ? serviceWithUsage.service.updated|date('d/m/Y') : 'N/A' }}</span>
+                                                    </div>
+                                                    <div class="detail-item">
+                                                        <i class="fas fa-tag detail-icon"></i>
+                                                        <span><strong>Catégorie :</strong> {{ serviceWithUsage.service.categorie ?? 'N/A' }}</span>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Usage Percentage -->
+                                                <div class="usage-percentage">
+                                                    <strong>Utilisation :</strong> {{ serviceWithUsage.usagePercentage }}%
+                                                    <div class="progress mt-1">
+                                                        <div class="progress-bar" role="progressbar" style="width: {{ serviceWithUsage.usagePercentage }}%;" aria-valuenow="{{ serviceWithUsage.usagePercentage }}" aria-valuemin="0" aria-valuemax="100"></div>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Actions -->
+                                                <div class="service-actions">
+                                                    <a href="{{ path('update_services', {'id': serviceWithUsage.service.id}) }}" class="btn btn-warning btn-sm">
+                                                        <i class="fas fa-edit me-1"></i> Modifier
+                                                    </a>
+                                                    <a href="{{ path('delete_services', {'id': serviceWithUsage.service.id}) }}" class="btn btn-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce service ?');">
+                                                        <i class="fas fa-trash me-1"></i> Supprimer
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% else %}
+                                    <div class="col-12">
+                                        <div class="alert alert-info" role="alert">
+                                            Aucun service trouvé.
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+
+                            <!-- Pagination -->
+                            {% if services|length > 0 %}
+                                <div class="pagination justify-content-center mt-4">
+                                    <ul class="pagination">
+                                        {% if previous is defined and previous %}
+                                            <li class="page-item">
+                                                <a class="page-link" href="{{ path(app.request.attributes.get('_route')) }}?page={{ previous }}&search={{ app.request.query.get('search') }}">Précédent</a>
+                                            </li>
+                                        {% else %}
+                                            <li class="page-item disabled">
+                                                <span class="page-link">Précédent</span>
+                                            </li>
+                                        {% endif %}
+                                        <li class="page-item active">
+                                            <span class="page-link">{{ currentPage }}</span>
+                                        </li>
+                                        {% if next is defined and next %}
+                                            <li class="page-item">
+                                                <a class="page-link" href="{{ path(app.request.attributes.get('_route')) }}?page={{ next }}&search={{ app.request.query.get('search') }}">Suivant</a>
+                                            </li>
+                                        {% else %}
+                                            <li class="page-item disabled">
+                                                <span class="page-link">Suivant</span>
+                                            </li>
+                                        {% endif %}
+                                    </ul>
+                                </div>
+                                <div class="text-center mt-2 text-muted">
+                                    Page {{ currentPage }} sur {{ services.getPageCount() }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

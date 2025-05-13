@@ -1,0 +1,60 @@
+{# templates/security/login.html.twig #}
+{% block body %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novena - Health Care & Medical Template</title>
+    <link rel="stylesheet" href="{{ asset('Front/css/style.css') }}">
+	<link rel="stylesheet" href="{{ asset('Front/plugins/bootstrap/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/icofont/icofont.min.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/slick-carousel/slick/slick.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/slick-carousel/slick/slick-theme.css') }}">
+
+<link rel="stylesheet" href="{{ asset('Front/css/style.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/css/fb.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+
+</head>
+<div class="alert alert-danger">
+            {{ app.session.flashbag.get('erreur')|first }}
+        </div>
+<div class="container">
+    <header>
+        <div class="container">
+    <div class="row">
+        <div class="col-12 text-left">
+            <img src="{{ asset('Front/images/innova.png') }}" alt="InnovaHealth Logo" class="img-fluid mb-4" style="max-width: 400px;">
+        </div>
+    </div>
+           <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-10">
+                    <div class="appoinment-wrap mt-5 mt-lg-0">
+                    <h2 class="mb-2 title-color">Se connecter</h2>
+    </div>
+                    <form action="{{ path('app_login') }}" method="post" novalidate>
+                        <div class="form-group">
+                            <label for="username">Username:</label>
+                            <input type="text" id="username" name="_username" value="{{ last_username }}" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="password">Password:</label>
+                            <input type="password" id="password" name="_password" class="form-control" required>
+                        </div>
+                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}" />
+                        
+                        <button type="submit" class="btn btn-main btn-round-full">Se connecter</button>
+                        
+                    </form>
+                    
+                    <p class="mt-3">Vous avez oublié votre mot de passe? <a href="{{ path('app_forgot_password_request') }}">Cliquer pour le reinitialiser</a></p>
+                    <p class="mt-3">Vous n'avez pas encore de compte? <a href="{{ path('app_register') }}">S'inscrire ici</a></p>
+                    <a href="{{ path('connect_facebook_start') }}" class="fb-button">
+                    <i class="fab fa-facebook-f"></i> Se connecter avec Facebook
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+</div>
+{% endblock %}

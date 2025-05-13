@@ -1,0 +1,125 @@
+{% extends 'admin1.html.twig' %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .avatar-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .avatar-container img {
+            margin-right: 15px;
+        }
+
+        .avatar-container span {
+            font-size: 16px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+
+        .form-check-label {
+            margin-left: 8px;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <!-- Zone de mise à jour de services -->
+                <div class="card shadow-sm p-3">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div class="avatar-container">
+                            <img src="{{ asset('images/user_avatar.png') }}" alt="Avatar" class="rounded-circle" width="50" height="50">
+                            <span>Votre nom d'utilisateur</span>
+                        </div>
+                        <h5 class="mb-0">Mettre à jour le service</h5>
+                    </div>
+                    <div class="card-body">
+                        {{ form_start(form, {'attr': {'enctype': 'multipart/form-data'}}) }}
+
+                        {# Global form errors #}
+                        {{ form_errors(form) }}
+
+                        <div class="mb-3">
+                            {{ form_label(form.nom, "Nom", {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.nom, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.nom) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.content, "Contenu", {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.content, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.content) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.created, "Date de création", {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.created, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.created) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.updated, "Date de mise à jour", {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.updated, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.updated) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.categorie, "Catégorie", {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.categorie, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.categorie) }}
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                {{ form_widget(form.dispoDomicile, {'attr': {'class': 'form-check-input'}}) }}
+                                {{ form_label(form.dispoDomicile, "Disponible à domicile", {'label_attr': {'class': 'form-check-label'}}) }}
+                                {{ form_errors(form.dispoDomicile) }}
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.duree, "Durée (en minutes)", {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.duree, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.duree) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.prix, "Prix (TND)", {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.prix, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.prix) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.image, "Image de l'offre", {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.image, {'attr': {'class': 'form-control'}}) }}
+                            {{ form_errors(form.image) }}
+                            {% if service.image %}
+                                <div class="mt-2">
+                                    <small>Image actuelle :</small><br>
+                                    <img src="{{ asset('uploads/services/' ~ service.image) }}" alt="Image actuelle" style="max-width: 100px; border-radius: 5px;">
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{{ path('all_services') }}" class="btn btn-secondary">Annuler</a>
+                            <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                        </div>
+
+                        {{ form_end(form) }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {# Removed closeForm() since it's no longer needed #}
+{% endblock %}

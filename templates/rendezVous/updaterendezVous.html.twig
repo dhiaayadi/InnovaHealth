@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier un Rendez-vous</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="/front-office/images/favicon.png">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/front-office/plugins/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="/front-office/plugins/icofont/icofont.min.css">
+    <link rel="stylesheet" href="/front-office/css/style.css">
+
+    <style>
+        .form-label {
+            font-weight: 600;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 10px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body id="top">
+
+<header class="py-3 bg-light border-bottom">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="{{ path('app_index') }}" class="navbar-brand">
+            <img src="/front-office/images/logo.png" alt="Logo" style="height: 40px;">
+        </a>
+        <nav>
+            <a href="{{ path('app_index') }}" class="btn btn-outline-primary btn-sm">Accueil</a>
+            <a href="{{ path('afficher_rendezVous') }}" class="btn btn-outline-secondary btn-sm">Mes rendez-vous</a>
+        </nav>
+    </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<section class="section">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-sm p-4">
+                    <h2 class="text-center mb-4">Modifier un Rendez-vous</h2>
+
+                    {{ form_start(form, {'attr': {'novalidate': 'novalidate', 'class': 'needs-validation'}}) }}
+
+                        <div class="form-group mb-3">
+                            {{ form_label(form.services, 'Service', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.services, {'attr': {'class': 'form-control' ~ (form.services.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">{{ form_errors(form.services) }}</div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form_label(form.NomClient, 'Nom du Client', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.NomClient, {'attr': {'class': 'form-control' ~ (form.NomClient.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">{{ form_errors(form.NomClient) }}</div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form_label(form.title, 'Titre', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.title, {'attr': {'class': 'form-control' ~ (form.title.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">{{ form_errors(form.title) }}</div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form_label(form.start, 'Date et Heure de Début', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.start, {'attr': {'class': 'form-control' ~ (form.start.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">{{ form_errors(form.start) }}</div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form_label(form.end, 'Date et Heure de Fin', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.end, {'attr': {'class': 'form-control' ~ (form.end.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">{{ form_errors(form.end) }}</div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form_label(form.telephone, 'Téléphone', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.telephone, {'attr': {'class': 'form-control' ~ (form.telephone.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">{{ form_errors(form.telephone) }}</div>
+                        </div>
+
+                        <div class="form-group mb-3">
+                            {{ form_label(form.lieu, 'Lieu', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.lieu, {'attr': {'class': 'form-control' ~ (form.lieu.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">{{ form_errors(form.lieu) }}</div>
+                        </div>
+
+                        <div class="form-group mb-4">
+                            {{ form_label(form.adresse, 'Adresse', {'label_attr': {'class': 'form-label'}}) }}
+                            {{ form_widget(form.adresse, {'attr': {'class': 'form-control' ~ (form.adresse.vars.errors|length > 0 ? ' is-invalid' : '')}}) }}
+                            <div class="invalid-feedback">{{ form_errors(form.adresse) }}</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Mettre à jour</button>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer section gray-bg mt-5 py-4">
+    <div class="container text-center">
+        <p class="mb-0">&copy; 2024 Plateforme Médicale | Développé avec Symfony</p>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="/front-office/plugins/jquery/jquery.js"></script>
+<script src="/front-office/plugins/bootstrap/bootstrap.min.js"></script>
+<script src="/front-office/js/script.js"></script>
+
+</body>
+</html>
