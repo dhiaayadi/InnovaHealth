@@ -1623,6 +1623,6 @@ class __TwigTemplate_b00748917faeb30aaf332c9cfaf82331 extends Template
 \t<script src=\"{{ asset('Front/js/main.js') }}\"></script>
 \t
 </body>
-</html>", "Front office/index.html.twig", "C:\\Users\\Dhia\\Downloads\\InnovaHealth-int\\InnovaHealth-int\\templates\\Front office\\index.html.twig");
+</html>", "Front office/index.html.twig", "C:\\Users\\bilel\\Downloads\\InnovaHealth-newbranch\\InnovaHealth-newbranch\\templates\\Front office\\index.html.twig");
     }
 }

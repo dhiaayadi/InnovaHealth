@@ -85,6 +85,6 @@ class __TwigTemplate_a707f91250643b37e57a7aecb3341cc3 extends Template
     <path d=\"M4 6v6a8 3 0 0 0 16 0v-6\"></path>
     <path d=\"M4 12v6a8 3 0 0 0 16 0v-6\"></path>
 </svg>
-", "@Doctrine/Collector/database.svg", "C:\\Users\\Dhia\\Downloads\\InnovaHealth-int\\InnovaHealth-int\\vendor\\doctrine\\doctrine-bundle\\templates\\Collector\\database.svg");
+", "@Doctrine/Collector/database.svg", "C:\\Users\\bilel\\Downloads\\InnovaHealth-newbranch\\InnovaHealth-newbranch\\vendor\\doctrine\\doctrine-bundle\\templates\\Collector\\database.svg");
     }
 }

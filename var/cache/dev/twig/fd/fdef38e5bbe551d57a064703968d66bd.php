@@ -860,6 +860,6 @@ class __TwigTemplate_b20133f07f0fac3a545429aecf8e12ab extends Template
 });
 </script>
   </body>
-</html>", "Back office/user_list.html.twig", "C:\\Users\\Dhia\\Downloads\\InnovaHealth-int\\InnovaHealth-int\\templates\\Back office\\user_list.html.twig");
+</html>", "Back office/user_list.html.twig", "C:\\Users\\bilel\\Downloads\\InnovaHealth-newbranch\\InnovaHealth-newbranch\\templates\\Back office\\user_list.html.twig");
     }
 }

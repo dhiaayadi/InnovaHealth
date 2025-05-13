@@ -969,6 +969,6 @@ class __TwigTemplate_fa353cf163b551e5233225dafb9b689b extends Template
     <link href=\"{{ asset('back-office/options/optionswitch.css') }}\" rel=\"stylesheet\">
     <script src=\"{{ asset('back-office/options/optionswitcher.js') }}\"></script>
 </body>
-</html>", "offre/ajouterOffre.html.twig", "C:\\Users\\Dhia\\Downloads\\InnovaHealth-int\\InnovaHealth-int\\templates\\offre\\ajouterOffre.html.twig");
+</html>", "offre/ajouterOffre.html.twig", "C:\\Users\\bilel\\Downloads\\InnovaHealth-newbranch\\InnovaHealth-newbranch\\templates\\offre\\ajouterOffre.html.twig");
     }
 }

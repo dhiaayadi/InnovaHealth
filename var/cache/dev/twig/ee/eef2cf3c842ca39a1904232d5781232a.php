@@ -29,17 +29,12 @@ class __TwigTemplate_528998c46f27461d3a7c87faba697b92 extends Template
 
         $this->source = $this->getSourceContext();
 
+        $this->parent = false;
+
         $this->blocks = [
-            'title' => [$this, 'block_title'],
             'body' => [$this, 'block_body'],
             'javascripts' => [$this, 'block_javascripts'],
         ];
-    }
-
-    protected function doGetParent(array $context): bool|string|Template|TemplateWrapper
-    {
-        // line 2
-        return "base.html.twig";
     }
 
     protected function doDisplay(array $context, array $blocks = []): iterable
@@ -51,40 +46,20 @@ class __TwigTemplate_528998c46f27461d3a7c87faba697b92 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "template", "Front office/verify_email.html.twig"));
 
-        $this->parent = $this->loadTemplate("base.html.twig", "Front office/verify_email.html.twig", 2);
-        yield from $this->parent->unwrap()->yield($context, array_merge($this->blocks, $blocks));
+        // line 2
+        yield from $this->unwrap()->yieldBlock('body', $context, $blocks);
+        // line 138
+        yield from $this->unwrap()->yieldBlock('javascripts', $context, $blocks);
         
         $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
 
         
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
-
-    }
-
-    // line 3
-    /**
-     * @return iterable<null|scalar|\Stringable>
-     */
-    public function block_title(array $context, array $blocks = []): iterable
-    {
-        $macros = $this->macros;
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2 = $this->extensions["Symfony\\Bundle\\WebProfilerBundle\\Twig\\WebProfilerExtension"];
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2->enter($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
-
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "title"));
-
-        yield "Register";
-        
-        $__internal_6f47bbe9983af81f1e7450e9a3e3768f->leave($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof);
-
-        
-        $__internal_5a27a8ba21ca79b61932376b2fa922d2->leave($__internal_5a27a8ba21ca79b61932376b2fa922d2_prof);
 
         yield from [];
     }
 
-    // line 4
+    // line 2
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -97,34 +72,34 @@ class __TwigTemplate_528998c46f27461d3a7c87faba697b92 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "body"));
 
-        // line 5
+        // line 3
         yield "<head>
     <meta charset=\"UTF-8\">
     <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">
     <title>Novena - Health Care & Medical Template</title>
     <link rel=\"stylesheet\" href=\"";
-        // line 9
+        // line 7
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/css/style.css"), "html", null, true);
         yield "\">
 \t<link rel=\"stylesheet\" href=\"";
-        // line 10
+        // line 8
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/plugins/bootstrap/bootstrap.min.css"), "html", null, true);
         yield "\">
 <link rel=\"stylesheet\" href=\"";
-        // line 11
+        // line 9
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/plugins/icofont/icofont.min.css"), "html", null, true);
         yield "\">
 <link rel=\"stylesheet\" href=\"";
-        // line 12
+        // line 10
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/plugins/slick-carousel/slick/slick.css"), "html", null, true);
         yield "\">
 <link rel=\"stylesheet\" href=\"";
-        // line 13
+        // line 11
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/plugins/slick-carousel/slick/slick-theme.css"), "html", null, true);
         yield "\">
 
 <link rel=\"stylesheet\" href=\"";
-        // line 15
+        // line 13
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/css/style.css"), "html", null, true);
         yield "\">
 
@@ -134,7 +109,7 @@ class __TwigTemplate_528998c46f27461d3a7c87faba697b92 extends Template
     <div class=\"row\">
         <div class=\"col-12 text-left\">
             <img src=\"";
-        // line 22
+        // line 20
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/images/innova.png"), "html", null, true);
         yield "\" alt=\"InnovaHealth Logo\" class=\"img-fluid mb-4\" style=\"max-width: 400px;\">
         </div>
@@ -155,7 +130,7 @@ class __TwigTemplate_528998c46f27461d3a7c87faba697b92 extends Template
                 <div class=\"widget mb-5 mb-lg-0\">
                     <div class=\"logo mb-4\">
                         <img src=\"";
-        // line 40
+        // line 38
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/images/logo.png"), "html", null, true);
         yield "\" alt=\"\" class=\"img-fluid\">
                     </div>
@@ -266,7 +241,7 @@ class __TwigTemplate_528998c46f27461d3a7c87faba697b92 extends Template
         yield from [];
     }
 
-    // line 140
+    // line 138
     /**
      * @return iterable<null|scalar|\Stringable>
      */
@@ -279,47 +254,47 @@ class __TwigTemplate_528998c46f27461d3a7c87faba697b92 extends Template
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f = $this->extensions["Symfony\\Bridge\\Twig\\Extension\\ProfilerExtension"];
         $__internal_6f47bbe9983af81f1e7450e9a3e3768f->enter($__internal_6f47bbe9983af81f1e7450e9a3e3768f_prof = new \Twig\Profiler\Profile($this->getTemplateName(), "block", "javascripts"));
 
-        // line 141
+        // line 139
         yield "    
 
         <script src=\"";
-        // line 143
+        // line 141
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/js/jquery-3.3.1.min.js"), "html", null, true);
         yield "\"></script>
 \t<script src=\"";
-        // line 144
+        // line 142
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/js/popper.min.js"), "html", null, true);
         yield "\"></script>
 \t<script src=\"";
-        // line 145
+        // line 143
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/js/bootstrap.min.js"), "html", null, true);
         yield "\"></script>
 \t<script src=\"";
-        // line 146
+        // line 144
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/js/owl.carousel.min.js"), "html", null, true);
         yield "\"></script>
 \t<script src=\"";
-        // line 147
+        // line 145
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/js/jquery.magnific-popup.min.js"), "html", null, true);
         yield "\"></script>
 \t<script src=\"";
-        // line 148
+        // line 146
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/js/jquery.easing.1.3.js"), "html", null, true);
         yield "\"></script>
 \t<script src=\"";
-        // line 149
+        // line 147
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/js/isotope.pkgd.min.js"), "html", null, true);
         yield "\"></script>
 \t<script src=\"";
-        // line 150
+        // line 148
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/js/slicknav.min.js"), "html", null, true);
         yield "\"></script>
 \t<script src=\"";
-        // line 151
+        // line 149
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/js/jquery.nicescroll.min.js"), "html", null, true);
         yield "\"></script>
 \t<script src=\"";
-        // line 152
+        // line 150
         yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/js/main.js"), "html", null, true);
         yield "\"></script>
     
@@ -344,24 +319,14 @@ class __TwigTemplate_528998c46f27461d3a7c87faba697b92 extends Template
     /**
      * @codeCoverageIgnore
      */
-    public function isTraitable(): bool
-    {
-        return false;
-    }
-
-    /**
-     * @codeCoverageIgnore
-     */
     public function getDebugInfo(): array
     {
-        return array (  323 => 152,  319 => 151,  315 => 150,  311 => 149,  307 => 148,  303 => 147,  299 => 146,  295 => 145,  291 => 144,  287 => 143,  283 => 141,  270 => 140,  159 => 40,  138 => 22,  128 => 15,  123 => 13,  119 => 12,  115 => 11,  111 => 10,  107 => 9,  101 => 5,  88 => 4,  65 => 3,  42 => 2,);
+        return array (  298 => 150,  294 => 149,  290 => 148,  286 => 147,  282 => 146,  278 => 145,  274 => 144,  270 => 143,  266 => 142,  262 => 141,  258 => 139,  245 => 138,  134 => 38,  113 => 20,  103 => 13,  98 => 11,  94 => 10,  90 => 9,  86 => 8,  82 => 7,  76 => 3,  63 => 2,  52 => 138,  50 => 2,);
     }
 
     public function getSourceContext(): Source
     {
         return new Source("{# templates/registration/register.html.twig #}
-{% extends 'base.html.twig' %}
-{% block title %}Register{% endblock %}
 {% block body %}
 <head>
     <meta charset=\"UTF-8\">
@@ -512,6 +477,6 @@ class __TwigTemplate_528998c46f27461d3a7c87faba697b92 extends Template
 \t<script src=\"{{ asset('Front/js/jquery.nicescroll.min.js') }}\"></script>
 \t<script src=\"{{ asset('Front/js/main.js') }}\"></script>
     
-{% endblock %}", "Front office/verify_email.html.twig", "C:\\Users\\Dhia\\Downloads\\InnovaHealth-int\\InnovaHealth-int\\templates\\Front office\\verify_email.html.twig");
+{% endblock %}", "Front office/verify_email.html.twig", "C:\\Users\\bilel\\Downloads\\InnovaHealth-newbranch\\InnovaHealth-newbranch\\templates\\Front office\\verify_email.html.twig");
     }
 }

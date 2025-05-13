@@ -98,7 +98,7 @@ final class UtilisateurController extends AbstractController
            
 
 		return match ($user->isVerified()) {
-			true => $this->render("Front office/index.html.twig"),
+			true => $this->render("services/index.html.twig"),
 			false => $this->render("Front office/verify_email.html.twig"),
 		};
     }

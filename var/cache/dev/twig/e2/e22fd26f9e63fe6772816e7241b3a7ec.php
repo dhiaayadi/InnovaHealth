@@ -884,6 +884,6 @@ document.addEventListener('DOMContentLoaded', function () {
     <script src=\"js/script.js\"></script>
 
   </body>
-  </html>", "formation/listeFormationFront.html.twig", "C:\\Users\\Dhia\\Downloads\\InnovaHealth-int\\InnovaHealth-int\\templates\\formation\\listeFormationFront.html.twig");
+  </html>", "formation/listeFormationFront.html.twig", "C:\\Users\\bilel\\Downloads\\InnovaHealth-newbranch\\InnovaHealth-newbranch\\templates\\formation\\listeFormationFront.html.twig");
     }
 }

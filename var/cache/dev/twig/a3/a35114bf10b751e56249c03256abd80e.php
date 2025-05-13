@@ -111,6 +111,6 @@ class __TwigTemplate_736b0f58ee8f32ab781be80db28047bf extends Template
     <p><a href=\"{{ confirmationUrl }}\">Confirmer mon email</a></p>
 </body>
 </html>
-", "registration/confirmation_email.html.twig", "C:\\Users\\Dhia\\Downloads\\InnovaHealth-int\\InnovaHealth-int\\templates\\registration\\confirmation_email.html.twig");
+", "registration/confirmation_email.html.twig", "C:\\Users\\bilel\\Downloads\\InnovaHealth-newbranch\\InnovaHealth-newbranch\\templates\\registration\\confirmation_email.html.twig");
     }
 }

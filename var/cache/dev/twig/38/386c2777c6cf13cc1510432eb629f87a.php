@@ -130,7 +130,10 @@ class __TwigTemplate_81ac617bcef833767a732d75c5bba2fd extends Template
         // line 82
         yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_index");
         yield "\">
-\t\t\t\t<img src=\"front-office/images/logo.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t <img src=\"";
+        // line 83
+        yield $this->env->getRuntime('Twig\Runtime\EscaperRuntime')->escape($this->extensions['Symfony\Bridge\Twig\Extension\AssetExtension']->getAssetUrl("Front/images/innova.png"), "html", null, true);
+        yield "\" alt=\"Logo\" class=\"img-fluid\">
 \t\t\t</a>
 
 \t\t\t<button class=\"navbar-toggler collapsed\" type=\"button\" data-toggle=\"collapse\" data-target=\"#navbarmain\"
@@ -203,7 +206,23 @@ class __TwigTemplate_81ac617bcef833767a732d75c5bba2fd extends Template
 \t\t\t\t\t\t</ul>
 \t\t\t\t\t</li>
 \t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">Contact</a></li>
+          <li class=\"nav-item dropdown\">
+\t\t\t\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"blog-sidebar.html\" id=\"dropdown05\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Compte <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown05\">
+\t\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"";
+        // line 133
+        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_profile");
+        yield "\">Profile</a></li>
+\t\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"";
+        // line 134
+        yield $this->extensions['Symfony\Bridge\Twig\Extension\RoutingExtension']->getPath("app_logout");
+        yield "\">Se Deconnecter</a></li>
+\t\t\t\t\t\t\t\t\t</ul>
+\t\t\t\t\t\t\t\t</li>
+          
 \t\t\t\t</ul>
+        
 \t\t\t</div>
 \t\t</div>
 \t</nav>
@@ -803,7 +822,7 @@ class __TwigTemplate_81ac617bcef833767a732d75c5bba2fd extends Template
      */
     public function getDebugInfo(): array
     {
-        return array (  201 => 125,  197 => 124,  193 => 123,  181 => 114,  177 => 113,  164 => 103,  159 => 101,  149 => 94,  145 => 93,  131 => 82,  48 => 1,);
+        return array (  219 => 134,  215 => 133,  204 => 125,  200 => 124,  196 => 123,  184 => 114,  180 => 113,  167 => 103,  162 => 101,  152 => 94,  148 => 93,  135 => 83,  131 => 82,  48 => 1,);
     }
 
     public function getSourceContext(): Source
@@ -890,7 +909,7 @@ class __TwigTemplate_81ac617bcef833767a732d75c5bba2fd extends Template
  <nav class=\"navbar navbar-expand-lg navigation\" id=\"navbar\">
 \t\t<div class=\"container\">
 \t\t\t<a class=\"navbar-brand\" href=\"{{ path('app_index') }}\">
-\t\t\t\t<img src=\"front-office/images/logo.png\" alt=\"\" class=\"img-fluid\">
+\t\t\t\t <img src=\"{{ asset('Front/images/innova.png') }}\" alt=\"Logo\" class=\"img-fluid\">
 \t\t\t</a>
 
 \t\t\t<button class=\"navbar-toggler collapsed\" type=\"button\" data-toggle=\"collapse\" data-target=\"#navbarmain\"
@@ -936,7 +955,17 @@ class __TwigTemplate_81ac617bcef833767a732d75c5bba2fd extends Template
 \t\t\t\t\t\t</ul>
 \t\t\t\t\t</li>
 \t\t\t\t\t<li class=\"nav-item\"><a class=\"nav-link\" href=\"#\">Contact</a></li>
+          <li class=\"nav-item dropdown\">
+\t\t\t\t\t\t\t\t\t<a class=\"nav-link dropdown-toggle\" href=\"blog-sidebar.html\" id=\"dropdown05\" data-toggle=\"dropdown\"
+\t\t\t\t\t\t\t\t\t\taria-haspopup=\"true\" aria-expanded=\"false\">Compte <i class=\"icofont-thin-down\"></i></a>
+\t\t\t\t\t\t\t\t\t<ul class=\"dropdown-menu\" aria-labelledby=\"dropdown05\">
+\t\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"{{ path('app_profile') }}\">Profile</a></li>
+\t\t\t\t\t\t\t\t\t\t<li><a class=\"dropdown-item\" href=\"{{ path('app_logout') }}\">Se Deconnecter</a></li>
+\t\t\t\t\t\t\t\t\t</ul>
+\t\t\t\t\t\t\t\t</li>
+          
 \t\t\t\t</ul>
+        
 \t\t\t</div>
 \t\t</div>
 \t</nav>
@@ -1505,6 +1534,6 @@ class __TwigTemplate_81ac617bcef833767a732d75c5bba2fd extends Template
 <script src=\"front-office/js/script.js\"></script>
 
 </body>
-</html>", "services/index.html.twig", "C:\\Users\\Dhia\\Downloads\\InnovaHealth-int\\InnovaHealth-int\\templates\\services\\index.html.twig");
+</html>", "services/index.html.twig", "C:\\Users\\bilel\\Downloads\\InnovaHealth-newbranch\\InnovaHealth-newbranch\\templates\\services\\index.html.twig");
     }
 }

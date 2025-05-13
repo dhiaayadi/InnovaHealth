@@ -1060,6 +1060,6 @@ class __TwigTemplate_8a5b0f2dee2cd9786c0ca87bb69060fd extends Template
     <link href=\"{{ asset('back-office/options/optionswitch.css')}}\" rel=\"stylesheet\">
     <script src=\"{{ asset('back-office/options/optionswitcher.js')}}\"></script>
   </body>
-</html>", "formation/ajouterFormation.html.twig", "C:\\Users\\Dhia\\Downloads\\InnovaHealth-int\\InnovaHealth-int\\templates\\formation\\ajouterFormation.html.twig");
+</html>", "formation/ajouterFormation.html.twig", "C:\\Users\\bilel\\Downloads\\InnovaHealth-newbranch\\InnovaHealth-newbranch\\templates\\formation\\ajouterFormation.html.twig");
     }
 }

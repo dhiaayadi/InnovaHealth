@@ -74,7 +74,7 @@
         <div class="row align-items-center">
             <div class="col-lg-3">
                 
-                    <img src="{{ asset('front-office/images/logo1.png') }}" alt="Logo" class="img-fluid">
+                    <img src="{{ asset('Front/images/innova.png') }}" alt="Logo" class="img-fluid">
                 </a>
             </div>
             <div class="col-lg-6 col-md-10 ">
@@ -136,6 +136,14 @@
 						</ul>
 					</li>
 					<li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+					<li class="nav-item dropdown">
+									<a class="nav-link dropdown-toggle" href="blog-sidebar.html" id="dropdown05" data-toggle="dropdown"
+										aria-haspopup="true" aria-expanded="false">Compte <i class="icofont-thin-down"></i></a>
+									<ul class="dropdown-menu" aria-labelledby="dropdown05">
+										<li><a class="dropdown-item" href="{{ path('app_profile') }}">Profile</a></li>
+										<li><a class="dropdown-item" href="{{ path('app_logout') }}">Se Deconnecter</a></li>
+									</ul>
+								</li>
 			    <li class="dropdown notifications-menu custom-dropdown" style="position: relative;">
     <button class="notify-toggler" id="notifyBtn">
         <i class="mdi mdi-bell-outline"></i>

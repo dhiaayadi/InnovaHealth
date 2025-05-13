@@ -1,12 +1,10 @@
-{% extends 'base.html.twig' %}
 
-{% block title %}Reset your password{% endblock %}
 
 {% block body %}
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Novena - Health Care & Medical Template</title>
+    <title>Reinitialiser</title>
     <link rel="stylesheet" href="{{ asset('Front/css/style.css') }}">
 	<link rel="stylesheet" href="{{ asset('Front/plugins/bootstrap/bootstrap.min.css') }}">
 <link rel="stylesheet" href="{{ asset('Front/plugins/icofont/icofont.min.css') }}">
@@ -32,10 +30,14 @@
                     <div class="appoinment-wrap mt-5 mt-lg-0">
                         <h2 class="mb-2 title-color">Reinitialiser votre mot de passe</h2>
 
-    {{ form_start(resetForm ,{'attr':{'novalidate':'novalidate'}} )}}
+   {{ form_start(resetForm ,{'attr':{'novalidate':'novalidate'}} )}}
      <div class="form-group">
-        {{ form_row(resetForm.plainPassword) }}
-        {{ form_errors(resetForm.plainPassword) }}
+        {{ form_label(resetForm.plainPassword.first) }}
+        {{ form_widget(resetForm.plainPassword.first,{'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(resetForm.plainPassword.first) }}
+        {{ form_label(resetForm.plainPassword.second) }}
+        {{ form_widget(resetForm.plainPassword.second,{'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(resetForm.plainPassword.second) }}
         
         </div>
         

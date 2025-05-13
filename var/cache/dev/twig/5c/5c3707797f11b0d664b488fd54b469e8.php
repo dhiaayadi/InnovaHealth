@@ -949,6 +949,6 @@ class __TwigTemplate_0ab78e9ef360666ad891bf89e030d6b6 extends Template
   });
 </script>
 </body>
-</html>", "offre/offres.html.twig", "C:\\Users\\Dhia\\Downloads\\InnovaHealth-int\\InnovaHealth-int\\templates\\offre\\offres.html.twig");
+</html>", "offre/offres.html.twig", "C:\\Users\\bilel\\Downloads\\InnovaHealth-newbranch\\InnovaHealth-newbranch\\templates\\offre\\offres.html.twig");
     }
 }
