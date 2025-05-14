@@ -1,0 +1,41 @@
+# config/services.yaml
+
+parameters:
+    offres_directory: '%kernel.project_dir%/public/uploads/offres'
+    logos_directory: '%kernel.project_dir%/public/uploads/logos'
+    offres_directory_public: '/uploads/offres'
+    app.email_sender: 'dhiaayadi25@gmail.com'  # Adresse e-mail de l'expéditeur
+    stripe_public_key: '%env(STRIPE_PUBLIC_KEY)%'  # Clé publique Stripe
+    stripe_secret_key: '%env(STRIPE_SECRET_KEY)%'  # Clé secrète Stripe
+
+services:
+    # Configuration par défaut pour tous les services
+    _defaults:
+        autowire: true      # Active l'autowiring
+        autoconfigure: true # Active l'autoconfiguration
+    app.twilio_client:
+        class: Twilio\Rest\Client
+        arguments:
+            - '%env(TWILIO_ACCOUNT_SID)%'
+            - '%env(TWILIO_AUTH_TOKEN)%'
+
+    Twilio\Rest\Client:
+        alias: app.twilio_client
+
+
+    # Charge automatiquement tous les services dans le dossier src/
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+            - '../src/Tests/'
+
+    # Configuration explicite pour le service EmailService
+    App\Service\EmailService:
+        arguments:
+            $mailer: '@mailer'          # Injecte le service MailerInterface
+            $logger: '@logger'          # Injecte le service LoggerInterface
+            $twig: '@twig'             # Injecte le service Environment (Twig)
+            $fromEmail: '%app.email_sender%'  # Injecte la valeur du paramètre app.email_sender

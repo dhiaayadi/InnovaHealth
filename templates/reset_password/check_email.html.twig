@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Reset your password{% endblock %}
+
+{% block body %}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novena - Health Care & Medical Template</title>
+    <link rel="stylesheet" href="{{ asset('Front/css/style.css') }}">
+	<link rel="stylesheet" href="{{ asset('Front/plugins/bootstrap/bootstrap.min.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/icofont/icofont.min.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/slick-carousel/slick/slick.css') }}">
+<link rel="stylesheet" href="{{ asset('Front/plugins/slick-carousel/slick/slick-theme.css') }}">
+
+<link rel="stylesheet" href="{{ asset('Front/css/style.css') }}">
+
+</head>
+
+    {% for flash_error in app.flashes('reset_password_error') %}
+        <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+    {% endfor %}
+     <header>
+        <div class="container">
+    <div class="row">
+        <div class="col-12 text-left">
+            <img src="{{ asset('Front/images/innova.png') }}" alt="InnovaHealth Logo" class="img-fluid mb-4" style="max-width: 400px;">
+        </div>
+    </div>
+    <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-10">
+                    <div class="appoinment-wrap mt-5 mt-lg-0">
+                        <h2 class="mb-2 title-color"> S'il existe un compte correspondant à votre adresse e-mail, un e-mail vient d'être envoyé contenant un lien que vous pouvez utiliser pour réinitialiser votre mot de passe.
+        Ce lien s'expirera dans {{ resetToken.expirationMessageKey|trans(resetToken.expirationMessageData, 'ResetPasswordBundle') }}.</h2>
+    <p>Si vous ne recevez pas d'e-mail, veuillez vérifier votre dossier spam ou <a href="{{ path('app_forgot_password_request') }}">essayer à nouveau</a>.</p>
+{% endblock %}
+

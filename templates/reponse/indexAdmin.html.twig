@@ -1,0 +1,40 @@
+{% extends 'admin.html.twig' %}
+
+{% block title %}Reclamation | Écotourisme{% endblock %}
+
+{% block body %}
+<style>
+    .parallax-window {
+        background-color: #0000 !important;
+    }
+</style>
+
+
+
+<!-- Fin de la section -->
+<div class="card-body">
+    <h5 class="card-title">Réponses aux réclamations</h5>
+
+    <!-- Tableau des réponses aux réclamations -->
+    {% for response in Reponse %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h6 class="card-subtitle mb-2 text-muted">Réclamation: <a href="{{ path('afficher_reclamation', {'search': response.reclamations.name}) }}">
+    {{ response.reclamations.name }}
+</a></h6>
+            <p class="card-text">contenu de     Reponse: {{ response.contenuReponse }}</p>
+            <h7 class="card-subtitle mb-2 text-muted">date: {{ response.date|date('d-m-Y') }}</h7>
+
+            <div class="btn-group" role="group" aria-label="Actions">
+                <a class="btn cur-p btn-danger" href="{{ path('delete_adh', {'id': response.id}) }}">Supprimer</a>
+                <a class="btn cur-p btn-success" href="{{ path('update_adh', {'id': response.id}) }}">Mettre à jour</a>
+              </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="pagination">
+        {{ knp_pagination_render(Reponse) }}
+    </div>
+</div>
+{% endblock %}

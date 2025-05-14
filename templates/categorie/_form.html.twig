@@ -1,0 +1,35 @@
+
+{{ form_start(form, {'attr':{'novalidate':'novalidate'}}, {'attr': {'class': 'form-horizontal'}}) }}
+
+                                    <!-- Nom -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.nom) }}</label>
+                                        <div class="col-sm-9">
+                                            {{ form_widget(form.nom, {'attr': {'class': 'form-control', 'placeholder': 'Nom de la categorie'}}) }}
+                                            {% if form_errors(form.nom) is not empty %}
+                                                <small class="form-text text-muted">{{ form_errors(form.nom) }}</small>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+                                    <!-- Description -->
+                                    <div class="form-group row">
+                                        <label class="col-sm-3 col-form-label text-right">{{ form_label(form.description) }}</label>
+                                        <div class="col-sm-9">
+                                            {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 3, 'placeholder': 'Description de la categorie'}}) }}
+                                            {% if form_errors(form.description) is not empty %}
+                                                <small class="form-text text-muted">{{ form_errors(form.description) }}</small>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+
+
+                                    <!-- Boutons -->
+                                    <div class="form-group row">
+                                        <div class="col-sm-12 text-right">
+                                            <button class="btn btn-primary">{{ button_label|default('Soumettre') }}</button>
+                                            <button type="button" class="btn btn-secondary" onclick="window.location.href='{{ path('app_back') }}'">Annuler</button>
+                                        </div>
+                                    </div>
+
+                                    {{ form_end(form) }}
