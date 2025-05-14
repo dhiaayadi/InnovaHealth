@@ -170,4 +170,5 @@ public class homeFrontController {
             System.err.println("Error loading FXML file: " + fxmlPath);
         }
     }
+
 }

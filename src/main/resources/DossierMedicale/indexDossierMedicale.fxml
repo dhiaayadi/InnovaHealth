@@ -19,7 +19,8 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0" prefWidth="1315.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DossierMedicale.IndexDossierMedicaleController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="810.0" prefWidth="1315.0" xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.DossierMedicale.IndexDossierMedicaleController">
     <children>
         <BorderPane layoutX="6.0" prefHeight="200.0" prefWidth="200.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
 
@@ -67,6 +68,7 @@
                                         <Button fx:id="resetFiltersBtn" style="-fx-background-radius: 20; -fx-padding: 7 15 7 15; -fx-background-color: #e0e0e0; -fx-text-fill: #333;" text="Réinitialiser" />
                                         <Region fx:id="spacer" HBox.hgrow="ALWAYS" />
                                         <Button fx:id="addBtn" style="-fx-background-radius: 20; -fx-padding: 7 15 7 15; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Nouveau Dossier" />
+                                        <Button fx:id="homeBtn" style="-fx-background-radius: 20; -fx-padding: 7 15 7 15; -fx-background-color: #4CAF50; -fx-text-fill: white; -fx-font-weight: bold;" text="Home" />
                                     </HBox>
                                     <VBox fx:id="statsContainer" style="-fx-padding: 15; -fx-background-color: white; -fx-background-radius: 10; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 0);">
                                         <padding>

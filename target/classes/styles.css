@@ -103,7 +103,7 @@
 }
 
 .description {
-    -fx-text+-xt-color; /* Gray */
+    -fx-text: -xt-color; /* Gray */
     -fx-font-size: 16px;
     -fx-line-spacing: 2px;
 }

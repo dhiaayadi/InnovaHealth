@@ -35,6 +35,7 @@ public class AddDossierMedicaleController {
     @FXML private Button saveBtn;
     @FXML private Button retourBtn;
     @FXML private VBox errorContainer;
+    @FXML private Button HomeBtn;
 
     private File selectedImageFile;
     private final String IMAGES_DIR = "src/main/resources/DossierMedicale/images/";

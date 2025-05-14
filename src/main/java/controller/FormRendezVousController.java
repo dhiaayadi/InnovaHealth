@@ -31,6 +31,8 @@ public class FormRendezVousController {
     @FXML private Label nomError, titleError, lieuError, adresseError, telephoneError;
     @FXML private Label serviceError, startDateError, startHourError, endDateError, endHourError;
 
+    @FXML private Button homeButton;
+
     private final RendezVousService rendezVousService = new RendezVousService();
     private final ServiceService serviceService = new ServiceService();
 
@@ -231,6 +233,23 @@ public class FormRendezVousController {
     }
 
     @FXML
+    private void handleHomeButtonAction() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/HomeFront.fxml"));
+            Parent root = loader.load();
+
+            Stage stage = (Stage) homeButton.getScene().getWindow();
+            Scene scene = new Scene(root, 1233, 760);
+            stage.setScene(scene);
+            stage.setTitle("Home");
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+            showAlert("Erreur", "Impossible de charger la page d'accueil.");
+        }
+    }
+
+    @FXML
     private void handleRetour(javafx.event.ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Home.fxml"));
@@ -264,5 +283,12 @@ public class FormRendezVousController {
         }
 
         ajouterButton.setText("Modifier");
+    }
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

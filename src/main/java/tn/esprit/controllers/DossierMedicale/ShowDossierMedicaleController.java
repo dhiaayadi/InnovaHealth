@@ -48,12 +48,13 @@ import java.util.*;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
+
 public class ShowDossierMedicaleController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         downloadDossierBtn.setOnAction(e -> downloadDossierMedical());
     }
-    
+
     private void downloadDossierMedical() {
         try {
             // Générer le PDF
@@ -109,7 +110,7 @@ public class ShowDossierMedicaleController implements Initializable {
     @FXML private Button addRapportBtn;
     @FXML private VBox imageContainer;
     @FXML private ImageView imageview;
-
+    @FXML private ImageView homeBtn;
     // Data
     private DossierMedicale dossier;
     private final RapportMedicaleService rapportService = new RapportMedicaleService();

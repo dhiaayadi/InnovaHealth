@@ -98,7 +98,6 @@ tn\esprit\controllers\reclamation\client\ShowReclamationController.class
 controller\SponsorTableController.class
 controller\CardController.class
 tn\esprit\entities\RapportMedicale.class
-tn\esprit\controllers\homeFrontController.class
 entite\PasswordUtil.class
 tn\esprit\controllers\TestController.class
 service\IUtilisateurService.class
@@ -178,5 +177,4 @@ controller\FormationManagementController.class
 controller\AjouterSponsorController$1.class
 service\commandeService.class
 tn\esprit\controllers\reclamation\ReclamationIndexController$Circle.class
-tn\esprit\controllers\homeFrontController$1.class
 entite\OAuthCallbackServlet.class
